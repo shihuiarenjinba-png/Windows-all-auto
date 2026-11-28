@@ -24,8 +24,9 @@ def hold(reason):
 def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
     """Verify GitHub run, artifact archive digest, original handoff and local bytes.
 
-    Factory MSIX export artifacts contain exactly handoff.json + package.msix.
-    A package-only archive is retained for the narrow legacy adapter. This gate
+    APP Identity-return artifacts contain handoff.json, package.msix and the
+    exact approved-identity.json bytes. Other Factory lanes retain their own
+    package contracts. A package-only archive is retained for the legacy adapter. This gate
     never promotes a producer-supplied receipt to E2E PASS.
     """
     try:
@@ -47,6 +48,7 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
         if local.is_symlink():
             return hold("LOCAL_BUNDLE_LINKED")
         bundle_mode = local.is_dir()
+        local_identity_bytes = None
         if bundle_mode:
             children = list(local.iterdir())
             names = {p.name for p in children}
@@ -55,6 +57,15 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                     or not {"handoff.json", "package.msix"}.issubset(names)
                     or not names.issubset(allowed)):
                 return hold("LOCAL_BUNDLE_CONTENT_INVALID")
+            local_handoff = (local / "handoff.json").read_bytes()
+            if len(local_handoff) > 32 * 1024:
+                return hold("LOCAL_HANDOFF_METADATA_INVALID")
+            try:
+                local_handoff_data = json.loads(local_handoff.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return hold("LOCAL_HANDOFF_METADATA_INVALID")
+            if not isinstance(local_handoff_data, dict):
+                return hold("LOCAL_HANDOFF_METADATA_INVALID")
             transport_path = local / "transport_receipt.json"
             identity_path = local / "approved-identity.json"
             if transport_path.exists() != identity_path.exists():
@@ -70,9 +81,12 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                 if not isinstance(transport, dict) or not isinstance(approved_identity, dict):
                     return hold("LOCAL_TRANSPORT_RECEIPT_INVALID")
                 identity_bytes = identity_path.read_bytes()
+                local_identity_bytes = identity_bytes
                 identity_git_blob_sha = hashlib.sha1(
                     b"blob " + str(len(identity_bytes)).encode("ascii") + b"\0" + identity_bytes
                 ).hexdigest()
+                if local_handoff_data.get("approved_identity_file_sha") != identity_git_blob_sha:
+                    return hold("LOCAL_APPROVED_IDENTITY_BINDING_INVALID")
                 transport_identity = transport.get("identity")
                 evidence = transport.get("evidence_url")
                 parsed = urlparse(evidence) if isinstance(evidence, str) else None
@@ -112,8 +126,10 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                         or approved_identity.get("source_repository") != expected_identity_repository
                         or approved_identity.get("source_branch") != transport.get("source_branch")
                         or approved_identity.get("source_sha") != head
+                        or approved_identity.get("verified_source_sha") != head
                         or approved_identity.get("expected_head_sha") != head
                         or approved_identity.get("store_id") != store_id
+                        or approved_identity.get("display_name") != transport.get("display_name")
                         or approved_identity.get("name") != transport_identity.get("name")
                         or approved_identity.get("publisher") != transport_identity.get("publisher")
                         or approved_identity.get("version") != transport.get("package_version")
@@ -122,7 +138,6 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                         or approved_identity.get("verified_by") != transport.get("verified_by")
                         or approved_identity.get("evidence_url") != evidence):
                     return hold("LOCAL_APPROVED_IDENTITY_BINDING_INVALID")
-            local_handoff = (local / "handoff.json").read_bytes()
             local_path = local / "package.msix"
         else:
             local_path = local
@@ -161,10 +176,17 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                     or z.testzip() is not None):
                 return hold("ARTIFACT_CORRUPT_OR_AMBIGUOUS")
             if bundle_mode:
-                if set(names) != {"handoff.json", "package.msix"}:
+                expected_names = {"handoff.json", "package.msix"}
+                if transport is not None:
+                    expected_names.add("approved-identity.json")
+                if set(names) != expected_names:
                     return hold("ARTIFACT_BUNDLE_CONTENT_INVALID")
                 artifact_handoff = z.read("handoff.json")
                 artifact_msix = z.read("package.msix")
+                if transport is not None:
+                    artifact_identity_bytes = z.read("approved-identity.json")
+                    if artifact_identity_bytes != local_identity_bytes:
+                        return hold("APPROVED_IDENTITY_BYTES_DIFFER")
                 if artifact_handoff != local_handoff:
                     return hold("HANDOFF_BYTES_DIFFER")
                 handoff = json.loads(artifact_handoff.decode("utf-8"))
@@ -175,7 +197,9 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                         or handoff.get("source_sha") != head
                         or handoff.get("package_sha256") != digest
                         or handoff.get("package_bytes") != len(artifact_msix)
-                        or not isinstance(handoff.get("identity"), dict)):
+                        or not isinstance(handoff.get("identity"), dict)
+                        or (transport is not None
+                            and handoff.get("approved_identity_file_sha") != transport.get("approved_identity_file_sha"))):
                     return hold("HANDOFF_PROVENANCE_MISMATCH")
                 for key in ("slug", "type", "source_repository", "identity"):
                     if key in expected and handoff.get(key) != expected[key]:
@@ -183,7 +207,8 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                 if transport is not None:
                     for key in ("source_repository", "request_id", "product_type", "source_factory",
                                 "source_branch", "expected_head_sha", "factory_head_sha", "store_id",
-                                "display_name", "prebuilt_exe_sha256", "identity"):
+                                "display_name", "prebuilt_exe_sha256", "identity",
+                                "approved_identity_file_sha"):
                         if handoff.get(key) != transport.get(key):
                             return hold("LOCAL_TRANSPORT_HANDOFF_MISMATCH")
                     if (transport.get("source_sha") != handoff.get("source_sha")

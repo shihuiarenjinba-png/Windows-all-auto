@@ -6,7 +6,6 @@ Never runs downloaded files and never contacts Microsoft Store.
 """
 from __future__ import annotations
 import argparse
-import base64
 import hashlib
 import json
 import os
@@ -15,10 +14,11 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import zipfile
 from urllib.parse import quote, urlparse
 
 from scripts.github_artifact_custody import github_clients, verify_custody
-from .handoff_bridge import stage_bundle, validate_bundle
+from .handoff_bridge import inspect_msix, stage_bundle, validate_bundle
 
 OWNER="shihuiarenjinba-png"
 FACTORIES=("AI-App-Factory","AI-Game-Factory","3d-game-factory")
@@ -137,29 +137,49 @@ def _write_once(path:Path,raw:bytes)->None:
         raise
 
 
+
 def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
                                 artifact:dict,source_sha:str)->None:
-    """Bind a real APP artifact to the exact current source Identity and independently verify its archive."""
+    """Validate the official Identity return carried by the immutable Factory artifact."""
     if repository!=OWNER+"/AI-App-Factory":
         raise ValueError("APP_FACTORY_REPOSITORY_MISMATCH")
+    if downloaded.is_symlink() or not downloaded.is_dir():
+        raise ValueError("APP_HANDOFF_ARTIFACT_DIRECTORY_INVALID")
+    entries=list(downloaded.iterdir())
+    expected_names={"handoff.json","package.msix","approved-identity.json"}
+    if (any(path.is_symlink() or not path.is_file() for path in entries)
+            or {path.name for path in entries}!=expected_names):
+        raise ValueError("APP_HANDOFF_ARTIFACT_FILE_SET_INVALID")
     handoff_path=downloaded/"handoff.json"
-    if handoff_path.is_symlink() or not handoff_path.is_file() or handoff_path.stat().st_size>32*1024:
-        raise ValueError("APP_HANDOFF_METADATA_UNAVAILABLE")
-    handoff=json.loads(handoff_path.read_text(encoding="utf-8"))
+    identity_path=downloaded/"approved-identity.json"
+    package_path=downloaded/"package.msix"
+    if handoff_path.stat().st_size>32*1024:
+        raise ValueError("APP_HANDOFF_METADATA_OVERSIZED")
+    if identity_path.stat().st_size<=0 or identity_path.stat().st_size>32*1024:
+        raise ValueError("APP_APPROVED_IDENTITY_RETURN_SIZE_INVALID")
+    try:
+        handoff=json.loads(handoff_path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError,json.JSONDecodeError) as exc:
+        raise ValueError("APP_HANDOFF_METADATA_INVALID") from exc
     if not isinstance(handoff,dict):
         raise ValueError("APP_HANDOFF_METADATA_INVALID")
     branch=run.get("head_branch")
     slug=handoff.get("slug")
-    identity=handoff.get("identity")
     store_id=handoff.get("store_id")
-    request_id=handoff.get("request_id")
     display_name=handoff.get("display_name")
-    exe_sha=handoff.get("prebuilt_exe_sha256")
+    request_id=handoff.get("request_id")
+    identity=handoff.get("identity")
     package_sha=handoff.get("package_sha256")
     package_bytes=handoff.get("package_bytes")
-    if (not isinstance(branch,str) or not re.fullmatch(r"codex/[A-Za-z0-9._/-]+",branch)
+    exe_sha=handoff.get("prebuilt_exe_sha256")
+    expected_request=("app-"+slug+"-"+source_sha[:12] if isinstance(slug,str) else None)
+    if (not isinstance(source_sha,str) or not re.fullmatch(r"[0-9a-f]{40}",source_sha)
+            or run.get("head_sha")!=source_sha
+            or not isinstance(branch,str)
+            or not re.fullmatch(r"codex/[A-Za-z0-9._/-]+",branch)
             or ".." in branch or "//" in branch
             or not isinstance(slug,str) or not re.fullmatch(r"[a-z][a-z0-9-]{3,39}",slug)
+            or handoff.get("schema_version")!=1
             or handoff.get("type")!="app"
             or handoff.get("product_type")!="APP"
             or handoff.get("source_factory")!="AI-App-Factory"
@@ -168,124 +188,107 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
             or handoff.get("source_sha")!=source_sha
             or handoff.get("expected_head_sha")!=source_sha
             or handoff.get("factory_head_sha")!=source_sha
-            or not isinstance(request_id,str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{3,127}",request_id)
+            or handoff.get("request_id")!=expected_request
+            or not isinstance(request_id,str)
             or not isinstance(store_id,str) or not re.fullmatch(r"[A-Za-z0-9]{8,32}",store_id)
             or not isinstance(display_name,str) or not 1<=len(display_name)<=100
-            or not isinstance(exe_sha,str) or not re.fullmatch(r"[0-9a-f]{64}",exe_sha)
+            or any(ord(c)<32 or ord(c)==127 for c in display_name)
+            or handoff.get("package")!="package.msix"
+            or handoff.get("status")!="QA_UNSIGNED"
+            or handoff.get("package_version_gate")!="PASS"
             or not isinstance(package_sha,str) or not re.fullmatch(r"[0-9a-f]{64}",package_sha)
             or type(package_bytes) is not int or package_bytes<=0
+            or not isinstance(exe_sha,str) or not re.fullmatch(r"[0-9a-f]{64}",exe_sha)
             or not isinstance(identity,dict)
-            or not all(isinstance(identity.get(k),str) and identity.get(k) for k in ("name","publisher","version"))):
+            or any(not isinstance(identity.get(key),str) or not identity.get(key)
+                   for key in ("name","publisher","version"))):
         raise ValueError("APP_HANDOFF_SOURCE_BINDING_INVALID")
-
-    # The source branch must still point at the artifact's exact build SHA.
     try:
         branch_data=api("repos/"+repository+"/branches/"+quote(branch,safe=""))
     except (RuntimeError,ValueError,json.JSONDecodeError) as exc:
         raise ValueError("SOURCE_BRANCH_HEAD_UNAVAILABLE") from exc
     if branch_data.get("commit",{}).get("sha")!=source_sha:
         raise ValueError("SOURCE_BRANCH_DRIFT")
-
-    identity_path="products/"+slug+"/store/approved-identity.json"
+    approved_identity_bytes=identity_path.read_bytes()
+    approved_identity_blob_sha=_git_blob_sha(approved_identity_bytes)
+    handoff_identity_blob_sha=handoff.get("approved_identity_file_sha")
+    if (not isinstance(handoff_identity_blob_sha,str)
+            or not re.fullmatch(r"[0-9a-f]{40}",handoff_identity_blob_sha)
+            or handoff_identity_blob_sha!=approved_identity_blob_sha):
+        raise ValueError("APP_APPROVED_IDENTITY_BLOB_SHA_MISMATCH")
     try:
-        source_file=api("repos/"+repository+"/contents/"+identity_path+"?ref="+source_sha)
-        encoded=source_file.get("content")
-        if source_file.get("encoding")!="base64" or not isinstance(encoded,str):
-            raise ValueError("SOURCE_IDENTITY_ENCODING_INVALID")
-        identity_bytes=base64.b64decode("".join(encoded.split()),validate=True)
-    except (RuntimeError,ValueError,KeyError,TypeError,json.JSONDecodeError) as exc:
-        raise ValueError("CURRENT_SOURCE_APPROVED_IDENTITY_UNAVAILABLE") from exc
-    if not 0<len(identity_bytes)<=32*1024:
-        raise ValueError("CURRENT_SOURCE_APPROVED_IDENTITY_SIZE_INVALID")
-    identity_blob_sha=_git_blob_sha(identity_bytes)
-    if source_file.get("sha")!=identity_blob_sha:
-        raise ValueError("CURRENT_SOURCE_APPROVED_IDENTITY_BLOB_SHA_MISMATCH")
-    try:
-        approved=json.loads(identity_bytes.decode("utf-8"))
+        approved=json.loads(approved_identity_bytes.decode("utf-8"))
     except (UnicodeDecodeError,json.JSONDecodeError) as exc:
-        raise ValueError("CURRENT_SOURCE_APPROVED_IDENTITY_INVALID") from exc
+        raise ValueError("APP_APPROVED_IDENTITY_RETURN_INVALID") from exc
     if not isinstance(approved,dict):
-        raise ValueError("CURRENT_SOURCE_APPROVED_IDENTITY_INVALID")
-
+        raise ValueError("APP_APPROVED_IDENTITY_RETURN_INVALID")
+    try:
+        package_details=inspect_msix(package_path)
+    except (ValueError,OSError,KeyError,zipfile.BadZipFile) as exc:
+        raise ValueError("APP_HANDOFF_MSIX_INVALID") from exc
+    if (package_details.get("sha256")!=package_sha
+            or package_details.get("bytes")!=package_bytes
+            or package_details.get("executable_sha256")!=exe_sha
+            or any(package_details.get(key)!=identity.get(key)
+                   for key in ("name","publisher","version"))):
+        raise ValueError("APP_HANDOFF_MSIX_IDENTITY_OR_BYTES_MISMATCH")
     version=approved.get("version")
     verifier=approved.get("verified_by")
     evidence=approved.get("evidence_url")
     parsed=urlparse(evidence) if isinstance(evidence,str) else None
-    expected_identity_path="/products/"+store_id+"/identity"
-    if (approved.get("reviewed") is not True
-            or approved.get("source")!="partner_center"
-            or approved.get("request_id")!=request_id
-            or approved.get("product_type")!="APP"
-            or approved.get("source_factory")!="AI-App-Factory"
-            or approved.get("source_repository")!=repository
-            or approved.get("source_branch")!=branch
-            or approved.get("source_sha")!=source_sha
-            or approved.get("verified_source_sha")!=source_sha
-            or approved.get("expected_head_sha")!=source_sha
-            or approved.get("store_id")!=store_id
-            or approved.get("name")!=identity.get("name")
-            or approved.get("publisher")!=identity.get("publisher")
-            or approved.get("version")!=identity.get("version")
-            or approved.get("display_name")!=display_name
-            or approved.get("package_version_gate")!="PASS"
-            or approved.get("operator_verified") is not True
-            or not isinstance(version,str) or not re.fullmatch(r"\d+\.\d+\.\d+\.\d+",version)
+    expected_identity_path="/dashboard/products/"+store_id+"/identity"
+    evidence_valid=False
+    if parsed is not None:
+        try:
+            evidence_valid=(parsed.scheme=="https"
+                and parsed.hostname in ("partner.microsoft.com","partnercenter.microsoft.com")
+                and parsed.port in (None,443)
+                and not parsed.username and not parsed.password and not parsed.fragment
+                and parsed.path.rstrip("/").casefold().endswith(expected_identity_path.casefold()))
+        except ValueError:
+            evidence_valid=False
+    approved_expected={
+        "reviewed":True,"source":"partner_center","request_id":request_id,
+        "product_type":"APP","source_factory":"AI-App-Factory",
+        "source_repository":repository,"source_branch":branch,
+        "source_sha":source_sha,"verified_source_sha":source_sha,
+        "expected_head_sha":source_sha,"store_id":store_id,
+        "name":identity["name"],"publisher":identity["publisher"],
+        "version":identity["version"],"display_name":display_name,
+        "package_version_gate":"PASS","operator_verified":True,
+    }
+    if (any(approved.get(key)!=value for key,value in approved_expected.items())
+            or not isinstance(version,str)
+            or not re.fullmatch(r"\d+\.\d+\.\d+\.\d+",version)
             or not isinstance(verifier,str) or not 3<=len(verifier)<=100
             or any(ord(c)<32 or ord(c)==127 for c in verifier)
-            or parsed is None or parsed.scheme!="https"
-            or parsed.hostname not in ("partner.microsoft.com","partnercenter.microsoft.com")
-            or parsed.username or parsed.password or parsed.fragment
-            or expected_identity_path.casefold() not in parsed.path.casefold()):
-        raise ValueError("CURRENT_SOURCE_APPROVED_IDENTITY_OR_VERSION_HOLD")
-
+            or not evidence_valid):
+        raise ValueError("APP_APPROVED_IDENTITY_RETURN_MISMATCH")
     transport={
-        "schema_version":1,
-        "status":"SOURCE_BOUND_VERSION_APPROVED",
-        "source_sha":source_sha,
-        "expected_head_sha":source_sha,
-        "factory_head_sha":source_sha,
+        "schema_version":1,"status":"SOURCE_BOUND_VERSION_APPROVED",
+        "source_sha":source_sha,"expected_head_sha":source_sha,"factory_head_sha":source_sha,
         "source_repository":handoff["source_repository"],
-        "product_type":"APP",
-        "source_factory":"AI-App-Factory",
-        "package_sha256":package_sha,
-        "package_bytes":package_bytes,
-        "identity":identity,
-        "approval_source":"partner_center",
-        "package_version_gate":"PASS",
-        "package_version":version,
-        "operator_verified":True,
-        "store_submission_allowed":False,
-        "certification_allowed":False,
-        "publish_allowed":False,
-        "approved_identity_file_sha":identity_blob_sha,
-        "verified_by":verifier,
-        "evidence_url":evidence,
-        "request_id":request_id,
-        "source_branch":branch,
-        "store_id":store_id,
-        "display_name":display_name,
+        "product_type":"APP","source_factory":"AI-App-Factory",
+        "package_sha256":package_sha,"package_bytes":package_bytes,
+        "identity":identity,"approval_source":"partner_center",
+        "package_version_gate":"PASS","package_version":version,"operator_verified":True,
+        "store_submission_allowed":False,"certification_allowed":False,"publish_allowed":False,
+        "approved_identity_file_sha":approved_identity_blob_sha,
+        "verified_by":verifier,"evidence_url":evidence,"request_id":request_id,
+        "source_branch":branch,"store_id":store_id,"display_name":display_name,
         "prebuilt_exe_sha256":exe_sha
     }
-    _write_once(downloaded/"approved-identity.json",identity_bytes)
     _write_once(downloaded/"transport_receipt.json",
                 (json.dumps(transport,ensure_ascii=False,sort_keys=True)+"\n").encode("utf-8"))
-
     token=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         raise ValueError("GITHUB_TOKEN_REQUIRED_FOR_CUSTODY")
     fetch_json,fetch_bytes=github_clients(token)
-    expected={
-        "repository":repository,
-        "run_id":run.get("id"),
-        "artifact_id":artifact.get("id"),
-        "source_sha":source_sha,
-        "artifact_name":artifact.get("name"),
-        "msix_sha256":package_sha,
-        "slug":slug,
-        "type":"app",
-        "source_repository":handoff["source_repository"],
-        "identity":identity
-    }
+    expected={"repository":repository,"run_id":run.get("id"),
+        "artifact_id":artifact.get("id"),"source_sha":source_sha,
+        "artifact_name":artifact.get("name"),"msix_sha256":package_sha,
+        "slug":slug,"type":"app","source_repository":handoff["source_repository"],
+        "identity":identity}
     custody=verify_custody(expected,downloaded,fetch_json,fetch_bytes)
     if custody.get("status")!="CUSTODY_VERIFIED_ONLY":
         raise ValueError("SOURCE_ARTIFACT_CUSTODY_HOLD:"+str(custody.get("reason","UNKNOWN")))

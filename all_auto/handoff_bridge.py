@@ -162,6 +162,11 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
             fail("approved Identity file SHA missing")
         if identity_file_sha!=approved_identity_git_blob_sha:
             fail("approved Identity file SHA mismatch")
+        handoff_identity_file_sha=data.get("approved_identity_file_sha")
+        if (not isinstance(handoff_identity_file_sha,str)
+                or not SHA40.fullmatch(handoff_identity_file_sha)
+                or handoff_identity_file_sha!=approved_identity_git_blob_sha):
+            fail("approved Identity file SHA mismatch")
         transport_identity=transport_receipt.get("identity")
         if (not isinstance(transport_identity,dict)
                 or transport_receipt.get("package_version")!=transport_identity.get("version")):
@@ -203,7 +208,9 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
             "source_branch":data.get("source_branch"),
             "source_sha":source,
             "expected_head_sha":source,
+            "verified_source_sha":source,
             "store_id":data.get("store_id"),
+            "display_name":data.get("display_name"),
             "name":identity_data.get("name"),
             "publisher":identity_data.get("publisher"),
             "version":identity_data.get("version"),

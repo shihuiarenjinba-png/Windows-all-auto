@@ -118,12 +118,10 @@ class CustodyTests(unittest.TestCase):
             "source_repository": repository, "request_id": request_id, "product_type": "APP",
             "source_factory": "AI-App-Factory", "source_branch": source_branch,
             "store_id": store_id, "display_name": display_name, "prebuilt_exe_sha256": exe_sha,
-            "slug": "sample-app", "type": "app"
+            "package_version_gate": "PASS", "slug": "sample-app", "type": "app"
         }
-        handoff_bytes = json.dumps(handoff, separators=(",", ":")).encode("utf-8")
         bundle = Path(self.tmp.name) / "bundle"
         bundle.mkdir()
-        (bundle / "handoff.json").write_bytes(handoff_bytes)
         (bundle / "package.msix").write_bytes(package_bytes)
         verifier = "fixture-operator"
         evidence = "https://partner.microsoft.com/dashboard/products/" + store_id + "/identity"
@@ -131,16 +129,22 @@ class CustodyTests(unittest.TestCase):
             "schema_version": "1.0", "reviewed": True, "source": "partner_center",
             "request_id": request_id, "product_type": "APP", "source_factory": "AI-App-Factory",
             "source_repository": "shihuiarenjinba-png/AI-App-Factory",
-            "source_branch": source_branch, "source_sha": source, "expected_head_sha": source,
+            "source_branch": source_branch, "source_sha": source,
+            "verified_source_sha": source, "expected_head_sha": source,
             "store_id": store_id, "name": identity["name"], "publisher": identity["publisher"],
-            "version": identity["version"], "package_version_gate": "PASS",
-            "operator_verified": True, "verified_by": verifier, "evidence_url": evidence
+            "version": identity["version"], "display_name": display_name,
+            "package_version_gate": "PASS", "operator_verified": True,
+            "verified_by": verifier, "evidence_url": evidence
         }
         identity_bytes = json.dumps(approved_identity, separators=(",", ":")).encode("utf-8")
         (bundle / "approved-identity.json").write_bytes(identity_bytes)
         identity_blob_sha = hashlib.sha1(
             b"blob " + str(len(identity_bytes)).encode("ascii") + b"\0" + identity_bytes
         ).hexdigest()
+        handoff["approved_identity_file_sha"] = identity_blob_sha
+        handoff_bytes = json.dumps(handoff, separators=(",", ":")).encode("utf-8")
+        (bundle / "handoff.json").write_bytes(handoff_bytes)
+
         transport = {
             "schema_version": 1, "status": "SOURCE_BOUND_VERSION_APPROVED",
             "source_sha": source, "expected_head_sha": source, "factory_head_sha": source,
@@ -161,6 +165,7 @@ class CustodyTests(unittest.TestCase):
         with zipfile.ZipFile(archive_buffer, "w") as z:
             z.writestr("handoff.json", handoff_bytes)
             z.writestr("package.msix", package_bytes)
+            z.writestr("approved-identity.json", identity_bytes)
         archive = archive_buffer.getvalue()
         artifact = dict(self.artifact)
         artifact["digest"] = "sha256:" + hashlib.sha256(archive).hexdigest()

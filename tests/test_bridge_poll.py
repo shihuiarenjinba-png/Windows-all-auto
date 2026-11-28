@@ -1,4 +1,3 @@
-import base64
 import hashlib
 import io
 import json
@@ -158,6 +157,7 @@ class PollTests(unittest.TestCase):
                 self.assertEqual(json.loads(ledger.read_text())["processed_artifacts"],[123])
 
 
+
 class AppIdentityReturnTransportTests(unittest.TestCase):
     def setUp(self):
         temp=tempfile.TemporaryDirectory()
@@ -168,7 +168,8 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
         self.source_sha=SHA
         self.branch="codex/factory-bootstrap-20261026"
         self.store_id="9PTESTING"
-        self.request_id="app-sample-app-aaaaaaaa"
+        self.slug="sample-app"
+        self.request_id="app-"+self.slug+"-"+self.source_sha[:12]
         self.identity={"name":"Demo.App","publisher":"CN=ABC","version":"1.0.0.0"}
         self.exe=b"fixture-exe"
         app_xml=(b'<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
@@ -180,44 +181,35 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
             z.writestr("[Content_Types].xml",b"<Types/>")
             z.writestr("main.exe",self.exe)
         package=(self.fixture/"package.msix").read_bytes()
+        self.approved={
+            "schema_version":"1.0","reviewed":True,"source":"partner_center",
+            "request_id":self.request_id,"product_type":"APP",
+            "source_factory":"AI-App-Factory","source_repository":REPO,
+            "source_branch":self.branch,"source_sha":self.source_sha,
+            "verified_source_sha":self.source_sha,"expected_head_sha":self.source_sha,
+            "store_id":self.store_id,"name":self.identity["name"],
+            "publisher":self.identity["publisher"],"version":self.identity["version"],
+            "display_name":"Sample App","package_version_gate":"PASS",
+            "operator_verified":True,"verified_by":"fixture-operator",
+            "evidence_url":"https://partner.microsoft.com/en-us/dashboard/products/"+self.store_id+"/identity"
+        }
+        self.identity_bytes=json.dumps(self.approved,separators=(",",":")).encode("utf-8")
+        self.identity_blob_sha=self.git_blob_sha(self.identity_bytes)
         self.handoff={
             "schema_version":1,"source_repository":"https://github.com/"+REPO,
             "source_sha":self.source_sha,"expected_head_sha":self.source_sha,
-            "factory_head_sha":self.source_sha,"type":"app","slug":"sample-app",
+            "factory_head_sha":self.source_sha,"type":"app","slug":self.slug,
             "package":"package.msix","status":"QA_UNSIGNED",
             "package_bytes":len(package),"package_sha256":hashlib.sha256(package).hexdigest(),
             "identity":self.identity,"request_id":self.request_id,"product_type":"APP",
             "source_factory":"AI-App-Factory","source_branch":self.branch,
             "store_id":self.store_id,"display_name":"Sample App",
-            "prebuilt_exe_sha256":hashlib.sha256(self.exe).hexdigest()
+            "prebuilt_exe_sha256":hashlib.sha256(self.exe).hexdigest(),
+            "package_version_gate":"PASS",
+            "approved_identity_file_sha":self.identity_blob_sha
         }
-        self.handoff_bytes=json.dumps(self.handoff,separators=(",",":")).encode("utf-8")
-        (self.fixture/"handoff.json").write_bytes(self.handoff_bytes)
-        self.approved={
-            "schema_version":"1.0","reviewed":True,"source":"partner_center",
-            "request_id":self.request_id,"product_type":"APP","source_factory":"AI-App-Factory",
-            "source_repository":REPO,"source_branch":self.branch,
-            "source_sha":self.source_sha,"verified_source_sha":self.source_sha,
-            "expected_head_sha":self.source_sha,"store_id":self.store_id,
-            "name":self.identity["name"],"publisher":self.identity["publisher"],
-            "version":self.identity["version"],"display_name":"Sample App",
-            "package_version_gate":"PASS","operator_verified":True,
-            "verified_by":"fixture-operator",
-            "evidence_url":"https://partner.microsoft.com/en-us/dashboard/products/"+self.store_id+"/identity"
-        }
-        self.identity_bytes=json.dumps(self.approved,separators=(",",":")).encode("utf-8")
-        self.identity_blob_sha=hashlib.sha1(
-            b"blob "+str(len(self.identity_bytes)).encode("ascii")+b"\0"+self.identity_bytes
-        ).hexdigest()
-        self.identity_response={"encoding":"base64",
-            "content":base64.b64encode(self.identity_bytes).decode("ascii"),
-            "sha":self.identity_blob_sha}
-        self.archive_buffer=io.BytesIO()
-        with zipfile.ZipFile(self.archive_buffer,"w") as z:
-            z.writestr("handoff.json",self.handoff_bytes)
-            z.writestr("package.msix",package)
-        self.archive=self.archive_buffer.getvalue()
-        self.artifact=dict(ARTIFACT,digest="sha256:"+hashlib.sha256(self.archive).hexdigest())
+        self.write_fixture()
+        self.refresh_archive()
         self.artifact_meta={
             "id":123,"name":NAME,"expired":False,
             "workflow_run":{"id":555,"head_sha":self.source_sha},
@@ -229,9 +221,39 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
         self.ledger.write_text(json.dumps({"schema_version":1,
             "processed_artifacts":[],"request_sources":{}}),encoding="utf-8")
         self.out=self.root/"out"
+        self.contents_calls=0
 
-    def run_intake(self,identity_response="DEFAULT",branch_sha=None,archive=None):
-        identity_response=self.identity_response if identity_response=="DEFAULT" else identity_response
+    @staticmethod
+    def git_blob_sha(raw):
+        return hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()
+
+    def write_fixture(self):
+        (self.fixture/"handoff.json").write_text(
+            json.dumps(self.handoff,separators=(",",":")),encoding="utf-8")
+        (self.fixture/"approved-identity.json").write_bytes(self.identity_bytes)
+
+    def refresh_archive(self):
+        self.archive_buffer=io.BytesIO()
+        with zipfile.ZipFile(self.archive_buffer,"w") as z:
+            z.write(self.fixture/"handoff.json","handoff.json")
+            z.write(self.fixture/"package.msix","package.msix")
+            if (self.fixture/"approved-identity.json").exists():
+                z.write(self.fixture/"approved-identity.json","approved-identity.json")
+        self.archive=self.archive_buffer.getvalue()
+        digest="sha256:"+hashlib.sha256(self.archive).hexdigest()
+        self.artifact=dict(ARTIFACT,digest=digest)
+        if hasattr(self,"artifact_meta"):
+            self.artifact_meta["digest"]=digest
+
+    def rewrite_approved(self,**updates):
+        self.approved.update(updates)
+        self.identity_bytes=json.dumps(self.approved,separators=(",",":")).encode("utf-8")
+        self.identity_blob_sha=self.git_blob_sha(self.identity_bytes)
+        self.handoff["approved_identity_file_sha"]=self.identity_blob_sha
+        self.write_fixture()
+        self.refresh_archive()
+
+    def run_intake(self,branch_sha=None,archive=None):
         branch_sha=self.source_sha if branch_sha is None else branch_sha
         archive=self.archive if archive is None else archive
         def fake_api(route):
@@ -243,29 +265,33 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
             if "/branches/" in route:
                 return {"commit":{"sha":branch_sha}}
             if "/contents/" in route:
-                if identity_response is None:
-                    raise RuntimeError("not found")
-                return identity_response
+                self.contents_calls+=1
+                raise AssertionError("APP approved Identity must come from the downloaded Factory artifact")
             raise AssertionError("unexpected API route: "+route)
         def fake_command(*args):
             if args[0]=="run":
                 target=Path(args[-1])
                 for entry in self.fixture.iterdir():
-                    shutil.copyfile(entry,target/entry.name)
+                    if entry.is_file():
+                        shutil.copyfile(entry,target/entry.name)
                 return ""
-            raise AssertionError("unexpected GitHub command")
+            raise AssertionError("unexpected command")
         def fake_clients(token):
             self.assertEqual(token,"fixture-token")
             def get_json(url):
                 return self.custody_run if "/runs/" in url else self.artifact_meta
             return get_json,lambda url:archive
-        with patch.dict("os.environ",{"GH_TOKEN":"fixture-token"}), \
-             patch("all_auto.bridge_poll.api",side_effect=fake_api), \
-             patch("all_auto.bridge_poll.command",side_effect=fake_command), \
-             patch("all_auto.bridge_poll.github_clients",side_effect=fake_clients):
-            return intake(self.ledger,self.out)
+        with patch.dict("os.environ",{"GH_TOKEN":"fixture-token"}):
+            with patch("all_auto.bridge_poll.api",side_effect=fake_api):
+                with patch("all_auto.bridge_poll.command",side_effect=fake_command):
+                    with patch("all_auto.bridge_poll.github_clients",side_effect=fake_clients):
+                        return intake(self.ledger,self.out)
 
-    def test_source_bound_identity_and_independent_custody_are_staged(self):
+    def assert_unprocessed_hold(self):
+        self.assertEqual(json.loads(self.ledger.read_text(encoding="utf-8"))["processed_artifacts"],[])
+        self.assertFalse((self.out/"packages").exists())
+
+    def test_artifact_identity_and_independent_custody_are_staged_without_contents_lookup(self):
         result=self.run_intake()
         self.assertEqual(result["received"],1)
         queue=json.loads((self.out/"queue.json").read_text(encoding="utf-8"))
@@ -283,36 +309,119 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
         transport=json.loads((folder/"transport_receipt.json").read_text(encoding="utf-8"))
         self.assertEqual(transport["source_sha"],self.source_sha)
         self.assertEqual(transport["package_version"],"1.0.0.0")
+        self.assertEqual(transport["approved_identity_file_sha"],self.identity_blob_sha)
         self.assertFalse(transport["store_submission_allowed"])
         self.assertFalse(transport["certification_allowed"])
         self.assertFalse(transport["publish_allowed"])
+        self.assertEqual(self.contents_calls,0)
         self.assertEqual(json.loads(self.ledger.read_text())["processed_artifacts"],[123])
         self.assertEqual(self.run_intake()["received"],0)
 
-    def test_missing_current_source_identity_stays_unprocessed(self):
-        with self.assertRaisesRegex(ValueError,"CURRENT_SOURCE_APPROVED_IDENTITY_UNAVAILABLE"):
-            self.run_intake(identity_response=None)
-        self.assertEqual(json.loads(self.ledger.read_text())["processed_artifacts"],[])
-        self.assertFalse((self.out/"packages").exists())
+    def test_missing_approved_identity_file_stays_unprocessed(self):
+        (self.fixture/"approved-identity.json").unlink()
+        self.refresh_archive()
+        with self.assertRaisesRegex(ValueError,"APP_HANDOFF_ARTIFACT_FILE_SET_INVALID"):
+            self.run_intake()
+        self.assert_unprocessed_hold()
 
-    def test_historical_or_unapproved_version_stays_hold(self):
-        approved=dict(self.approved,package_version_gate="HOLD")
-        raw=json.dumps(approved,separators=(",",":")).encode("utf-8")
-        response={"encoding":"base64","content":base64.b64encode(raw).decode("ascii"),
-                  "sha":hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()}
-        with self.assertRaisesRegex(ValueError,"CURRENT_SOURCE_APPROVED_IDENTITY_OR_VERSION_HOLD"):
-            self.run_intake(identity_response=response)
-        self.assertEqual(json.loads(self.ledger.read_text())["processed_artifacts"],[])
+    def test_tampered_approved_identity_bytes_stay_unprocessed(self):
+        (self.fixture/"approved-identity.json").write_bytes(self.identity_bytes+b" ")
+        self.refresh_archive()
+        with self.assertRaisesRegex(ValueError,"APP_APPROVED_IDENTITY_BLOB_SHA_MISMATCH"):
+            self.run_intake()
+        self.assert_unprocessed_hold()
+
+    def test_wrong_handoff_blob_sha_stays_unprocessed(self):
+        self.handoff["approved_identity_file_sha"]="c"*40
+        self.write_fixture()
+        self.refresh_archive()
+        with self.assertRaisesRegex(ValueError,"APP_APPROVED_IDENTITY_BLOB_SHA_MISMATCH"):
+            self.run_intake()
+        self.assert_unprocessed_hold()
+
+    def test_malformed_approved_identity_stays_unprocessed(self):
+        raw=b"{invalid-json"
+        self.identity_bytes=raw
+        (self.fixture/"approved-identity.json").write_bytes(raw)
+        self.handoff["approved_identity_file_sha"]=self.git_blob_sha(raw)
+        self.write_fixture()
+        self.refresh_archive()
+        with self.assertRaisesRegex(ValueError,"APP_APPROVED_IDENTITY_RETURN_INVALID"):
+            self.run_intake()
+        self.assert_unprocessed_hold()
+
+    def test_stale_approved_identity_source_stays_unprocessed(self):
+        self.rewrite_approved(source_sha="c"*40,verified_source_sha="c"*40,
+                              expected_head_sha="c"*40)
+        with self.assertRaisesRegex(ValueError,"APP_APPROVED_IDENTITY_RETURN_MISMATCH"):
+            self.run_intake()
+        self.assert_unprocessed_hold()
+
+    def test_wrong_request_branch_and_store_id_stay_unprocessed(self):
+        for field,value in (
+            ("request_id","app-sample-app-cccccccccccc"),
+            ("source_branch","codex/other-source"),
+            ("store_id","9POTHERID"),
+        ):
+            with self.subTest(field=field):
+                self.setUp()
+                self.rewrite_approved(**{field:value})
+                with self.assertRaisesRegex(ValueError,"APP_APPROVED_IDENTITY_RETURN_MISMATCH"):
+                    self.run_intake()
+                self.assert_unprocessed_hold()
+
+    def test_invalid_version_or_version_gate_stays_unprocessed(self):
+        for update in ({"version":"1.2.3"},{"package_version_gate":"HOLD"}):
+            with self.subTest(update=update):
+                self.setUp()
+                self.rewrite_approved(**update)
+                with self.assertRaisesRegex(ValueError,"APP_APPROVED_IDENTITY_RETURN_MISMATCH"):
+                    self.run_intake()
+                self.assert_unprocessed_hold()
+
+    def test_invalid_partner_center_evidence_stays_unprocessed(self):
+        self.rewrite_approved(evidence_url="https://example.com/dashboard/products/"+self.store_id+"/identity")
+        with self.assertRaisesRegex(ValueError,"APP_APPROVED_IDENTITY_RETURN_MISMATCH"):
+            self.run_intake()
+        self.assert_unprocessed_hold()
+
+    def test_handoff_identity_must_match_msix_manifest(self):
+        self.handoff["identity"]=dict(self.identity,version="2.0.0.0")
+        self.write_fixture()
+        self.refresh_archive()
+        with self.assertRaisesRegex(ValueError,"APP_HANDOFF_MSIX_IDENTITY_OR_BYTES_MISMATCH"):
+            self.run_intake()
+        self.assert_unprocessed_hold()
+
+    def test_msix_identity_must_match_approved_return(self):
+        package=self.fixture/"package.msix"
+        with zipfile.ZipFile(package,"w") as z:
+            z.writestr("AppxManifest.xml",
+                b'<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
+                b'<Identity Name="Demo.App" Publisher="CN=ABC" Version="2.0.0.0"/>'
+                b'<Applications><Application Id="App" Executable="main.exe"/></Applications></Package>')
+            z.writestr("AppxBlockMap.xml",b"<BlockMap/>")
+            z.writestr("[Content_Types].xml",b"<Types/>")
+            z.writestr("main.exe",self.exe)
+        package_bytes=package.read_bytes()
+        self.handoff["package_sha256"]=hashlib.sha256(package_bytes).hexdigest()
+        self.handoff["package_bytes"]=len(package_bytes)
+        self.write_fixture()
+        self.refresh_archive()
+        with self.assertRaisesRegex(ValueError,"APP_HANDOFF_MSIX_IDENTITY_OR_BYTES_MISMATCH"):
+            self.run_intake()
+        self.assert_unprocessed_hold()
 
     def test_source_branch_drift_stays_hold(self):
         with self.assertRaisesRegex(ValueError,"SOURCE_BRANCH_DRIFT"):
             self.run_intake(branch_sha="c"*40)
-        self.assertEqual(json.loads(self.ledger.read_text())["processed_artifacts"],[])
+        self.assert_unprocessed_hold()
 
     def test_independent_archive_digest_mismatch_stays_hold(self):
         with self.assertRaisesRegex(ValueError,"SOURCE_ARTIFACT_CUSTODY_HOLD:ARTIFACT_ARCHIVE_DIGEST_MISMATCH"):
             self.run_intake(archive=b"tampered")
-        self.assertEqual(json.loads(self.ledger.read_text())["processed_artifacts"],[])
+        self.assert_unprocessed_hold()
+
 
 
 if __name__=="__main__":unittest.main()

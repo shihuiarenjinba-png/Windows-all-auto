@@ -77,7 +77,8 @@ class LocalCheckerQueueTests(unittest.TestCase):
                 "source_factory": "AI-App-Factory",
                 "source_repository": "shihuiarenjinba-png/AI-App-Factory",
                 "source_branch": meta["source_branch"], "source_sha": source,
-                "expected_head_sha": source, "store_id": meta["store_id"],
+                "expected_head_sha": source, "verified_source_sha": source,
+                "store_id": meta["store_id"], "display_name": meta["display_name"],
                 "name": meta["identity"]["name"], "publisher": meta["identity"]["publisher"],
                 "version": meta["identity"]["version"], "package_version_gate": "PASS",
                 "operator_verified": True, "verified_by": verifier, "evidence_url": evidence,
@@ -87,6 +88,8 @@ class LocalCheckerQueueTests(unittest.TestCase):
             approved_blob_sha = hashlib.sha1(
                 b"blob " + str(len(approved_raw)).encode("ascii") + b"\0" + approved_raw
             ).hexdigest()
+            meta["approved_identity_file_sha"] = approved_blob_sha
+            (folder / "handoff.json").write_text(json.dumps(meta), encoding="utf-8")
             transport = {
                 "schema_version": 1, "status": "SOURCE_BOUND_VERSION_APPROVED",
                 "source_sha": source, "expected_head_sha": source, "factory_head_sha": source,

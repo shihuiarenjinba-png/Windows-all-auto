@@ -290,9 +290,12 @@ class HandoffBridgeTests(unittest.TestCase):
     def write_approved_identity(self, approved_identity, transport):
         raw=json.dumps(approved_identity,separators=(",",":")).encode("utf-8")
         (self.source/"approved-identity.json").write_bytes(raw)
-        transport["approved_identity_file_sha"]=hashlib.sha1(
+        blob_sha=hashlib.sha1(
             b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw
         ).hexdigest()
+        transport["approved_identity_file_sha"]=blob_sha
+        self.info["approved_identity_file_sha"]=blob_sha
+        self.write_info()
 
     def transport_receipts(self, version_gate="PASS"):
         # Synthetic values exercise the exact intake contract; they are not product approval.
@@ -310,8 +313,8 @@ class HandoffBridgeTests(unittest.TestCase):
             "source_factory":"AI-App-Factory",
             "source_repository":self.info["source_repository"].removeprefix("https://github.com/"),
             "source_branch":self.info["source_branch"],
-            "source_sha":source,"expected_head_sha":source,
-            "store_id":self.info["store_id"],
+            "source_sha":source,"verified_source_sha":source,"expected_head_sha":source,
+            "store_id":self.info["store_id"],"display_name":self.info["display_name"],
             "name":self.info["identity"]["name"],
             "publisher":self.info["identity"]["publisher"],
             "version":self.info["identity"]["version"],
@@ -370,6 +373,14 @@ class HandoffBridgeTests(unittest.TestCase):
     def test_app_transport_rejects_approved_identity_blob_sha_mismatch(self):
         transport,custody=self.transport_receipts()
         transport["approved_identity_file_sha"]="c"*40
+        self.write_transport_receipts(transport,custody)
+        with self.assertRaisesRegex(ValueError,"approved Identity file SHA mismatch"):
+            validate_bundle(self.source,self.info["source_sha"])
+
+    def test_app_transport_rejects_handoff_identity_file_sha_mismatch(self):
+        transport,custody=self.transport_receipts()
+        self.info["approved_identity_file_sha"]="c"*40
+        self.write_info()
         self.write_transport_receipts(transport,custody)
         with self.assertRaisesRegex(ValueError,"approved Identity file SHA mismatch"):
             validate_bundle(self.source,self.info["source_sha"])
