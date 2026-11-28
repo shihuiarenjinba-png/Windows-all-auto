@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'scripts/github_artifact_custody.py'
+      - 'scripts/local_handoff_pull.py'
+      - 'scripts/local_checker_queue.py'
+      - 'tests/test_local_handoff_pull.py'
+      - 'tests/test_github_artifact_redirect_security.py'
+      - '.github/workflows/windows-e2e-transport-regression.yml'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
       - 'tests/test_github_artifact_custody.py'
@@ -35,5 +40,9 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_handoff_bridge.py' -v
       - name: Local checker handoff contract regression
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
+      - name: Local pull custody regression
+        run: python -m unittest discover -s tests -p 'test_local_handoff_pull.py' -v
+      - name: Redirect credential regression
+        run: python -m unittest discover -s tests -p 'test_github_artifact_redirect_security.py' -v
       - name: Current ledger reconciliation regression
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
