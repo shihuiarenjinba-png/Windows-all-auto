@@ -103,7 +103,7 @@
       "a87973b296867687cbbdac24e51de0587b6806e5"
     ],
     "snapshot_scope": "TRANSPORT_CODE_AND_CANONICAL_LEDGER_SNAPSHOT_ONLY__NO_PRODUCT_SOURCE_CHANGES",
-    "exact_head_ci_status": "PASS_EXACT_HEAD_CI",
+    "exact_head_ci_status": "PR_EVENT_CI_PASS__CUSTODY_TRANSPORT_CHECKOUT_NOT_PINNED",
     "exact_head_ci": [
       {
         "run_id": 46184261716,
@@ -185,7 +185,8 @@
       "ops/completion_rush_queue_20261129_0440.json",
       "tests/test_current_live_product_reconciliation_20261129_0440.py"
     ],
-    "previous_exact_head_ci_push_run_id_167b": 46183700815
+    "previous_exact_head_ci_push_run_id_167b": 46183700815,
+    "offline_qa_exact_head_ci_status": "PASS_EXACT_HEAD_CI"
   },
   "pr161": {
     "number": 161,
@@ -421,41 +422,47 @@
   },
   "transport_contract": {
     "status": "PR223_FAIL_CLOSED_CUSTODY_LOCAL_PULL_CHECKER_CONTRACT_PASS__NO_REAL_PRODUCT_MSIX",
-    "exact_head_sha": "59f478ff33545dccc98b68623b0ed0815170375a",
+    "exact_head_sha": "cc12085e59a766806b3f2eae44b4925618fb55b1",
     "exact_head_ci_status": "PASS_EXACT_HEAD_CI",
     "exact_head_ci_run_ids": [
-      46188048566,
-      46188048527,
-      46188048479
+      46193065741,
+      46193065718,
+      46193065717
     ],
     "exact_head_ci": [
       {
-        "run_id": 46188048566,
+        "run_id": 46193065741,
         "conclusion": "success",
-        "head_sha": "59f478ff33545dccc98b68623b0ed0815170375a",
+        "head_sha": "cc12085e59a766806b3f2eae44b4925618fb55b1",
         "workflow": "GitHub artifact custody fail-closed regression",
-        "job": "custody-regression"
+        "job": "custody-regression",
+        "exact_head_checkout_step": "Assert exact PR head checkout",
+        "step_conclusion": "success"
       },
       {
-        "run_id": 46188048527,
+        "run_id": 46193065718,
         "conclusion": "success",
-        "head_sha": "59f478ff33545dccc98b68623b0ed0815170375a",
+        "head_sha": "cc12085e59a766806b3f2eae44b4925618fb55b1",
         "workflow": "Windows E2E transport fail-closed regression",
-        "job": "transport-regression"
+        "job": "transport-regression",
+        "exact_head_checkout_step": "Assert exact PR head checkout",
+        "step_conclusion": "success"
       },
       {
-        "run_id": 46188048479,
+        "run_id": 46193065717,
         "conclusion": "success",
-        "head_sha": "59f478ff33545dccc98b68623b0ed0815170375a",
+        "head_sha": "cc12085e59a766806b3f2eae44b4925618fb55b1",
         "workflow": "Windows-all-auto Offline QA",
         "jobs": [
           {
             "name": "Offline preflight tests (windows-latest)",
-            "conclusion": "success"
+            "conclusion": "success",
+            "exact_head_checkout_step": "Pin exact PR head for evidence checks"
           },
           {
             "name": "Offline preflight tests (ubuntu-latest)",
-            "conclusion": "success"
+            "conclusion": "success",
+            "exact_head_checkout_step": "Pin exact PR head for evidence checks"
           }
         ]
       }
@@ -558,7 +565,13 @@
           }
         ]
       }
-    ]
+    ],
+    "previous_pr223_pr_event_ci_run_ids": [
+      46188048566,
+      46188048527,
+      46188048479
+    ],
+    "previous_pr223_checkout_pin_status": "NOT_EXPLICITLY_PINNED"
   },
   "factory_handoff_schema_gap": {
     "repository": "shihuiarenjinba-png/AI-App-Factory",
@@ -761,7 +774,7 @@
     "repositories_12_24_touched": false,
     "png_generation_or_modification": false
   },
-  "next_action": "00: PR144 still needs an explicit external approved-Identity input path outside immutable PR94 source; do not edit PR94 or reuse its historical Identity. User/operator: obtain current-source Partner Center-approved Identity and authoritative four-part Version for Focus; no inference. 00 retains PNG and visual signoff. 36: PR225 now stacks the 05:45 ledger/product snapshot on PR223 and pins both custody/transport workflows to the exact PR head; all three exact-head runs PASS. Product work remains blocked before real MSIX. After a real source-bound package arrives, perform archive custody, backlog receipt, local pull create-only SHA receipt, trusted checker, GUI/install QA and independent ACK. File Integrity remains FUNCTIONAL_HOLD plus DELIVERY_HOLD; delivery-only work may continue, but sale and Store test remain blocked below 80. No Partner Center write, Store action, merge, force-push or 12/24 repository edits.",
+  "next_action": "00: PR144 still needs an external approved-Identity input path outside immutable PR94 source; do not reuse the historical Identity. User/operator must supply current-source Partner Center-approved Identity and authoritative four-part Version for Focus. 00 retains PNG and visual signoff. 36: PR223 transport implementation passed its PR-associated CI, but its custody/transport workflows did not explicitly pin checkout to the PR head; PR225 corrected this with ref=head.sha plus git rev-parse assertion, and PR225's three exact-head runs passed. PR226's current snapshot/test is being validated against that correction. Product E2E remains blocked before real MSIX. File Integrity remains FUNCTIONAL_HOLD plus DELIVERY_HOLD; delivery-only work may continue, but no sale or Store test below 80. No Partner Center write, Store action, merge, force-push or 12/24 repository edits.",
   "snapshot_branch_state": {
     "source_code_head_sha": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
     "current_snapshot_head_sha": "a87973b296867687cbbdac24e51de0587b6806e5",
@@ -770,7 +783,7 @@
     "behind_by": 0,
     "product_code_to_snapshot_commits": 27,
     "product_code_changed": false,
-    "exact_head_ci_status": "PASS_EXACT_HEAD_CI",
+    "exact_head_ci_status": "PASS_OFFLINE_QA_EXACT_HEAD_ONLY__CUSTODY_TRANSPORT_PIN_ADDED_IN_PR225",
     "exact_head_ci_run_ids": [
       46184261716,
       46184261680,
@@ -801,7 +814,8 @@
       46193065718,
       46193065717
     ],
-    "latest_transport_successor_exact_head_checkout_enforced": true
+    "latest_transport_successor_exact_head_checkout_enforced": true,
+    "custody_transport_checkout_pin_status": "NOT_EXPLICITLY_PINNED_AT_PR165"
   },
   "repository_provisioner_3d": {
     "observed_at_utc": "2026-11-28T15:36:21Z",
@@ -1056,7 +1070,7 @@
     "ahead_by": 8,
     "behind_by": 0,
     "changed_files": 8,
-    "exact_head_ci_status": "PASS_EXACT_HEAD_CI",
+    "exact_head_ci_status": "PR_EVENT_CI_PASS__CUSTODY_TRANSPORT_CHECKOUT_NOT_PINNED",
     "exact_head_ci_run_ids": [
       46188048566,
       46188048527,
@@ -1103,7 +1117,8 @@
     "local_gui_install_receipt": false,
     "product_e2e_status": "HOLD",
     "merge_allowed": false,
-    "force_push_allowed": false
+    "force_push_allowed": false,
+    "offline_qa_exact_head_ci_status": "PASS_EXACT_HEAD_CI"
   },
   "supersedes_overlay": "ops/active_e2e_handoff_overlay_20261129_0545.json",
   "pr225": {
@@ -1174,5 +1189,25 @@
     "product_e2e_status": "HOLD",
     "merge_allowed": false,
     "force_push_allowed": false
+  },
+  "ci_checkout_pin_audit": {
+    "pr165": {
+      "run_head_sha_matches_pull_request_head": true,
+      "custody_transport_checkout": "NOT_EXPLICITLY_PINNED__DEFAULT_PULL_REQUEST_CHECKOUT",
+      "offline_qa_checkout": "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION",
+      "interpretation": "PR-associated custody/transport runs succeeded, but they did not assert checkout of the exact PR head"
+    },
+    "pr223": {
+      "run_head_sha_matches_pull_request_head": true,
+      "custody_transport_checkout": "NOT_EXPLICITLY_PINNED__DEFAULT_PULL_REQUEST_CHECKOUT",
+      "offline_qa_checkout": "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION",
+      "interpretation": "PR-associated custody/transport runs succeeded, but they did not assert checkout of the exact PR head"
+    },
+    "pr225": {
+      "run_head_sha_matches_pull_request_head": true,
+      "custody_transport_checkout": "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION",
+      "offline_qa_checkout": "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION",
+      "interpretation": "All three workflows explicitly checked out and asserted the exact PR head"
+    }
   }
 }
