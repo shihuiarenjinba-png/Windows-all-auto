@@ -16,8 +16,11 @@ on:
       - 'tests/test_real_msix_transport_failclosed.py'
       - 'ops/active_e2e_handoff.json'
       - 'ops/active_e2e_handoff_overlay_20261129_0248.json'
+      - 'ops/active_e2e_handoff_overlay_20261129_0545.json'
       - 'ops/completion_rush_queue_20261129_0248.json'
+      - 'ops/completion_rush_queue_20261129_0545.json'
       - 'tests/test_current_live_product_reconciliation_20261129_0248.py'
+      - 'tests/test_current_live_product_reconciliation_20261129_0545.py'
       - '.github/workflows/windows-e2e-transport-regression.yml'
   workflow_dispatch:
 jobs:
@@ -28,7 +31,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Assert exact PR head checkout
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$EXPECTED_HEAD" ]; then
+            echo "EXACT_HEAD_MISMATCH expected=$EXPECTED_HEAD actual=$actual"
+            exit 1
+          fi
+          echo "EXACT_HEAD_CHECKOUT=$actual"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -46,3 +62,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_github_artifact_redirect_security.py' -v
       - name: Current ledger reconciliation regression
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
+      - name: Current 05:45 ledger and transport reconciliation regression
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0545.py' -v
