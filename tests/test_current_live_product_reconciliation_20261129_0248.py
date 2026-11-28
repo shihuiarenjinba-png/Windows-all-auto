@@ -26,6 +26,10 @@ class CurrentLiveProductReconciliation0248Tests(unittest.TestCase):
             ["git", "fetch", "--no-tags", "--depth=10", "origin", "codex/e2e-artifact-custody-20261114"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         )
+        subprocess.run(
+            ["git", "fetch", "--no-tags", "--depth=1", "origin", EXPECTED_LEDGER_COMMIT],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
         cls.ledger_raw = subprocess.run(
             ["git", "show", f"{EXPECTED_LEDGER_COMMIT}:ops/active_e2e_handoff.json"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
