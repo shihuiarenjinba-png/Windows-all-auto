@@ -66,6 +66,30 @@ class CurrentLiveProductReconciliation0639Tests(unittest.TestCase):
             ["git", "show", f"{EXPECTED_PR225_HEAD}:.github/workflows/windows-e2e-transport-regression.yml"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout.decode("utf-8")
+        cls.pr165_custody_workflow = subprocess.run(
+            ["git", "show", f"{EXPECTED_PR165_HEAD}:.github/workflows/e2e-artifact-custody.yml"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout.decode("utf-8")
+        cls.pr165_transport_workflow = subprocess.run(
+            ["git", "show", f"{EXPECTED_PR165_HEAD}:.github/workflows/windows-e2e-transport-regression.yml"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout.decode("utf-8")
+        cls.pr165_offline_workflow = subprocess.run(
+            ["git", "show", f"{EXPECTED_PR165_HEAD}:.github/workflows/offline-qa.yml"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout.decode("utf-8")
+        cls.pr223_custody_workflow = subprocess.run(
+            ["git", "show", f"{EXPECTED_PR223_HEAD}:.github/workflows/e2e-artifact-custody.yml"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout.decode("utf-8")
+        cls.pr223_transport_workflow = subprocess.run(
+            ["git", "show", f"{EXPECTED_PR223_HEAD}:.github/workflows/windows-e2e-transport-regression.yml"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout.decode("utf-8")
+        cls.pr223_offline_workflow = subprocess.run(
+            ["git", "show", f"{EXPECTED_PR223_HEAD}:.github/workflows/offline-qa.yml"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout.decode("utf-8")
         cls.current_custody_workflow = (ROOT / ".github/workflows/e2e-artifact-custody.yml").read_text(encoding="utf-8")
         cls.current_transport_workflow = (ROOT / ".github/workflows/windows-e2e-transport-regression.yml").read_text(encoding="utf-8")
 
@@ -82,7 +106,8 @@ class CurrentLiveProductReconciliation0639Tests(unittest.TestCase):
     def test_pr165_exact_head_ci_and_product_code_reconciliation(self):
         pr = self.overlay["pr165"]
         self.assertEqual(pr["head_sha_at_observation"], EXPECTED_PR165_HEAD)
-        self.assertEqual(pr["exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
+        self.assertEqual(pr["exact_head_ci_status"], "PR_EVENT_CI_PASS__CUSTODY_TRANSPORT_CHECKOUT_NOT_PINNED")
+        self.assertEqual(pr["offline_qa_exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
         self.assertEqual(pr["exact_head_ci_run_ids"], EXPECTED_PR165_CI)
         self.assertEqual(pr["head_compare"]["ahead_by"], 373)
         self.assertEqual(pr["head_compare"]["behind_by"], 0)
@@ -95,7 +120,8 @@ class CurrentLiveProductReconciliation0639Tests(unittest.TestCase):
         pr = self.overlay["pr223"]
         self.assertEqual(pr["head_sha"], EXPECTED_PR223_HEAD)
         self.assertEqual(pr["base_sha"], EXPECTED_PR165_HEAD)
-        self.assertEqual(pr["exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
+        self.assertEqual(pr["exact_head_ci_status"], "PR_EVENT_CI_PASS__CUSTODY_TRANSPORT_CHECKOUT_NOT_PINNED")
+        self.assertEqual(pr["offline_qa_exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
         self.assertEqual(pr["exact_head_ci_run_ids"], EXPECTED_PR223_CI)
         self.assertEqual(pr["changed_files"], 8)
         self.assertFalse(pr["product_code_changed"])
@@ -108,8 +134,10 @@ class CurrentLiveProductReconciliation0639Tests(unittest.TestCase):
 
     def test_transport_ci_is_not_real_product_e2e(self):
         transport = self.overlay["transport_contract"]
-        self.assertEqual(transport["exact_head_sha"], EXPECTED_PR223_HEAD)
-        self.assertEqual(transport["exact_head_ci_run_ids"], EXPECTED_PR223_CI)
+        self.assertEqual(transport["exact_head_sha"], EXPECTED_PR225_HEAD)
+        self.assertEqual(transport["exact_head_ci_run_ids"], EXPECTED_PR225_CI)
+        self.assertEqual(transport["exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
+        self.assertTrue(transport["exact_head_checkout_enforced"])
         self.assertFalse(transport["real_product_msix_received"])
         self.assertFalse(transport["github_backlog_receipt"])
         self.assertFalse(transport["local_pull_receipt"])
@@ -201,6 +229,22 @@ class CurrentLiveProductReconciliation0639Tests(unittest.TestCase):
         self.assertFalse(self.queue["certification_allowed"])
         self.assertFalse(self.queue["publish_allowed"])
 
+
+
+    def test_older_pr165_and_pr223_custody_workflows_were_not_exact_head_pinned(self):
+        for workflow in (
+            self.pr165_custody_workflow, self.pr165_transport_workflow,
+            self.pr223_custody_workflow, self.pr223_transport_workflow,
+        ):
+            self.assertNotIn("ref: ${{ github.event.pull_request.head.sha || github.sha }}", workflow)
+            self.assertNotIn("Assert exact PR head checkout", workflow)
+        for workflow in (self.pr165_offline_workflow, self.pr223_offline_workflow):
+            self.assertIn("ref: ${{ github.event.pull_request.head.sha || github.sha }}", workflow)
+            self.assertIn("Pin exact PR head for evidence checks", workflow)
+        audit = self.overlay["ci_checkout_pin_audit"]
+        self.assertEqual(audit["pr165"]["custody_transport_checkout"], "NOT_EXPLICITLY_PINNED__DEFAULT_PULL_REQUEST_CHECKOUT")
+        self.assertEqual(audit["pr223"]["custody_transport_checkout"], "NOT_EXPLICITLY_PINNED__DEFAULT_PULL_REQUEST_CHECKOUT")
+        self.assertEqual(audit["pr225"]["custody_transport_checkout"], "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION")
 
     def test_pr225_successor_is_stacked_on_pr223_and_exact_head_ci_passed(self):
         pr = self.overlay["pr225"]
