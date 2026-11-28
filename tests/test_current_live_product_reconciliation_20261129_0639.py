@@ -31,7 +31,7 @@ EXPECTED_PR161_HEAD = "71d9c2125b6aed44a86ca1872d48ad19963f3e63"
 EXPECTED_PR171_HEAD = "764721021f13be96364529650b44fb439770bac9"
 
 
-class CurrentLiveProductReconciliation0545Tests(unittest.TestCase):
+class CurrentLiveProductReconciliation0639Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         for branch in (PR165_BRANCH, PR223_BRANCH, PR225_BRANCH):
@@ -66,6 +66,8 @@ class CurrentLiveProductReconciliation0545Tests(unittest.TestCase):
             ["git", "show", f"{EXPECTED_PR225_HEAD}:.github/workflows/windows-e2e-transport-regression.yml"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout.decode("utf-8")
+        cls.current_custody_workflow = (ROOT / ".github/workflows/e2e-artifact-custody.yml").read_text(encoding="utf-8")
+        cls.current_transport_workflow = (ROOT / ".github/workflows/windows-e2e-transport-regression.yml").read_text(encoding="utf-8")
 
     def test_canonical_ledger_blob_sha_bytes_and_commit(self):
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
@@ -221,6 +223,11 @@ class CurrentLiveProductReconciliation0545Tests(unittest.TestCase):
 
     def test_pr225_transport_workflows_checkout_and_assert_exact_pr_head(self):
         for workflow in (self.pr225_custody_workflow, self.pr225_transport_workflow):
+            self.assertIn("ref: ${{ github.event.pull_request.head.sha || github.sha }}", workflow)
+            self.assertIn("Assert exact PR head checkout", workflow)
+            self.assertIn("EXACT_HEAD_CHECKOUT=$actual", workflow)
+            self.assertIn("test_current_live_product_reconciliation_20261129_0545.py", workflow)
+        for workflow in (self.current_custody_workflow, self.current_transport_workflow):
             self.assertIn("ref: ${{ github.event.pull_request.head.sha || github.sha }}", workflow)
             self.assertIn("Assert exact PR head checkout", workflow)
             self.assertIn("EXACT_HEAD_CHECKOUT=$actual", workflow)
