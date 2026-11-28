@@ -17,10 +17,13 @@ on:
       - 'ops/active_e2e_handoff.json'
       - 'ops/active_e2e_handoff_overlay_20261129_0248.json'
       - 'ops/active_e2e_handoff_overlay_20261129_0545.json'
+      - 'ops/active_e2e_handoff_overlay_20261129_0639.json'
       - 'ops/completion_rush_queue_20261129_0248.json'
       - 'ops/completion_rush_queue_20261129_0545.json'
+      - 'ops/completion_rush_queue_20261129_0639.json'
       - 'tests/test_current_live_product_reconciliation_20261129_0248.py'
       - 'tests/test_current_live_product_reconciliation_20261129_0545.py'
+      - 'tests/test_current_live_product_reconciliation_20261129_0639.py'
       - '.github/workflows/e2e-artifact-custody.yml'
   workflow_dispatch:
 jobs:
@@ -64,3 +67,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
       - name: Current 05:45 ledger and transport reconciliation regression
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0545.py' -v
+      - name: Current 06:39 exact-head reconciliation regression
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0639.py' -v
