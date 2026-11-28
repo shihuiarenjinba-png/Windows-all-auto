@@ -1,6 +1,7 @@
 """Current PR165 APP identity-artifact intake reconciliation for 2026-11-29 02:48 JST."""
 import hashlib
 import json
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -21,7 +22,10 @@ EXPECTED_CI_RUNS = [46172448240, 46172448198, 46172448178]
 class CurrentLiveProductReconciliation0248Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ledger_raw = LEDGER.read_bytes()
+        cls.ledger_raw = subprocess.run(
+            ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout
         cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
         cls.overlay = json.loads(OVERLAY.read_text(encoding="utf-8"))
         cls.queue = json.loads(QUEUE.read_text(encoding="utf-8"))
