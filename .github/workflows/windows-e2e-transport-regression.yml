@@ -13,6 +13,7 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261129_0248.json'
       - 'ops/completion_rush_queue_20261129_0248.json'
       - 'tests/test_current_live_product_reconciliation_20261129_0248.py'
+      - 'tests/test_current_live_product_reconciliation_20261129_0545.py'
       - '.github/workflows/windows-e2e-transport-regression.yml'
   workflow_dispatch:
 jobs:
@@ -35,5 +36,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
       - name: Fail-closed transport regression
         run: python -m unittest discover -s tests -p 'test_real_msix_transport_failclosed.py' -v
+      - name: Current 05:45 ledger and transport reconciliation regression
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0545.py' -v
       - name: Current ledger reconciliation regression
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
