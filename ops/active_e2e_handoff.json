@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-28T19:40:26Z",
+  "updated_at_utc": "2026-11-28T19:56:21Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -26140,8 +26140,8 @@
     "decision": "NO_BLIND_RESTACK__ALL_RELEVANT_CHANGES_ALREADY_PRESENT_OR_SUPERSEDED",
     "merge_allowed": false
   },
-  "last_reconciled_at_utc": "2026-11-28T19:40:26Z",
-  "last_reconciled_basis": "PR165 exact live HEAD 7a47a70 exact-head custody/transport/Windows+Ubuntu CI PASS; PR161 71d9c212 and PR171 76472102 exact-head Offline QA PASS only; PR144 e0962580 implements APP approved-Identity artifact bundling and exact Git blob SHA with exact-head CI PASS; Focus/File remain DELIVERY_HOLD because current-source official Identity and authoritative four-part Version are not available. Additional read-only cross-check: Focus PR94 tree tracks the historical approved-identity.json at the same path PR144 builder hardcodes; builder guard rejects tracked Identity, so external path override is required.",
+  "last_reconciled_at_utc": "2026-11-28T19:56:21Z",
+  "last_reconciled_basis": "PR165 exact live HEAD 7a47a70 exact-head custody/transport/Windows+Ubuntu CI PASS; PR161 71d9c212 and PR171 76472102 exact-head Offline QA PASS only; PR144 e0962580 implements APP approved-Identity artifact bundling and exact Git blob SHA with exact-head CI PASS; Focus/File remain DELIVERY_HOLD because current-source official Identity and authoritative four-part Version are not available. Additional read-only cross-check: Focus PR94 tree tracks the historical approved-identity.json at the same path PR144 builder hardcodes; builder guard rejects tracked Identity, so external path override is required. Final 04:40 head correction: PR165 current canonical snapshot head is 167b1dce; custody, transport, and Offline QA exact-head PR runs all passed.",
   "pr165_previous_tested_head_sha": "1d02a0307c6ce456b25c3d4fafa40362078f7c0a",
   "pr165_previous_tested_head_ci": [
     {
@@ -48203,14 +48203,14 @@
   ],
   "latest_execution_reconciliation_key_20261129_0440": "latest_execution_reconciliation_20261129_0440",
   "latest_execution_reconciliation_20261129_0440": {
-    "observed_at_utc": "2026-11-28T19:40:26Z",
+    "observed_at_utc": "2026-11-28T19:56:21Z",
     "status": "HOLD",
     "e2e_pass": false,
-    "pr165_head": "7a47a70effc9b07ed977adabe74ebc884c04b637",
+    "pr165_head": "167b1dce291ebe7b43bab1cae8cc89b2df554f10",
     "pr165_exact_head_ci_run_ids": [
-      46176999601,
-      46176999627,
-      46176999649
+      46183705515,
+      46183705403,
+      46183705405
     ],
     "pr161_head": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
     "pr161_exact_head_ci_run_id": 42712757936,
@@ -48232,26 +48232,56 @@
     "partner_center_write": false,
     "merge_allowed": false,
     "force_push_allowed": false,
-    "focus_identity_input_path_conflict": true
+    "focus_identity_input_path_conflict": true,
+    "pr165_exact_head_ci": [
+      {
+        "run_id": 46183705515,
+        "conclusion": "success",
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "job": "custody-regression"
+      },
+      {
+        "run_id": 46183705403,
+        "conclusion": "success",
+        "workflow": "Windows E2E transport fail-closed regression",
+        "job": "transport-regression"
+      },
+      {
+        "run_id": 46183705405,
+        "conclusion": "success",
+        "workflow": "Windows-all-auto Offline QA",
+        "jobs": [
+          {
+            "name": "Offline preflight tests (windows-latest)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Offline preflight tests (ubuntu-latest)",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "pr165_push_duplicate_ci_run_id": 46183700815
   },
-  "pr165_live_head_observation_20261129_0440": "7a47a70effc9b07ed977adabe74ebc884c04b637",
-  "pr165_current_head_reconciled_as_of_20261129_0440": "7a47a70effc9b07ed977adabe74ebc884c04b637",
+  "pr165_live_head_observation_20261129_0440": "167b1dce291ebe7b43bab1cae8cc89b2df554f10",
+  "pr165_current_head_reconciled_as_of_20261129_0440": "167b1dce291ebe7b43bab1cae8cc89b2df554f10",
   "pr165_product_code_head_sha_20261129_0440": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
   "pr165_current_head_reconciled_ci_status_20261129_0440": "PASS_EXACT_HEAD_CUSTODY_TRANSPORT_WINDOWS_UBUNTU",
   "pr165_current_head_ci_run_ids_20261129_0440": [
-    46176999601,
-    46176999627,
-    46176999649
+    46183705515,
+    46183705403,
+    46183705405
   ],
   "pr165_current_head_compare_20261129_0440": {
     "status": "ahead",
-    "ahead_by": 369,
+    "ahead_by": 371,
     "behind_by": 0,
     "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321"
   },
   "pr165_product_code_to_snapshot_delta_20261129_0440": {
     "status": "ahead",
-    "ahead_by": 23,
+    "ahead_by": 25,
     "behind_by": 0,
     "changed_files": [
       ".github/workflows/e2e-artifact-custody.yml",
@@ -48422,27 +48452,38 @@
   },
   "transport_contract_20261129_0440": {
     "status": "IMPLEMENTED_FAIL_CLOSED__PR165_EXACT_HEAD_CI_PASS__PR144_PRODUCER_COMPATIBILITY_VERIFIED",
-    "exact_head_sha": "7a47a70effc9b07ed977adabe74ebc884c04b637",
+    "exact_head_sha": "167b1dce291ebe7b43bab1cae8cc89b2df554f10",
     "exact_head_ci_run_ids": [
-      46176999601,
-      46176999627,
-      46176999649
+      46183705515,
+      46183705403,
+      46183705405
     ],
     "exact_head_ci": [
       {
-        "run_id": 46176999601,
-        "conclusion": "success"
-      },
-      {
-        "run_id": 46176999627,
-        "conclusion": "success"
-      },
-      {
-        "run_id": 46176999649,
+        "run_id": 46183705515,
         "conclusion": "success",
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "job": "custody-regression"
+      },
+      {
+        "run_id": 46183705403,
+        "conclusion": "success",
+        "workflow": "Windows E2E transport fail-closed regression",
+        "job": "transport-regression"
+      },
+      {
+        "run_id": 46183705405,
+        "conclusion": "success",
+        "workflow": "Windows-all-auto Offline QA",
         "jobs": [
-          "windows-latest",
-          "ubuntu-latest"
+          {
+            "name": "Offline preflight tests (windows-latest)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Offline preflight tests (ubuntu-latest)",
+            "conclusion": "success"
+          }
         ]
       }
     ],
@@ -48518,21 +48559,21 @@
     "required_next_fix": "External approved-identity input path outside immutable source tree; no PR94 source mutation"
   },
   "pr165_snapshot_branch_state_20261129_0440": {
-    "current_snapshot_head_sha": "7a47a70effc9b07ed977adabe74ebc884c04b637",
+    "current_snapshot_head_sha": "167b1dce291ebe7b43bab1cae8cc89b2df554f10",
     "product_code_head_sha": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
     "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
-    "ahead_by": 369,
+    "ahead_by": 371,
     "behind_by": 0,
-    "product_code_to_snapshot_ahead_by": 23,
+    "product_code_to_snapshot_ahead_by": 25,
     "product_code_to_snapshot_behind_by": 0,
     "product_code_changed": false,
     "exact_head_ci_status": "PASS_EXACT_HEAD_CI",
     "exact_head_ci_run_ids": [
-      46176999601,
-      46176999627,
-      46176999649
+      46183705515,
+      46183705403,
+      46183705405
     ],
-    "commits_since_0323_observation": 3,
+    "commits_since_0323_observation": 5,
     "changed_files_since_0323": [
       "ops/active_e2e_handoff.json",
       "ops/active_e2e_handoff_overlay_20261129_0323.json",
@@ -48540,7 +48581,7 @@
       "tests/test_current_live_product_reconciliation_20261129_0248.py",
       "tests/test_current_live_product_reconciliation_20261129_0323.py"
     ],
-    "observed_at_utc": "2026-11-28T19:40:26Z"
+    "observed_at_utc": "2026-11-28T19:56:21Z"
   },
   "next_action_20261129_0440": "00: PR144 e0962580 has the required three-file artifact schema and exact raw-byte Git blob SHA, but a read-only tree check found Focus PR94 already tracks products/focus-session-desk/store/approved-identity.json (blob 00c56e85..., bound to historical source 8b00bc4e...). PR144's verify_inputs uses that same hardcoded path and _assert_immutable_product_source rejects any tracked Identity. Add an explicit external approved-identity input path outside the immutable source tree; do not alter PR94 or the historical Identity/PNG. User/operator: obtain a current-source Partner Center-approved Identity and authoritative four-part Version. 36: keep E2E HOLD until the external return, Version and Focus visual signoff exist; then build real MSIX and run PR165 intake/custody/backlog/local pull/checker/GUI. File Integrity remains second and lacks current-source Identity. No Store write, certification, publish, merge, force-push or 12/24 edits.",
   "pr144_focus_identity_input_path_conflict_20261129_0440": {
@@ -48557,5 +48598,16 @@
     "create_handoff_has_external_identity_path_argument": false,
     "result": "PR144 can emit the 3-member bundle schema, but its current builder cannot consume a replacement current-source Focus Identity at the same path without failing the tracked-file guard.",
     "required_fix": "Add an explicit operator-supplied external approved-identity input path (outside the immutable source tree) and validate its exact bytes/source/request/Version; do not modify PR94 source or the historical tracked Identity."
+  },
+  "pr165_head_reconciliation_correction_20261129_0440": {
+    "previous_observed_head": "7a47a70effc9b07ed977adabe74ebc884c04b637",
+    "corrected_canonical_ledger_head": "167b1dce291ebe7b43bab1cae8cc89b2df554f10",
+    "reason": "The first 04:40 ledger append created a new snapshot commit; the current head and its exact-head CI were re-read and reconciled after the append.",
+    "exact_head_ci_run_ids": [
+      46183705515,
+      46183705403,
+      46183705405
+    ],
+    "product_code_changed": false
   }
 }
