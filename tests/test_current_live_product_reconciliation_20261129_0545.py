@@ -59,7 +59,7 @@ class CurrentLiveProductReconciliation0545Tests(unittest.TestCase):
     def test_canonical_ledger_blob_sha_bytes_and_commit(self):
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
         actual = hashlib.sha1(
-            b"blob " + str(len(self.ledger_raw)).encode("ascii") + b"\\0" + self.ledger_raw
+            b"blob " + str(len(self.ledger_raw)).encode("ascii") + b"\0" + self.ledger_raw
         ).hexdigest()
         self.assertEqual(actual, EXPECTED_LEDGER_SHA)
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["commit_sha"], EXPECTED_LEDGER_COMMIT)
