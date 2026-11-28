@@ -32,7 +32,7 @@ class CurrentLiveProductReconciliation0300Tests(unittest.TestCase):
     def test_canonical_ledger_blob_sha_and_byte_length(self):
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
         actual = hashlib.sha1(
-            b"blob " + str(len(self.ledger_raw)).encode("ascii") + b"\\0" + self.ledger_raw
+            b"blob " + str(len(self.ledger_raw)).encode("ascii") + b"\0" + self.ledger_raw
         ).hexdigest()
         self.assertEqual(actual, EXPECTED_LEDGER_SHA)
 
