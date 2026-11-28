@@ -25549,9 +25549,10 @@
   },
   "first_unconnected_interval": {
     "status": "BLOCKED_BEFORE_REAL_MSIX_BUILD",
-    "factory_handoff_schema_gap": "IMPLEMENTED_ON_PR144_OPEN_DRAFT_UNMERGED",
+    "factory_handoff_schema_gap": "PR144_ARTIFACT_SCHEMA_IMPLEMENTED_BUT_FOCUS_IDENTITY_INPUT_PATH_CONFLICT",
     "focus_session_desk": [
       "CURRENT_SOURCE_IDENTITY_REVALIDATION_REQUIRED",
+      "TRACKED_HISTORICAL_APPROVED_IDENTITY_PATH_BLOCKS_EXTERNAL_RETURN",
       "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
       "OWNER_VISUAL_SIGNOFF_PENDING",
       "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED"
@@ -25562,9 +25563,10 @@
       "OFFICIAL_IDENTITY_UNVERIFIED",
       "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED"
     ],
-    "transport_contract": "PR165_FAIL_CLOSED_INTAKE_READY__PR144_PRODUCER_SCHEMA_CI_PASS",
+    "transport_contract": "PR165_FAIL_CLOSED_INTAKE_READY__PR144_THREE_FILE_SCHEMA_PASS__PRODUCER_INPUT_PATH_FIX_REQUIRED",
     "real_product_msix_received": false,
     "next_after_resolution": [
+      "PR144_EXTERNAL_APPROVED_IDENTITY_INPUT_PATH",
       "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN",
       "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION",
       "FOCUS_ASSET_OWNER_SIGNOFF_AND_MSIX_EMBEDDING",
@@ -26139,7 +26141,7 @@
     "merge_allowed": false
   },
   "last_reconciled_at_utc": "2026-11-28T19:40:26Z",
-  "last_reconciled_basis": "PR165 exact live HEAD 7a47a70 exact-head custody/transport/Windows+Ubuntu CI PASS; PR161 71d9c212 and PR171 76472102 exact-head Offline QA PASS only; PR144 e0962580 implements APP approved-Identity artifact bundling and exact Git blob SHA with exact-head CI PASS; Focus/File remain DELIVERY_HOLD because current-source official Identity and authoritative four-part Version are not available.",
+  "last_reconciled_basis": "PR165 exact live HEAD 7a47a70 exact-head custody/transport/Windows+Ubuntu CI PASS; PR161 71d9c212 and PR171 76472102 exact-head Offline QA PASS only; PR144 e0962580 implements APP approved-Identity artifact bundling and exact Git blob SHA with exact-head CI PASS; Focus/File remain DELIVERY_HOLD because current-source official Identity and authoritative four-part Version are not available. Additional read-only cross-check: Focus PR94 tree tracks the historical approved-identity.json at the same path PR144 builder hardcodes; builder guard rejects tracked Identity, so external path override is required.",
   "pr165_previous_tested_head_sha": "1d02a0307c6ce456b25c3d4fafa40362078f7c0a",
   "pr165_previous_tested_head_ci": [
     {
@@ -26339,7 +26341,7 @@
       "resolution": "Changed test to exact_head_workflows; c68adc79 exact-head CI passed all three workflows."
     }
   ],
-  "next_action": "00: PR144 e0962580 implements exact untracked approved-identity.json bundling and handoff.json approved_identity_file_sha; keep it OPEN_DRAFT and do not merge or mutate product/Identity/PNG. User/operator: obtain current-source Partner Center-approved Identity and authoritative four-part Package Version for Focus; no authenticated Partner Center readback was available in this observation. 36: after official inputs and Focus owner visual signoff, use the PR144 builder against exact PR94 source, create real MSIX, then run PR165 intake/custody/backlog/local pull/checker/GUI. File Integrity remains second and lacks current-source approved Identity. Keep E2E HOLD; no Store write, certification, publish, merge, force-push, or 12/24 edits.",
+  "next_action": "00: PR144 e0962580 has the required three-file artifact schema and exact raw-byte Git blob SHA, but a read-only tree check found Focus PR94 already tracks products/focus-session-desk/store/approved-identity.json (blob 00c56e85..., bound to historical source 8b00bc4e...). PR144's verify_inputs uses that same hardcoded path and _assert_immutable_product_source rejects any tracked Identity. Add an explicit external approved-identity input path outside the immutable source tree; do not alter PR94 or the historical Identity/PNG. User/operator: obtain a current-source Partner Center-approved Identity and authoritative four-part Version. 36: keep E2E HOLD until the external return, Version and Focus visual signoff exist; then build real MSIX and run PR165 intake/custody/backlog/local pull/checker/GUI. File Integrity remains second and lacks current-source Identity. No Store write, certification, publish, merge, force-push or 12/24 edits.",
   "pr165_current_branch_head_sha": "86b6aa06205010c8ad90f16a3de52dbe6dc9fe23",
   "pr165_current_branch_head_parent_sha": "5292b3bf3ef6e8cb28fcfd1fa9f4ee000975437e",
   "pr165_current_branch_head_ci": [
@@ -48171,7 +48173,9 @@
       "github_backlog_receipt": false,
       "local_pull_receipt": false,
       "windows_checker_receipt": false,
-      "local_gui_install_receipt": false
+      "local_gui_install_receipt": false,
+      "producer_identity_path_conflict": true,
+      "required_factory_fix": "EXTERNAL_APPROVED_IDENTITY_INPUT_PATH"
     },
     {
       "product": "File Integrity Ledger",
@@ -48217,7 +48221,7 @@
       46175543103,
       46175547430
     ],
-    "first_unconnected_interval": "OFFICIAL_CURRENT_SOURCE_IDENTITY_AND_AUTHORITATIVE_VERSION_BEFORE_REAL_MSIX",
+    "first_unconnected_interval": "PR144_EXTERNAL_IDENTITY_INPUT_PATH_AND_OFFICIAL_CURRENT_SOURCE_IDENTITY_VERSION",
     "real_msix": false,
     "github_backlog_receipt": false,
     "local_pull_receipt": false,
@@ -48227,7 +48231,8 @@
     "partner_center_readback": false,
     "partner_center_write": false,
     "merge_allowed": false,
-    "force_push_allowed": false
+    "force_push_allowed": false,
+    "focus_identity_input_path_conflict": true
   },
   "pr165_live_head_observation_20261129_0440": "7a47a70effc9b07ed977adabe74ebc884c04b637",
   "pr165_current_head_reconciled_as_of_20261129_0440": "7a47a70effc9b07ed977adabe74ebc884c04b637",
@@ -48307,7 +48312,9 @@
       "github_backlog_receipt": false,
       "local_pull_receipt": false,
       "windows_checker_receipt": false,
-      "local_gui_install_receipt": false
+      "local_gui_install_receipt": false,
+      "producer_identity_path_conflict": true,
+      "required_factory_fix": "EXTERNAL_APPROVED_IDENTITY_INPUT_PATH"
     },
     {
       "product": "File Integrity Ledger",
@@ -48336,9 +48343,10 @@
   "current_priority_products_live_20261129_latest_key_0440": "current_priority_products_live_20261129_0440",
   "first_unconnected_interval_20261129_0440": {
     "status": "BLOCKED_BEFORE_REAL_MSIX_BUILD",
-    "factory_handoff_schema_gap": "IMPLEMENTED_ON_PR144_OPEN_DRAFT_UNMERGED",
+    "factory_handoff_schema_gap": "PR144_ARTIFACT_SCHEMA_IMPLEMENTED_BUT_FOCUS_IDENTITY_INPUT_PATH_CONFLICT",
     "focus_session_desk": [
       "CURRENT_SOURCE_IDENTITY_REVALIDATION_REQUIRED",
+      "TRACKED_HISTORICAL_APPROVED_IDENTITY_PATH_BLOCKS_EXTERNAL_RETURN",
       "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
       "OWNER_VISUAL_SIGNOFF_PENDING",
       "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED"
@@ -48349,9 +48357,10 @@
       "OFFICIAL_IDENTITY_UNVERIFIED",
       "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED"
     ],
-    "transport_contract": "PR165_FAIL_CLOSED_INTAKE_READY__PR144_PRODUCER_SCHEMA_CI_PASS",
+    "transport_contract": "PR165_FAIL_CLOSED_INTAKE_READY__PR144_THREE_FILE_SCHEMA_PASS__PRODUCER_INPUT_PATH_FIX_REQUIRED",
     "real_product_msix_received": false,
     "next_after_resolution": [
+      "PR144_EXTERNAL_APPROVED_IDENTITY_INPUT_PATH",
       "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN",
       "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION",
       "FOCUS_ASSET_OWNER_SIGNOFF_AND_MSIX_EMBEDDING",
@@ -48390,7 +48399,8 @@
     "partner_center_readback": "NOT_PERFORMED__NO_AUTHENTICATED_BROWSER_CONTEXT",
     "identity_acquisition_owner": "USER",
     "version_inferred": false,
-    "decision": "KEEP_IDENTITY_AND_VERSION_HOLD__DO_NOT_INFER_OR_WRITE"
+    "decision": "KEEP_IDENTITY_AND_VERSION_HOLD__DO_NOT_INFER_OR_WRITE",
+    "focus_identity_input_path_conflict": true
   },
   "local_code_sync_receipt_status_20261129_0440": {
     "status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN",
@@ -48454,7 +48464,9 @@
     "github_backlog_receipt": false,
     "local_pull_receipt": false,
     "local_checker_receipt": false,
-    "local_gui_install_receipt": false
+    "local_gui_install_receipt": false,
+    "producer_compatibility_status": "THREE_FILE_ARTIFACT_SCHEMA_MATCHES_PR165_BUT_FOCUS_BUILDER_INPUT_PATH_BLOCKED",
+    "focus_identity_input_path_conflict": true
   },
   "factory_handoff_schema_gap_20261129_0440": {
     "repository": "shihuiarenjinba-png/AI-App-Factory",
@@ -48463,7 +48475,7 @@
     "implementation_pr": 144,
     "implementation_head": "e0962580b04d9b91f20c08cde276b89ddfffd8cc",
     "base_sha": "857769d89fb19fc21d737d59f8cb72bb2ba0ad4b",
-    "status": "IMPLEMENTED_ON_PR144_OPEN_DRAFT_UNMERGED",
+    "status": "PARTIAL__THREE_FILE_ARTIFACT_SCHEMA_IMPLEMENTED__FOCUS_TRACKED_IDENTITY_PATH_CONFLICT",
     "owner": "00",
     "artifact_members": [
       "handoff.json",
@@ -48487,7 +48499,23 @@
       "transport_receipt.json",
       "github-custody.json"
     ],
-    "note": "PR165 bridge_poll validates the three-file producer artifact, then creates transport and GitHub custody receipts after current-source official Identity and four-part Version checks. No Identity is fetched from GitHub Contents."
+    "note": "PR165 bridge_poll validates the three-file producer artifact, then creates transport and GitHub custody receipts after current-source official Identity and four-part Version checks. No Identity is fetched from GitHub Contents.",
+    "focus_identity_input_path_conflict": {
+      "status": "CONFIRMED_BY_GIT_TREE_AND_BUILDER_GUARD",
+      "focus_source_repository": "shihuiarenjinba-png/AI-App-Factory",
+      "focus_source_pr": 94,
+      "focus_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "tracked_path": "products/focus-session-desk/store/approved-identity.json",
+      "tracked_blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+      "tracked_file_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+      "builder_identity_path": "products/<slug>/store/approved-identity.json",
+      "builder_guard": "identity_is_tracked uses git ls-files; _assert_immutable_product_source rejects a tracked approved Identity",
+      "verify_inputs_uses_hardcoded_identity_path": true,
+      "create_handoff_has_external_identity_path_argument": false,
+      "result": "PR144 can emit the 3-member bundle schema, but its current builder cannot consume a replacement current-source Focus Identity at the same path without failing the tracked-file guard.",
+      "required_fix": "Add an explicit operator-supplied external approved-identity input path (outside the immutable source tree) and validate its exact bytes/source/request/Version; do not modify PR94 source or the historical tracked Identity."
+    },
+    "required_next_fix": "External approved-identity input path outside immutable source tree; no PR94 source mutation"
   },
   "pr165_snapshot_branch_state_20261129_0440": {
     "current_snapshot_head_sha": "7a47a70effc9b07ed977adabe74ebc884c04b637",
@@ -48514,5 +48542,20 @@
     ],
     "observed_at_utc": "2026-11-28T19:40:26Z"
   },
-  "next_action_20261129_0440": "00: PR144 e0962580 implements exact untracked approved-identity.json bundling and handoff.json approved_identity_file_sha; keep it OPEN_DRAFT and do not merge or mutate product/Identity/PNG. User/operator: obtain current-source Partner Center-approved Identity and authoritative four-part Package Version for Focus; no authenticated Partner Center readback was available in this observation. 36: after official inputs and Focus owner visual signoff, use the PR144 builder against exact PR94 source, create real MSIX, then run PR165 intake/custody/backlog/local pull/checker/GUI. File Integrity remains second and lacks current-source approved Identity. Keep E2E HOLD; no Store write, certification, publish, merge, force-push, or 12/24 edits."
+  "next_action_20261129_0440": "00: PR144 e0962580 has the required three-file artifact schema and exact raw-byte Git blob SHA, but a read-only tree check found Focus PR94 already tracks products/focus-session-desk/store/approved-identity.json (blob 00c56e85..., bound to historical source 8b00bc4e...). PR144's verify_inputs uses that same hardcoded path and _assert_immutable_product_source rejects any tracked Identity. Add an explicit external approved-identity input path outside the immutable source tree; do not alter PR94 or the historical Identity/PNG. User/operator: obtain a current-source Partner Center-approved Identity and authoritative four-part Version. 36: keep E2E HOLD until the external return, Version and Focus visual signoff exist; then build real MSIX and run PR165 intake/custody/backlog/local pull/checker/GUI. File Integrity remains second and lacks current-source Identity. No Store write, certification, publish, merge, force-push or 12/24 edits.",
+  "pr144_focus_identity_input_path_conflict_20261129_0440": {
+    "status": "CONFIRMED_BY_GIT_TREE_AND_BUILDER_GUARD",
+    "focus_source_repository": "shihuiarenjinba-png/AI-App-Factory",
+    "focus_source_pr": 94,
+    "focus_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+    "tracked_path": "products/focus-session-desk/store/approved-identity.json",
+    "tracked_blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+    "tracked_file_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+    "builder_identity_path": "products/<slug>/store/approved-identity.json",
+    "builder_guard": "identity_is_tracked uses git ls-files; _assert_immutable_product_source rejects a tracked approved Identity",
+    "verify_inputs_uses_hardcoded_identity_path": true,
+    "create_handoff_has_external_identity_path_argument": false,
+    "result": "PR144 can emit the 3-member bundle schema, but its current builder cannot consume a replacement current-source Focus Identity at the same path without failing the tracked-file guard.",
+    "required_fix": "Add an explicit operator-supplied external approved-identity input path (outside the immutable source tree) and validate its exact bytes/source/request/Version; do not modify PR94 source or the historical tracked Identity."
+  }
 }
