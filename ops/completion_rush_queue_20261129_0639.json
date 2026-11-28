@@ -163,7 +163,7 @@
     "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
     "ahead_by": 373,
     "behind_by": 0,
-    "exact_head_ci_status": "PASS_EXACT_HEAD_CI",
+    "exact_head_ci_status": "PR_EVENT_CI_PASS__CUSTODY_TRANSPORT_CHECKOUT_NOT_PINNED",
     "exact_head_ci_run_ids": [
       46184261716,
       46184261680,
@@ -214,7 +214,8 @@
       "behind_by": 0
     },
     "merge_allowed": false,
-    "force_push_allowed": false
+    "force_push_allowed": false,
+    "offline_qa_exact_head_ci_status": "PASS_EXACT_HEAD_CI"
   },
   "pr161": {
     "number": 161,
@@ -328,7 +329,7 @@
   "store_submission_allowed": false,
   "certification_allowed": false,
   "publish_allowed": false,
-  "next_action": "00: PR144 still needs an explicit external approved-Identity input path outside immutable PR94 source; do not edit PR94 or reuse its historical Identity. User/operator: obtain current-source Partner Center-approved Identity and authoritative four-part Version for Focus; no inference. 00 retains PNG and visual signoff. 36: PR225 now stacks the 05:45 ledger/product snapshot on PR223 and pins both custody/transport workflows to the exact PR head; all three exact-head runs PASS. Product work remains blocked before real MSIX. After a real source-bound package arrives, perform archive custody, backlog receipt, local pull create-only SHA receipt, trusted checker, GUI/install QA and independent ACK. File Integrity remains FUNCTIONAL_HOLD plus DELIVERY_HOLD; delivery-only work may continue, but sale and Store test remain blocked below 80. No Partner Center write, Store action, merge, force-push or 12/24 repository edits.",
+  "next_action": "00: PR144 still needs an external approved-Identity input path outside immutable PR94 source; do not reuse the historical Identity. User/operator must supply current-source Partner Center-approved Identity and authoritative four-part Version for Focus. 00 retains PNG and visual signoff. 36: PR223 transport implementation passed its PR-associated CI, but its custody/transport workflows did not explicitly pin checkout to the PR head; PR225 corrected this with ref=head.sha plus git rev-parse assertion, and PR225's three exact-head runs passed. PR226's current snapshot/test is being validated against that correction. Product E2E remains blocked before real MSIX. File Integrity remains FUNCTIONAL_HOLD plus DELIVERY_HOLD; delivery-only work may continue, but no sale or Store test below 80. No Partner Center write, Store action, merge, force-push or 12/24 repository edits.",
   "local_code_sync_receipt_status": {
     "status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN",
     "user_pc_exact_three_sha_receipt": "NOT_OBSERVED",
@@ -438,7 +439,7 @@
     "behind_by": 0,
     "product_code_to_snapshot_commits": 27,
     "product_code_changed": false,
-    "exact_head_ci_status": "PASS_EXACT_HEAD_CI",
+    "exact_head_ci_status": "PASS_OFFLINE_QA_EXACT_HEAD_ONLY__CUSTODY_TRANSPORT_PIN_ADDED_IN_PR225",
     "exact_head_ci_run_ids": [
       46184261716,
       46184261680,
@@ -460,7 +461,8 @@
       46193065741,
       46193065718,
       46193065717
-    ]
+    ],
+    "custody_transport_checkout_pin_status": "NOT_EXPLICITLY_PINNED_AT_PR165"
   },
   "repository_provisioner_3d": {
     "observed_at_utc": "2026-11-28T15:36:21Z",
@@ -725,7 +727,7 @@
     "ahead_by": 8,
     "behind_by": 0,
     "changed_files": 8,
-    "exact_head_ci_status": "PASS_EXACT_HEAD_CI",
+    "exact_head_ci_status": "PR_EVENT_CI_PASS__CUSTODY_TRANSPORT_CHECKOUT_NOT_PINNED",
     "exact_head_ci_run_ids": [
       46188048566,
       46188048527,
@@ -772,7 +774,8 @@
     "local_gui_install_receipt": false,
     "product_e2e_status": "HOLD",
     "merge_allowed": false,
-    "force_push_allowed": false
+    "force_push_allowed": false,
+    "offline_qa_exact_head_ci_status": "PASS_EXACT_HEAD_CI"
   },
   "transport_contract": {
     "implementation_pr": 223,
@@ -798,7 +801,14 @@
       46193065741,
       46193065718,
       46193065717
-    ]
+    ],
+    "exact_head_sha": "cc12085e59a766806b3f2eae44b4925618fb55b1",
+    "previous_pr223_pr_event_ci_run_ids": [
+      46188048566,
+      46188048527,
+      46188048479
+    ],
+    "previous_pr223_checkout_pin_status": "NOT_EXPLICITLY_PINNED"
   },
   "pr115_mergeable": false,
   "pr225": {
@@ -869,5 +879,25 @@
     "product_e2e_status": "HOLD",
     "merge_allowed": false,
     "force_push_allowed": false
+  },
+  "ci_checkout_pin_audit": {
+    "pr165": {
+      "run_head_sha_matches_pull_request_head": true,
+      "custody_transport_checkout": "NOT_EXPLICITLY_PINNED__DEFAULT_PULL_REQUEST_CHECKOUT",
+      "offline_qa_checkout": "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION",
+      "interpretation": "PR-associated custody/transport runs succeeded, but they did not assert checkout of the exact PR head"
+    },
+    "pr223": {
+      "run_head_sha_matches_pull_request_head": true,
+      "custody_transport_checkout": "NOT_EXPLICITLY_PINNED__DEFAULT_PULL_REQUEST_CHECKOUT",
+      "offline_qa_checkout": "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION",
+      "interpretation": "PR-associated custody/transport runs succeeded, but they did not assert checkout of the exact PR head"
+    },
+    "pr225": {
+      "run_head_sha_matches_pull_request_head": true,
+      "custody_transport_checkout": "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION",
+      "offline_qa_checkout": "EXPLICIT_HEAD_SHA_PIN_AND_ASSERTION",
+      "interpretation": "All three workflows explicitly checked out and asserted the exact PR head"
+    }
   }
 }
