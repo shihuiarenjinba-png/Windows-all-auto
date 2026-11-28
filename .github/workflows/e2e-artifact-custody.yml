@@ -13,6 +13,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261129_0248.json'
       - 'ops/completion_rush_queue_20261129_0248.json'
       - 'tests/test_current_live_product_reconciliation_20261129_0248.py'
+      - 'ops/active_e2e_handoff_overlay_20261129_0440.json'
+      - 'ops/completion_rush_queue_20261129_0440.json'
+      - 'tests/test_current_live_product_reconciliation_20261129_0440.py'
       - '.github/workflows/e2e-artifact-custody.yml'
   workflow_dispatch:
 jobs:
@@ -23,7 +26,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Pin exact PR head for evidence checks
+        shell: bash
+        run: |
+          target="\${{ github.event.pull_request.head.sha || github.sha }}"
+          git fetch --no-tags --depth=1 origin "$target"
+          git checkout --detach FETCH_HEAD
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$target" ]; then
+            echo "EXACT_HEAD_MISMATCH expected=$target actual=$actual"
+            exit 1
+          fi
+          echo "EXACT_HEAD_CHECKOUT=$actual"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,5 +51,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_handoff_bridge.py' -v
       - name: Local checker handoff contract regression
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
-      - name: Current ledger reconciliation regression
+      - name: Current ledger reconciliation regression 0248
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
+      - name: Current ledger reconciliation regression 0440
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0440.py' -v
