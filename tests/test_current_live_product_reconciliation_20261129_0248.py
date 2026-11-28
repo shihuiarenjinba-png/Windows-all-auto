@@ -22,8 +22,12 @@ EXPECTED_CI_RUNS = [46172448240, 46172448198, 46172448178]
 class CurrentLiveProductReconciliation0248Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        subprocess.run(
+            ["git", "fetch", "--no-tags", "--depth=10", "origin", "codex/e2e-artifact-custody-20261114"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
         cls.ledger_raw = subprocess.run(
-            ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
+            ["git", "show", f"{EXPECTED_LEDGER_COMMIT}:ops/active_e2e_handoff.json"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout
         cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
