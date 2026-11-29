@@ -334,12 +334,12 @@ def prepare_local_app_identity_handoff(
         _fail("APP_PRODUCT_MANIFEST_INVALID")
     if manifest.get("kind") != "app" or manifest.get("slug") != slug or manifest.get("entry") != "main.py":
         _fail("APP_PRODUCT_MANIFEST_NOT_APPROVED")
-    if _git(root, "status", "--porcelain", "--", "products/" + slug):
-        _fail("APP_PRODUCT_WORKTREE_NOT_CLEAN")
 
     identity_path = Path(approved_identity_file)
     identity, identity_bytes = _read_external_identity(identity_path, root)
     _validate_identity(identity, slug, source_sha, branch)
+    if _git(root, "status", "--porcelain", "--", "products/" + slug):
+        _fail("APP_PRODUCT_WORKTREE_NOT_CLEAN")
 
     output_path = Path(output)
     _reject_linked_components(output_path, allow_missing_tail=True)
