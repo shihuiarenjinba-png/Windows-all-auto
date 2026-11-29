@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-29T04:49:38Z",
+  "updated_at_utc": "2026-11-29T06:54:56Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -26140,8 +26140,8 @@
     "decision": "NO_BLIND_RESTACK__ALL_RELEVANT_CHANGES_ALREADY_PRESENT_OR_SUPERSEDED",
     "merge_allowed": false
   },
-  "last_reconciled_at_utc": "2026-11-29T01:40:11Z",
-  "last_reconciled_basis": "PR165 exact live head 09fb668432530bf0133faf0c1a192078282c1ebe has exact-head custody, transport and Windows/Ubuntu Offline QA SUCCESS (runs 46207699241, 46207699188, 46207699166). PR161 71d9c212 and PR171 76472102 exact-head Offline QA remain SUCCESS. Current Focus/File Identity and authoritative Version gates remain unresolved; no real MSIX or downstream receipt exists. Canonical update is append-only; no product source, PNG, 12/24, Store or release state changed.",
+  "last_reconciled_at_utc": "2026-11-29T06:54:56Z",
+  "last_reconciled_basis": "PR165 current head 858d82504b4704d4a5bf5532d3352c22afe1ddec was directly checked: exact-head artifact custody, Windows E2E transport, and Offline QA all SUCCESS (46226819553, 46226819489, 46226819488). PR161 71d9c212 and PR171 76472102 exact-head Offline QA SUCCESS. These are repository/fixture checks only. Focus current-source approved Identity is still stale (tracked source 8b00bc4e vs current PR94 source b6b69464), current-source request remains DRY_RUN, authoritative four-part Version is absent, and no real MSIX/backlog/local/checker/GUI receipt exists. File Integrity current-source approved Identity is 404, Version null, PR95/PR115 diverged 2/2. Store dry-run eligibility remains zero. No product source, PNG, Partner Center, main/release, or 12/24 repository writes.",
   "pr165_previous_tested_head_sha": "1d02a0307c6ce456b25c3d4fafa40362078f7c0a",
   "pr165_previous_tested_head_ci": [
     {
@@ -26341,7 +26341,7 @@
       "resolution": "Changed test to exact_head_workflows; c68adc79 exact-head CI passed all three workflows."
     }
   ],
-  "next_action": "00: PR144 e0962580 has the required three-file artifact schema and exact raw-byte Git blob SHA, but a read-only tree check found Focus PR94 already tracks products/focus-session-desk/store/approved-identity.json (blob 00c56e85..., bound to historical source 8b00bc4e...). PR144's verify_inputs uses that same hardcoded path and _assert_immutable_product_source rejects any tracked Identity. Add an explicit external approved-identity input path outside the immutable source tree; do not alter PR94 or the historical Identity/PNG. User/operator: obtain a current-source Partner Center-approved Identity and authoritative four-part Version. 36: keep E2E HOLD until the external return, Version and Focus visual signoff exist; then build real MSIX and run PR165 intake/custody/backlog/local pull/checker/GUI. File Integrity remains second and lacks current-source Identity. No Store write, certification, publish, merge, force-push or 12/24 edits.",
+  "next_action": "36: Keep E2E HOLD. PR165 current head 858d82504b4704d4a5bf5532d3352c22afe1ddec now has exact-head custody, transport, and Offline QA PASS (runs 46226819553/46226819489/46226819488); this remains repository/fixture validation, not product E2E. PR161 71d9c212 and PR171 76472102 exact-head Offline QA are independently confirmed SUCCESS. Focus remains first: current PR94 source b6b69464 has a tracked approved-identity.json only for historical source 8b00bc4e; do not reuse it. Current source request artifact 15166202971 is DRY_RUN, package NOT_BUILT, no official current-source Identity/Version, and no GitHub return. PR144 external raw-Identity input path is already implemented. Obtain current-source Partner Center-approved Identity and authoritative four-part Package Version from user/operator, then materialize exact raw return through PR144; only then build/verify real Focus MSIX and proceed through PR165 custody→backlog→local pull→checker→GUI/install. File Integrity second: PR115 source 33d612be has no approved-identity.json (404), Version null, and PR95/PR115 remain diverged 2/2; no blind integration. 00 owns PNGs; visual review is not MSIX embedding proof. Prism old Identity source 15fdcb52 must not be reused for current source b03ce7b. No Store upload dry-run is eligible (0 products); no Store write/submission/certification/publish, merge/force-push, PNG changes, or 12/24 repository edits.",
   "pr165_current_branch_head_sha": "86b6aa06205010c8ad90f16a3de52dbe6dc9fe23",
   "pr165_current_branch_head_parent_sha": "5292b3bf3ef6e8cb28fcfd1fa9f4ee000975437e",
   "pr165_current_branch_head_ci": [
@@ -39637,7 +39637,7 @@
     "local_gui_install_receipt": false,
     "local_code_sync_receipt": "NOT_OBSERVED__CLOUD_PASS_ONLY"
   },
-  "latest_execution_reconciliation_key": "latest_execution_reconciliation_20261126_133835",
+  "latest_execution_reconciliation_key": "latest_execution_reconciliation_20261129_1554",
   "latest_execution_reconciliation_20261126_123829": {
     "observed_at_utc": "2026-11-26T12:53:57.179Z",
     "status": "HOLD",
@@ -51077,8 +51077,7 @@
     "integration_performed": false,
     "blind_merge_allowed": false
   },
-  "next_action_20261129_1040": "00: add the external approved-Identity input path to PR144 without touching PR94's tracked historical Identity or PNGs. User/operator: provide current-source official Identity and authoritative four-part Version for Focus. Once the official gates plus visual signoff and asset embedding pass, 36 builds real Focus MSIX and continues exact SHA custody→backlog→local pull→checker→GUI/install. File Integrity remains second; PR95/PR115 stay divergent until reviewed stacking. No Store write, certification, publish, merge, force-push or 12/24 repo edits."
-,
+  "next_action_20261129_1040": "00: add the external approved-Identity input path to PR144 without touching PR94's tracked historical Identity or PNGs. User/operator: provide current-source official Identity and authoritative four-part Version for Focus. Once the official gates plus visual signoff and asset embedding pass, 36 builds real Focus MSIX and continues exact SHA custody→backlog→local pull→checker→GUI/install. File Integrity remains second; PR95/PR115 stay divergent until reviewed stacking. No Store write, certification, publish, merge, force-push or 12/24 repo edits.",
   "latest_execution_reconciliation_key_20261129_1132": "latest_execution_reconciliation_20261129_1132",
   "latest_execution_reconciliation_20261129_1132": {
     "observed_at_utc": "2026-11-29T02:32:24Z",
@@ -51718,8 +51717,7 @@
     "merge_base": "f77a59d52705473a3633f0f6eae868e1ec6d6297",
     "integration_performed": false
   },
-  "next_action_20261129_1132": "Focus remains rank 1. The PR144 external Identity input path is now implemented and exact-head CI is green, so no duplicate producer work is needed. The remaining hard gate is an operator-supplied current-source Partner Center Identity plus authoritative four-part Package Version; neither was found, and the originating authenticated Partner Center browser context is unavailable. Do not reuse Focus's tracked historical Identity. After the official return is supplied, use PR144's out-of-tree input, build the real Focus MSIX, verify Store asset embedding, then proceed through PR165 custody/backlog/local checker. File Integrity remains second with no current-source Identity and no Version; do not integrate divergent PR95/PR115 blindly."
-,
+  "next_action_20261129_1132": "Focus remains rank 1. The PR144 external Identity input path is now implemented and exact-head CI is green, so no duplicate producer work is needed. The remaining hard gate is an operator-supplied current-source Partner Center Identity plus authoritative four-part Package Version; neither was found, and the originating authenticated Partner Center browser context is unavailable. Do not reuse Focus's tracked historical Identity. After the official return is supplied, use PR144's out-of-tree input, build the real Focus MSIX, verify Store asset embedding, then proceed through PR165 custody/backlog/local checker. File Integrity remains second with no current-source Identity and no Version; do not integrate divergent PR95/PR115 blindly.",
   "snapshot_files_20261129_1132": {
     "observation_key": "latest_execution_reconciliation_20261129_1132",
     "observed_pr165_head_sha": "ddb02401477192c9c90c276230f3845f9436f6e8",
@@ -51733,8 +51731,7 @@
     "test_commit_sha": "4fc4c3404a20dd78f275a75b63da0fdac3c6e89a",
     "branch_head_before_final_metadata_commit": "4fc4c3404a20dd78f275a75b63da0fdac3c6e89a",
     "exact_head_ci_after_final_metadata_commit": "PENDING"
-  }
-,
+  },
   "latest_snapshot_verification_key_20261129_1146": "snapshot_verification_20261129_1146",
   "snapshot_verification_20261129_1146": {
     "observed_at_utc": "2026-11-29T02:46:50Z",
@@ -52976,5 +52973,323 @@
       "snapshot_metadata_commit_ci": "PENDING_AFTER_SNAPSHOT_APPEND"
     },
     "next_action_20261129_1349": "36: PR165 current head b594fcfc exact-head transport, custody, and both Windows/Ubuntu Offline QA runs PASS. This is repository validation only; product E2E remains HOLD. Focus request artifact 15166202971 was opened: its embedded request/source-manifest correctly bind to current PR94 source b6b69464 (the artifact's workflow-run head 26cf8a is only the separate request-run branch); source branch HEAD was VERIFIED. However package is NOT_BUILT, official Identity/Version UNVERIFIED, GitHub return NOT_APPLIED, and next stage is LOCAL_WINDOWS_BUILD_NOT_IMPLEMENTED. The tracked Focus approved-identity.json remains bound to historical source 8b00bc4e and is not reusable. Obtain current-source Partner Center Identity and authoritative four-part Version, then use existing PR144 external input path and build real Focus MSIX. File Integrity request artifact 14934034365 also binds to current PR115 source 33d612be and verifies branch HEAD, but package NOT_BUILT, official Identity/Version UNVERIFIED, GitHub return NOT_APPLIED; current-source identity readback is 404 and PR95/PR115 remain diverged 2/2. PNG ownership remains 00. No Store write/submission/certification/publish, merge/force-push, or 12/24 repository edits."
+  },
+  "latest_execution_reconciliation_key_20261129_1554": "latest_execution_reconciliation_20261129_1554",
+  "latest_execution_reconciliation_20261129_1554": {
+    "record_type": "CURRENT_PR165_HEAD_AND_CROSS_LANE_RECONCILIATION",
+    "observed_at_utc": "2026-11-29T06:54:56Z",
+    "repository": "shihuiarenjinba-png/Windows-all-auto",
+    "status": "HOLD",
+    "e2e_pass": false,
+    "pr165": {
+      "number": 165,
+      "state": "OPEN_DRAFT",
+      "branch": "codex/e2e-artifact-custody-20261114",
+      "head_sha": "858d82504b4704d4a5bf5532d3352c22afe1ddec",
+      "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+      "head_ahead_by": 413,
+      "head_behind_by": 0,
+      "previous_observed_head_sha": "b594fcfc768e26452c58c5adced955fc62c247d6",
+      "previous_ledger_append_commit_sha": "148432a3184c1a09868ae3bbddafc869a892e749",
+      "delta_from_previous_snapshot": {
+        "status": "ahead",
+        "ahead_by": 3,
+        "behind_by": 0,
+        "changed_files": [
+          ".github/workflows/windows-e2e-transport-regression.yml",
+          "ops/active_e2e_handoff_overlay_20261129_1349.json",
+          "ops/completion_rush_queue_20261129_1349.json",
+          "tests/test_current_live_product_reconciliation_20261129_1336.py",
+          "tests/test_current_live_product_reconciliation_20261129_1349.py"
+        ],
+        "current_commit_scope": "TEST_COMPATIBILITY_AND_SNAPSHOT_METADATA_ONLY"
+      },
+      "product_code_head_sha": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
+      "product_code_to_current_head_commits": 67,
+      "product_source_paths_changed_since_product_code_head": false,
+      "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+      "exact_head_ci": [
+        {
+          "run_id": 46226819553,
+          "event": "pull_request",
+          "workflow": "GitHub artifact custody fail-closed regression",
+          "conclusion": "success",
+          "head_sha": "858d82504b4704d4a5bf5532d3352c22afe1ddec",
+          "exact_head": true,
+          "url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46226819553"
+        },
+        {
+          "run_id": 46226819489,
+          "event": "pull_request",
+          "workflow": "Windows E2E transport fail-closed regression",
+          "conclusion": "success",
+          "head_sha": "858d82504b4704d4a5bf5532d3352c22afe1ddec",
+          "exact_head": true,
+          "url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46226819489"
+        },
+        {
+          "run_id": 46226819488,
+          "event": "pull_request",
+          "workflow": "Windows-all-auto Offline QA",
+          "conclusion": "success",
+          "head_sha": "858d82504b4704d4a5bf5532d3352c22afe1ddec",
+          "exact_head": true,
+          "url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46226819488"
+        }
+      ],
+      "product_e2e_status": "HOLD",
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "local_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "local_code_sync_receipt": "NOT_OBSERVED__NO_USER_PC_RECEIPT"
+    },
+    "pr161": {
+      "number": 161,
+      "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+      "exact_head_ci_run_id": 42712757936,
+      "conclusion": "success",
+      "exact_head": true,
+      "scope": "Identity-state classification and Offline QA only; not product E2E"
+    },
+    "pr171": {
+      "number": 171,
+      "head_sha": "764721021f13be96364529650b44fb439770bac9",
+      "exact_head_ci_run_id": 44437197470,
+      "conclusion": "success",
+      "exact_head": true,
+      "store_upload_bridge_present": true,
+      "store_bridge_files": [
+        "scripts/store_upload_test_bridge.py",
+        "all_auto/store_upload_test.py"
+      ],
+      "max_batch_candidates": 20,
+      "durable_ledger_states": [
+        "LIVE_ATTEMPT_STARTED",
+        "DRAFT_SAVED",
+        "UNKNOWN"
+      ],
+      "eligible_fresh_unsold_products": 0,
+      "dry_run_started": false,
+      "live_started": false,
+      "windows_automator_pin": {
+        "repository": "shihuiarenjinba-png/Windows-Automator",
+        "branch": "codex/msix-commercial-contract-20261115",
+        "commit_sha": "d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+        "exact_commit_ci_run_id": 44319200630,
+        "conclusion": "success",
+        "revalidated_this_run": false
+      }
+    },
+    "products": {
+      "focus_session_desk": {
+        "current_source_pr": 94,
+        "current_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+        "current_source_branch": "codex/focus-store-assets-gate-20261118",
+        "tracked_approved_identity_blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+        "tracked_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+        "current_source_identity_binding": "STALE_HISTORICAL_SOURCE_MISMATCH",
+        "current_source_official_identity_return_received": false,
+        "current_source_request_id": "app-focus-session-desk-b6b69464a9c7",
+        "current_source_request_status": "DRY_RUN",
+        "current_source_request_run_id": 45925933012,
+        "request_artifact_id": 15166202971,
+        "request_artifact_sha256": "8f1862039297711a68bc33e8e25bea8cfc85f9926b269f0b2136bfa9986b503a",
+        "source_head_verification": "VERIFIED",
+        "package_status": "NOT_BUILT",
+        "official_identity_status": "UNVERIFIED",
+        "authoritative_four_part_package_version": null,
+        "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+        "store_assets_owner": "00",
+        "store_assets_present_in_current_pr_tree": true,
+        "visual_signoff": "PASS",
+        "msix_asset_embedding": "NOT_VERIFIED",
+        "market_fit_score": 47,
+        "sale_threshold": 80,
+        "sale_ready": false,
+        "real_msix": false,
+        "github_backlog_receipt": false,
+        "local_pull_receipt": false,
+        "local_checker_receipt": false,
+        "local_gui_install_receipt": false,
+        "blockers": [
+          "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+          "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+          "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED",
+          "REAL_MSIX_NOT_BUILT"
+        ]
+      },
+      "file_integrity_ledger": {
+        "current_source_pr": 115,
+        "current_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "current_source_branch": "codex/integrity-pr95-source-request-integration-20261125",
+        "current_source_approved_identity_present": false,
+        "current_source_identity_readback": "404_NOT_FOUND",
+        "historical_identity_source_sha": "d1108d12f7d1697af30400f97c7db39cba5e6791",
+        "current_source_identity_return_received": false,
+        "current_source_request_id": "app-file-integrity-ledger-33d612be2774",
+        "current_source_request_status": "DRY_RUN",
+        "current_source_request_run_id": 45422895649,
+        "request_artifact_id": 14934034365,
+        "request_artifact_sha256": "697528b3b0769e3962eebfa0efcdcb026618cd378d97fc60c4f234017882527e",
+        "source_head_verification": "VERIFIED",
+        "package_status": "NOT_BUILT",
+        "official_identity_status": "UNVERIFIED",
+        "authoritative_four_part_package_version": null,
+        "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+        "store_assets_owner": "00",
+        "visual_review": "PASS",
+        "asset_staging_map": "PASS_MAPPING_ONLY",
+        "msix_asset_embedding": "NOT_VERIFIED",
+        "market_fit_score": 60,
+        "sale_threshold": 80,
+        "sale_ready": false,
+        "real_msix": false,
+        "github_backlog_receipt": false,
+        "local_pull_receipt": false,
+        "local_checker_receipt": false,
+        "local_gui_install_receipt": false,
+        "pr95_head": "73807c8d9c3bf5e9fc4bf6355910512435f3bc20",
+        "pr115_head": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "pr95_pr115_compare": "DIVERGED_2_AHEAD_2_BEHIND",
+        "merge_or_blind_integration_performed": false,
+        "blockers": [
+          "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+          "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+          "REAL_MSIX_NOT_BUILT",
+          "PR95_PR115_REVIEWED_INTEGRATION_REQUIRED"
+        ]
+      },
+      "prism_route_3d_last_verified": {
+        "observed_at_utc": "2026-11-29T04:49:38Z",
+        "current_source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+        "historical_identity_source_sha": "15fdcb52e46e35e6de8e87c55af99719c21e09b9",
+        "current_source_identity_rebind": "HOLD",
+        "authoritative_four_part_package_version": null,
+        "real_msix": false,
+        "physical_qa_sessions": "0/6",
+        "physical_qa_screenshots": "0/36",
+        "old_identity_cas_reuse_allowed": false,
+        "current_source_rechecked_this_run": false
+      }
+    },
+    "first_unconnected_interval": {
+      "status": "BLOCKED_BEFORE_REAL_MSIX_BUILD",
+      "focus_session_desk": [
+        "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "LOCAL_WINDOWS_REAL_MSIX_BUILD_NOT_IMPLEMENTED",
+        "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED"
+      ],
+      "file_integrity_ledger": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "LOCAL_WINDOWS_REAL_MSIX_BUILD_NOT_IMPLEMENTED",
+        "PR95_PR115_REVIEWED_INTEGRATION_REQUIRED"
+      ],
+      "factory_input_path": "PR144_EXTERNAL_IDENTITY_INPUT_PATH_IMPLEMENTED",
+      "transport_contract": "PR165_EXACT_HEAD_ARTIFACT_CUSTODY_AND_FAIL_CLOSED_TRANSPORT_CI_PASS",
+      "real_product_msix_received": false,
+      "next_after_resolution": [
+        "USER_OPERATOR_SUPPLIES_CURRENT_SOURCE_PARTNER_CENTER_IDENTITY_AND_AUTHORITATIVE_FOUR_PART_VERSION_FOR_FOCUS",
+        "MATERIALIZE_EXACT_RAW_IDENTITY_RETURN_THROUGH_PR144_EXTERNAL_INPUT",
+        "BUILD_REAL_FOCUS_MSIX",
+        "VERIFY_MSIX_IDENTITY_VERSION_ASSET_BYTES_AND_SHA",
+        "PR165_FACTORY_ARTIFACT_INTAKE_AND_GITHUB_CUSTODY",
+        "GITHUB_BACKLOG_RECEIPT",
+        "LOCAL_PULL_SHA_RECEIPT",
+        "WINDOWS_CHECKER",
+        "LOCAL_GUI_AND_INSTALL_QA",
+        "FILE_INTEGRITY_SECOND_AFTER_CURRENT_SOURCE_IDENTITY_VERSION_AND_PR95_PR115_RECONCILIATION"
+      ]
+    },
+    "authoritative_version_discovery": {
+      "status": "NO_AUTHORITATIVE_CURRENT_SOURCE_VERSION_FOUND",
+      "checked_at_utc": "2026-11-29T06:54:56Z",
+      "focus_session_desk": {
+        "current_source_pr": 94,
+        "current_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+        "tracked_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+        "current_source_binding_status": "STALE_HISTORICAL_SOURCE_MISMATCH",
+        "official_identity_status": "UNVERIFIED",
+        "package_version": null,
+        "current_source_identity_return_received": false,
+        "source_manifest_version_field": "NOT_PRESENT"
+      },
+      "file_integrity_ledger": {
+        "current_source_pr": 115,
+        "current_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "current_source_approved_identity_present": false,
+        "current_source_identity_readback": "404_NOT_FOUND",
+        "official_identity_status": "UNVERIFIED",
+        "package_version": null,
+        "current_source_identity_return_received": false
+      },
+      "partner_center_readback": "NOT_PERFORMED__ORIGINATING_AUTHENTICATED_BROWSER_CONTEXT_UNAVAILABLE",
+      "identity_acquisition_owner": "USER_OPERATOR",
+      "version_inferred": false,
+      "decision": "KEEP_CURRENT_SOURCE_IDENTITY_AND_AUTHORITATIVE_VERSION_HOLD__DO_NOT_INFER_OR_WRITE"
+    },
+    "local_code_sync_receipt_status": {
+      "status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN",
+      "user_pc_exact_three_sha_receipt": "NOT_OBSERVED",
+      "idempotent_reuse_receipt": "NOT_OBSERVED",
+      "scheduled_task_receipt": "NOT_OBSERVED",
+      "cloud_ci_promoted_to_local_pass": false
+    },
+    "store_upload_test_eligibility": {
+      "bridge_pr": 171,
+      "bridge_head_sha": "764721021f13be96364529650b44fb439770bac9",
+      "bridge_exact_head_run_id": 44437197470,
+      "eligible_fresh_unsold_products": 0,
+      "status": "NOT_RUN_NO_PRODUCT_MEETS_ALL_GATES",
+      "dry_run_started": false,
+      "live_started": false,
+      "draft_saved": 0,
+      "hold": 2,
+      "unknown": 0,
+      "error": 0
+    },
+    "transport_contract": {
+      "status": "PASS_FAIL_CLOSED_CONSUMER_CONTRACT__SYNTHETIC_FIXTURES_ONLY",
+      "exact_head_sha": "858d82504b4704d4a5bf5532d3352c22afe1ddec",
+      "exact_head_ci_run_ids": [
+        46226819553,
+        46226819489,
+        46226819488
+      ],
+      "accepts_only_real_msix_artifact": true,
+      "requires_exact_source_identity_request_version": true,
+      "artifact_identity_sha_custody": true,
+      "local_checker_requires_real_package_bytes": true,
+      "product_package_received": false,
+      "signature_verified": false,
+      "product_e2e_pass": false
+    },
+    "canonical_ledger_reconciliation": {
+      "status": "APPEND_ONLY_UPDATE_APPLIED",
+      "previous_ledger_commit_sha": "148432a3184c1a09868ae3bbddafc869a892e749",
+      "previous_ledger_blob_sha": "e9e1d5a9ecc2679a23e7c777010f555752e4a6fa",
+      "previous_ledger_bytes": 2487061,
+      "historical_entries_preserved": true,
+      "observation_key": "latest_execution_reconciliation_20261129_1554",
+      "snapshot_metadata_commit_ci": "PENDING_AFTER_LEDGER_APPEND_CI"
+    },
+    "safety": {
+      "store_submission_allowed": false,
+      "certification_allowed": false,
+      "publish_allowed": false,
+      "partner_center_write": false,
+      "identity_write": false,
+      "version_write": false,
+      "merge_allowed": false,
+      "force_push_allowed": false,
+      "main_release_write_allowed": false,
+      "repositories_12_24_touched": false,
+      "png_generation_or_modification": false,
+      "product_source_changed": false
+    },
+    "next_action": "36: Keep E2E HOLD. PR165 current head 858d82504b4704d4a5bf5532d3352c22afe1ddec now has exact-head custody, transport, and Offline QA PASS (runs 46226819553/46226819489/46226819488); this remains repository/fixture validation, not product E2E. PR161 71d9c212 and PR171 76472102 exact-head Offline QA are independently confirmed SUCCESS. Focus remains first: current PR94 source b6b69464 has a tracked approved-identity.json only for historical source 8b00bc4e; do not reuse it. Current source request artifact 15166202971 is DRY_RUN, package NOT_BUILT, no official current-source Identity/Version, and no GitHub return. PR144 external raw-Identity input path is already implemented. Obtain current-source Partner Center-approved Identity and authoritative four-part Package Version from user/operator, then materialize exact raw return through PR144; only then build/verify real Focus MSIX and proceed through PR165 custody→backlog→local pull→checker→GUI/install. File Integrity second: PR115 source 33d612be has no approved-identity.json (404), Version null, and PR95/PR115 remain diverged 2/2; no blind integration. 00 owns PNGs; visual review is not MSIX embedding proof. Prism old Identity source 15fdcb52 must not be reused for current source b03ce7b. No Store upload dry-run is eligible (0 products); no Store write/submission/certification/publish, merge/force-push, PNG changes, or 12/24 repository edits."
   }
 }
