@@ -24,7 +24,8 @@ class CurrentLiveProductReconciliation20261128_2256Tests(unittest.TestCase):
         self.assertEqual(self.ledger["pr165_current_head_reconciled_as_of_20261128_2238"], "d048c192cb56843ca7648cd4e723313eb587825c")
 
     def test_legacy_snapshots_remain_immutable_and_new_live_projection_is_separate(self):
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261126_133835")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261129_1554")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], "latest_execution_reconciliation_20261129_1554")
         self.assertEqual(self.ledger["pr165_latest_live_observation_key"], "pr165_live_head_observation_20261126_045730")
         self.assertEqual(self.ledger["pr165_latest_live_head_sha"], "380d4818330688f47d3558217ed556868cf0b744")
         self.assertEqual(self.ledger["current_priority_products"][0]["current_source_sha"], "fb6293839bc7b0bbff0a6d1d3c04e2f8f5942e79")
