@@ -112,9 +112,22 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
             out = self._arg(argv, "--output")
             slug = argv[argv.index("--slug") + 1]
             out.mkdir(parents=True, exist_ok=True)
-            (out / (slug + ".msix")).write_bytes(self._package_bytes())
+            package_bytes = self._package_bytes()
+            (out / (slug + ".msix")).write_bytes(package_bytes)
+            receipt = {
+                "status": "PASS",
+                "source_sha": self.source_sha,
+                "request_id": self.identity["request_id"],
+                "store_id": self.identity["store_id"],
+                "package_version": self.identity["version"],
+                "msix_sha256": hashlib.sha256(package_bytes).hexdigest(),
+                "makeappx_invoked": True,
+                "signature_status": "UNSIGNED",
+                "store_submission": False,
+                "publish": False,
+            }
             (out / (slug + ".build-receipt.json")).write_text(
-                '{"status":"PASS","signature_status":"UNSIGNED"}', encoding="utf-8"
+                json.dumps(receipt), encoding="utf-8"
             )
             if self.mutate_identity_after_build:
                 changed = dict(self.identity, version="9.9.9.9")
