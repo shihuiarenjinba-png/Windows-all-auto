@@ -36,7 +36,8 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T11:58:53Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], CURRENT_KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], KEY)
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], CURRENT_KEY)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2058"], CURRENT_KEY)
         rec = self.obs["canonical_ledger_reconciliation"]
         self.assertEqual(rec["previous_ledger_commit_sha"], "148432a3184c1a09868ae3bbddafc869a892e749")
         self.assertEqual(rec["previous_ledger_blob_sha"], "e9e1d5a9ecc2679a23e7c777010f555752e4a6fa")
@@ -136,7 +137,7 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         current = self.current
         p = current["pr165"]
         self.assertEqual(p["head_sha"], CURRENT_HEAD)
-        self.assertEqual(p["head_ahead_by"], 416)
+        self.assertEqual(p["head_ahead_by"], 418)
         self.assertEqual(p["head_behind_by"], 0)
         self.assertEqual(p["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
         self.assertEqual([x["run_id"] for x in p["exact_head_ci"]], CURRENT_RUNS)
