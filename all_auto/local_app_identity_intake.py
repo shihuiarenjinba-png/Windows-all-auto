@@ -106,13 +106,12 @@ def _git_blob_sha(raw: bytes) -> str:
     ).hexdigest()
 
 
-def _read_external_identity(path: Path, factory_root: Path) -> tuple[dict, bytes]:
+def _read_external_identity(path: Path, factory_roots: tuple[Path, ...]) -> tuple[dict, bytes]:
     candidate = Path(path)
     _reject_linked_components(candidate)
-    root_real = factory_root.resolve(strict=True)
     resolved = candidate.resolve(strict=True)
-    if _inside(resolved, root_real):
-        _fail("APP_IDENTITY_FILE_MUST_BE_OUTSIDE_FACTORY_WORKTREE")
+    if any(_inside(resolved, root.resolve(strict=True)) for root in factory_roots):
+        _fail("APP_IDENTITY_FILE_MUST_BE_OUTSIDE_FACTORY_WORKTREES")
 
     before = candidate.lstat()
     if not stat.S_ISREG(before.st_mode) or not 0 < before.st_size <= MAX_IDENTITY_BYTES:
@@ -268,8 +267,8 @@ def _run_factory_command(argv: list[str], *, cwd: Path, timeout: int) -> None:
         _fail("APP_FACTORY_CLI_FAILED")
 
 
-def _assert_identity_unchanged(path: Path, root: Path, expected: bytes) -> None:
-    _identity, current = _read_external_identity(path, root)
+def _assert_identity_unchanged(path: Path, roots: tuple[Path, ...], expected: bytes) -> None:
+    _identity, current = _read_external_identity(path, roots)
     if current != expected:
         _fail("APP_IDENTITY_FILE_BYTES_CHANGED_DURING_FACTORY_BUILD")
 
@@ -287,7 +286,8 @@ def _write_receipt_once(path: Path, data: dict) -> None:
 
 
 def prepare_local_app_identity_handoff(
-    factory_root: Path,
+    factory_tools_root: Path,
+    product_root: Path,
     slug: str,
     approved_identity_file: Path,
     output: Path,
@@ -299,30 +299,34 @@ def prepare_local_app_identity_handoff(
     """
     if sys.platform != "win32":
         _fail("LOCAL_WINDOWS_BUILD_REQUIRED")
-    root = Path(factory_root)
-    if root.is_symlink() or not root.is_dir():
-        _fail("APP_FACTORY_ROOT_INVALID")
-    root = root.resolve(strict=True)
-    _factory_origin(root)
+    tools_root = Path(factory_tools_root)
+    source_root = Path(product_root)
+    if (tools_root.is_symlink() or not tools_root.is_dir()
+            or source_root.is_symlink() or not source_root.is_dir()):
+        _fail("APP_FACTORY_OR_PRODUCT_ROOT_INVALID")
+    tools_root = tools_root.resolve(strict=True)
+    source_root = source_root.resolve(strict=True)
+    _factory_origin(tools_root)
+    _factory_origin(source_root)
 
-    build_script = root / BUILD_SCRIPT
-    handoff_script = root / HANDOFF_SCRIPT
+    build_script = tools_root / BUILD_SCRIPT
+    handoff_script = tools_root / HANDOFF_SCRIPT
     for script in (build_script, handoff_script):
         if script.is_symlink() or not script.is_file():
             _fail("APP_FACTORY_PINNED_CLI_MISSING")
-    if _git(root, "rev-parse", "HEAD:" + BUILD_SCRIPT) != BUILD_SCRIPT_BLOB_SHA:
+    if _git(tools_root, "rev-parse", "HEAD:" + BUILD_SCRIPT) != BUILD_SCRIPT_BLOB_SHA:
         _fail("APP_FACTORY_BUILD_CLI_PIN_MISMATCH")
-    if _git(root, "rev-parse", "HEAD:" + HANDOFF_SCRIPT) != HANDOFF_SCRIPT_BLOB_SHA:
+    if _git(tools_root, "rev-parse", "HEAD:" + HANDOFF_SCRIPT) != HANDOFF_SCRIPT_BLOB_SHA:
         _fail("APP_FACTORY_HANDOFF_CLI_PIN_MISMATCH")
 
-    source_sha = _git(root, "rev-parse", "HEAD")
-    branch = _git(root, "branch", "--show-current")
+    source_sha = _git(source_root, "rev-parse", "HEAD")
+    branch = _git(source_root, "branch", "--show-current")
     if not SHA40.fullmatch(source_sha) or not BRANCH.fullmatch(branch) or ".." in branch or "//" in branch:
         _fail("APP_FACTORY_SOURCE_HEAD_OR_BRANCH_INVALID")
     if not isinstance(slug, str) or not SLUG.fullmatch(slug):
         _fail("APP_PRODUCT_SLUG_INVALID")
 
-    product = root / "products" / slug
+    product = source_root / "products" / slug
     if product.is_symlink() or not product.is_dir():
         _fail("APP_PRODUCT_SOURCE_MISSING_OR_LINKED")
     manifest_path = product / "manifest.json"
@@ -336,9 +340,10 @@ def prepare_local_app_identity_handoff(
         _fail("APP_PRODUCT_MANIFEST_NOT_APPROVED")
 
     identity_path = Path(approved_identity_file)
-    identity, identity_bytes = _read_external_identity(identity_path, root)
+    roots = (tools_root, source_root)
+    identity, identity_bytes = _read_external_identity(identity_path, roots)
     _validate_identity(identity, slug, source_sha, branch)
-    if _git(root, "status", "--porcelain", "--", "products/" + slug):
+    if _git(source_root, "status", "--porcelain", "--", "products/" + slug):
         _fail("APP_PRODUCT_WORKTREE_NOT_CLEAN")
 
     output_path = Path(output)
@@ -346,8 +351,8 @@ def prepare_local_app_identity_handoff(
     if output_path.exists():
         _fail("APP_OUTPUT_ALREADY_EXISTS")
     output_parent = output_path.parent.resolve(strict=True)
-    if _inside(output_parent, root):
-        _fail("APP_OUTPUT_MUST_BE_OUTSIDE_FACTORY_WORKTREE")
+    if any(_inside(output_parent, item_root) for item_root in roots):
+        _fail("APP_OUTPUT_MUST_BE_OUTSIDE_FACTORY_WORKTREES")
 
     # Pin the CLI's tracked bytes, not an unreviewed workflow or a mutable branch name.
     build_dir = output_path / "build"
@@ -357,13 +362,13 @@ def prepare_local_app_identity_handoff(
     try:
         _run_factory_command(
             [
-                sys.executable, str(build_script), "--slug", slug, "--root", str(root),
+                sys.executable, str(build_script), "--slug", slug, "--root", str(source_root),
                 "--approved-identity-file", str(identity_path), "--output", str(build_dir),
             ],
-            cwd=root,
+            cwd=tools_root,
             timeout=900,
         )
-        _assert_identity_unchanged(identity_path, root, identity_bytes)
+        _assert_identity_unchanged(identity_path, roots, identity_bytes)
         if (build_dir.is_symlink() or not build_dir.is_dir()
                 or build_dir.resolve(strict=True) != package_path.parent.resolve(strict=True)):
             _fail("APP_FACTORY_BUILD_DIRECTORY_INVALID")
@@ -400,10 +405,10 @@ def prepare_local_app_identity_handoff(
         _run_factory_command(
             [
                 sys.executable, str(handoff_script), "--slug", slug,
-                "--repository-root", str(root), "--approved-identity-file", str(identity_path),
+                "--repository-root", str(source_root), "--approved-identity-file", str(identity_path),
                 "--msix", str(package_path), "--output", str(handoff_output),
             ],
-            cwd=root,
+            cwd=tools_root,
             timeout=180,
         )
         _assert_identity_unchanged(identity_path, root, identity_bytes)
@@ -469,7 +474,7 @@ def prepare_local_app_identity_handoff(
             _fail("APP_FACTORY_MSIX_IDENTITY_VERSION_MISMATCH")
         if not isinstance(package_details.get("executable_sha256"), str) or not SHA64.fullmatch(package_details["executable_sha256"]):
             _fail("APP_FACTORY_MSIX_EXECUTABLE_SHA_MISSING")
-        if _git(root, "status", "--porcelain", "--", "products/" + slug):
+        if _git(source_root, "status", "--porcelain", "--", "products/" + slug):
             _fail("APP_PRODUCT_WORKTREE_CHANGED_DURING_BUILD")
         _assert_identity_unchanged(identity_path, root, identity_bytes)
 
@@ -517,14 +522,16 @@ def prepare_local_app_identity_handoff(
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Local no-secret APP Identity-return handoff")
-    parser.add_argument("--factory-root", required=True, type=Path)
+    parser.add_argument("--factory-tools-root", required=True, type=Path)
+    parser.add_argument("--product-root", required=True, type=Path)
     parser.add_argument("--slug", required=True)
     parser.add_argument("--approved-identity-file", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
         result = prepare_local_app_identity_handoff(
-            args.factory_root, args.slug, args.approved_identity_file, args.output
+            args.factory_tools_root, args.product_root, args.slug,
+            args.approved_identity_file, args.output
         )
         print(json.dumps({
             "status": result["status"],
