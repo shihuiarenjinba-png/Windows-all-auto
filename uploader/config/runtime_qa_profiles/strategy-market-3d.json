@@ -1,0 +1,68 @@
+{
+  "schema_version": "all-auto-runtime-qa-profile/1",
+  "product_key": "strategy-market-3d",
+  "runtime_kind": "windows_desktop_electron_game",
+  "package": {
+    "filename": "STRATEGY_MARKET_3D_0_1_0_0_x64.msix",
+    "sha256": "60abbb110ec56716013b67834e4de2f23f035006cc99556e419c9d46475d4d4a",
+    "identity_name": "OkinawaDesktopTools.strategy-market-3d",
+    "publisher": "CN=46263F21-A700-41DB-8C9B-114C22FB82FC",
+    "version": "0.1.0.0",
+    "architecture": "x64",
+    "application_id": "App",
+    "target_device_families": ["Windows.Desktop"]
+  },
+  "runtime_scenarios": [
+    {"id": "launch_and_render", "description": "Install only a distinct test-signed derivative, launch its packaged app, and verify the game window, 3D view/fallback, finance summary, and primary controls.", "automation": "installed_package_gui_driver", "required": true},
+    {"id": "weekly_gameplay_transition", "description": "Click the one-week advance control and verify the displayed week and economy/market state change.", "automation": "installed_package_gui_driver", "required": true},
+    {"id": "strategy_controls", "description": "Change a strategy input and apply it; verify the visible applied-plan state changes.", "automation": "installed_package_gui_driver", "required": true},
+    {"id": "save_state", "description": "Use the in-game Save button and verify the saved status and state snapshot reflect current progress.", "automation": "installed_package_gui_driver", "required": true},
+    {"id": "normal_exit_and_relaunch", "description": "Close normally, relaunch the installed test-signed derivative, and verify the game window renders without a crash.", "automation": "installed_package_gui_driver", "required": true},
+    {"id": "save_restore_continuation", "description": "Close normally and confirm the saved local game state is restored after AUMID relaunch, then continue one more week.", "automation": "installed_package_gui_driver", "required": true},
+    {"id": "post_restore_continuation", "description": "After the saved week has been restored, advance one more week and confirm gameplay responds.", "automation": "installed_package_gui_driver", "required": true},
+    {"id": "visual_dpi_and_screenshot", "description": "On interactive Windows 10/11, capture the actual app window at 100% and one elevated DPI scale; inspect clipping and primary controls.", "automation": "windows_10_11_interactive", "required": true}
+  ],
+  "installed_package_qa": {
+    "schema_version": "all-auto-installed-package-qa/1",
+    "evidence_type": "TEST_SIGNED_DERIVATIVE",
+    "required_checks": [
+      "launch_and_render",
+      "weekly_gameplay_transition",
+      "strategy_controls",
+      "save_state",
+      "normal_exit_and_relaunch",
+      "save_restore_continuation",
+      "post_restore_continuation"
+    ],
+    "required_interactive_checks": ["visual_dpi_and_screenshot"],
+    "test_harness": "scripts/test_sign_msix_copy.ps1 -LaunchMode ProcessLaunch -PostLaunchScript scripts/strategy_market_3d_installed_msix_qa.py -FunctionalQaSchema strategy-market-3d-installed-msix-gui-qa/1 -FunctionalQaRequiredChecks <all required_checks>",
+    "game_driver_contract": "Process id and AUMID are supplied by the shared test-sign/install harness. The product driver must emit a package-SHA-bound receipt and must not read or write Partner Center state.",
+    "required_receipt_schema": "strategy-market-3d-installed-msix-gui-qa/1",
+    "windows_server_automation": {
+      "status": "NOT_RUN",
+      "covers": ["test-signed derivative install", "launch/render", "week progress and visible economy/market change", "strategy application", "explicit Save", "normal exit/relaunch", "local autosave restore and continued gameplay", "screenshots"],
+      "does_not_cover": ["visual DPI review", "fixed unsigned package installation", "Store certification"]
+    },
+    "windows_10_11_interactive": {
+      "status": "NOT_RUN",
+      "required_checks": ["visual_dpi_and_screenshot"],
+      "covers": ["actual window appearance", "Japanese labels", "100% DPI", "one elevated DPI scale", "screenshot review"],
+      "does_not_cover": ["test certificate or Store signature equivalence"]
+    },
+    "derivative_qa_may_satisfy_fixed_candidate_runtime_gate": false,
+    "owner_approval_required_to_change": true
+  },
+  "owner_policy": {
+    "test_signed_derivative_is_diagnostic_only": true,
+    "derivative_qa_may_satisfy_fixed_candidate_runtime_gate": false,
+    "approval_required_to_change": true
+  },
+  "package_provenance": {
+    "source_revision": "cedc7962b407bd1be5aacf3a55408cbbb4ec0031",
+    "source_worktree_dirty": true,
+    "packaged_entrypoint_sha256": "9845b80ae76f2b0fa9fa23864aeb0cd2689fe6128493c96de18cb3d86ad72880",
+    "entrypoint_hash_matches_observed_local_source": true,
+    "source_repository_identity": "NOT_VERIFIED",
+    "note": "The local game checkout has pre-existing uncommitted changes and no verified origin binding in this evidence set. The package is frozen by SHA; do not claim a clean source provenance match."
+  }
+}

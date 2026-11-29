@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "product_key": "strategy-market-3d",
+  "product_name": "strategy-market-3d",
+  "product_id": "9NF8K3SGQZMK",
+  "submission_id": "1152921505702535862",
+  "identity_name": "OkinawaDesktopTools.strategy-market-3d",
+  "publisher": "CN=46263F21-A700-41DB-8C9B-114C22FB82FC",
+  "publisher_display_name": "Okinawa Desktop Tools",
+  "repository": null,
+  "ref": null,
+  "source_revision": "cedc7962b407bd1be5aacf3a55408cbbb4ec0031",
+  "source_worktree_dirty": true,
+  "source_origin_verified": false,
+  "path": "STRATEGY_MARKET_3D_0_1_0_0_x64.msix",
+  "local_package_only": true,
+  "checker_gate_required": true,
+  "local_package_path": "../../strategy-market-3d/out/store-msix/STRATEGY_MARKET_3D_0_1_0_0_x64.msix",
+  "version": "0.1.0.0",
+  "architecture": "x64",
+  "destination": "microsoft_partner_center_existing_draft",
+  "submission_route": "msix_pwa_game",
+  "expected_sha256": "60abbb110ec56716013b67834e4de2f23f035006cc99556e419c9d46475d4d4a",
+  "max_bytes": 4000000000,
+  "upload_approved": false,
+  "upload_scope": null,
+  "certification_submission_authorized": false,
+  "publish_authorized": false,
+  "known_warnings": [
+    "Package acceptance validation warning: The following restricted capabilities require approval before you can use them in your app: runFullTrust."
+  ],
+  "expected_existing_package_names": [],
+  "expected_replaced_package_names": [],
+  "device_family_settings": {
+    "status": "PENDING_OWNER_APPROVAL",
+    "manifest_target_device_families": [
+      "Windows.Desktop"
+    ],
+    "recommended_store_device_families": [
+      "Windows 10/11 Desktop"
+    ],
+    "approved_store_device_families": [],
+    "future_device_family_policy": "PENDING_OWNER_APPROVAL",
+    "approval": null
+  },
+  "execution_policy": {
+    "status": "PLAN_ONLY",
+    "auto_execute_approved_sections": false,
+    "approved_sections": [],
+    "approval": null
+  },
+  "packages_save_approval": {
+    "status": "PENDING_OWNER_APPROVAL",
+    "product_id": "9NF8K3SGQZMK",
+    "submission_id": "1152921505702535862",
+    "package_sha256": "60abbb110ec56716013b67834e4de2f23f035006cc99556e419c9d46475d4d4a",
+    "approval_ref": null,
+    "approved_by": null,
+    "approved_at": null,
+    "approved_store_device_families": [],
+    "future_device_families_enabled": null
+  },
+  "source_rationale": {
+    "capability": "runFullTrust",
+    "manifest_entry_point": "Windows.FullTrustApplication",
+    "manifest_executable": "electron.exe",
+    "reason": "The package launches the Electron desktop runtime as a Windows desktop process. The source creates a BrowserWindow for the local game UI; this is not a UWP app-container UI process.",
+    "source_files": [
+      {
+        "path": "desktop/main.cjs",
+        "sha256": "9845b80ae76f2b0fa9fa23864aeb0cd2689fe6128493c96de18cb3d86ad72880"
+      },
+      {
+        "path": "scripts/build-store-msix.ps1",
+        "sha256": "354e4ecbf3776f5877d79e813afc696c6a58ccadd778e86e7f61ee7e5dd5e0f5"
+      },
+      {
+        "path": "package.json",
+        "sha256": "4e597bc1c178a5ac5d384038ca54ab3ace497a6611a73f57e68018525c3ef451"
+      }
+    ],
+    "source_worktree_dirty": true,
+    "commercial_capability_approval": "NOT_RECORDED",
+    "packaged_entrypoint": "resources/app/desktop/main.cjs",
+    "packaged_entrypoint_sha256": "9845b80ae76f2b0fa9fa23864aeb0cd2689fe6128493c96de18cb3d86ad72880",
+    "packaged_entrypoint_matches_local_source": true
+  },
+  "runtime_qa": {
+    "npm_tests": "PASS_3_OF_3",
+    "javascript_syntax": "PASS",
+    "msix_unpack_manifest_identity": "PASS_REPORTED_IN_HANDOFF_AND_LOCAL_MANIFEST_RECHECKED",
+    "windows_app_window_observed": true,
+    "wack": "NOT_RUN_ACCESS_DENIED",
+    "msix_install_launch_restart_save_restore": "NOT_VERIFIED"
+  },
+  "manual_upload_observation_ref": {
+    "path": "observations/partner-center-strategy-market-3d-20261129.json",
+    "sha256": "1d44567dcc273cd193db5dbadeb9d20bf910bf956f69fbbbe5514d0937df239e",
+    "status": "UPLOADED_ANALYZED_PENDING_SAVE"
+  },
+  "display_name": "STRATEGY MARKET 3D",
+  "source_checkout_path": "../../strategy-market-3d",
+  "restricted_capability_approval": {
+    "status": "PENDING_OWNER_APPROVAL",
+    "product_id": "9NF8K3SGQZMK",
+    "submission_id": "1152921505702535862",
+    "package_sha256": "60abbb110ec56716013b67834e4de2f23f035006cc99556e419c9d46475d4d4a",
+    "capabilities": [
+      "runFullTrust"
+    ],
+    "approval_ref": null,
+    "approved_by": null,
+    "approved_at": null
+  }
+}

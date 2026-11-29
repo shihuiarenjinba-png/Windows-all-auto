@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "version": "msix_pwa_game/1.0.0",
+  "submission_route": "msix_pwa_game",
+  "entry_url": "https://partner.microsoft.com/en-us/dashboard/apps-and-games/overview",
+  "shared_engine": "uploader.store_form_engine.apply_live_section",
+  "evidence": {
+    "source": "Partner Center live accessibility tree, current STRATEGY MARKET 3D Packages page",
+    "observed_product_id": "9NF8K3SGQZMK",
+    "observed_submission_id": "1152921505702535862",
+    "observed_at_utc": "2026-11-29T01:09:59Z",
+    "scope": "read-only observation after manual file selection; no Save, reload, or setting changes",
+    "partner_center_sha256_observable": false
+  },
+  "sections": {
+    "properties": {
+      "link_name": "Properties",
+      "path_token": "/properties",
+      "heading": "Properties",
+      "save_label": "Save",
+      "verified": false,
+      "live_link_observed": true,
+      "live_form_content_verified": false,
+      "live_observation_product_id": "9NF8K3SGQZMK",
+      "live_observation_submission_id": "1152921505702535862"
+    },
+    "store_listings": {
+      "link_name": "Store listings",
+      "path_token": "/managelanguages?producttype=app",
+      "heading": "Manage Store listing languages",
+      "save_label": "Save",
+      "verified": false,
+      "live_link_observed": true,
+      "live_form_content_verified": false,
+      "live_observation_product_id": "9NF8K3SGQZMK",
+      "live_observation_submission_id": "1152921505702535862",
+      "note": "The current Partner Center game page exposed this exact href; form behavior remains unverified."
+    },
+    "pricing_availability": {
+      "link_name": "Pricing and availability",
+      "path_token": "/availability",
+      "heading": "Pricing and availability",
+      "save_label": "Save draft",
+      "verified": false,
+      "live_link_observed": true,
+      "live_form_content_verified": false,
+      "live_observation_product_id": "9NF8K3SGQZMK",
+      "live_observation_submission_id": "1152921505702535862"
+    },
+    "age_ratings": {
+      "link_name": "Age ratings",
+      "path_token": "/ageratings",
+      "heading": "Age ratings",
+      "save_label": "Save draft",
+      "verified": false,
+      "live_link_observed": true,
+      "live_form_content_verified": false,
+      "live_observation_product_id": "9NF8K3SGQZMK",
+      "live_observation_submission_id": "1152921505702535862"
+    },
+    "packages": {
+      "verified": false,
+      "delegated_adapter": "uploader.partner_center_browser",
+      "live_link_observed": true,
+      "live_form_content_verified": true,
+      "live_observation_product_id": "9NF8K3SGQZMK",
+      "live_observation_submission_id": "1152921505702535862",
+      "package_file_input_selector": null,
+      "save_label": "Save",
+      "save_clicked": false,
+      "save_reload_verified": false,
+      "reason": "Packages remains on the shared upload/analysis/save/reconciliation workflow. The current upload row has not been saved or reloaded."
+    },
+    "submission_options": {
+      "link_name": "Submission Options",
+      "path_token": "/options",
+      "heading": "Submission Options",
+      "save_label": "Save",
+      "verified": false,
+      "live_link_observed": true,
+      "live_form_content_verified": false,
+      "live_observation_product_id": "9NF8K3SGQZMK",
+      "live_observation_submission_id": "1152921505702535862"
+    }
+  },
+  "live_packages_observation": {
+    "filename": "STRATEGY_MARKET_3D_0_1_0_0_x64.msix",
+    "version": "0.1.0.0",
+    "architecture": "X64",
+    "device_family": "Windows.Desktop",
+    "minimum_os_version": "10.0.19041.0",
+    "warning_exact": "Package acceptance validation warning: The following restricted capabilities require approval before you can use them in your app: runFullTrust.",
+    "save_enabled_after_analysis": true,
+    "save_clicked": false,
+    "reload_reconciliation_completed": false,
+    "device_family_changes_made_by_operator": false,
+    "future_device_family_policy": "Let Microsoft decide checkbox is selected; owner approval pending"
+  },
+  "navigation": {
+    "start": "Apps and games Overview",
+    "select_product_by": ["exact reserved display name", "exact Store Product ID"],
+    "select_existing_submission_by": ["exact Draft ID", "In draft status"],
+    "packages_path_template": "/en-us/dashboard/products/{product_id}/submissions/{submission_id}/packages",
+    "overview_navigation_live_observed": true,
+    "packages_direct_link_is_entrypoint": false
+  },
+  "write_policy": {
+    "unverified_section_write_allowed": false,
+    "package_upload_automated": false,
+    "packages_save_automated": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  }
+}
