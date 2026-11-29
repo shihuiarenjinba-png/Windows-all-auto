@@ -1,0 +1,141 @@
+"""Current-head Windows E2E and APP delivery reconciliation for 2026-11-29 13:36 JST."""
+import hashlib
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LEDGER_PATH = ROOT / "ops/active_e2e_handoff.json"
+OVERLAY_PATH = ROOT / "ops/active_e2e_handoff_overlay_20261129_1336.json"
+QUEUE_PATH = ROOT / "ops/completion_rush_queue_20261129_1336.json"
+KEY = "latest_execution_reconciliation_20261129_1336"
+EXPECTED_OBSERVED_HEAD = "d6b0c6eb34ef31c05a3ef53339138d7ed8e4cc45"
+EXPECTED_LEDGER_COMMIT = "97a4f5d038f5d0d793626597420565ba5fc97548"
+EXPECTED_LEDGER_BLOB = "27e69fa011354b54b7ee8c1aa5e68a5d1fe92442"
+EXPECTED_LEDGER_BYTES = 2458344
+EXPECTED_CI_RUNS = [46217479035, 46217478926, 46217478944]
+EXPECTED_FOCUS_SOURCE = "b6b69464a9c7450489338bc7542fd22cf190ed42"
+EXPECTED_FOCUS_HISTORICAL_SOURCE = "8b00bc4e90828c4282463826873aa8dfd2eb93f4"
+EXPECTED_FILE_SOURCE = "33d612be2774ac155ea3d85289ec5cb7981c81c1"
+EXPECTED_FILE_HISTORICAL_SOURCE = "d1108d12f7d1697af30400f97c7db39cba5e6791"
+
+
+class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ledger_raw = LEDGER_PATH.read_bytes()
+        cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
+        cls.overlay = json.loads(OVERLAY_PATH.read_text(encoding="utf-8"))
+        cls.queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+        cls.obs = cls.ledger[KEY]
+
+    def test_canonical_ledger_blob_sha_and_append_only_observation(self):
+        actual = hashlib.sha1(
+            b"blob " + str(len(self.ledger_raw)).encode("ascii") + b"\\0" + self.ledger_raw
+        ).hexdigest()
+        self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
+        self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1336"], KEY)
+        self.assertEqual(self.ledger["e2e_status"], "HOLD")
+        self.assertFalse(self.ledger["e2e_pass"])
+        self.assertFalse(self.ledger["store_submission_allowed"])
+        self.assertFalse(self.ledger["certification_allowed"])
+        self.assertFalse(self.ledger["publish_allowed"])
+
+    def test_pr165_exact_head_ci_is_green_but_not_product_e2e(self):
+        self.assertEqual(self.obs["pr165_head"], EXPECTED_OBSERVED_HEAD)
+        self.assertEqual(self.obs["pr165_head_compare"]["ahead_by"], 403)
+        self.assertEqual(self.obs["pr165_product_code_to_snapshot_compare"]["ahead_by"], 57)
+        self.assertFalse(self.obs["pr165_product_code_changed"])
+        self.assertEqual(self.obs["pr165_exact_head_ci_status"], "PASS_EXACT_HEAD_CUSTODY_TRANSPORT_WINDOWS_UBUNTU")
+        self.assertEqual([x["run_id"] for x in self.obs["pr165_exact_head_ci"]], EXPECTED_CI_RUNS)
+        self.assertTrue(all(x["conclusion"] == "success" and x["head_sha"] == EXPECTED_OBSERVED_HEAD for x in self.obs["pr165_exact_head_ci"]))
+        self.assertEqual(self.obs["product_e2e_status"], "HOLD")
+        self.assertFalse(self.obs["real_msix"])
+        self.assertFalse(self.obs["github_backlog_receipt"])
+        self.assertFalse(self.obs["local_pull_receipt"])
+        self.assertFalse(self.obs["local_checker_receipt"])
+        self.assertFalse(self.obs["local_gui_install_receipt"])
+
+    def test_focus_identity_is_historical_and_version_is_absent(self):
+        focus = self.obs["products"]["focus_session_desk"]
+        self.assertEqual(focus["current_source_sha"], EXPECTED_FOCUS_SOURCE)
+        self.assertEqual(focus["identity"]["historical_source_sha"], EXPECTED_FOCUS_HISTORICAL_SOURCE)
+        self.assertEqual(focus["identity"]["current_source_binding_status"], "STALE_HISTORICAL_SOURCE_MISMATCH")
+        self.assertFalse(focus["identity"]["current_source_reuse_allowed"])
+        self.assertFalse(focus["identity"]["current_source_official_return_received"])
+        self.assertFalse(focus["identity"]["tracked_identity_version_field_present"])
+        self.assertIsNone(focus["package_version"])
+        self.assertEqual(focus["current_source_request"]["status"], "DRY_RUN")
+        self.assertEqual(focus["current_source_request"]["official_identity_status"], "UNVERIFIED")
+        self.assertEqual(focus["store_assets"]["owner"], "00")
+        self.assertEqual(focus["store_assets"]["visual_signoff_status"], "PASS")
+        self.assertEqual(focus["store_assets"]["msix_embedding_status"], "NOT_VERIFIED")
+        self.assertFalse(focus["real_msix"])
+
+    def test_file_identity_is_404_and_pr95_pr115_are_diverged(self):
+        product = self.obs["products"]["file_integrity_ledger"]
+        self.assertEqual(product["current_source_sha"], EXPECTED_FILE_SOURCE)
+        self.assertEqual(product["identity"]["historical_identity_source_sha"], EXPECTED_FILE_HISTORICAL_SOURCE)
+        self.assertFalse(product["identity"]["current_source_approved_identity_present"])
+        self.assertEqual(product["identity"]["current_source_identity_readback"], "404_NOT_FOUND")
+        self.assertIsNone(product["package_version"])
+        self.assertEqual(product["current_source_request"]["status"], "DRY_RUN")
+        self.assertFalse(product["real_msix"])
+        divergence = self.obs["file_integrity_pr95_pr115_divergence_20261129_1336"]
+        self.assertEqual(divergence["status"], "DIVERGED")
+        self.assertEqual(divergence["ahead_by"], 2)
+        self.assertEqual(divergence["behind_by"], 2)
+        self.assertFalse(divergence["integration_performed"])
+
+    def test_pr144_input_path_is_ready_but_no_operator_identity_or_version_arrived(self):
+        factory = self.obs["factory_handoff_schema_gap_20261129_1336"]
+        self.assertEqual(factory["implementation_head"], "bbbfcf35fac714916b470178647c9e04ed3dc6ec")
+        self.assertEqual(factory["external_identity_input_path"], "IMPLEMENTED_OUTSIDE_IMMUTABLE_WORKTREE")
+        self.assertFalse(factory["current_source_identity_supplied"])
+        self.assertFalse(factory["authoritative_version_supplied"])
+        self.assertFalse(factory["real_product_msix_created"])
+
+    def test_pr161_pr171_are_not_product_e2e_and_no_store_candidate_is_eligible(self):
+        self.assertEqual(self.obs["pr161"]["head_sha"], "71d9c2125b6aed44a86ca1872d48ad19963f3e63")
+        self.assertEqual(self.obs["pr161"]["conclusion"], "success")
+        self.assertIn("not product E2E", self.obs["pr161"]["scope"])
+        self.assertEqual(self.obs["pr171"]["head_sha"], "764721021f13be96364529650b44fb439770bac9")
+        self.assertEqual(self.obs["pr171"]["eligible_fresh_unsold_products"], 0)
+        self.assertFalse(self.obs["pr171"]["dry_run_started"])
+        self.assertFalse(self.obs["pr171"]["live_started"])
+
+    def test_overlay_queue_and_canonical_ledger_are_correlated(self):
+        rec = self.overlay["canonical_ledger_reconciliation"]
+        self.assertEqual(self.overlay["path"], str(OVERLAY_PATH.relative_to(ROOT)).replace("\\\\", "/"))
+        self.assertEqual(self.overlay["pr165"]["head_sha_at_observation"], EXPECTED_OBSERVED_HEAD)
+        self.assertEqual(self.overlay["pr165"]["exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
+        self.assertEqual(rec["observation_ledger_commit_sha"], EXPECTED_LEDGER_COMMIT)
+        self.assertEqual(rec["observation_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
+        self.assertEqual(rec["observation_ledger_bytes"], EXPECTED_LEDGER_BYTES)
+        self.assertEqual(rec["latest_observation_key"], KEY)
+        source = self.queue["source_observation"]
+        self.assertEqual(source["canonical_ledger_commit_sha"], EXPECTED_LEDGER_COMMIT)
+        self.assertEqual(source["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
+        self.assertEqual(source["canonical_ledger_bytes"], EXPECTED_LEDGER_BYTES)
+        self.assertEqual(self.queue["pr165"]["head_sha"], EXPECTED_OBSERVED_HEAD)
+        self.assertEqual(self.queue["pr165"]["exact_head_ci_run_ids"], EXPECTED_CI_RUNS)
+        self.assertEqual(self.queue["priority"][0]["market_fit_score"], 47)
+        self.assertEqual(self.queue["priority"][1]["market_fit_score"], 60)
+
+    def test_no_local_receipt_no_png_changes_and_all_remote_writes_closed(self):
+        self.assertEqual(self.obs["local_code_sync"]["status"], "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN")
+        self.assertFalse(self.obs["store"]["dry_run_started"])
+        self.assertFalse(self.obs["store"]["live_started"])
+        self.assertFalse(self.ledger["store_submission_allowed"])
+        self.assertFalse(self.ledger["certification_allowed"])
+        self.assertFalse(self.ledger["publish_allowed"])
+        self.assertFalse(self.ledger["merge_allowed"])
+        self.assertFalse(self.ledger["force_push_allowed"])
+        self.assertFalse(self.overlay["safety"]["repositories_12_24_touched"])
+        self.assertFalse(self.overlay["safety"]["png_generation_or_modification"])
+        self.assertFalse(self.overlay["safety"]["product_source_changed"])
+
+
+if __name__ == "__main__":
+    unittest.main()
