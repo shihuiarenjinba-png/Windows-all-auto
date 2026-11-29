@@ -43,8 +43,8 @@ Factory PR #144 の pinned CLI を使い、Partner Centerで確認した
 approved-identity.json をWindows PC上の外部ファイルとして受け取る経路を追加した。
 GitHub Secret APPROVED_IDENTITY_JSON_B64 は作成・設定・読取しない。
 
-Windows-all-auto の作業ツリーから次を実行する（Factory checkoutはPR #144の
-tools/build_windows_msix.py / tools/msix_handoff.py のpinned blobが必要）。
+Windows-all-auto の作業ツリーから次を実行する。Factory tools checkoutはPR #144の
+pinned CLI blobを含むbranch、product checkoutはPR #94または#95のcurrent source branchを指定する。
 
 ```powershell
 python -m all_auto.bridge_poll `
