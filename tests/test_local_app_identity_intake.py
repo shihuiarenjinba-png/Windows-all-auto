@@ -2,7 +2,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -17,32 +16,43 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name)
-        self.root = self.base / "AI-App-Factory"
-        (self.root / "tools").mkdir(parents=True)
-        product = self.root / "products" / "demo-product"
+        self.tools_root = self.base / "AI-App-Factory-tools"
+        self.product_root = self.base / "AI-App-Factory-product"
+
+        (self.tools_root / "tools").mkdir(parents=True)
+        (self.tools_root / "tools" / "build_windows_msix.py").write_text(
+            "# pinned build CLI fixture\n", encoding="utf-8"
+        )
+        (self.tools_root / "tools" / "msix_handoff.py").write_text(
+            "# pinned handoff CLI fixture\n", encoding="utf-8"
+        )
+        self.git(self.tools_root, "init")
+        self.git(self.tools_root, "checkout", "-b", "codex/pinned-tools")
+        self.git(self.tools_root, "config", "user.email", "fixture@example.invalid")
+        self.git(self.tools_root, "config", "user.name", "Fixture")
+        self.git(self.tools_root, "add", ".")
+        self.git(self.tools_root, "commit", "-m", "pinned tools fixture")
+        self.git(self.tools_root, "remote", "add", "origin",
+                 "https://github.com/shihuiarenjinba-png/AI-App-Factory.git")
+        self.build_blob = self.git(self.tools_root, "rev-parse", "HEAD:tools/build_windows_msix.py")
+        self.handoff_blob = self.git(self.tools_root, "rev-parse", "HEAD:tools/msix_handoff.py")
+
+        product = self.product_root / "products" / "demo-product"
         product.mkdir(parents=True)
         (product / "manifest.json").write_text(json.dumps({
             "kind": "app", "slug": "demo-product", "entry": "main.py"
         }), encoding="utf-8")
         (product / "main.py").write_text("print('fixture')\n", encoding="utf-8")
-        (self.root / "tools" / "build_windows_msix.py").write_text(
-            "# pinned build CLI fixture\n", encoding="utf-8"
-        )
-        (self.root / "tools" / "msix_handoff.py").write_text(
-            "# pinned handoff CLI fixture\n", encoding="utf-8"
-        )
-        self.git("init")
-        self.git("checkout", "-b", "codex/fixture-branch")
-        self.git("config", "user.email", "fixture@example.invalid")
-        self.git("config", "user.name", "Fixture")
-        self.git("add", ".")
-        self.git("commit", "-m", "fixture source")
-        self.git("remote", "add", "origin",
+        self.git(self.product_root, "init")
+        self.git(self.product_root, "checkout", "-b", "codex/fixture-branch")
+        self.git(self.product_root, "config", "user.email", "fixture@example.invalid")
+        self.git(self.product_root, "config", "user.name", "Fixture")
+        self.git(self.product_root, "add", ".")
+        self.git(self.product_root, "commit", "-m", "fixture product source")
+        self.git(self.product_root, "remote", "add", "origin",
                  "https://github.com/shihuiarenjinba-png/AI-App-Factory.git")
-        self.source_sha = self.git("rev-parse", "HEAD")
-        self.branch = self.git("branch", "--show-current")
-        self.build_blob = self.git("rev-parse", "HEAD:tools/build_windows_msix.py")
-        self.handoff_blob = self.git("rev-parse", "HEAD:tools/msix_handoff.py")
+        self.source_sha = self.git(self.product_root, "rev-parse", "HEAD")
+        self.branch = self.git(self.product_root, "branch", "--show-current")
 
         operator = self.base / "operator"
         operator.mkdir()
@@ -78,9 +88,9 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
         self.bad_identity_bundle = False
         self.fail_build = False
 
-    def git(self, *args):
+    def git(self, root, *args):
         result = subprocess.run(
-            ["git", "-C", str(self.root), *args],
+            ["git", "-C", str(root), *args],
             capture_output=True, text=True, encoding="utf-8", check=True, timeout=20
         )
         return result.stdout.strip()
@@ -104,11 +114,13 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
         return buffer.getvalue()
 
     def fake_factory_command(self, argv, *, cwd, timeout):
-        self.calls.append(list(argv))
+        self.calls.append((list(argv), Path(cwd)))
         script = Path(argv[1]).name
+        self.assertEqual(Path(cwd), self.tools_root)
         if script == "build_windows_msix.py":
             if self.fail_build:
                 raise ValueError("APP_FACTORY_CLI_FAILED")
+            self.assertEqual(self._arg(argv, "--root"), self.product_root)
             out = self._arg(argv, "--output")
             slug = argv[argv.index("--slug") + 1]
             out.mkdir(parents=True, exist_ok=True)
@@ -136,6 +148,7 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
 
         if script != "msix_handoff.py":
             raise AssertionError("unexpected Factory CLI")
+        self.assertEqual(self._arg(argv, "--repository-root"), self.product_root)
         slug = argv[argv.index("--slug") + 1]
         package_path = self._arg(argv, "--msix")
         identity_path = self._arg(argv, "--approved-identity-file")
@@ -189,7 +202,8 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
              patch.object(intake, "HANDOFF_SCRIPT_BLOB_SHA", self.handoff_blob), \
              patch.object(intake, "_run_factory_command", side_effect=self.fake_factory_command):
             return intake.prepare_local_app_identity_handoff(
-                self.root, "demo-product", self.identity_path, self.output
+                self.tools_root, self.product_root, "demo-product",
+                self.identity_path, self.output
             )
 
     def test_local_handoff_uses_same_external_bytes_without_github_credentials(self):
@@ -199,9 +213,12 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 2)
         passed_paths = [
             str(self._arg(call, "--approved-identity-file"))
-            for call in self.calls
+            for call, _cwd in self.calls
         ]
         self.assertEqual(passed_paths, [str(self.identity_path), str(self.identity_path)])
+        self.assertTrue(all(cwd == self.tools_root for _call, cwd in self.calls))
+        self.assertEqual(self._arg(self.calls[0][0], "--root"), self.product_root)
+        self.assertEqual(self._arg(self.calls[1][0], "--repository-root"), self.product_root)
         bundle = Path(result["bundle_path"])
         self.assertEqual(
             {path.name for path in bundle.iterdir()},
@@ -223,7 +240,9 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
         for raw_value in ("CN=Fixture Publisher", "OkinawaDesktopTools.DemoProduct",
                           "1.2.3.4", "9PTESTING"):
             self.assertNotIn(raw_value, serialized_receipt)
-        self.assertEqual(self.git("status", "--porcelain", "--", "products/demo-product"), "")
+        self.assertEqual(
+            self.git(self.product_root, "status", "--porcelain", "--", "products/demo-product"), ""
+        )
 
     def test_stale_source_binding_fails_before_factory_cli(self):
         self.identity["source_sha"] = "0" * 40
@@ -247,10 +266,17 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
             self.run_intake()
         self.assertEqual(self.calls, [])
 
-    def test_identity_inside_factory_worktree_is_rejected(self):
-        inside = self.root / "products" / "demo-product" / "approved-identity.json"
+    def test_identity_inside_product_worktree_is_rejected(self):
+        inside = self.product_root / "products" / "demo-product" / "approved-identity.json"
         inside.write_bytes(self.identity_bytes)
-        with self.assertRaisesRegex(ValueError, "OUTSIDE_FACTORY_WORKTREE"):
+        with self.assertRaisesRegex(ValueError, "OUTSIDE_FACTORY_WORKTREES"):
+            self.run_intake()
+        self.assertEqual(self.calls, [])
+
+    def test_identity_inside_tools_worktree_is_rejected(self):
+        inside = self.tools_root / "approved-identity.json"
+        inside.write_bytes(self.identity_bytes)
+        with self.assertRaisesRegex(ValueError, "OUTSIDE_FACTORY_WORKTREES"):
             self.run_intake()
         self.assertEqual(self.calls, [])
 
@@ -274,7 +300,7 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
              patch.object(intake, "HANDOFF_SCRIPT_BLOB_SHA", self.handoff_blob), \
              patch.object(intake, "_run_factory_command", side_effect=self.fake_factory_command):
             return intake.prepare_local_app_identity_handoff(
-                self.root, "demo-product", path, self.output
+                self.tools_root, self.product_root, "demo-product", path, self.output
             )
 
     def test_identity_file_mutation_during_build_is_rejected(self):
@@ -294,18 +320,20 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
              patch.object(intake, "BUILD_SCRIPT_BLOB_SHA", "0" * 40):
             with self.assertRaisesRegex(ValueError, "BUILD_CLI_PIN_MISMATCH"):
                 intake.prepare_local_app_identity_handoff(
-                    self.root, "demo-product", self.identity_path, self.output
+                    self.tools_root, self.product_root, "demo-product",
+                    self.identity_path, self.output
                 )
         self.assertFalse(self.output.exists())
 
-    def test_output_cannot_be_inside_factory_worktree(self):
-        inside = self.root / "products" / "demo-product" / "out"
+    def test_output_cannot_be_inside_product_worktree(self):
+        inside = self.product_root / "products" / "demo-product" / "out"
         with patch.object(intake.sys, "platform", "win32"), \
              patch.object(intake, "BUILD_SCRIPT_BLOB_SHA", self.build_blob), \
              patch.object(intake, "HANDOFF_SCRIPT_BLOB_SHA", self.handoff_blob):
-            with self.assertRaisesRegex(ValueError, "OUTPUT_MUST_BE_OUTSIDE"):
+            with self.assertRaisesRegex(ValueError, "OUTPUT_MUST_BE_OUTSIDE_FACTORY_WORKTREES"):
                 intake.prepare_local_app_identity_handoff(
-                    self.root, "demo-product", self.identity_path, inside
+                    self.tools_root, self.product_root, "demo-product",
+                    self.identity_path, inside
                 )
         self.assertFalse(inside.exists())
 
