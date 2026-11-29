@@ -862,5 +862,14 @@
     "gui_install_receipt": false,
     "product_e2e_status": "HOLD",
     "scope": "Local external approved-identity.json intake through pinned Factory CLI; synthetic fixture verification only"
+  },
+  "pipeline": {
+    "real_product_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_product_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_code_sync_receipt": "NOT_OBSERVED__NO_USER_PC_RECEIPT",
+    "product_e2e_status": "HOLD"
   }
 }
