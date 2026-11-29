@@ -8,10 +8,84 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from all_auto.toolchain_execution import run_readonly_package_tools
+from all_auto.toolchain_execution import (derive_checker_gates, run_readonly_package_tools,
+                                          run_windows_data_build)
 
 
 class ToolchainExecutionTests(unittest.TestCase):
+    def test_store_listing_block_does_not_masquerade_as_package_integrity_failure(self):
+        payload = {"verdict": "BLOCKED", "findings": [
+            {"code": code, "state": "PASS"} for code in (
+                "PKG_HASH", "PKG_BLOCKMAP_HASHES", "PKG_ZIP", "PKG_ARCH",
+                "MANIFEST_NAME", "MANIFEST_PUBLISHER", "MANIFEST_VERSION", "MANIFEST_APPLICATION")
+        ] + [
+            {"code": "IMG_MISSING", "state": "BLOCK"},
+            {"code": "STORE_DESCRIPTION", "state": "BLOCK"},
+            {"code": "GAME_SMOKE", "state": "REVIEW"},
+        ]}
+        gates = derive_checker_gates(payload, product_id="P", submission_id="D", package_sha256="A" * 64)
+        self.assertEqual(gates["package_integrity"], "PASS")
+        self.assertEqual(gates["package_upload_prerequisite"], "PASS")
+        self.assertEqual(gates["draft_content_completion"], "BLOCKED")
+        self.assertEqual(gates["certification"], "NOT_READY")
+        self.assertEqual(gates["publish"], "SEPARATE_CERTIFICATION_AND_OWNER_APPROVAL_REQUIRED")
+
+    def test_missing_integrity_finding_fails_closed(self):
+        gates = derive_checker_gates({"verdict": "NEEDS_REVIEW", "findings": []},
+                                     product_id="P", submission_id="D", package_sha256="A" * 64)
+        self.assertEqual(gates["package_integrity"], "HOLD")
+        self.assertIn("PKG_BLOCKMAP_HASHES", gates["package_integrity_missing_checks"])
+
+    def test_manufacturing_requires_source_and_version_bound_owner_approval(self):
+        result = run_windows_data_build(product_key="strategy-market-3d",
+            product_config={"product_id": "P", "submission_id": "D",
+                             "repository": None},
+            evidence_root=Path("unused"), repo_root=Path("unused"))
+        self.assertEqual(result["status"], "BUILD_HOLD_OWNER_APPROVAL_REQUIRED")
+        self.assertFalse(result["executed"])
+
+    def test_manufacturing_accepts_only_exact_pinned_report_and_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); repo = self._repo(root); checkout = root / "Windows-data"
+            checkout.mkdir(); (checkout / "run.py").write_text("", encoding="utf-8")
+            request = {"status": "OWNER_APPROVED", "approval_ref": "owner-ref",
+                       "approved_by": "owner", "approved_at": "2026-11-29",
+                       "product_id": "P", "submission_id": "D",
+                       "repository": "owner/game", "source_branch": "release-candidate",
+                       "source_commit": "a" * 40, "identity_name": "Identity",
+                       "publisher": "Publisher", "version": "1.2.3.4", "architecture": "x64"}
+            product = {"product_id": "P", "submission_id": "D", "repository": "owner/game",
+                       "build_request": request}
+            workspace_holder = {}
+            def runner(command, **kwargs):
+                workspace = Path(command[command.index("--workspace") + 1])
+                workspace_holder["workspace"] = workspace
+                result_dir = workspace / "results" / "one-build"
+                result_dir.mkdir(parents=True)
+                report = {"status": "READY_CANDIDATE_NOT_CERTIFIED",
+                          "source_head": "a" * 40, "repository": "owner/game",
+                          "identity": {"name": "Identity", "publisher": "Publisher",
+                                       "version": "1.2.3.4", "architecture": "x64"},
+                          "artifacts": [{"kind": "MSIX", "path": "candidate.msix",
+                                         "sha256": "b" * 64, "size": 100}]}
+                (result_dir / "msix-identity-report.json").write_text(json.dumps(report), encoding="utf-8")
+                return subprocess.CompletedProcess(command, 0, "", "")
+            with patch("all_auto.toolchain_execution._resolve_checkout", return_value=(checkout, "PINNED_CLEAN_CHECKOUT")):
+                result = run_windows_data_build(product_key="strategy-market-3d",
+                    product_config=product, evidence_root=root / "build-evidence",
+                    repo_root=repo, runner=runner)
+            self.assertEqual(result["status"], "BUILD_OUTPUT_SOURCE_AND_IDENTITY_MATCH")
+            self.assertEqual(result["source_commit"], "a" * 40)
+            self.assertFalse(result["store_write_performed"])
+
+            request["source_commit"] = "c" * 40
+            with patch("all_auto.toolchain_execution._resolve_checkout", return_value=(checkout, "PINNED_CLEAN_CHECKOUT")):
+                mismatch = run_windows_data_build(product_key="strategy-market-3d",
+                    product_config=product, evidence_root=root / "build-evidence-mismatch",
+                    repo_root=repo, runner=runner)
+            self.assertEqual(mismatch["status"], "BUILD_OUTPUT_HELD")
+            self.assertIsNone(mismatch["msix_artifact"])
+
     def _repo(self, root: Path) -> Path:
         repo = root / "waa"
         (repo / "ops").mkdir(parents=True)

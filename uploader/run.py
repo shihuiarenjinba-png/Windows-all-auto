@@ -56,7 +56,7 @@ def github_download(repository, ref, path, token, target, max_bytes=4_000_000_00
         target.unlink(missing_ok=True)
         raise UploadError("DOWNLOAD_FAILED", "GitHub package download failed") from exc
 
-def main():
+def main(argv=None, *, config_overrides=None):
     parser = argparse.ArgumentParser(description="Validate or upload one exact MSIX to an existing Microsoft Store Draft.")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--config", type=Path, help="Exact product job JSON")
@@ -66,7 +66,7 @@ def main():
     parser.add_argument("--receipt-ledger", type=Path)
     parser.add_argument("--execute", action="store_true", help="Upload to the configured existing Draft, Save Packages, and verify after reload")
     parser.add_argument("--resume-save", action="store_true", help="Save and reconcile an already uploaded, hash-bound package without selecting or uploading it again")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.workdir is None:
         from all_auto.state_paths import product_state_dir, state_root
         repo_root = Path(__file__).resolve().parents[1]
@@ -75,6 +75,10 @@ def main():
     try:
         config_file=resolve_job_config(config_path=args.config, product_key=args.product)
         config=validate_config(json.loads(config_file.read_text(encoding="utf-8")))
+        if config_overrides:
+            if set(config_overrides) - {"windows_checker_gate"}:
+                raise UploadError("INVALID_INTERNAL_OVERRIDE", "Only the transient Windows-checker gate can be injected by the orchestrator")
+            config.update(config_overrides)
         attach_manual_upload_observation(config, config_file)
         if args.resume_save and not args.execute:
             raise UploadError("RESUME_SAVE_REQUIRES_EXECUTE", "--resume-save requires --execute")

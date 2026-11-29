@@ -26,6 +26,9 @@ class StoreRunTests(unittest.TestCase):
         config = json.loads((CONFIG_ROOT / "data-contract-auditor.job.json").read_text(encoding="utf-8"))
         config.update({**DCA_BINDING, "expected_sha256": _sha256_path(package),
                       "local_runtime_qa_status": "WINDOWS_REAL_DEVICE_QA_PASS_EXACT_PACKAGE" if approved else "SOURCE_QA_PASS_PACKAGED_EXE_RUNTIME_UNVERIFIED_INSTALL_ACCESS_DENIED_AND_TIMEOUT"})
+        # This fixture uses synthetic packages and predates the real Checker
+        # receipt contract; dedicated live-gate tests cover that fail-closed path.
+        config.pop("checker_gate_required", None)
         # This fixture uses a synthetic package, so do not carry the live DCA provenance conflict into unrelated tests.
         config.pop("source_package_provenance", None)
         if approved:
@@ -323,7 +326,7 @@ class StoreRunTests(unittest.TestCase):
             ui_map.write_text(json.dumps({"sections": {"store_listings": {"verified": True}}}), encoding="utf-8")
             calls = []
             package_result = {"status": "DUPLICATE_CONFIRMED", "writes_performed": False,
-                              "partner_center_reconfirmed": True,
+                              "current_partner_center_reconciled": True,
                               "product_id": config["product_id"], "submission_id": config["submission_id"],
                               "sha256": digest}
             result = run_approved_sections(product="test-store-product", config_root=config_root,
@@ -334,6 +337,21 @@ class StoreRunTests(unittest.TestCase):
             self.assertEqual(calls, ["store_listings"])
             self.assertEqual(result["status"], "EXECUTED")
             self.assertFalse(result["writes_performed"])
+
+            # The retired alias must not satisfy the current-state contract.
+            calls.clear()
+            package_result.clear()
+            package_result.update({"status": "DUPLICATE_CONFIRMED", "writes_performed": False,
+                                   "partner_center_reconfirmed": True,
+                                   "product_id": config["product_id"],
+                                   "submission_id": config["submission_id"], "sha256": digest})
+            rejected = run_approved_sections(product="test-store-product", config_root=config_root,
+                package=package, ui_map_path=ui_map,
+                package_runner=lambda **_: package_result,
+                section_runner=lambda **kw: calls.append(kw["section"]) or
+                {"status": "ALREADY_MATCHES", "writes_performed": False, "reload_reconciled": True})
+            self.assertEqual(rejected["status"], "RECONCILE_REQUIRED")
+            self.assertEqual(calls, [])
 
     def test_duplicate_confirmed_from_historical_ledger_without_current_reconcile_holds(self):
         with tempfile.TemporaryDirectory() as temporary:

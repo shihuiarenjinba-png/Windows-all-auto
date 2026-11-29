@@ -418,7 +418,7 @@ def main(argv: list[str] | None = None) -> int:
                         "install_attempted": False,
                     }
                 try:
-                    from .toolchain_execution import run_readonly_package_tools
+                    from .toolchain_execution import run_readonly_package_tools, run_windows_data_build
                     package_binding = report.get("package", {})
                     run_id = uuid4().hex
                     toolchain_root = (Path(__file__).resolve().parents[1] / ".store-workflow-runs" /
@@ -428,10 +428,17 @@ def main(argv: list[str] | None = None) -> int:
                         product_type=("game" if config.get("submission_route") == "msix_pwa_game" else "app"),
                         package=package,
                         package_sha256=str(package_binding.get("sha256", "")),
-                        identity={"name": config.get("identity_name"), "publisher": config.get("publisher")},
+                        identity={"name": config.get("identity_name"), "publisher": config.get("publisher"),
+                                  "product_id": config.get("product_id"),
+                                  "submission_id": config.get("submission_id")},
                         version=str(config.get("version", "")),
                         architecture=str(config.get("architecture", "x64")),
                         evidence_root=toolchain_root,
+                        repo_root=Path(__file__).resolve().parents[1],
+                    )
+                    report["manufacturing"] = run_windows_data_build(
+                        product_key=opts.product, product_config=config,
+                        evidence_root=(toolchain_root.parent / "manufacturing" / run_id),
                         repo_root=Path(__file__).resolve().parents[1],
                     )
                 except (OSError, ValueError, subprocess.SubprocessError, UploadError) as exc:
@@ -454,6 +461,8 @@ def main(argv: list[str] | None = None) -> int:
                     ui_map_path=(Path(__file__).resolve().parent.parent / "uploader" / "config" /
                                  "store_ui_maps" / f"{config.get('submission_route', 'msix_pwa_app')}.v1.json"),
                     cdp_endpoint=resolve_local_edge_cdp().endpoint,
+                    audit_gates=(report.get("external_toolchain", {}).get("gates")
+                                 if isinstance(report.get("external_toolchain"), dict) else None),
                 )
             else:
                 from .store_run import ALLOWED_SECTIONS

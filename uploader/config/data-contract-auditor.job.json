@@ -36,6 +36,7 @@
   "expected_sha256": "e2ca6fd81720dc270667e65db05404b6efdde5b2c0712bee2853e0608767db05",
   "max_bytes": 4000000000,
   "local_package_only": true,
+  "checker_gate_required": true,
   "source_sha": "722ec7a077d2c6109e657c4ee661c9f3d06a4506",
   "artifact_run_id": 45580565845,
   "artifact_id": 15005358857,

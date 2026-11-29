@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 from uploader.core import JobLedger, UploadError, process_job, validate_config, verify_file
 from uploader.receipts import ReceiptJournal, new_execution_receipt, receipt_matches_job
+from uploader.live_gates import _checker_gate_hold_reason
 
 CONFIG = {"schema_version":1,"product_name":"Data Contract Auditor","product_id":"9PDL4ZWSB45P","submission_id":"1152921505702212222","repository":"shihuiarenjinba-png/csv-import-validator","ref":"107e59f2cbcde9c6ca88cf1aaf3d52262004e6e0","path":"pkg.msix","version":"1.0.0.0","destination":"microsoft_partner_center_existing_draft","identity_name":"OkinawaDesktopTools.DataContractAuditor","publisher":"CN=46263F21-A700-41DB-8C9B-114C22FB82FC","architecture":"x64","upload_approved":False}
 
@@ -43,6 +44,19 @@ def approved_live_config(package, **updates):
     return config
 
 class CloudUploaderTests(unittest.TestCase):
+    def test_live_write_requires_sha_bound_windows_checker_gate_for_configured_products(self):
+        digest = "a" * 64
+        config = {"checker_gate_required": True, "product_id": "P", "submission_id": "D",
+                  "expected_sha256": digest}
+        self.assertEqual(_checker_gate_hold_reason(config), "WINDOWS_CHECKER_PACKAGE_GATE_REQUIRED")
+        config["windows_checker_gate"] = {
+            "schema_version": "all-auto-checker-stage-gates/1", "product_id": "P",
+            "submission_id": "D", "package_sha256": digest,
+            "package_integrity": "PASS", "package_upload_prerequisite": "PASS"}
+        self.assertIsNone(_checker_gate_hold_reason(config))
+        config["windows_checker_gate"]["package_sha256"] = "b" * 64
+        self.assertEqual(_checker_gate_hold_reason(config), "WINDOWS_CHECKER_GATE_BINDING_MISMATCH")
+
     def test_hash_and_target_binding(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"pkg.msix"; make_msix(p)
@@ -187,7 +201,7 @@ class CloudUploaderTests(unittest.TestCase):
                     expected_sha256=digest,dry_run=False,receipt_journal=journal,
                     live_preflight_adapter=preflight)
             self.assertEqual(result["status"],"DUPLICATE_CONFIRMED")
-            self.assertTrue(result["partner_center_reconfirmed"])
+            self.assertTrue(result["current_partner_center_reconciled"])
             self.assertEqual(called,[])
             self.assertEqual(len(reconciled),1)
 
@@ -248,7 +262,7 @@ class CloudUploaderTests(unittest.TestCase):
                         "partner_center_confirmation":"UI_VALIDATED_SHA_UNOBSERVABLE"},
                     live_adapter=lambda *_:self.fail("must not repeat the upload"))
             self.assertEqual(result["status"],"DUPLICATE_CONFIRMED")
-            self.assertTrue(result["partner_center_reconfirmed"])
+            self.assertTrue(result["current_partner_center_reconciled"])
 
     def test_common_live_gate_holds_on_source_formal_package_sha_conflict(self):
         from uploader.live_gates import package_write_hold_reason

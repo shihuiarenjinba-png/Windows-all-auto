@@ -14,6 +14,7 @@
   "source_origin_verified": false,
   "path": "STRATEGY_MARKET_3D_0_1_0_0_x64.msix",
   "local_package_only": true,
+  "checker_gate_required": true,
   "local_package_path": "../../strategy-market-3d/out/store-msix/STRATEGY_MARKET_3D_0_1_0_0_x64.msix",
   "version": "0.1.0.0",
   "architecture": "x64",

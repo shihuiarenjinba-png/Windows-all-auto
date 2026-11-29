@@ -8,6 +8,22 @@ from uploader.device_families import device_family_plan
 from uploader.core import UploadError, read_msix_manifest_metadata, verify_file
 
 
+def _checker_gate_hold_reason(config: dict[str, Any]) -> str | None:
+    if config.get("checker_gate_required") is not True:
+        return None
+    gate = config.get("windows_checker_gate")
+    if not isinstance(gate, dict):
+        return "WINDOWS_CHECKER_PACKAGE_GATE_REQUIRED"
+    if (gate.get("schema_version") != "all-auto-checker-stage-gates/1"
+            or gate.get("product_id") != config.get("product_id")
+            or gate.get("submission_id") != config.get("submission_id")
+            or str(gate.get("package_sha256", "")).lower() != str(config.get("expected_sha256", "")).lower()):
+        return "WINDOWS_CHECKER_GATE_BINDING_MISMATCH"
+    if gate.get("package_integrity") != "PASS" or gate.get("package_upload_prerequisite") != "PASS":
+        return "WINDOWS_CHECKER_PACKAGE_INTEGRITY_HOLD"
+    return None
+
+
 def package_write_hold_reason(config: dict[str, Any], package: Path | None = None) -> str | None:
     """Return a stable hold code unless the exact package has all live approvals.
 
@@ -85,7 +101,7 @@ def package_write_hold_reason(config: dict[str, Any], package: Path | None = Non
                 return "EXACT_PACKAGE_QA_SHA_MISMATCH"
         except (OSError, ValueError, UploadError):
             return "PACKAGE_VERIFICATION_FAILED"
-    return None
+    return _checker_gate_hold_reason(config)
 
 
 def package_save_only_hold_reason(config: dict[str, Any], package: Path | None) -> str | None:
@@ -170,4 +186,4 @@ def package_save_only_hold_reason(config: dict[str, Any], package: Path | None) 
         return "PACKAGES_SAVE_DEVICE_APPROVAL_MISMATCH"
     if not isinstance(approval.get("future_device_families_enabled"), bool):
         return "PACKAGES_SAVE_FUTURE_FAMILY_DECISION_REQUIRED"
-    return None
+    return _checker_gate_hold_reason(config)

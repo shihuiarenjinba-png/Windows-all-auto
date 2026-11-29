@@ -81,13 +81,16 @@ def _run_approval(config: dict[str, Any]) -> tuple[bool, str]:
 def run_approved_sections(*, product: str, config_root: Path, package: Path | None,
                           ui_map_path: Path, cdp_endpoint: str | None = None,
                           section_runner: Callable[..., dict[str, Any]] | None = None,
-                          package_runner: Callable[..., dict[str, Any]] | None = None) -> dict[str, Any]:
+                          package_runner: Callable[..., dict[str, Any]] | None = None,
+                          audit_gates: dict[str, Any] | None = None) -> dict[str, Any]:
     """Run only sections individually listed in the product's persisted approval.
 
     With no complete profile approval this is a no-op plan. Certification and
     Publish have no representation in ALLOWED_SECTIONS and cannot be dispatched.
     """
     config, _ = _load_job(product, config_root)
+    if config.get("checker_gate_required") is True:
+        config["windows_checker_gate"] = audit_gates
     approved, reason = _run_approval(config)
     if not approved:
         unapproved_sections = sorted(ALLOWED_SECTIONS)
@@ -176,7 +179,7 @@ def run_approved_sections(*, product: str, config_root: Path, package: Path | No
                     outcome.get("submission_id") != config.get("submission_id") or
                     observed_sha != config.get("expected_sha256") or
                     (outcome.get("status") == "DUPLICATE_CONFIRMED" and
-                     outcome.get("partner_center_reconfirmed") is not True)):
+                     outcome.get("current_partner_center_reconciled") is not True)):
                 actions.append({"section": section, "status": "RECONCILE_REQUIRED",
                                 "reason": "PACKAGE_COMPLETION_BINDING_OR_SHA_MISMATCH"})
                 pending_sections.append(section)
@@ -274,7 +277,8 @@ def _run_package_section(*, config: dict[str, Any], product: str,
             args.append("--resume-save")
         sys.argv = args
         with redirect_stdout(captured):
-            code = uploader_main()
+            code = uploader_main(config_overrides={
+                "windows_checker_gate": config.get("windows_checker_gate")})
     finally:
         sys.argv = old_argv
     try:
