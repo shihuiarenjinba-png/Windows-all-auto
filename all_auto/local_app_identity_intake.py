@@ -364,6 +364,9 @@ def prepare_local_app_identity_handoff(
             timeout=900,
         )
         _assert_identity_unchanged(identity_path, root, identity_bytes)
+        if (build_dir.is_symlink() or not build_dir.is_dir()
+                or build_dir.resolve(strict=True) != package_path.parent.resolve(strict=True)):
+            _fail("APP_FACTORY_BUILD_DIRECTORY_INVALID")
         if package_path.is_symlink() or not package_path.is_file():
             _fail("APP_FACTORY_MSIX_OUTPUT_MISSING")
         if not 0 < package_path.stat().st_size <= MAX_PACKAGE_BYTES:
@@ -405,6 +408,8 @@ def prepare_local_app_identity_handoff(
         )
         _assert_identity_unchanged(identity_path, root, identity_bytes)
 
+        if handoff_output.is_symlink() or not handoff_output.is_dir():
+            _fail("APP_FACTORY_HANDOFF_OUTPUT_DIRECTORY_INVALID")
         bundle = handoff_output / "factory-msix-handoff"
         if bundle.is_symlink() or not bundle.is_dir():
             _fail("APP_FACTORY_HANDOFF_DIRECTORY_MISSING")
@@ -429,6 +434,8 @@ def prepare_local_app_identity_handoff(
         package_details = inspect_msix(package)
         package_sha = package_details.get("sha256")
         package_bytes = package_details.get("bytes")
+        if hashlib.sha256(package_path.read_bytes()).hexdigest() != built_package_sha:
+            _fail("APP_FACTORY_BUILD_PACKAGE_CHANGED_AFTER_HANDOFF")
         if package_sha != built_package_sha or package_bytes != built_package_bytes:
             _fail("APP_FACTORY_BUILD_TO_HANDOFF_PACKAGE_BYTES_MISMATCH")
         expected_handoff = {
