@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "path": "ops/completion_rush_queue_20261130_0231.json",
+  "generated_at": "2026-11-29T17:31:35Z",
+  "policy": "COMPLETION_RUSH_EXISTING_PRODUCTS_ONLY",
+  "supersedes_current_snapshot": "ops/completion_rush_queue_20261130_0029.json",
+  "source_observation": {
+    "canonical_ledger_blob_sha": "c8a967bc02a471d30cf5ecc9b04e1f6d9ba16934",
+    "canonical_ledger_bytes": 2554483,
+    "canonical_ledger_latest_key": "latest_execution_reconciliation_20261129_2058",
+    "pr165_head_sha": "1b95502850a8472893b614a4617b893ffa7951e2",
+    "pr165_exact_head_ci_run_ids": [
+      46260234013,
+      46260234017,
+      46260234018
+    ],
+    "pr230_head_sha": "72b490f5cce22c3cff4001c56ff3b4c91fdf2603",
+    "pr230_exact_head_ci_run_ids": [
+      46269562792,
+      46269562761,
+      46269562770
+    ],
+    "pr231_head_sha": "bd27da5c604ca58d0000ada71d5db69761cc2348",
+    "pr231_exact_head_ci_run_ids": [
+      46279172484,
+      46279172500,
+      46279172493
+    ],
+    "pr161_head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "pr161_observed_run_id": 42712757936,
+    "pr161_run_exact_head": false,
+    "pr171_head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "pr171_observed_run_id": 44437197470,
+    "pr171_run_exact_head": false,
+    "product_code_changed": false,
+    "observed_at_utc": "2026-11-29T17:31:35Z"
+  },
+  "new_product_generation_allowed": false,
+  "rules": {
+    "functional_hold": "Improve only an existing product when paid value, core functionality, beginner UX, safety or stability is deficient.",
+    "delivery_hold": "Do not add features. Advance current-source Identity/Version binding, real package, custody, backlog, local pull, checker and Windows QA.",
+    "freeze_for_package": "When no FUNCTIONAL_HOLD remains, product code is frozen except package-blocking defects.",
+    "never_guess": [
+      "Identity",
+      "Publisher",
+      "PFN",
+      "SID",
+      "Package Version"
+    ]
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_pr": 94,
+      "current_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "identity_binding": "STALE_HISTORICAL_SOURCE_MISMATCH",
+      "current_source_official_identity_return_received": false,
+      "package_version": null,
+      "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+      "real_msix": false,
+      "request_id": "app-focus-session-desk-b6b69464a9c7",
+      "market_fit_score": 47,
+      "sale_threshold": 80,
+      "sale_ready": false,
+      "store_assets_owner": "00",
+      "next_action": "Obtain current-source official Identity and authoritative Version; then use PR231 local intake and PR126 preflight before real MSIX. Do not touch PNGs."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_pr": 115,
+      "current_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "identity_binding": "404_NOT_FOUND",
+      "package_version": null,
+      "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+      "real_msix": false,
+      "request_id": "app-file-integrity-ledger-33d612be2774",
+      "market_fit_score": 60,
+      "sale_threshold": 80,
+      "sale_ready": false,
+      "pr95_pr115_divergence": "DIVERGED_2_AHEAD_2_BEHIND",
+      "store_assets_owner": "00"
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+      "historical_identity_source_sha": "15fdcb52e46e35e6de8e87c55af99719c21e09b9",
+      "current_source_identity_rebind": "HOLD",
+      "authoritative_package_version": null,
+      "real_msix": false,
+      "physical_qa_sessions": "0/6",
+      "old_identity_cas_reuse_allowed": false
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "functional_hold": true,
+      "product_frozen_for_package": false,
+      "current_candidate_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "real_windows_uia_pass": false,
+      "real_msixvc": false,
+      "gdk_package_version": null
+    }
+  ],
+  "pipeline": {
+    "real_product_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_product_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_code_sync_receipt": "NOT_OBSERVED__NO_USER_PC_RECEIPT",
+    "product_e2e_status": "HOLD",
+    "e2e_pass": false
+  },
+  "local_identity_intake": {
+    "implementation_pr": 231,
+    "implementation_head": "bd27da5c604ca58d0000ada71d5db69761cc2348",
+    "exact_head_ci_run_ids": [
+      46279172484,
+      46279172500,
+      46279172493
+    ],
+    "synthetic_fixtures_only": true,
+    "external_identity_file_required": true,
+    "no_github_secret_or_token_required": true,
+    "authoritative_four_part_version_required": true,
+    "actual_external_identity_received": false,
+    "local_windows_execution": "NOT_RUN_NO_OPERATOR_FILE_ORIGINATING_WINDOWS_CONTEXT"
+  },
+  "partner_center_readback": "NOT_PERFORMED__ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE",
+  "store_upload_test": {
+    "bridge_pr": 171,
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0
+  },
+  "status": "HOLD_PRODUCT_E2E__PR165_PR230_PR231_EXACT_HEAD_CONTRACT_CI_PASS",
+  "e2e_pass": false,
+  "store_submission_allowed": false,
+  "certification_allowed": false,
+  "publish_allowed": false,
+  "next_action": "Focus remains rank 1 but is not sale-ready (47/80). Wait for current-source official Identity and authoritative four-part Version; use PR231 external local intake, then PR126 exact-source preflight and real MSIX. File remains rank 2 after current-source Identity/Version and reviewed PR95/PR115 integration. No product E2E, Store dry-run or live write is allowed while gates are held."
+}
