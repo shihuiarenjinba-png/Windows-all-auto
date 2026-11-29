@@ -158,7 +158,11 @@
         46099215673
       ],
       "authoritative_package_version": null,
-      "no_secret_custody_status": "BLOCKED_GITHUB_SECRET_DEPENDENCY__NO_DISPATCH"
+      "no_secret_custody_status": "BLOCKED_GITHUB_SECRET_DEPENDENCY__NO_DISPATCH",
+      "historical_identity_source_sha": "15fdcb52e46e35e6de8e87c55af99719c21e09b9",
+      "current_source_identity_rebind": "HOLD",
+      "old_identity_cas_reuse_allowed": false,
+      "authoritative_four_part_package_version": null
     },
     {
       "rank": 4,
@@ -172,7 +176,8 @@
       "real_windows_uia_pass": false,
       "real_msixvc": false,
       "package_version": null,
-      "evidence_revalidated_this_run": false
+      "evidence_revalidated_this_run": false,
+      "gdk_package_version": null
     }
   ],
   "pr165": {
