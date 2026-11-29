@@ -368,6 +368,31 @@ def prepare_local_app_identity_handoff(
             _fail("APP_FACTORY_MSIX_OUTPUT_MISSING")
         if not 0 < package_path.stat().st_size <= MAX_PACKAGE_BYTES:
             _fail("APP_FACTORY_MSIX_SIZE_INVALID")
+        built_package_bytes = package_path.stat().st_size
+        built_package_sha = hashlib.sha256(package_path.read_bytes()).hexdigest()
+        build_receipt_path = build_dir / (slug + ".build-receipt.json")
+        if build_receipt_path.is_symlink() or not build_receipt_path.is_file() or build_receipt_path.stat().st_size > 32 * 1024:
+            _fail("APP_FACTORY_BUILD_RECEIPT_MISSING_OR_INVALID")
+        try:
+            build_receipt = json.loads(build_receipt_path.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            _fail("APP_FACTORY_BUILD_RECEIPT_INVALID")
+        expected_build_receipt = {
+            "status": "PASS",
+            "source_sha": source_sha,
+            "request_id": identity["request_id"],
+            "store_id": identity["store_id"],
+            "package_version": identity["version"],
+            "msix_sha256": built_package_sha,
+            "makeappx_invoked": True,
+            "signature_status": "UNSIGNED",
+            "store_submission": False,
+            "publish": False,
+        }
+        if not isinstance(build_receipt, dict) or any(
+            build_receipt.get(key) != value for key, value in expected_build_receipt.items()
+        ):
+            _fail("APP_FACTORY_BUILD_RECEIPT_BINDING_OR_MAKEAPPX_MISMATCH")
 
         _run_factory_command(
             [
@@ -404,6 +429,8 @@ def prepare_local_app_identity_handoff(
         package_details = inspect_msix(package)
         package_sha = package_details.get("sha256")
         package_bytes = package_details.get("bytes")
+        if package_sha != built_package_sha or package_bytes != built_package_bytes:
+            _fail("APP_FACTORY_BUILD_TO_HANDOFF_PACKAGE_BYTES_MISMATCH")
         expected_handoff = {
             "schema_version": 1,
             "source_repository": FACTORY_SOURCE_URL,
