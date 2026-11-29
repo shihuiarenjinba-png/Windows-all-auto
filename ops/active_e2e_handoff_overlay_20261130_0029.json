@@ -322,7 +322,11 @@
         46099215673
       ],
       "authoritative_package_version": null,
-      "no_secret_custody_status": "BLOCKED_GITHUB_SECRET_DEPENDENCY__NO_DISPATCH"
+      "no_secret_custody_status": "BLOCKED_GITHUB_SECRET_DEPENDENCY__NO_DISPATCH",
+      "historical_identity_source_sha": "15fdcb52e46e35e6de8e87c55af99719c21e09b9",
+      "current_source_identity_rebind": "HOLD",
+      "old_identity_cas_reuse_allowed": false,
+      "authoritative_four_part_package_version": null
     },
     {
       "rank": 4,
@@ -336,7 +340,8 @@
       "real_windows_uia_pass": false,
       "real_msixvc": false,
       "package_version": null,
-      "evidence_revalidated_this_run": false
+      "evidence_revalidated_this_run": false,
+      "gdk_package_version": null
     }
   ],
   "pr161": {
@@ -701,5 +706,61 @@
     "png_generation_or_modification": false,
     "product_source_changed": false
   },
-  "next_action": "PR231 now provides a no-secret local Identity-return/build handoff and its exact-head CI is green. Do not run it against a product until a current-source Partner Center-approved Identity and authoritative four-part Version are actually received. Focus remains first but its market-fit score is 47 (<80), so it is not sale-ready; File remains second with current-source Identity 404, missing Version, and PR95/PR115 divergence. After official gates, run exact-source preflight and real MSIX, then PR165 custody → GitHub backlog → PR230 local pull receipt → Windows-checker → user-PC GUI/install QA. Keep all E2E and Store actions HOLD."
+  "next_action": "PR231 now provides a no-secret local Identity-return/build handoff and its exact-head CI is green. Do not run it against a product until a current-source Partner Center-approved Identity and authoritative four-part Version are actually received. Focus remains first but its market-fit score is 47 (<80), so it is not sale-ready; File remains second with current-source Identity 404, missing Version, and PR95/PR115 divergence. After official gates, run exact-source preflight and real MSIX, then PR165 custody → GitHub backlog → PR230 local pull receipt → Windows-checker → user-PC GUI/install QA. Keep all E2E and Store actions HOLD.",
+  "first_unconnected_interval": {
+    "status": "BLOCKED_ON_CURRENT_SOURCE_APPROVED_IDENTITY_AND_AUTHORITATIVE_VERSION",
+    "focus_session_desk": [
+      "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+      "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+      "PRODUCT_MAKEAPPX_BLOCKED_UNTIL_BOTH_GATES_PASS",
+      "STORE_ASSET_EMBEDDING_NOT_VERIFIED_IN_PRODUCT_MSIX"
+    ],
+    "file_integrity_ledger": [
+      "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+      "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+      "PRODUCT_MAKEAPPX_BLOCKED_UNTIL_BOTH_GATES_PASS",
+      "PR95_PR115_SOURCE_DIVERGENCE_REQUIRES_REVIEWED_INTEGRATION"
+    ],
+    "factory_builder": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "pr": 126,
+      "head_sha": "857769d89fb19fc21d737d59f8cb72bb2ba0ad4b",
+      "status": "IMPLEMENTED_AND_QA_FIXTURE_TESTED__PRODUCT_BUILD_GATED",
+      "exact_head_ci_run_ids": [
+        46168806328,
+        46168806279
+      ],
+      "product_preflight_makeappx_invoked": false,
+      "qa_fixture_real_makeappx_invoked": true,
+      "qa_fixture_class": "QA_FIXTURE_ONLY_NOT_PRODUCT"
+    },
+    "transport_contract": "PR230 custody/local-pull/checker gate and PR231 local no-secret Identity-return intake are exact-head CI PASS; first product-specific unconnected interval remains current-source Partner Center-approved Identity + authoritative four-part Version, followed by real product MakeAppx and real artifact custody.",
+    "real_product_msix_received": false,
+    "next_after_resolution": [
+      "USER_OPERATOR_SUPPLIES_CURRENT_SOURCE_PARTNER_CENTER_IDENTITY_AND_AUTHORITATIVE_FOUR_PART_VERSION_FOR_FOCUS",
+      "MATERIALIZE_EXACT_RAW_IDENTITY_RETURN_THROUGH_PR144_EXTERNAL_INPUT",
+      "RERUN_PR126_EXACT_SOURCE_PRODUCT_PREFLIGHT",
+      "BUILD_REAL_FOCUS_MSIX_ONLY_AFTER_PREFLIGHT_PASS",
+      "VERIFY_MSIX_IDENTITY_VERSION_ASSET_BYTES_AND_SHA",
+      "PR165_FACTORY_ARTIFACT_INTAKE_AND_GITHUB_CUSTODY",
+      "GITHUB_BACKLOG_RECEIPT",
+      "LOCAL_PULL_SHA_RECEIPT",
+      "WINDOWS_CHECKER",
+      "LOCAL_GUI_AND_INSTALL_QA",
+      "FILE_INTEGRITY_SECOND_AFTER_CURRENT_SOURCE_IDENTITY_VERSION_AND_PR95_PR115_RECONCILIATION"
+    ]
+  },
+  "store_submission_allowed": false,
+  "certification_allowed": false,
+  "publish_allowed": false,
+  "partner_center_write": false,
+  "identity_write": false,
+  "version_write": false,
+  "merge_allowed": false,
+  "force_push_allowed": false,
+  "main_release_write_allowed": false,
+  "repositories_12_24_touched": false,
+  "png_generation_or_modification": false,
+  "product_source_changed": false,
+  "local_code_sync_receipt_status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN"
 }
