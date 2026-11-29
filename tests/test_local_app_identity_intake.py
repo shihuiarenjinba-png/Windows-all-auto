@@ -38,7 +38,7 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
         self.git("add", ".")
         self.git("commit", "-m", "fixture source")
         self.git("remote", "add", "origin",
-                 "https://github.com/shihuiarenjinba/AI-App-Factory.git")
+                 "https://github.com/shihuiarenjinba-png/AI-App-Factory.git")
         self.source_sha = self.git("rev-parse", "HEAD")
         self.branch = self.git("branch", "--show-current")
         self.build_blob = self.git("rev-parse", "HEAD:tools/build_windows_msix.py")
