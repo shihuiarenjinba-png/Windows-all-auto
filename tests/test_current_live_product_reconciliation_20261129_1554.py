@@ -5,14 +5,14 @@ import subprocess
 import unittest
 from pathlib import Path
 
-EXPECTED_LEDGER_BYTES = 2527218
-EXPECTED_LEDGER_BLOB = "5e5ecc4582be0c4f9af30ee9fcd7f9a342e2442d"
+EXPECTED_LEDGER_BYTES = 2554483
+EXPECTED_LEDGER_BLOB = "c8a967bc02a471d30cf5ecc9b04e1f6d9ba16934"
 KEY = "latest_execution_reconciliation_20261129_1554"
 HEAD = "858d82504b4704d4a5bf5532d3352c22afe1ddec"
 CI_RUNS = [46226819553, 46226819489, 46226819488]
-CURRENT_KEY = "latest_execution_reconciliation_20261129_2038"
-CURRENT_HEAD = "e98928b9e4fcbb2caea9d22d6a0eac669636259a"
-CURRENT_RUNS = [46236562500, 46236562485, 46236562487]
+CURRENT_KEY = "latest_execution_reconciliation_20261129_2058"
+CURRENT_HEAD = "4b03d3d432fd10ea84f187a938ff7a6e08c7979f"
+CURRENT_RUNS = [46259508013, 46259508025, 46259507997]
 
 
 class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
@@ -25,7 +25,7 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
         cls.obs = cls.ledger[KEY]
         cls.current = cls.ledger[CURRENT_KEY]
-        cls.queue = json.loads((Path(__file__).parents[1] / "ops/completion_rush_queue_20261129_2038.json").read_text(encoding="utf-8"))
+        cls.queue = json.loads((Path(__file__).parents[1] / "ops/completion_rush_queue_20261129_2058.json").read_text(encoding="utf-8"))
 
     def test_canonical_ledger_blob_and_append_only_pointer(self):
         actual = hashlib.sha1(
@@ -33,7 +33,7 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         ).hexdigest()
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T11:38:53Z")
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T11:58:53Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], CURRENT_KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], CURRENT_KEY)
@@ -207,9 +207,9 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
 
     def test_new_ledger_append_is_historical_preserving_and_not_a_store_write(self):
         rec = self.current["canonical_ledger_reconciliation"]
-        self.assertEqual(rec["previous_ledger_commit_sha"], "08ec3e3dba5ab54d23ad0b9f64fbff78d6819262")
-        self.assertEqual(rec["previous_ledger_blob_sha"], "8356db3183a3b649821e1e0ec088d11b7514efa6")
-        self.assertEqual(rec["previous_ledger_bytes"], 2503287)
+        self.assertEqual(rec["previous_ledger_commit_sha"], "c8a6aa990a3ac3ff9c4204f41d1cdafc410536a9")
+        self.assertEqual(rec["previous_ledger_blob_sha"], "5e5ecc4582be0c4f9af30ee9fcd7f9a342e2442d")
+        self.assertEqual(rec["previous_ledger_bytes"], 2527218)
         self.assertTrue(rec["historical_entries_preserved"])
         self.assertFalse(self.current["e2e_pass"])
         self.assertEqual(self.current["status"], "PASS_EXACT_HEAD_ALL_THREE_RUNS__PRODUCT_E2E_HOLD")
@@ -218,6 +218,33 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         self.assertFalse(self.current["safety"]["version_write"])
         self.assertFalse(self.current["safety"]["repositories_12_24_touched"])
         self.assertFalse(self.current["safety"]["png_generation_or_modification"])
+
+
+    def test_pr126_factory_builder_exists_but_product_build_remains_gated(self):
+        p = self.current["pr126"]
+        self.assertEqual(p["head_sha"], "857769d89fb19fc21d737d59f8cb72bb2ba0ad4b")
+        self.assertEqual([x["run_id"] for x in p["exact_head_ci"]], [46168806328, 46168806279])
+        self.assertTrue(all(x["conclusion"] == "success" for x in p["exact_head_ci"]))
+        self.assertEqual(p["status"], "FACTORY_BUILDER_IMPLEMENTED_AND_QA_FIXTURE_TESTED__PRODUCT_BUILD_GATED")
+        focus = p["focus_preflight"]
+        self.assertEqual(focus["status"], "DELIVERY_HOLD")
+        self.assertEqual(focus["identity_status"], "STALE_TRACKED")
+        self.assertEqual(focus["version_status"], "MISSING")
+        self.assertFalse(focus["makeappx_invoked"])
+        self.assertFalse(focus["product_msix_created"])
+        integrity = p["file_integrity_preflight"]
+        self.assertEqual(integrity["status"], "DELIVERY_HOLD")
+        self.assertEqual(integrity["identity_status"], "MISSING")
+        self.assertEqual(integrity["version_status"], "UNAVAILABLE")
+        self.assertFalse(integrity["makeappx_invoked"])
+        self.assertFalse(integrity["product_msix_created"])
+        fixture = p["makeappx_qa_fixture"]
+        self.assertEqual(fixture["artifact_class"], "QA_FIXTURE_ONLY_NOT_PRODUCT")
+        self.assertTrue(fixture["real_windows_makeappx_invoked"])
+        self.assertTrue(fixture["identity_fixture_only"])
+        self.assertTrue(fixture["version_fixture_only"])
+        self.assertFalse(p["product_msix_created"])
+        self.assertEqual(self.current["first_unconnected_interval"]["status"], "BLOCKED_ON_CURRENT_SOURCE_APPROVED_IDENTITY_AND_AUTHORITATIVE_VERSION")
 
 
 if __name__ == "__main__":

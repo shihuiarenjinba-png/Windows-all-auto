@@ -22,7 +22,9 @@ class CurrentLiveProductReconciliation20261128_2137Tests(unittest.TestCase):
         current = self.ledger["latest_execution_reconciliation_20261128_2238"]
         self.assertEqual(current["pr165"]["head_sha_at_observation"], "d048c192cb56843ca7648cd4e723313eb587825c")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261128_2238"], "latest_execution_reconciliation_20261128_2238")
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261129_2038")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261129_2058")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2058"], "latest_execution_reconciliation_20261129_2058")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], "latest_execution_reconciliation_20261129_1554")
         self.assertFalse(self.ledger["e2e_pass"])
