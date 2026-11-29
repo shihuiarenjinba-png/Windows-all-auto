@@ -65,8 +65,9 @@ class CurrentLiveProductReconciliation1132Tests(unittest.TestCase):
         self.assertEqual(factory["external_identity_input_path"], "IMPLEMENTED")
         self.assertEqual(factory["exact_head_ci_run_ids"], EXPECTED_PR144_RUNS)
         self.assertFalse(factory["real_product_msix_created"])
-        self.assertFalse(factory["current_source_identity_supplied"])
-        self.assertFalse(factory["authoritative_version_supplied"])
+        pr144 = self.ledger[EXPECTED_OBSERVATION_KEY]["pr144"]
+        self.assertFalse(pr144["official_current_source_identity_received"])
+        self.assertFalse(pr144["authoritative_package_version_received"])
 
     def test_focus_is_delivery_hold_with_stale_identity_and_no_version(self):
         focus = self.ledger["latest_execution_reconciliation_20261129_1132"]["products"]["focus_session_desk"]
