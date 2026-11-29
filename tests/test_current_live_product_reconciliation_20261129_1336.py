@@ -1,6 +1,7 @@
 """Current-head Windows E2E and APP delivery reconciliation for 2026-11-29 13:36 JST."""
 import hashlib
 import json
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -23,8 +24,7 @@ EXPECTED_FILE_HISTORICAL_SOURCE = "d1108d12f7d1697af30400f97c7db39cba5e6791"
 class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ledger_raw = LEDGER_PATH.read_bytes()
-        cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
+        cls.ledger_raw = subprocess.run(\n            ["git", "show", "HEAD:ops/active_e2e_handoff.json"],\n            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n        ).stdout\n        cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
         cls.overlay = json.loads(OVERLAY_PATH.read_text(encoding="utf-8"))
         cls.queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
         cls.obs = cls.ledger[KEY]
