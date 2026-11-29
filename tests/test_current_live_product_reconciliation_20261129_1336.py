@@ -31,7 +31,7 @@ class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
 
     def test_canonical_ledger_blob_sha_and_append_only_observation(self):
         actual = hashlib.sha1(
-            b"blob " + str(len(self.ledger_raw)).encode("ascii") + b"\\0" + self.ledger_raw
+            b"blob " + str(len(self.ledger_raw)).encode("ascii") + bytes([0]) + self.ledger_raw
         ).hexdigest()
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
@@ -89,7 +89,7 @@ class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
         self.assertFalse(divergence["integration_performed"])
 
     def test_pr144_input_path_is_ready_but_no_operator_identity_or_version_arrived(self):
-        factory = self.obs["factory_handoff_schema_gap_20261129_1336"]
+        factory = self.obs["factory_handoff_schema_gap_20261129_1132"]
         self.assertEqual(factory["implementation_head"], "bbbfcf35fac714916b470178647c9e04ed3dc6ec")
         self.assertEqual(factory["external_identity_input_path"], "IMPLEMENTED_OUTSIDE_IMMUTABLE_WORKTREE")
         self.assertFalse(factory["current_source_identity_supplied"])
@@ -107,7 +107,7 @@ class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
 
     def test_overlay_queue_and_canonical_ledger_are_correlated(self):
         rec = self.overlay["canonical_ledger_reconciliation"]
-        self.assertEqual(self.overlay["path"], str(OVERLAY_PATH.relative_to(ROOT)).replace("\\\\", "/"))
+        self.assertEqual(self.overlay["path"], "ops/active_e2e_handoff_overlay_20261129_1336.json")
         self.assertEqual(self.overlay["pr165"]["head_sha_at_observation"], EXPECTED_OBSERVED_HEAD)
         self.assertEqual(self.overlay["pr165"]["exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
         self.assertEqual(rec["observation_ledger_commit_sha"], EXPECTED_LEDGER_COMMIT)
