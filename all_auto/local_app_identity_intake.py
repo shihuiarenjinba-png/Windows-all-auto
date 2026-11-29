@@ -411,7 +411,7 @@ def prepare_local_app_identity_handoff(
             cwd=tools_root,
             timeout=180,
         )
-        _assert_identity_unchanged(identity_path, root, identity_bytes)
+        _assert_identity_unchanged(identity_path, roots, identity_bytes)
 
         if handoff_output.is_symlink() or not handoff_output.is_dir():
             _fail("APP_FACTORY_HANDOFF_OUTPUT_DIRECTORY_INVALID")
