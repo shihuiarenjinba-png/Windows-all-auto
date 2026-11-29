@@ -270,14 +270,14 @@ class LocalAppIdentityIntakeTests(unittest.TestCase):
         inside = self.product_root / "products" / "demo-product" / "approved-identity.json"
         inside.write_bytes(self.identity_bytes)
         with self.assertRaisesRegex(ValueError, "OUTSIDE_FACTORY_WORKTREES"):
-            self.run_intake()
+            self.run_intake_with_path(inside)
         self.assertEqual(self.calls, [])
 
     def test_identity_inside_tools_worktree_is_rejected(self):
         inside = self.tools_root / "approved-identity.json"
         inside.write_bytes(self.identity_bytes)
         with self.assertRaisesRegex(ValueError, "OUTSIDE_FACTORY_WORKTREES"):
-            self.run_intake()
+            self.run_intake_with_path(inside)
         self.assertEqual(self.calls, [])
 
     def test_duplicate_json_keys_are_rejected(self):
