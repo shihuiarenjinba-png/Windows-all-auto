@@ -35,6 +35,16 @@ SCENARIO_MAP = {
     "invalid_csv_error": ["invalid_input_rejected", "ui_error_path"],
     "normal_exit_and_relaunch": ["close_relaunch"],
 }
+
+
+def isolated_git_environment(overrides: dict[str, str] | None = None) -> dict[str, str]:
+    """Git's injected GIT_CONFIG_COUNT tuples are incomplete in the desktop sandbox."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_CONFIG_")}
+    if overrides:
+        env.update(overrides)
+    return env
+
+
 DRIVER_SOURCE = r'''#!/usr/bin/env python3
 import hashlib, json, os, subprocess, sys
 from pathlib import Path
@@ -74,18 +84,19 @@ class RuntimeQaPlanTests(unittest.TestCase):
         script = checkout / "scripts" / "local_real_device_qa.py"
         script.parent.mkdir(parents=True)
         script.write_text(DRIVER_SOURCE, encoding="utf-8")
-        subprocess.run(["git", "init", str(checkout)], check=True, capture_output=True)
-        subprocess.run(["git", "-C", str(checkout), "config", "user.email", "qa@example.invalid"], check=True)
-        subprocess.run(["git", "-C", str(checkout), "config", "user.name", "QA fixture"], check=True)
+        clean_env = isolated_git_environment()
+        subprocess.run(["git", "init", str(checkout)], check=True, capture_output=True, env=clean_env)
+        subprocess.run(["git", "-C", str(checkout), "config", "user.email", "qa@example.invalid"], check=True, env=clean_env)
+        subprocess.run(["git", "-C", str(checkout), "config", "user.name", "QA fixture"], check=True, env=clean_env)
         subprocess.run(["git", "-C", str(checkout), "remote", "add", "origin",
-                        "https://github.com/shihuiarenjinba-png/csv-import-validator.git"], check=True)
-        subprocess.run(["git", "-C", str(checkout), "add", "scripts/local_real_device_qa.py"], check=True)
-        subprocess.run(["git", "-C", str(checkout), "commit", "-m", "fixture"], check=True, capture_output=True)
-        commit = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True).strip()
+                        "https://github.com/shihuiarenjinba-png/csv-import-validator.git"], check=True, env=clean_env)
+        subprocess.run(["git", "-C", str(checkout), "add", "scripts/local_real_device_qa.py"], check=True, env=clean_env)
+        subprocess.run(["git", "-C", str(checkout), "commit", "-m", "fixture"], check=True, capture_output=True, env=clean_env)
+        commit = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True, env=clean_env).strip()
         driver_blob = subprocess.check_output([
             "git", "-C", str(checkout), "cat-file", "blob",
             "HEAD:scripts/local_real_device_qa.py",
-        ])
+        ], env=clean_env)
         profile_root = root / "profiles"
         profile_root.mkdir()
         profile = {
@@ -110,7 +121,7 @@ class RuntimeQaPlanTests(unittest.TestCase):
         evidence = root / "evidence"
         with (
             patch("all_auto.runtime_qa.platform.system", return_value="Windows"),
-            patch.dict(os.environ, {"ALL_AUTO_QA_SOURCE_ROOT": str(checkout)}, clear=False),
+            patch.dict(os.environ, isolated_git_environment({"ALL_AUTO_QA_SOURCE_ROOT": str(checkout)}), clear=True),
         ):
             result = run_profiled_source_driver(product="data-contract-auditor",
                 profile_root=profile_root, evidence_root=evidence)
@@ -133,7 +144,7 @@ class RuntimeQaPlanTests(unittest.TestCase):
             (checkout / "untracked.txt").write_text("dirty", encoding="utf-8")
             with (
                 patch("all_auto.runtime_qa.platform.system", return_value="Windows"),
-                patch.dict(os.environ, {"ALL_AUTO_QA_SOURCE_ROOT": str(checkout)}, clear=False),
+                patch.dict(os.environ, isolated_git_environment({"ALL_AUTO_QA_SOURCE_ROOT": str(checkout)}), clear=True),
             ):
                 result = run_profiled_source_driver(product="data-contract-auditor",
                     profile_root=profile_root, evidence_root=root / "evidence")
@@ -148,7 +159,7 @@ class RuntimeQaPlanTests(unittest.TestCase):
             (profile_root / "data-contract-auditor.json").write_text(json.dumps(profile), encoding="utf-8")
             with (
                 patch("all_auto.runtime_qa.platform.system", return_value="Windows"),
-                patch.dict(os.environ, {"ALL_AUTO_QA_SOURCE_ROOT": str(checkout)}, clear=False),
+                patch.dict(os.environ, isolated_git_environment({"ALL_AUTO_QA_SOURCE_ROOT": str(checkout)}), clear=True),
             ):
                 result = run_profiled_source_driver(product="data-contract-auditor",
                     profile_root=profile_root, evidence_root=root / "evidence")
@@ -161,7 +172,7 @@ class RuntimeQaPlanTests(unittest.TestCase):
             script.write_text(script.read_text(encoding="utf-8") + "\n# changed\n", encoding="utf-8")
             with (
                 patch("all_auto.runtime_qa.platform.system", return_value="Windows"),
-                patch.dict(os.environ, {"ALL_AUTO_QA_SOURCE_ROOT": str(checkout)}, clear=False),
+                patch.dict(os.environ, isolated_git_environment({"ALL_AUTO_QA_SOURCE_ROOT": str(checkout)}), clear=True),
             ):
                 result = run_profiled_source_driver(product="data-contract-auditor",
                     profile_root=profile_root, evidence_root=root / "evidence")
@@ -176,10 +187,10 @@ class RuntimeQaPlanTests(unittest.TestCase):
             checkout, _, profile_root, _ = self._make_source_fixture(root)
             with (
                 patch("all_auto.runtime_qa.platform.system", return_value="Windows"),
-                patch.dict(os.environ, {
+                patch.dict(os.environ, isolated_git_environment({
                     "ALL_AUTO_QA_SOURCE_ROOT": str(checkout),
                     "SOURCE_QA_MISSING_CHECK": "default_output_files_written",
-                }, clear=False),
+                }), clear=True),
             ):
                 result = run_profiled_source_driver(product="data-contract-auditor",
                     profile_root=profile_root, evidence_root=root / "evidence")

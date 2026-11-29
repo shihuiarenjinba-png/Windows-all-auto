@@ -18,7 +18,8 @@ import tempfile
 from typing import Any
 from uuid import uuid4
 
-from uploader.core import UploadError, read_msix_manifest_metadata, validate_config, verify_file
+from uploader.core import (UploadError, attach_manual_upload_observation,
+                           read_msix_manifest_metadata, validate_config, verify_file)
 from uploader.device_families import device_family_plan
 from all_auto.product_artifact_pull import ProductArtifactPullError, select_github_artifact_metadata
 
@@ -209,6 +210,19 @@ def acquire_registered_package(config: dict[str, Any], *, product: str,
     if not re.fullmatch(r"[0-9a-f]{64}", expected):
         raise StoreWorkflowError("automatic package acquisition requires a frozen SHA-256")
     filename = Path(str(config["path"])).name
+    if config.get("local_package_path") is not None:
+        raw_path = Path(str(config.get("local_package_path", ""))).expanduser()
+        repo_root = Path(__file__).resolve().parents[1]
+        candidate = (repo_root / raw_path).resolve() if not raw_path.is_absolute() else raw_path.resolve()
+        workspace_root = repo_root.parent.parent.resolve()
+        if raw_path.is_symlink() or workspace_root not in candidate.parents:
+            raise StoreWorkflowError("local fixed package path is outside the approved workspace or is a symbolic link")
+        if not candidate.is_file() or candidate.name.casefold() != filename.casefold():
+            raise StoreWorkflowError("local fixed package file is missing or has an unexpected filename")
+        verified = verify_file(config, candidate, expected_sha256=expected,
+                               max_bytes=int(config.get("max_bytes", 4_000_000_000)))
+        return {"status": "LOCAL_FIXED_PACKAGE_VERIFIED", "source": "product_profile_local_path",
+                "path": str(candidate), "file_name": verified.file_name, "sha256": verified.sha256}
     resolved_cache_root = cache_root.expanduser().resolve()
     if cache_root.expanduser().is_symlink():
         raise StoreWorkflowError("package cache root must not be a symbolic link")
@@ -394,6 +408,7 @@ def _load_job(product: str, config_root: Path) -> tuple[dict[str, Any], Path]:
         raise StoreWorkflowError(f"no registered product profile: {product}")
     try:
         config = validate_config(json.loads(path.read_text(encoding="utf-8")))
+        attach_manual_upload_observation(config, path)
     except (OSError, json.JSONDecodeError, UploadError) as exc:
         raise StoreWorkflowError(f"product profile is invalid: {exc}") from exc
     if product == "data-contract-auditor":
@@ -405,28 +420,43 @@ def _load_job(product: str, config_root: Path) -> tuple[dict[str, Any], Path]:
 
 def _source_observation(root: Path | None, config: dict[str, Any]) -> dict[str, Any]:
     if root is None:
-        repo_leaf = str(config.get("repository", "")).rsplit("/", 1)[-1]
-        home = Path.home()
-        candidates = [Path.cwd(), home / "Desktop" / repo_leaf,
-                      home / "Desktop" / "portfolio-audit" / repo_leaf,
-                      home / "Desktop" / "portfolio-audit" / "_task_worktrees" / repo_leaf]
-        for candidate in candidates:
-            if candidate.is_dir() and (candidate / ".git").exists():
-                try:
-                    origin = subprocess.run(["git", "-C", str(candidate), "remote", "get-url", "origin"],
-                                            check=True, capture_output=True, text=True, timeout=10).stdout.strip()
-                except (OSError, subprocess.SubprocessError):
-                    continue
-                if origin in {f"https://github.com/{config['repository']}.git",
-                              f"https://github.com/{config['repository']}",
-                              f"git@github.com:{config['repository']}.git"}:
-                    root = candidate
-                    break
-        if root is None:
-            return {"status": "AUTO_DISCOVERY_NO_EXACT_CHECKOUT",
-                    "repository_matches": False, "head_matches": False,
-                    "readme": None, "evidence_files": [],
-                    "checked_locations": [str(path) for path in candidates]}
+        local_source = config.get("source_checkout_path")
+        if isinstance(local_source, str) and local_source.strip():
+            repo_root = Path(__file__).resolve().parents[1]
+            unresolved = Path(local_source).expanduser()
+            candidate = (repo_root / unresolved).resolve() if not unresolved.is_absolute() else unresolved.resolve()
+            workspace_root = repo_root.parent.parent.resolve()
+            if unresolved.is_symlink() or workspace_root not in candidate.parents:
+                return {"status": "LOCAL_SOURCE_PATH_UNSAFE", "repository_matches": False,
+                        "head_matches": False, "readme": None, "evidence_files": []}
+            root = candidate
+        else:
+            repo_leaf = str(config.get("repository") or "").rsplit("/", 1)[-1]
+            if not repo_leaf:
+                return {"status": "SOURCE_REPOSITORY_UNREGISTERED",
+                        "repository_matches": False, "head_matches": False,
+                        "readme": None, "evidence_files": [], "checked_locations": []}
+            home = Path.home()
+            candidates = [Path.cwd(), home / "Desktop" / repo_leaf,
+                          home / "Desktop" / "portfolio-audit" / repo_leaf,
+                          home / "Desktop" / "portfolio-audit" / "_task_worktrees" / repo_leaf]
+            for candidate in candidates:
+                if candidate.is_dir() and (candidate / ".git").exists():
+                    try:
+                        origin = subprocess.run(["git", "-C", str(candidate), "remote", "get-url", "origin"],
+                                                check=True, capture_output=True, text=True, timeout=10).stdout.strip()
+                    except (OSError, subprocess.SubprocessError):
+                        continue
+                    if origin in {f"https://github.com/{config['repository']}.git",
+                                  f"https://github.com/{config['repository']}",
+                                  f"git@github.com:{config['repository']}.git"}:
+                        root = candidate
+                        break
+            if root is None:
+                return {"status": "AUTO_DISCOVERY_NO_EXACT_CHECKOUT",
+                        "repository_matches": False, "head_matches": False,
+                        "readme": None, "evidence_files": [],
+                        "checked_locations": [str(path) for path in candidates]}
     root = root.resolve()
     if not root.is_dir():
         return {"status": "SOURCE_ROOT_MISSING", "repository_matches": False,
@@ -439,12 +469,14 @@ def _source_observation(root: Path | None, config: dict[str, Any]) -> dict[str, 
             return None
     origin = git("remote", "get-url", "origin")
     head = git("rev-parse", "HEAD")
-    expected_ref_commit = config["ref"] if re.fullmatch(r"[0-9a-fA-F]{40}", str(config["ref"])) else git("rev-parse", f"{config['ref']}^{{commit}}")
-    repo = str(config["repository"])
-    expected_origin = {f"https://github.com/{repo}.git", f"https://github.com/{repo}",
-                      f"git@github.com:{repo}.git"}
-    repository_matches = origin in expected_origin
+    configured_ref = config.get("source_revision") if config.get("source_checkout_path") else config.get("ref")
+    expected_ref_commit = configured_ref if re.fullmatch(r"[0-9a-fA-F]{40}", str(configured_ref)) else git("rev-parse", f"{configured_ref}^{{commit}}")
+    repo = str(config.get("repository") or "")
+    expected_origin = ({f"https://github.com/{repo}.git", f"https://github.com/{repo}",
+                       f"git@github.com:{repo}.git"} if repo else set())
+    repository_matches = bool(origin in expected_origin)
     head_matches = bool(head and expected_ref_commit and head.lower() == expected_ref_commit.lower())
+    dirty = bool(git("status", "--porcelain"))
     candidates = ["README.md", "README.rst", "store/product.json", "store/approval.json",
                   "store/assets/approval.json", "store/listing.json", "store/listings.json"]
     found = [name for name in candidates if (root / name).is_file()]
@@ -463,10 +495,13 @@ def _source_observation(root: Path | None, config: dict[str, Any]) -> dict[str, 
                     asset_files.append({"path": path.relative_to(root).as_posix(),
                                         "bytes": path.stat().st_size,
                                         "sha256": _sha256_path(path)})
-    status = "SOURCE_EXACT_MATCH" if repository_matches and head_matches else "SOURCE_MISMATCH"
+    local_dirty = bool(config.get("source_checkout_path"))
+    status = ("LOCAL_CHECKOUT_HEAD_MATCH_DIRTY" if local_dirty and head_matches and dirty
+              else "SOURCE_EXACT_MATCH" if repository_matches and head_matches else "SOURCE_MISMATCH")
     return {"status": status, "repository_matches": repository_matches,
             "origin_redacted": origin is not None, "head": head,
-            "expected_repository": repo, "expected_ref": config["ref"],
+            "working_tree_dirty": dirty,
+            "expected_repository": repo or None, "expected_ref": configured_ref,
             "resolved_expected_ref": expected_ref_commit,
             "head_matches": head_matches, "readme": readme, "evidence_files": found,
             "document_fingerprints": documents, "image_asset_fingerprints": asset_files}

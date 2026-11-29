@@ -86,3 +86,88 @@ def package_write_hold_reason(config: dict[str, Any], package: Path | None = Non
         except (OSError, ValueError, UploadError):
             return "PACKAGE_VERIFICATION_FAILED"
     return None
+
+
+def package_save_only_hold_reason(config: dict[str, Any], package: Path | None) -> str | None:
+    """Gate a Save-only resume for a package already uploaded and hash-pinned by observation."""
+    observation = config.get("manual_upload_observation")
+    if not isinstance(observation, dict) or observation.get("status") != "UPLOADED_ANALYZED_PENDING_SAVE":
+        return "STAGED_PACKAGE_OBSERVATION_REQUIRED"
+    if (observation.get("product_id") != config.get("product_id")
+            or observation.get("submission_id") != config.get("submission_id")
+            or observation.get("package_file_name") != Path(str(config.get("path", ""))).name
+            or str(observation.get("local_package_sha256", "")).lower() != str(config.get("expected_sha256", "")).lower()
+            or observation.get("save_clicked") is not False
+            or observation.get("certification_executed") is not False
+            or observation.get("publish_executed") is not False):
+        return "STAGED_PACKAGE_OBSERVATION_BINDING_MISMATCH"
+    approval = config.get("packages_save_approval")
+    if (not isinstance(approval, dict) or approval.get("status") != "OWNER_APPROVED"
+            or approval.get("product_id") != config.get("product_id")
+            or approval.get("submission_id") != config.get("submission_id")
+            or str(approval.get("package_sha256", "")).lower() != str(config.get("expected_sha256", "")).lower()
+            or any(not isinstance(approval.get(k), str) or not approval[k].strip()
+                   for k in ("approval_ref", "approved_by", "approved_at"))):
+        return "PACKAGES_SAVE_OWNER_APPROVAL_REQUIRED"
+    if config.get("certification_submission_authorized") is not False or config.get("publish_authorized") is not False:
+        return "CERTIFICATION_OR_PUBLISH_SCOPE_FORBIDDEN"
+    capability = config.get("restricted_capability_approval")
+    if (not isinstance(capability, dict) or capability.get("status") != "OWNER_APPROVED"
+            or capability.get("product_id") != config.get("product_id")
+            or capability.get("submission_id") != config.get("submission_id")
+            or str(capability.get("package_sha256", "")).lower() != str(config.get("expected_sha256", "")).lower()
+            or capability.get("capabilities") != ["runFullTrust"]
+            or any(not isinstance(capability.get(k), str) or not capability[k].strip()
+                   for k in ("approval_ref", "approved_by", "approved_at"))):
+        return "RESTRICTED_CAPABILITY_OWNER_APPROVAL_REQUIRED"
+    policy = config.get("execution_policy")
+    run_approval = policy.get("approval") if isinstance(policy, dict) else None
+    if (not isinstance(policy, dict) or policy.get("status") != "OWNER_APPROVED"
+            or policy.get("auto_execute_approved_sections") is not True
+            or "packages" not in policy.get("approved_sections", [])
+            or not isinstance(run_approval, dict)
+            or run_approval.get("product_id") != config.get("product_id")
+            or run_approval.get("submission_id") != config.get("submission_id")
+            or any(not isinstance(run_approval.get(k), str) or not run_approval[k].strip()
+                   for k in ("approval_ref", "approved_by", "approved_at"))):
+        return "PERSISTED_PACKAGE_SAVE_EXECUTION_APPROVAL_REQUIRED"
+    if config.get("local_runtime_qa_status") != "WINDOWS_REAL_DEVICE_QA_PASS_EXACT_PACKAGE":
+        return "EXACT_PACKAGE_RUNTIME_QA_REQUIRED"
+    qa = config.get("runtime_qa_receipt")
+    if (not isinstance(qa, dict) or qa.get("status") != "WINDOWS_REAL_DEVICE_QA_PASS_EXACT_PACKAGE"
+            or qa.get("product_id") != config.get("product_id")
+            or qa.get("submission_id") != config.get("submission_id")
+            or str(qa.get("package_sha256", "")).lower() != str(config.get("expected_sha256", "")).lower()
+            or qa.get("identity") != config.get("identity_name")
+            or qa.get("version") != config.get("version")
+            or str(qa.get("architecture", "")).casefold() != str(config.get("architecture", "")).casefold()):
+        return "EXACT_PACKAGE_QA_RECEIPT_REQUIRED"
+    family_settings = config.get("device_family_settings")
+    family_approval = family_settings.get("approval") if isinstance(family_settings, dict) else None
+    if (not isinstance(family_settings, dict) or family_settings.get("status") != "OWNER_APPROVED"
+            or not isinstance(family_approval, dict)
+            or family_approval.get("product_id") != config.get("product_id")
+            or family_approval.get("submission_id") != config.get("submission_id")
+            or any(not isinstance(family_approval.get(k), str) or not family_approval[k].strip()
+                   for k in ("approval_ref", "approved_by", "approved_at"))):
+        return "DEVICE_FAMILY_OWNER_APPROVAL_REQUIRED"
+    if package is None or package.is_symlink():
+        return "EXACT_PACKAGE_REQUIRED"
+    try:
+        verified = verify_file(config, package, expected_sha256=config.get("expected_sha256"),
+                               max_bytes=int(config.get("max_bytes", 4_000_000_000)))
+        metadata = read_msix_manifest_metadata(package)
+    except (OSError, ValueError, UploadError):
+        return "PACKAGE_VERIFICATION_FAILED"
+    plan = device_family_plan(config, metadata.get("target_device_families", []))
+    if (plan.get("status") != "OWNER_APPROVED"
+            or set(plan.get("recommended_store_device_families", []))
+               != set(plan.get("approved_store_device_families", []))
+            or str(qa.get("package_sha256", "")).lower() != verified.sha256.lower()):
+        return "DEVICE_FAMILY_OR_QA_BINDING_MISMATCH"
+    approved_families = approval.get("approved_store_device_families")
+    if not isinstance(approved_families, list) or set(approved_families) != set(plan.get("approved_store_device_families", [])):
+        return "PACKAGES_SAVE_DEVICE_APPROVAL_MISMATCH"
+    if not isinstance(approval.get("future_device_families_enabled"), bool):
+        return "PACKAGES_SAVE_FUTURE_FAMILY_DECISION_REQUIRED"
+    return None

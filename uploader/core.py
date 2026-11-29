@@ -20,7 +20,7 @@ class UploadError(RuntimeError):
         self.code = code
 
 
-REQUIRED = ("product_name", "product_id", "submission_id", "repository", "ref", "path", "version", "destination")
+REQUIRED = ("product_name", "product_id", "submission_id", "path", "version", "destination")
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 
@@ -48,11 +48,21 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
     missing = [key for key in REQUIRED if not isinstance(config.get(key), str) or not config[key].strip()]
     if missing:
         raise UploadError("INVALID_JOB", "Missing required fields: " + ", ".join(missing))
+    has_fixed_local_path = config.get("local_package_path") is not None
+    if has_fixed_local_path:
+        if config.get("local_package_only") is not True:
+            raise UploadError("INVALID_JOB", "local_package_path is valid only when local_package_only is true")
+        if not isinstance(config.get("local_package_path"), str) or not config["local_package_path"].strip():
+            raise UploadError("INVALID_JOB", "local_package_path must be a non-empty path")
+    if not has_fixed_local_path:
+        for key in ("repository", "ref"):
+            if not isinstance(config.get(key), str) or not config[key].strip():
+                raise UploadError("INVALID_JOB", f"{key} is required unless a fixed local_package_path is registered")
     if not SAFE_ID.fullmatch(config["product_id"]) or not SAFE_ID.fullmatch(config["submission_id"]):
         raise UploadError("INVALID_JOB", "Product ID or Submission ID has invalid characters")
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", config["repository"]):
+    if config.get("repository") is not None and not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", config["repository"]):
         raise UploadError("INVALID_JOB", "repository must be owner/name")
-    if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,254}", config["ref"])
+    if config.get("ref") is not None and (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,254}", config["ref"])
             or ".." in config["ref"].split("/") or "?" in config["ref"] or "#" in config["ref"]):
         raise UploadError("INVALID_JOB", "ref must identify a safe branch, tag, or commit")
     if config["path"].startswith(("/", "\\")) or ".." in Path(config["path"]).parts or "\\" in config["path"]:
@@ -71,6 +81,42 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         values = config.get(field, [])
         if not isinstance(values, list) or any(not isinstance(value, str) or not value.strip() for value in values):
             raise UploadError("INVALID_JOB", f"{field} must be a list of exact non-empty strings")
+    return config
+
+
+def attach_manual_upload_observation(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
+    """Load a hash-pinned observation receipt bound to this exact product, Draft and MSIX."""
+    reference = config.get("manual_upload_observation_ref")
+    if reference is None:
+        return config
+    if not isinstance(reference, dict) or not isinstance(reference.get("path"), str):
+        raise UploadError("MANUAL_UPLOAD_OBSERVATION_INVALID", "Observation reference is malformed")
+    expected_digest = str(reference.get("sha256", "")).lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", expected_digest):
+        raise UploadError("MANUAL_UPLOAD_OBSERVATION_INVALID", "Observation reference SHA-256 is invalid")
+    root = config_path.resolve().parent / "observations"
+    unresolved_candidate = config_path.resolve().parent / reference["path"]
+    candidate = unresolved_candidate.resolve()
+    if unresolved_candidate.is_symlink() or root not in candidate.parents or not candidate.is_file():
+        raise UploadError("MANUAL_UPLOAD_OBSERVATION_INVALID", "Observation file is missing or outside the observations directory")
+    digest = sha256(candidate.read_bytes()).hexdigest()
+    if digest != expected_digest:
+        raise UploadError("MANUAL_UPLOAD_OBSERVATION_HASH_MISMATCH", "Observation receipt does not match its pinned SHA-256")
+    try:
+        observation = json.loads(candidate.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise UploadError("MANUAL_UPLOAD_OBSERVATION_INVALID", "Observation receipt is unreadable") from exc
+    bindings = {
+        "product_id": config.get("product_id"),
+        "submission_id": config.get("submission_id"),
+        "package_file_name": Path(str(config.get("path", ""))).name,
+        "local_package_sha256": str(config.get("expected_sha256", "")).lower(),
+    }
+    if (observation.get("schema_version") != "partner-center-manual-package-observation/1"
+            or any(observation.get(key) != value for key, value in bindings.items())
+            or reference.get("status") != observation.get("status")):
+        raise UploadError("MANUAL_UPLOAD_OBSERVATION_BINDING_MISMATCH", "Observation does not match the registered Product, Draft, package, or status")
+    config["manual_upload_observation"] = observation
     return config
 
 

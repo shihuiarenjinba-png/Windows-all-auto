@@ -7,7 +7,7 @@ import sys
 from typing import Any, Callable
 
 from uploader.core import UploadError, verify_file
-from uploader.live_gates import package_write_hold_reason
+from uploader.live_gates import package_save_only_hold_reason, package_write_hold_reason
 from .state_paths import product_state_dir
 from .store_workflow import StoreWorkflowError, _load_job
 
@@ -225,6 +225,18 @@ def _package_gate(config: dict[str, Any], package: Path | None) -> dict[str, Any
         return {"status": "HOLD", "reason": "EXACT_PACKAGE_NOT_RESOLVED"}
     if package.is_symlink():
         return {"status": "HOLD", "reason": "PACKAGE_SYMLINK_NOT_ALLOWED"}
+    observation = config.get("manual_upload_observation")
+    if isinstance(observation, dict) and observation.get("status") == "UPLOADED_ANALYZED_PENDING_SAVE":
+        hold = package_save_only_hold_reason(config, package)
+        if hold:
+            return {"status": "HOLD", "reason": hold, "operation": "SAVE_STAGED_PACKAGE_ONLY"}
+        try:
+            job = verify_file(config, package, expected_sha256=config.get("expected_sha256"),
+                              max_bytes=int(config.get("max_bytes", 4_000_000_000)))
+        except (OSError, UploadError) as exc:
+            return {"status": "HOLD", "reason": getattr(exc, "code", type(exc).__name__)}
+        return {"status": "READY", "operation": "SAVE_STAGED_PACKAGE_ONLY",
+                "file_name": job.file_name, "sha256": job.sha256}
     hold = package_write_hold_reason(config, package)
     if hold:
         return {"status": "HOLD", "reason": hold}
@@ -255,8 +267,12 @@ def _run_package_section(*, config: dict[str, Any], product: str,
     old_argv = sys.argv[:]
     captured = StringIO()
     try:
-        sys.argv = ["uploader.run", "--product", product, "--package", str(package),
-                    "--workdir", str(product_state_dir(product)), "--execute"]
+        args = ["uploader.run", "--product", product, "--package", str(package),
+                "--workdir", str(product_state_dir(product)), "--execute"]
+        observation = config.get("manual_upload_observation")
+        if isinstance(observation, dict) and observation.get("status") == "UPLOADED_ANALYZED_PENDING_SAVE":
+            args.append("--resume-save")
+        sys.argv = args
         with redirect_stdout(captured):
             code = uploader_main()
     finally:
@@ -267,4 +283,4 @@ def _run_package_section(*, config: dict[str, Any], product: str,
         return {"status": "RECONCILE_REQUIRED", "reason": "PACKAGE_UPLOADER_RESULT_UNREADABLE"}
     if code != 0 and outcome.get("status") not in {"RECONCILE_REQUIRED", "FAILED"}:
         return {"status": "RECONCILE_REQUIRED", "reason": "PACKAGE_UPLOADER_EXIT_RESULT_MISMATCH"}
-    return {**outcome, "writes_performed": outcome.get("status") in {"SUCCEEDED", "SUCCEEDED_RECONCILED"}}
+    return {**outcome, "writes_performed": outcome.get("status") in {"SUCCEEDED", "SUCCEEDED_RECONCILED", "SAVED_AND_RECONCILED"}}

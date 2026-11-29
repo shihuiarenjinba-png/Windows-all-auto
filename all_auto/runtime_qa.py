@@ -95,6 +95,27 @@ def build_runtime_qa_report(*, product: str, config_root: Path,
                "status": "NOT_RUN", "automation": item.get("automation"),
                "description": item.get("description")}
               for item in profile.get("runtime_scenarios", [])]
+    installed_qa_profile = profile.get("installed_package_qa")
+    installed_package_qa: dict[str, Any] | None = None
+    if installed_qa_profile is not None:
+        required_installed_checks = installed_qa_profile.get("required_checks") if isinstance(installed_qa_profile, dict) else None
+        if (installed_qa_profile.get("schema_version") != "all-auto-installed-package-qa/1"
+                or not isinstance(required_installed_checks, list) or not required_installed_checks
+                or any(not isinstance(item, str) or not item.strip() for item in required_installed_checks)):
+            raise StoreWorkflowError("installed-package QA profile contract is malformed")
+        installed_package_qa = {
+            "status": "NOT_RUN",
+            "evidence_type": installed_qa_profile.get("evidence_type"),
+            "source_package_sha256": selected_binding.get("sha256"),
+            "required_checks": [
+                {"id": check_id, "status": "NOT_RUN"}
+                for check_id in required_installed_checks
+            ],
+            "windows_server_automation": installed_qa_profile.get("windows_server_automation", {}),
+            "windows_10_11_interactive": installed_qa_profile.get("windows_10_11_interactive", {}),
+            "derivative_qa_satisfies_fixed_package_gate": False,
+            "note": "A test-signed derivative is a separate diagnostic artifact. No result is promoted to the frozen unsigned source package without the recorded owner policy approval.",
+        }
     package_ok = package_result.get("status") == "EXACT_PACKAGE_SHA_AND_MANIFEST_VERIFIED"
     overall = "RUNTIME_QA_READY_TO_RUN" if package_ok else "RUNTIME_QA_HOLD_PACKAGE_NOT_VERIFIED"
     return {
@@ -108,6 +129,7 @@ def build_runtime_qa_report(*, product: str, config_root: Path,
         "package": package_result,
         "runtime_kind": profile.get("runtime_kind"),
         "checks": checks,
+        "installed_package_qa": installed_package_qa,
         "environment_lanes": profile.get("environment_lanes", {}),
         "owner_policy": profile.get("owner_policy", {}),
         "status": overall,

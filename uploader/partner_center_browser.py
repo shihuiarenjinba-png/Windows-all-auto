@@ -355,6 +355,105 @@ class PartnerCenterBrowserPort:
                 "device_family_approval_ref": approval["approval_ref"],
                 "changed_device_family_checkboxes": changed}
 
+    def resume_uploaded_package_save_and_reconcile(self, job: VerifiedJob, package_path: Path,
+                                                   observation: dict[str, Any]) -> dict[str, Any]:
+        """Save a previously uploaded, hash-bound package row without selecting or uploading a file."""
+        packages_url = self._assert_target(job.product_id, job.submission_id)
+        if (observation.get("status") != "UPLOADED_ANALYZED_PENDING_SAVE"
+                or observation.get("product_id") != job.product_id
+                or observation.get("submission_id") != job.submission_id
+                or observation.get("package_file_name") != job.file_name
+                or str(observation.get("local_package_sha256", "")).lower() != job.sha256.lower()
+                or observation.get("save_clicked") is not False):
+            raise UploadError("STAGED_PACKAGE_OBSERVATION_MISMATCH", "Manual upload observation is not bound to this exact package/Draft")
+
+        rows = [x.strip() for x in self.page.locator(PACKAGE_NAME_SELECTOR).all_text_contents() if x.strip()]
+        if rows.count(job.file_name) != 1:
+            raise UploadError("RECONCILE_REQUIRED", "The exact uploaded package row is missing or duplicated; refusing file selection")
+        other_rows = [name for name in rows if name != job.file_name]
+        if sorted(other_rows) != sorted(self.config.get("expected_existing_package_names", [])):
+            raise UploadError("RECONCILE_REQUIRED", "Existing package rows differ from the product profile")
+
+        state, warnings, errors = self._read_validation(job)
+        if errors or state == "ERROR":
+            raise UploadError("PARTNER_CENTER_VALIDATION_FAILED", "; ".join(errors))
+        if state == "UNKNOWN_WARNING":
+            raise UploadError("UNKNOWN_WARNING", "; ".join(warnings))
+        if state == "PACKAGE_METADATA_MISMATCH":
+            raise UploadError("PACKAGE_METADATA_MISMATCH", "Partner Center package metadata does not match the exact local MSIX")
+        if state not in {"WARNING", "VALIDATED"}:
+            raise UploadError("RECONCILE_REQUIRED", "Partner Center has not completed analysis for the staged package")
+        if sorted(warnings) != sorted(self.config.get("known_warnings", [])):
+            raise UploadError("UNKNOWN_WARNING", "Observed package warnings do not exactly match the approved warning allowlist")
+
+        settings = self.config.get("device_family_settings")
+        family_approval = settings.get("approval") if isinstance(settings, dict) else None
+        save_approval = self.config.get("packages_save_approval")
+        if not isinstance(family_approval, dict) or not isinstance(save_approval, dict):
+            raise UploadError("DEVICE_FAMILY_OWNER_APPROVAL_REQUIRED", "Package Save and device-family owner approvals are required")
+        approved_labels = settings.get("approved_store_device_families")
+        if not isinstance(approved_labels, list):
+            raise UploadError("DEVICE_FAMILY_APPROVAL_INVALID", "Approved Store device-family list is missing")
+        current_labels: set[str] = set()
+        for label in STORE_DEVICE_FAMILY_LABELS.values():
+            control = self._one(self.page.get_by_role("checkbox", name=label, exact=True), f"{label} checkbox")
+            if control.is_checked():
+                current_labels.add(label)
+        expected_future = save_approval.get("future_device_families_enabled")
+        future_label = "Let Microsoft decide whether to make this app available to any future device families"
+        future_control = self._one(self.page.get_by_role("checkbox", name=future_label, exact=True), "future device-family checkbox")
+        if (set(approved_labels) != set(current_labels)
+                or set(save_approval.get("approved_store_device_families", [])) != current_labels
+                or not isinstance(expected_future, bool)
+                or future_control.is_checked() is not expected_future):
+            raise UploadError("DEVICE_FAMILY_STATE_MISMATCH", "Current Partner Center device choices differ from owner-approved Save settings")
+
+        save = self._one(self.page.get_by_role("button", name="Save", exact=True), "Packages Save button")
+        if not save.is_enabled():
+            raise UploadError("PARTNER_CENTER_UI_CHANGED", "Packages Save is not enabled for the staged upload")
+        try:
+            save.click(timeout=30_000)
+            self._assert_session()
+            self.page.reload(wait_until="domcontentloaded", timeout=60_000)
+            self._assert_session()
+        except Exception as exc:
+            raise UploadError("UPLOAD_RESULT_UNKNOWN", "Save outcome is ambiguous; reconcile the same existing Draft before retry") from exc
+
+        page_meta = safe_page_metadata(self.page)
+        expected_path = f"/en-us/dashboard/products/{job.product_id}/submissions/{job.submission_id}/packages"
+        if page_meta["scheme"] != "https" or page_meta["hostname"] != PARTNER_HOST or page_meta["path"].rstrip("/") != expected_path:
+            raise UploadError("SUBMISSION_MISMATCH", "Reload did not remain on the exact existing Draft Packages page")
+        persisted_rows = [x.strip() for x in self.page.locator(PACKAGE_NAME_SELECTOR).all_text_contents() if x.strip()]
+        if persisted_rows.count(job.file_name) != 1:
+            raise UploadError("UPLOAD_RESULT_UNCONFIRMED", "The staged package row did not persist after reload")
+        final_state, final_warnings, final_errors = self._read_validation(job)
+        if final_errors or final_state not in {"WARNING", "VALIDATED"} or sorted(final_warnings) != sorted(warnings):
+            raise UploadError("UPLOAD_RESULT_UNCONFIRMED", "Reloaded package analysis or warning state changed")
+        return {
+            "status": "SAVED_AND_RECONCILED",
+            "partner_center_confirmed": True,
+            "method": "authenticated_playwright_cdp_resume_staged_package_save",
+            "product_id": job.product_id,
+            "submission_id": job.submission_id,
+            "package_file_name": job.file_name,
+            "sha256": job.sha256,
+            "partner_center_sha256": None,
+            "partner_center_confirmation": "UI_PACKAGE_ROW_AND_VALIDATION_SHA_UNOBSERVABLE",
+            "version": job.version,
+            "architecture": job.architecture,
+            "state_transitions": ["STAGED_PACKAGE_RECONCILED", "PACKAGES_SAVED", "PACKAGES_RELOADED_RETAINED"],
+            "package_validation": final_state,
+            "device_family_selection": {"approved_store_device_families": sorted(approved_labels),
+                                         "future_device_families_enabled": expected_future,
+                                         "settings_changed": False},
+            "warnings": final_warnings,
+            "errors": [],
+            "file_reselected_or_uploaded": False,
+            "certification_executed": False,
+            "publish_executed": False,
+            "packages_url": packages_url,
+        }
+
     def upload_save_and_reconcile(self, job: VerifiedJob, package_path: Path) -> dict[str, Any]:
         packages_url = self._assert_target(job.product_id, job.submission_id)
         existing_rows = [x.strip() for x in self.page.locator(PACKAGE_NAME_SELECTOR).all_text_contents() if x.strip()]

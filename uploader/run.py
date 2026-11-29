@@ -3,8 +3,9 @@ import argparse, json, os, re, urllib.error, urllib.request
 from pathlib import Path
 from urllib.parse import quote
 from uuid import uuid4
-from uploader.core import JobLedger, UploadError, process_job, validate_config, verify_file
-from uploader.live_gates import package_write_hold_reason
+from uploader.core import (JobLedger, UploadError, attach_manual_upload_observation,
+                           process_job, validate_config, verify_file)
+from uploader.live_gates import package_save_only_hold_reason, package_write_hold_reason
 from uploader.partner_center_browser import PartnerCenterCDPConnection
 from uploader.receipts import (CONFIRMED_UI_STATES, ReceiptJournal, ReceiptJournalError,
                                new_execution_receipt)
@@ -64,6 +65,7 @@ def main():
     parser.add_argument("--workdir", type=Path, help="State directory; defaults to shared WINDOWS_ALL_AUTO_STATE_DIR or the existing legacy state root")
     parser.add_argument("--receipt-ledger", type=Path)
     parser.add_argument("--execute", action="store_true", help="Upload to the configured existing Draft, Save Packages, and verify after reload")
+    parser.add_argument("--resume-save", action="store_true", help="Save and reconcile an already uploaded, hash-bound package without selecting or uploading it again")
     args = parser.parse_args()
     if args.workdir is None:
         from all_auto.state_paths import product_state_dir, state_root
@@ -73,6 +75,9 @@ def main():
     try:
         config_file=resolve_job_config(config_path=args.config, product_key=args.product)
         config=validate_config(json.loads(config_file.read_text(encoding="utf-8")))
+        attach_manual_upload_observation(config, config_file)
+        if args.resume_save and not args.execute:
+            raise UploadError("RESUME_SAVE_REQUIRES_EXECUTE", "--resume-save requires --execute")
         args.workdir.mkdir(parents=True, exist_ok=True)
         journal=ReceiptJournal(args.receipt_ledger or (args.workdir/"durable-ledger"/"receipts"))
         profile_duplicate_candidate = False
@@ -90,7 +95,7 @@ def main():
                     for receipt in journal.records())
             except ReceiptJournalError as exc:
                 raise UploadError("DURABLE_LEDGER_INVALID", "Durable receipt ledger is unreadable; refusing a Store operation") from exc
-            if not profile_duplicate_candidate:
+            if not profile_duplicate_candidate and not args.resume_save:
                 if config.get("upload_approved") is not True:
                     raise UploadError("UPLOAD_NOT_APPROVED", "This product job is not approved for a live package write")
                 if config.get("upload_scope") != "ONE_EXACT_MSIX_TO_EXISTING_DRAFT_PACKAGES_ONLY":
@@ -123,11 +128,41 @@ def main():
                 raise UploadError("PACKAGE_FILENAME_MISMATCH",
                                   f"Expected the exact configured filename: {configured_name}")
         else:
-            package=args.workdir/Path(config["path"]).name
-            github_download(config["repository"],config["ref"],config["path"],os.environ.get("GH_READ_TOKEN"),package,
-                            max_bytes=int(config.get("max_bytes",4_000_000_000)))
+            if config.get("local_package_path") is not None:
+                local_path = Path(str(config["local_package_path"])).expanduser()
+                repo_root = Path(__file__).resolve().parents[1]
+                workspace_root = repo_root.parent.parent.resolve()
+                package = (repo_root / local_path).resolve() if not local_path.is_absolute() else local_path.resolve()
+                if local_path.is_symlink() or workspace_root not in package.parents:
+                    raise UploadError("LOCAL_PACKAGE_PATH_UNSAFE", "Registered local package path is outside the approved workspace or is a symbolic link")
+                if not package.is_file() or package.name.casefold() != Path(config["path"]).name.casefold():
+                    raise UploadError("FILE_NOT_FOUND", "Registered local fixed package is missing or has an unexpected filename")
+            else:
+                package=args.workdir/Path(config["path"]).name
+                github_download(config["repository"],config["ref"],config["path"],os.environ.get("GH_READ_TOKEN"),package,
+                                max_bytes=int(config.get("max_bytes",4_000_000_000)))
         job=verify_file(config,package,expected_sha256=expected,
                         max_bytes=int(config.get("max_bytes",4_000_000_000)))
+        if args.execute and args.resume_save:
+            hold = package_save_only_hold_reason(config, package)
+            if hold:
+                raise UploadError(hold, "Shared staged-package Save approval/QA gate did not pass")
+            browser_connection = PartnerCenterCDPConnection(cdp_discovery.endpoint, config)
+            port = browser_connection.__enter__()
+            try:
+                preflight = port.preflight_target(job, recovery_required=True)
+                result = port.resume_uploaded_package_save_and_reconcile(
+                    job, package, config["manual_upload_observation"])
+                result["read_only_preflight"] = preflight
+            except Exception:
+                browser_connection.__exit__(None, None, None)
+                browser_connection = None
+                raise
+            outcome = str(result.get("status", "UNKNOWN"))
+            confirmation = result.get("partner_center_confirmation", "UNKNOWN")
+            _save_run_receipt(args.workdir, config, job, outcome, confirmation, result, journal)
+            print(json.dumps(result, sort_keys=True))
+            return 0 if outcome == "SAVED_AND_RECONCILED" else 2
         if args.execute:
             try:
                 prior_state = journal.classify(job)

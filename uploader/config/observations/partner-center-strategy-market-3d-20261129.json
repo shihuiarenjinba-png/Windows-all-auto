@@ -1,0 +1,59 @@
+{
+  "schema_version": "partner-center-manual-package-observation/1",
+  "status": "UPLOADED_ANALYZED_PENDING_SAVE",
+  "product_id": "9NF8K3SGQZMK",
+  "submission_id": "1152921505702535862",
+  "package_file_name": "STRATEGY_MARKET_3D_0_1_0_0_x64.msix",
+  "local_package_sha256": "60abbb110ec56716013b67834e4de2f23f035006cc99556e419c9d46475d4d4a",
+  "partner_center_sha256": null,
+  "local_file_size_bytes": 163126889,
+  "partner_center_displayed_size": "155.6 MB",
+  "upload_method": "manual_windows_file_picker_from_packages_page",
+  "navigation": [
+    "Apps and games Overview search for reserved display name strategy-market-3d",
+    "confirmed exactly one matching product row and Store ID 9NF8K3SGQZMK",
+    "opened existing Product overview and Submission 1 In draft",
+    "followed visible Packages navigation link for Draft 1152921505702535862",
+    "selected the exact local MSIX using browse your files"
+  ],
+  "upload_state_transitions": [
+    "Uploading",
+    "Analyzing package",
+    "analysis completed with warning"
+  ],
+  "validation_state": "WARNING",
+  "warnings": [
+    "Package acceptance validation warning: The following restricted capabilities require approval before you can use them in your app: runFullTrust."
+  ],
+  "errors": [],
+  "package_metadata_observed": {
+    "version": "0.1.0.0",
+    "architecture": "X64",
+    "device_family": "Windows.Desktop",
+    "minimum_os_version": "10.0.19041.0"
+  },
+  "device_family_state_before_upload": {
+    "Windows 10/11 Desktop": false,
+    "Windows 10 Mobile": false,
+    "Windows 10/11 Xbox": false,
+    "Windows 10 Team": false,
+    "Windows 10 Mixed Reality": false,
+    "Let Microsoft decide whether to make this app available to any future device families": true
+  },
+  "device_family_state_after_analysis": {
+    "Windows 10/11 Desktop": "selected_as_package_rank_1",
+    "Windows 10 Mobile": false,
+    "Windows 10/11 Xbox": false,
+    "Windows 10 Team": false,
+    "Windows 10 Mixed Reality": false,
+    "Let Microsoft decide whether to make this app available to any future device families": true
+  },
+  "save_button_enabled_after_analysis": true,
+  "save_clicked": false,
+  "reload_reconciliation_completed": false,
+  "overview_validated_state_confirmed": false,
+  "certification_executed": false,
+  "publish_executed": false,
+  "observed_at_utc": "2026-11-29T01:09:59Z",
+  "operator_changed_device_family_settings": false
+}
