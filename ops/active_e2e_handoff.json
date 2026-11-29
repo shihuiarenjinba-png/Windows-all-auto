@@ -51719,4 +51719,19 @@
     "integration_performed": false
   },
   "next_action_20261129_1132": "Focus remains rank 1. The PR144 external Identity input path is now implemented and exact-head CI is green, so no duplicate producer work is needed. The remaining hard gate is an operator-supplied current-source Partner Center Identity plus authoritative four-part Package Version; neither was found, and the originating authenticated Partner Center browser context is unavailable. Do not reuse Focus's tracked historical Identity. After the official return is supplied, use PR144's out-of-tree input, build the real Focus MSIX, verify Store asset embedding, then proceed through PR165 custody/backlog/local checker. File Integrity remains second with no current-source Identity and no Version; do not integrate divergent PR95/PR115 blindly."
+,
+  "snapshot_files_20261129_1132": {
+    "observation_key": "latest_execution_reconciliation_20261129_1132",
+    "observed_pr165_head_sha": "ddb02401477192c9c90c276230f3845f9436f6e8",
+    "observation_ledger_commit_sha": "6387d105b9e172e9f2cca5f1971b00856ff7257a",
+    "observation_ledger_blob_sha": "29d1df2d0bf3b145270e239b5baec200fafc55a0",
+    "overlay_path": "ops/active_e2e_handoff_overlay_20261129_1132.json",
+    "overlay_commit_sha": "828b78c0b71dd52e6d3edb66629699d708faa5d3",
+    "queue_path": "ops/completion_rush_queue_20261129_1132.json",
+    "queue_commit_sha": "d294dd47cd5026409237a04a5c2f07ae53ec4528",
+    "test_path": "tests/test_current_live_product_reconciliation_20261129_1132.py",
+    "test_commit_sha": "4fc4c3404a20dd78f275a75b63da0fdac3c6e89a",
+    "branch_head_before_final_metadata_commit": "4fc4c3404a20dd78f275a75b63da0fdac3c6e89a",
+    "exact_head_ci_after_final_metadata_commit": "PENDING"
+  }
 }
