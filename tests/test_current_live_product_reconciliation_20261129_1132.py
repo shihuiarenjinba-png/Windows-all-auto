@@ -62,7 +62,7 @@ class CurrentLiveProductReconciliation1132Tests(unittest.TestCase):
     def test_pr144_external_identity_input_path_is_implemented_but_not_a_product_msix(self):
         factory = self.ledger["factory_handoff_schema_gap_20261129_1132"]
         self.assertEqual(factory["implementation_head"], EXPECTED_PR144_HEAD)
-        self.assertEqual(factory["external_identity_input_path"], "IMPLEMENTED_OUTSIDE_IMMUTABLE_WORKTREE")
+        self.assertEqual(factory["external_identity_input_path"], "IMPLEMENTED")
         self.assertEqual(factory["exact_head_ci_run_ids"], EXPECTED_PR144_RUNS)
         self.assertFalse(factory["real_product_msix_created"])
         self.assertFalse(factory["current_source_identity_supplied"])
@@ -97,8 +97,9 @@ class CurrentLiveProductReconciliation1132Tests(unittest.TestCase):
         self.assertFalse(divergence["integration_performed"])
 
     def test_market_fit_is_separate_from_technical_delivery(self):
-        focus = self.ledger["focus_market_fit_20261129_1132"]
-        filep = self.ledger["file_integrity_market_fit_20261129_1132"]
+        obs = self.ledger[EXPECTED_OBSERVATION_KEY]
+        focus = obs["focus_market_fit_20261129_1132"]
+        filep = obs["file_integrity_market_fit_20261129_1132"]
         self.assertEqual(focus["provisional_score"], 47)
         self.assertEqual(filep["provisional_score"], 60)
         self.assertEqual(focus["sale_threshold"], 80)
