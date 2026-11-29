@@ -1,14 +1,18 @@
-"""Current exact-head Windows E2E reconciliation for 2026-11-29 15:54 JST."""
+"""Historical 15:54 snapshot plus current 20:38 Windows E2E reconciliation."""
 import hashlib
 import json
 import subprocess
 import unittest
+from pathlib import Path
 
-EXPECTED_LEDGER_BYTES = 2503287
-EXPECTED_LEDGER_BLOB = "8356db3183a3b649821e1e0ec088d11b7514efa6"
+EXPECTED_LEDGER_BYTES = 2527218
+EXPECTED_LEDGER_BLOB = "5e5ecc4582be0c4f9af30ee9fcd7f9a342e2442d"
 KEY = "latest_execution_reconciliation_20261129_1554"
 HEAD = "858d82504b4704d4a5bf5532d3352c22afe1ddec"
 CI_RUNS = [46226819553, 46226819489, 46226819488]
+CURRENT_KEY = "latest_execution_reconciliation_20261129_2038"
+CURRENT_HEAD = "e98928b9e4fcbb2caea9d22d6a0eac669636259a"
+CURRENT_RUNS = [46236562500, 46236562485, 46236562487]
 
 
 class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
@@ -20,6 +24,8 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         ).stdout
         cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
         cls.obs = cls.ledger[KEY]
+        cls.current = cls.ledger[CURRENT_KEY]
+        cls.queue = json.loads((Path(__file__).parents[1] / "ops/completion_rush_queue_20261129_2038.json").read_text(encoding="utf-8"))
 
     def test_canonical_ledger_blob_and_append_only_pointer(self):
         actual = hashlib.sha1(
@@ -27,9 +33,10 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         ).hexdigest()
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T06:54:56Z")
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T11:38:53Z")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], CURRENT_KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], KEY)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], CURRENT_KEY)
         rec = self.obs["canonical_ledger_reconciliation"]
         self.assertEqual(rec["previous_ledger_commit_sha"], "148432a3184c1a09868ae3bbddafc869a892e749")
         self.assertEqual(rec["previous_ledger_blob_sha"], "e9e1d5a9ecc2679a23e7c777010f555752e4a6fa")
@@ -123,6 +130,94 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         self.assertFalse(self.obs["safety"]["product_source_changed"])
         self.assertEqual(self.obs["local_code_sync_receipt_status"]["status"], "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN")
         self.assertFalse(self.obs["local_code_sync_receipt_status"]["cloud_ci_promoted_to_local_pass"])
+
+
+    def test_latest_pr165_head_ci_is_current_but_not_product_e2e(self):
+        current = self.current
+        p = current["pr165"]
+        self.assertEqual(p["head_sha"], CURRENT_HEAD)
+        self.assertEqual(p["head_ahead_by"], 416)
+        self.assertEqual(p["head_behind_by"], 0)
+        self.assertEqual(p["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual([x["run_id"] for x in p["exact_head_ci"]], CURRENT_RUNS)
+        self.assertTrue(all(x["head_sha"] == CURRENT_HEAD and x["conclusion"] == "success" and x["exact_head"] for x in p["exact_head_ci"]))
+        self.assertEqual(p["product_e2e_status"], "HOLD")
+        for field in ("real_msix", "github_backlog_receipt", "local_pull_receipt", "local_checker_receipt", "local_gui_install_receipt"):
+            self.assertFalse(p[field])
+        self.assertFalse(p["product_source_paths_changed_since_product_code_head"])
+        self.assertEqual(current["transport_contract"]["status"], "PASS_FAIL_CLOSED_CONSUMER_CONTRACT__SYNTHETIC_FIXTURES_ONLY")
+        self.assertFalse(current["transport_contract"]["product_package_received"])
+        self.assertFalse(current["transport_contract"]["signature_verified"])
+        self.assertFalse(current["transport_contract"]["product_e2e_pass"])
+
+    def test_current_focus_and_file_gates_are_source_bound_and_fail_closed(self):
+        f = self.current["products"]["focus_session_desk"]
+        self.assertEqual(f["current_source_sha"], "b6b69464a9c7450489338bc7542fd22cf190ed42")
+        self.assertEqual(f["identity"]["tracked_identity_source_sha"], "8b00bc4e90828c4282463826873aa8dfd2eb93f4")
+        self.assertEqual(f["identity"]["current_source_binding_status"], "STALE_HISTORICAL_SOURCE_MISMATCH")
+        self.assertFalse(f["identity"]["current_source_official_return_received"])
+        self.assertFalse(f["identity"]["tracked_identity_version_field_present"])
+        self.assertIsNone(f["package_version"])
+        self.assertEqual(f["current_source_request"]["status"], "DRY_RUN")
+        self.assertEqual(f["current_source_request"]["package_status"], "NOT_BUILT")
+        self.assertEqual(f["store_assets"]["owner"], "00")
+        self.assertEqual(f["store_assets"]["msix_embedding_status"], "NOT_VERIFIED")
+        self.assertEqual(f["market_fit"]["provisional_score"], 47)
+        self.assertFalse(f["real_msix"])
+
+        f = self.current["products"]["file_integrity_ledger"]
+        self.assertEqual(f["current_source_sha"], "33d612be2774ac155ea3d85289ec5cb7981c81c1")
+        self.assertFalse(f["identity"]["current_source_approved_identity_present"])
+        self.assertEqual(f["identity"]["current_source_identity_readback"], "404_NOT_FOUND")
+        self.assertIsNone(f["package_version"])
+        self.assertEqual(f["current_source_request"]["status"], "DRY_RUN")
+        self.assertEqual(f["current_source_request"]["package_status"], "NOT_BUILT")
+        self.assertEqual(f["pr95_pr115_divergence"]["status"], "DIVERGED")
+        self.assertEqual(f["pr95_pr115_divergence"]["pr95_ahead_by"], 2)
+        self.assertEqual(f["pr95_pr115_divergence"]["pr115_ahead_by"], 2)
+        self.assertEqual(f["market_fit"]["provisional_score"], 60)
+        self.assertFalse(f["real_msix"])
+
+    def test_current_pr161_pr171_pins_and_store_upload_gate(self):
+        self.assertEqual(self.current["pr161"]["head_sha"], "71d9c2125b6aed44a86ca1872d48ad19963f3e63")
+        self.assertEqual(self.current["pr161"]["exact_head_ci_run_id"], 42712757936)
+        self.assertEqual(self.current["pr161"]["conclusion"], "success")
+        self.assertEqual(self.current["pr171"]["head_sha"], "764721021f13be96364529650b44fb439770bac9")
+        self.assertEqual(self.current["pr171"]["exact_head_ci_run_id"], 44437197470)
+        self.assertEqual(self.current["pr171"]["conclusion"], "success")
+        eligibility = self.current["store_upload_test_eligibility"]
+        self.assertEqual(eligibility["eligible_fresh_unsold_products"], 0)
+        self.assertFalse(eligibility["dry_run_started"])
+        self.assertFalse(eligibility["live_started"])
+        self.assertEqual(eligibility["hold"], 2)
+
+    def test_latest_queue_matches_current_ledger_and_preserves_safety(self):
+        q = self.queue
+        self.assertEqual(q["source_observation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
+        self.assertEqual(q["source_observation"]["canonical_ledger_bytes"], EXPECTED_LEDGER_BYTES)
+        self.assertEqual(q["source_observation"]["observation_key"], CURRENT_KEY)
+        self.assertEqual(q["pr165"]["head_sha"], CURRENT_HEAD)
+        self.assertEqual(q["pr165"]["exact_head_ci_run_ids"], CURRENT_RUNS)
+        self.assertEqual(q["priority"][0]["product"], "Focus Session Desk")
+        self.assertEqual(q["priority"][1]["product"], "File Integrity Ledger")
+        self.assertEqual(q["status"], "HOLD")
+        self.assertFalse(q["store_submission_allowed"])
+        self.assertFalse(q["certification_allowed"])
+        self.assertFalse(q["publish_allowed"])
+
+    def test_new_ledger_append_is_historical_preserving_and_not_a_store_write(self):
+        rec = self.current["canonical_ledger_reconciliation"]
+        self.assertEqual(rec["previous_ledger_commit_sha"], "08ec3e3dba5ab54d23ad0b9f64fbff78d6819262")
+        self.assertEqual(rec["previous_ledger_blob_sha"], "8356db3183a3b649821e1e0ec088d11b7514efa6")
+        self.assertEqual(rec["previous_ledger_bytes"], 2503287)
+        self.assertTrue(rec["historical_entries_preserved"])
+        self.assertFalse(self.current["e2e_pass"])
+        self.assertEqual(self.current["status"], "PASS_EXACT_HEAD_ALL_THREE_RUNS__PRODUCT_E2E_HOLD")
+        self.assertFalse(self.current["safety"]["partner_center_write"])
+        self.assertFalse(self.current["safety"]["identity_write"])
+        self.assertFalse(self.current["safety"]["version_write"])
+        self.assertFalse(self.current["safety"]["repositories_12_24_touched"])
+        self.assertFalse(self.current["safety"]["png_generation_or_modification"])
 
 
 if __name__ == "__main__":
