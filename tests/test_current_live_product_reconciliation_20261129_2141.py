@@ -1,5 +1,6 @@
 import hashlib
 import json
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -15,7 +16,10 @@ PR230_RUNS = [46268791691, 46268791690, 46268791697]
 class CurrentLiveProductReconciliation2141Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ledger_raw = (ROOT / "ops/active_e2e_handoff.json").read_bytes()
+        cls.ledger_raw = subprocess.run(
+            ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout
         cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
         cls.overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261129_2141.json").read_text(encoding="utf-8"))
         cls.queue = json.loads((ROOT / "ops/completion_rush_queue_20261129_2141.json").read_text(encoding="utf-8"))
@@ -28,7 +32,7 @@ class CurrentLiveProductReconciliation2141Tests(unittest.TestCase):
         self.assertEqual(actual, LEDGER_BLOB)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], LEDGER_KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_20261129_2058"]["pr165"]["head_sha"], "4b03d3d432fd10ea84f187a938ff7a6e08c7979f")
-        self.assertEqual(self.ledger["latest_execution_reconciliation_20261129_2058"]["product_e2e_status"], "HOLD")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_20261129_2058"]["pr165"]["product_e2e_status"], "HOLD")
         self.assertFalse(self.ledger["e2e_pass"])
         self.assertFalse(self.overlay["canonical_ledger"]["modified_by_this_overlay"])
 
