@@ -32,7 +32,7 @@ class CurrentLiveProductReconciliation1349Tests(unittest.TestCase):
 
     def test_canonical_ledger_blob_sha_and_append_only_observation(self):
         historical_raw = subprocess.run(
-            ["git", "show", f"{EXPECTED_LEDGER_COMMIT}:ops/active_e2e_handoff.json"],
+            ["git", "show", "858d82504b4704d4a5bf5532d3352c22afe1ddec:ops/active_e2e_handoff.json"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout
         historical_actual = hashlib.sha1(
@@ -54,6 +54,7 @@ class CurrentLiveProductReconciliation1349Tests(unittest.TestCase):
         self.assertEqual([x["run_id"] for x in historical_1554["pr165"]["exact_head_ci"]], [46226819553, 46226819489, 46226819488])
         self.assertEqual(current["canonical_ledger_reconciliation"]["previous_ledger_blob_sha"], "8356db3183a3b649821e1e0ec088d11b7514efa6")
         self.assertEqual(current["canonical_ledger_reconciliation"]["previous_ledger_bytes"], 2503287)
+        self.assertEqual(current["canonical_ledger_reconciliation"]["previous_ledger_commit_sha"], "858d82504b4704d4a5bf5532d3352c22afe1ddec")
         self.assertEqual(current["pr165"]["head_sha"], "e98928b9e4fcbb2caea9d22d6a0eac669636259a")
         self.assertEqual(current["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
         self.assertEqual([x["run_id"] for x in current["pr165"]["exact_head_ci"]], [46236562485, 46236562500, 46236562487])

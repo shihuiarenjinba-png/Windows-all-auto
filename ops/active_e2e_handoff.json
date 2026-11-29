@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-29T10:50:04Z",
+  "updated_at_utc": "2026-11-29T10:55:07Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -53300,7 +53300,7 @@
     "canonical_ledger_reconciliation": {
       "previous_ledger_blob_sha": "8356db3183a3b649821e1e0ec088d11b7514efa6",
       "previous_ledger_bytes": 2503287,
-      "previous_ledger_commit_sha": "148432a3184c1a09868ae3bbddafc869a892e749",
+      "previous_ledger_commit_sha": "858d82504b4704d4a5bf5532d3352c22afe1ddec",
       "historical_entries_preserved": true,
       "append_only_observation": true
     },

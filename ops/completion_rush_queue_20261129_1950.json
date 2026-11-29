@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "path": "ops/completion_rush_queue_20261129_1950.json",
-  "generated_at": "2026-11-29T10:50:04Z",
+  "generated_at": "2026-11-29T10:55:07Z",
   "policy": "COMPLETION_RUSH_EXISTING_PRODUCTS_ONLY",
   "supersedes_current_snapshot": "ops/completion_rush_queue_20261129_1349.json",
   "source_observation": {
     "key": "latest_execution_reconciliation_20261129_1950",
-    "canonical_ledger_blob_sha": "7c0981e3adbe55c676d9e683d9c8edfcea09996f",
+    "canonical_ledger_blob_sha": "18f23050b11ffff667110162dcee21a7d53b0694",
     "canonical_ledger_bytes": 2521601,
     "pr165_head": "e98928b9e4fcbb2caea9d22d6a0eac669636259a",
     "pr227_verified_code_head": "ebda8b0bb9e23b69d3723d798955896e859d346c",
@@ -14,7 +14,8 @@
       46253360899,
       46253360949,
       46253360948
-    ]
+    ],
+    "previous_ledger_commit_sha": "858d82504b4704d4a5bf5532d3352c22afe1ddec"
   },
   "new_product_generation_allowed": false,
   "rules": {

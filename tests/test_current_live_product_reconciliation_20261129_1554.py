@@ -23,7 +23,7 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
 
     def test_canonical_ledger_blob_and_append_only_pointer(self):
         historical_raw = subprocess.run(
-            ["git", "show", "148432a3184c1a09868ae3bbddafc869a892e749:ops/active_e2e_handoff.json"],
+            ["git", "show", "858d82504b4704d4a5bf5532d3352c22afe1ddec:ops/active_e2e_handoff.json"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout
         actual = hashlib.sha1(
@@ -31,7 +31,7 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         ).hexdigest()
         self.assertEqual(len(historical_raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T10:50:04Z")
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T10:55:07Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261129_1950")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1950"], "latest_execution_reconciliation_20261129_1950")

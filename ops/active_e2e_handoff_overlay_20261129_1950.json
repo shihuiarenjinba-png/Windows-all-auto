@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "path": "ops/active_e2e_handoff_overlay_20261129_1950.json",
-  "observed_at_utc": "2026-11-29T10:50:04Z",
+  "observed_at_utc": "2026-11-29T10:55:07Z",
   "record_type": "CURRENT_PR165_AND_PR227_EXACT_HEAD_RECONCILIATION__LOCAL_PULL_CHECKER_RESTACK",
   "repository": "shihuiarenjinba-png/Windows-all-auto",
   "status": "HOLD",
@@ -9,10 +9,10 @@
   "canonical_ledger_reconciliation": {
     "previous_ledger_blob_sha": "8356db3183a3b649821e1e0ec088d11b7514efa6",
     "previous_ledger_bytes": 2503287,
-    "previous_ledger_commit_sha": "148432a3184c1a09868ae3bbddafc869a892e749",
+    "previous_ledger_commit_sha": "858d82504b4704d4a5bf5532d3352c22afe1ddec",
     "historical_entries_preserved": true,
     "append_only_observation": true,
-    "new_ledger_blob_sha": "7c0981e3adbe55c676d9e683d9c8edfcea09996f",
+    "new_ledger_blob_sha": "18f23050b11ffff667110162dcee21a7d53b0694",
     "new_ledger_bytes": 2521601,
     "latest_key": "latest_execution_reconciliation_20261129_1950"
   },

@@ -5,7 +5,7 @@ import subprocess
 import unittest
 
 EXPECTED_LEDGER_BYTES = 2521601
-EXPECTED_LEDGER_BLOB = "7c0981e3adbe55c676d9e683d9c8edfcea09996f"
+EXPECTED_LEDGER_BLOB = "18f23050b11ffff667110162dcee21a7d53b0694"
 KEY = "latest_execution_reconciliation_20261129_1950"
 PR165_HEAD = "e98928b9e4fcbb2caea9d22d6a0eac669636259a"
 PR227_CODE_HEAD = "ebda8b0bb9e23b69d3723d798955896e859d346c"
@@ -27,7 +27,7 @@ class CurrentWindowsE2EReconciliationTests(unittest.TestCase):
         actual = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
         self.assertEqual(len(self.raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T10:50:04Z")
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T10:55:07Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1950"], KEY)
         self.assertIn("latest_execution_reconciliation_20261129_1554", self.ledger)
@@ -35,6 +35,7 @@ class CurrentWindowsE2EReconciliationTests(unittest.TestCase):
         self.assertFalse(self.ledger["e2e_pass"])
         self.assertTrue(self.obs["canonical_ledger_reconciliation"]["historical_entries_preserved"])
         self.assertEqual(self.obs["canonical_ledger_reconciliation"]["previous_ledger_blob_sha"], "8356db3183a3b649821e1e0ec088d11b7514efa6")
+        self.assertEqual(self.obs["canonical_ledger_reconciliation"]["previous_ledger_commit_sha"], "858d82504b4704d4a5bf5532d3352c22afe1ddec")
 
     def test_pr165_and_pr227_exact_head_ci(self):
         p = self.obs["pr165"]
