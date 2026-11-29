@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-29T02:32:24Z",
+  "updated_at_utc": "2026-11-29T02:46:50Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -51734,4 +51734,155 @@
     "branch_head_before_final_metadata_commit": "4fc4c3404a20dd78f275a75b63da0fdac3c6e89a",
     "exact_head_ci_after_final_metadata_commit": "PENDING"
   }
+,
+  "latest_snapshot_verification_key_20261129_1146": "snapshot_verification_20261129_1146",
+  "snapshot_verification_20261129_1146": {
+    "observed_at_utc": "2026-11-29T02:46:50Z",
+    "status": "PASS_EXACT_HEAD_CI__PRODUCT_E2E_REMAINS_HOLD",
+    "pr165_head": "80d7e8cb3142a2605bc92e8aaee6bc6db269d95f",
+    "pr165_branch": "codex/e2e-artifact-custody-20261114",
+    "pr165_base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "pr165_head_compare": {
+      "status": "ahead",
+      "ahead_by": 402,
+      "behind_by": 0
+    },
+    "pr165_product_code_head": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
+    "pr165_product_code_to_snapshot_compare": {
+      "status": "ahead",
+      "ahead_by": 56,
+      "behind_by": 0,
+      "product_source_paths_changed": false
+    },
+    "commits_since_1132": 8,
+    "changed_files_since_1132": [
+      "ops/active_e2e_handoff.json",
+      "ops/active_e2e_handoff_overlay_20261129_1132.json",
+      "ops/completion_rush_queue_20261129_1132.json",
+      "tests/test_current_live_product_reconciliation_20261129_0852.py",
+      "tests/test_current_live_product_reconciliation_20261129_1132.py"
+    ],
+    "exact_head_ci_status": "PASS_ALL_FOUR_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46217325507,
+        "event": "push",
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "head_sha": "80d7e8cb3142a2605bc92e8aaee6bc6db269d95f",
+        "ubuntu_tests": 715,
+        "windows_tests": 715,
+        "windows_skipped": 2
+      },
+      {
+        "run_id": 46217330566,
+        "event": "pull_request",
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "head_sha": "80d7e8cb3142a2605bc92e8aaee6bc6db269d95f",
+        "ubuntu_tests": 715,
+        "windows_tests": 715,
+        "windows_skipped": 2
+      },
+      {
+        "run_id": 46217330528,
+        "event": "pull_request",
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "80d7e8cb3142a2605bc92e8aaee6bc6db269d95f",
+        "job": "custody-regression"
+      },
+      {
+        "run_id": 46217330553,
+        "event": "pull_request",
+        "workflow": "Windows E2E transport fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "80d7e8cb3142a2605bc92e8aaee6bc6db269d95f",
+        "job": "transport-regression"
+      }
+    ],
+    "test_corrections_on_this_head": [
+      "Historical 08:52 ledger test now fetches its exact pinned commit before git show in shallow CI.",
+      "11:32 market-fit assertions now read from the latest observation object.",
+      "11:32 PR144 Identity/Version assertions now read the nested PR144 observation."
+    ],
+    "pr165_product_code_changed": false,
+    "product_e2e_status": "HOLD",
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_code_sync_receipt": "NOT_OBSERVED__NO_USER_PC_RECEIPT",
+    "current_priority_products": {
+      "focus_session_desk": {
+        "source_pr": 94,
+        "source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+        "current_source_identity": "UNVERIFIED__HISTORICAL_TRACKED_IDENTITY_NOT_REUSED",
+        "authoritative_package_version": null,
+        "visual_signoff": "PASS",
+        "msix_asset_embedding": "NOT_VERIFIED",
+        "market_fit_score": 47,
+        "sale_threshold": 80,
+        "real_msix": false
+      },
+      "file_integrity_ledger": {
+        "source_pr": 115,
+        "source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "current_source_identity": "ABSENT",
+        "authoritative_package_version": null,
+        "pr95_pr115": "DIVERGED_2_AHEAD_2_BEHIND",
+        "market_fit_score": 60,
+        "sale_threshold": 80,
+        "real_msix": false
+      }
+    },
+    "pr144": {
+      "head_sha": "bbbfcf35fac714916b470178647c9e04ed3dc6ec",
+      "external_identity_input_path": "IMPLEMENTED",
+      "exact_head_ci_run_ids": [
+        46214682562,
+        46214687027
+      ],
+      "official_current_source_identity_received": false,
+      "authoritative_version_received": false,
+      "real_product_msix_created": false
+    },
+    "pr161": {
+      "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+      "exact_head_ci_run_id": 42712757936,
+      "conclusion": "success",
+      "scope": "Offline QA only"
+    },
+    "pr171": {
+      "head_sha": "764721021f13be96364529650b44fb439770bac9",
+      "exact_head_ci_run_id": 44437197470,
+      "conclusion": "success",
+      "eligible_fresh_unsold_products": 0,
+      "dry_run_started": false,
+      "live_started": false
+    },
+    "partner_center_readback": "NOT_PERFORMED__ORIGINATING_AUTHENTICATED_BROWSER_CONTEXT_UNAVAILABLE",
+    "authoritative_version_status": "NO_AUTHORITATIVE_CURRENT_SOURCE_VERSION_FOUND",
+    "store_upload_test_eligible_fresh_unsold_products": 0,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "partner_center_write": false,
+    "identity_write": false,
+    "version_write": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "repositories_12_24_touched": false,
+    "png_generation_or_modification": false,
+    "decision": "Exact-head CI is now green on 80d7e8cb; this is repository/test validation only. Keep product E2E HOLD until current-source official Identity and authoritative Version exist."
+  },
+  "pr165_final_verified_head_20261129_1146": "80d7e8cb3142a2605bc92e8aaee6bc6db269d95f",
+  "pr165_final_verified_ci_status_20261129_1146": "PASS_ALL_FOUR_RUNS",
+  "pr165_final_verified_ci_run_ids_20261129_1146": [
+    46217325507,
+    46217330566,
+    46217330528,
+    46217330553
+  ]
 }
