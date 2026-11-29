@@ -22,14 +22,22 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         cls.obs = cls.ledger[KEY]
 
     def test_canonical_ledger_blob_and_append_only_pointer(self):
+        historical_raw = subprocess.run(
+            ["git", "show", "858d82504b4704d4a5bf5532d3352c22afe1ddec:ops/active_e2e_handoff.json"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout
         actual = hashlib.sha1(
-            b"blob " + str(len(self.ledger_raw)).encode("ascii") + bytes([0]) + self.ledger_raw
+            b"blob " + str(len(historical_raw)).encode("ascii") + bytes([0]) + historical_raw
         ).hexdigest()
-        self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
+        self.assertEqual(len(historical_raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T06:54:56Z")
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T10:55:07Z")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261129_1950")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], KEY)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1950"], "latest_execution_reconciliation_20261129_1950")
+        latest = self.ledger["latest_execution_reconciliation_20261129_1950"]
+        self.assertEqual(latest["pr165"]["head_sha"], "e98928b9e4fcbb2caea9d22d6a0eac669636259a")
+        self.assertEqual(latest["pr227"]["verified_code_head_sha"], "ebda8b0bb9e23b69d3723d798955896e859d346c")
         rec = self.obs["canonical_ledger_reconciliation"]
         self.assertEqual(rec["previous_ledger_commit_sha"], "148432a3184c1a09868ae3bbddafc869a892e749")
         self.assertEqual(rec["previous_ledger_blob_sha"], "e9e1d5a9ecc2679a23e7c777010f555752e4a6fa")

@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'scripts/github_artifact_custody.py'
+      - '.github/workflows/e2e-artifact-custody.yml'
+      - 'tests/test_github_artifact_redirect_security.py'
+      - 'tests/test_local_handoff_pull.py'
+      - 'scripts/local_checker_queue.py'
+      - 'scripts/local_handoff_pull.py'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
       - 'tests/test_bridge_poll.py'
@@ -23,6 +28,9 @@ on:
       - 'ops/completion_rush_queue_20261129_1349.json'
       - 'tests/test_current_live_product_reconciliation_20261129_1349.py'
       - 'tests/test_current_live_product_reconciliation_20261129_1554.py'
+      - 'tests/test_current_live_product_reconciliation_20261129_1950.py'
+      - 'ops/completion_rush_queue_20261129_1950.json'
+      - 'ops/active_e2e_handoff_overlay_20261129_1950.json'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
@@ -59,6 +67,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_handoff_bridge.py' -v
       - name: Local checker handoff contract regression
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
+      - name: Local pull custody regression
+        run: python -m unittest discover -s tests -p 'test_local_handoff_pull.py' -v
+      - name: Redirect credential regression
+        run: python -m unittest discover -s tests -p 'test_github_artifact_redirect_security.py' -v
       - name: Fail-closed transport regression
         run: python -m unittest discover -s tests -p 'test_real_msix_transport_failclosed.py' -v
       - name: Current ledger reconciliation regression 0248
@@ -71,6 +83,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1349.py' -v
       - name: Current ledger reconciliation regression 1554
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1554.py' -v
+      - name: Current ledger reconciliation regression 1950
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1950.py' -v
       - name: Historical snapshot pointer compatibility 2137
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2137.py' -v
       - name: Historical snapshot pointer compatibility 2238
