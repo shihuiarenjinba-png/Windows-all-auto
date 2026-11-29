@@ -360,17 +360,18 @@ def main(argv=None):
     p=argparse.ArgumentParser()
     p.add_argument("--ledger",type=Path)
     p.add_argument("--out",type=Path)
-    p.add_argument("--factory-root",type=Path)
+    p.add_argument("--factory-tools-root",type=Path)
+    p.add_argument("--product-root",type=Path)
     p.add_argument("--slug")
     p.add_argument("--approved-identity-file",type=Path)
     args=p.parse_args(argv)
     try:
-        identity_mode=any((args.factory_root,args.slug,args.approved_identity_file))
+        identity_mode=any((args.factory_tools_root,args.product_root,args.slug,args.approved_identity_file))
         if identity_mode:
-            if not all((args.factory_root,args.slug,args.approved_identity_file,args.out)) or args.ledger:
+            if not all((args.factory_tools_root,args.product_root,args.slug,args.approved_identity_file,args.out)) or args.ledger:
                 raise ValueError("APP_IDENTITY_MODE_ARGUMENTS_INVALID")
             result=prepare_local_app_identity_handoff(
-                args.factory_root,args.slug,args.approved_identity_file,args.out
+                args.factory_tools_root,args.product_root,args.slug,args.approved_identity_file,args.out
             )
             print(json.dumps({
                 "status":result["status"],
