@@ -476,7 +476,7 @@ def prepare_local_app_identity_handoff(
             _fail("APP_FACTORY_MSIX_EXECUTABLE_SHA_MISSING")
         if _git(source_root, "status", "--porcelain", "--", "products/" + slug):
             _fail("APP_PRODUCT_WORKTREE_CHANGED_DURING_BUILD")
-        _assert_identity_unchanged(identity_path, root, identity_bytes)
+        _assert_identity_unchanged(identity_path, roots, identity_bytes)
 
         pfn_status = "NOT_SUPPLIED"
         sid_status = "NOT_SUPPLIED"
