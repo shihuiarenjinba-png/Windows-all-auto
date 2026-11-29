@@ -124,9 +124,9 @@ class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
         self.assertEqual(self.queue["priority"][1]["market_fit_score"], 60)
 
     def test_no_local_receipt_no_png_changes_and_all_remote_writes_closed(self):
-        self.assertEqual(self.obs["local_code_sync"]["status"], "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN")
-        self.assertFalse(self.obs["store"]["dry_run_started"])
-        self.assertFalse(self.obs["store"]["live_started"])
+        self.assertEqual(self.obs["local_code_sync_receipt_status"]["status"], "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN")
+        self.assertFalse(self.obs["store_upload_test_eligibility_live"]["dry_run_started"])
+        self.assertFalse(self.obs["store_upload_test_eligibility_live"]["live_started"])
         self.assertFalse(self.ledger["store_submission_allowed"])
         self.assertFalse(self.ledger["certification_allowed"])
         self.assertFalse(self.ledger["publish_allowed"])
