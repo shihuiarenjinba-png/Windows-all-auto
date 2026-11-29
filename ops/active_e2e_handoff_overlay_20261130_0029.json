@@ -762,5 +762,14 @@
   "repositories_12_24_touched": false,
   "png_generation_or_modification": false,
   "product_source_changed": false,
-  "local_code_sync_receipt_status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN"
+  "local_code_sync_receipt_status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN",
+  "pipeline": {
+    "real_product_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_product_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_code_sync_receipt": "NOT_OBSERVED__NO_USER_PC_RECEIPT",
+    "product_e2e_status": "HOLD"
+  }
 }
