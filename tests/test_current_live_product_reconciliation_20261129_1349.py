@@ -34,9 +34,18 @@ class CurrentLiveProductReconciliation1349Tests(unittest.TestCase):
         actual = hashlib.sha1(
             b"blob " + str(len(self.ledger_raw)).encode("ascii") + bytes([0]) + self.ledger_raw
         ).hexdigest()
-        self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
-        self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
+        current_key = "latest_execution_reconciliation_20261129_1554"
+        current = self.ledger[current_key]
+        self.assertEqual(len(self.ledger_raw), 2503287)
+        self.assertEqual(actual, "8356db3183a3b649821e1e0ec088d11b7514efa6")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1349"], KEY)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], current_key)
+        self.assertEqual(current["canonical_ledger_reconciliation"]["previous_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
+        self.assertEqual(current["canonical_ledger_reconciliation"]["previous_ledger_bytes"], EXPECTED_LEDGER_BYTES)
+        self.assertTrue(current["canonical_ledger_reconciliation"]["historical_entries_preserved"])
+        self.assertEqual(current["pr165"]["head_sha"], "858d82504b4704d4a5bf5532d3352c22afe1ddec")
+        self.assertEqual(current["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual([x["run_id"] for x in current["pr165"]["exact_head_ci"]], [46226819553, 46226819489, 46226819488])
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertFalse(self.ledger["e2e_pass"])
         self.assertFalse(self.ledger["store_submission_allowed"])

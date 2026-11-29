@@ -16,6 +16,7 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261129_0440.json'
       - 'ops/completion_rush_queue_20261129_0440.json'
       - 'tests/test_current_live_product_reconciliation_20261129_0440.py'
+      - 'tests/test_current_live_product_reconciliation_20261129_1554.py'
       - '.github/workflows/e2e-artifact-custody.yml'
   workflow_dispatch:
 jobs:
@@ -55,3 +56,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
       - name: Current ledger reconciliation regression 0440
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0440.py' -v
+      - name: Current ledger reconciliation regression 1554
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1554.py' -v
