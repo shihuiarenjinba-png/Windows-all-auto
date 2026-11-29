@@ -2,6 +2,21 @@
 
 This defines separate evidence gates for a frozen unsigned Store candidate and a diagnostic test-signed copy. It does not authorize a Partner Center write, Certification, or Publish, and it does not relax the current product gate.
 
+## 2026-11-29 update: product-key read-only toolchain
+
+`python -m all_auto store run --product <product-key> --mode AUTO` now executes the locally available, exact-pinned Windows-data `inspect` and Windows-checker CLI against the acquired exact package, writes unique reports under that product's `.store-workflow-runs/<product>/external-toolchain/<run-id>/`, and binds both tool results back to package SHA, Identity, Publisher, Version, and Architecture. Pinned checkout origins, commits, and clean worktrees are required; missing/untrusted checkouts are reported without attempting a build. Windows-checker `BLOCKED` / `NEEDS_REVIEW` verdicts remain explicit and do not become candidate readiness.
+
+The runtime QA engine adds its package-bound QA plan. `store qa --execute` can run only a profile-bound product driver and validates the resulting receipt; it does not install an unsigned fixed package. STRATEGY MARKET 3D's installed-package UIA driver is implemented and wired to the shared test-sign/install harness, but no matching clean source repository/artifact or GitHub Actions run is available here, so its scenarios remain `NOT_RUN`. The Windows-Automator/Partner Center write adapter remains behind persisted section approval; it is deliberately reported as gated and is not launched by read-only toolchain preflight. Building a new product package still requires a clean pinned source checkout and owner-approved release inputs.
+
+Current local read-only executions:
+
+| Product | Windows-data | Windows-checker | Runtime QA | Windows-Automator / Partner Center |
+|---|---|---|---|---|
+| DCA `e2ca6fd8…` | exact package inspected | exact package audited; verdict `BLOCKED` | `SOURCE_GUI_QA_SOURCE_BINDING_UNREADABLE`; exact installed runtime not newly run | not dispatched; no section approval |
+| STRATEGY MARKET 3D `60abbb11…` | exact package inspected | exact package audited; verdict `BLOCKED` | package binding verified; `SOURCE_GUI_QA_NO_APPROVED_SOURCE_DRIVER`; derivative driver not run | not dispatched; package Save is unapproved |
+
+These reports are distinct from Windows runtime QA and from Partner Center saved-state evidence. The manual game Packages row remains pending Save, and the current browser must not be reloaded or navigated while that unsaved state may exist.
+
 ## What the signature rules mean
 
 Windows deployment requires an MSIX signature whose certificate is trusted on the target device. A self-signed development/test package requires the test certificate to be trusted on that test device. Microsoft Store submissions are a separate path: Microsoft says the Store signs submitted MSIX packages during the submission/publishing process, so the Store candidate need not be locally signed with a commercial certificate. Therefore the current unsigned DCA candidate is valid as a Store-upload candidate in principle, but it cannot be installed as-is on an ordinary Windows QA host under the normal MSIX deployment rules. The prior Access Denied remains unexplained at the event-code/policy level; this rule explains why unsigned installation is not a valid generic test path, not the exact cause of that event.

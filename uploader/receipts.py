@@ -13,7 +13,7 @@ from typing import Any
 from uuid import uuid4
 
 
-CONFIRMED_UI_STATES = {"UI_VALIDATED_SHA_UNOBSERVABLE"}
+CONFIRMED_UI_STATES = {"UI_VALIDATED_SHA_UNOBSERVABLE", "UI_PACKAGE_ROW_AND_VALIDATION_SHA_UNOBSERVABLE"}
 
 
 class ReceiptJournalError(RuntimeError):
@@ -50,13 +50,14 @@ def validate_receipt(value: Any) -> dict[str, Any]:
         raise ReceiptJournalError("receipt execution time must include a timezone")
     allowed_results = {"SUCCEEDED", "SUCCEEDED_RECONCILED", "DUPLICATE", "DUPLICATE_CONFIRMED",
                        "DRY_RUN", "DRY_RUN_ALREADY_DONE", "FAILED", "UNKNOWN", "RECONCILE_REQUIRED",
-                       "RETRY_LIMIT"}
+                       "RETRY_LIMIT", "SAVED_AND_RECONCILED"}
     if value.get("result") not in allowed_results:
         raise ReceiptJournalError("receipt result is unsupported")
     if value.get("partner_center_confirmation") not in {
-            "UI_VALIDATED_SHA_UNOBSERVABLE", "NOT_ATTEMPTED", "NOT_CONFIRMED", "UNKNOWN"}:
+            "UI_VALIDATED_SHA_UNOBSERVABLE", "UI_PACKAGE_ROW_AND_VALIDATION_SHA_UNOBSERVABLE",
+            "NOT_ATTEMPTED", "NOT_CONFIRMED", "UNKNOWN"}:
         raise ReceiptJournalError("receipt Partner Center confirmation state is invalid")
-    if value.get("result") in {"SUCCEEDED", "SUCCEEDED_RECONCILED"} and digest is None:
+    if value.get("result") in {"SUCCEEDED", "SUCCEEDED_RECONCILED", "SAVED_AND_RECONCILED"} and digest is None:
         raise ReceiptJournalError("successful receipt requires the submitted SHA-256")
     return value
 
@@ -72,7 +73,7 @@ def receipt_matches_job(receipt: Any, job: Any) -> bool:
         and receipt.get("submission_id") == job.submission_id
         and receipt.get("package_file_name") == job.file_name
         and str(receipt.get("sha256", "")).lower() == job.sha256.lower()
-        and receipt.get("result") == "SUCCEEDED"
+        and receipt.get("result") in {"SUCCEEDED", "SUCCEEDED_RECONCILED", "SAVED_AND_RECONCILED"}
         and receipt.get("partner_center_confirmation") in CONFIRMED_UI_STATES
         and receipt.get("partner_center_sha256") is None
     )
@@ -100,7 +101,7 @@ class ReceiptJournal:
         successful = [r for r in self.records()
                       if r.get("product_id") == job.product_id
                       and r.get("submission_id") == job.submission_id
-                      and r.get("result") == "SUCCEEDED"
+                      and r.get("result") in {"SUCCEEDED", "SUCCEEDED_RECONCILED", "SAVED_AND_RECONCILED"}
                       and r.get("partner_center_confirmation") in CONFIRMED_UI_STATES]
         for receipt in successful:
             if receipt_matches_job(receipt, job):

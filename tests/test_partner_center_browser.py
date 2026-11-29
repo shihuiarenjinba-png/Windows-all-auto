@@ -90,7 +90,9 @@ class Locator:
         self.page.upload_path = path
 
     def is_checked(self): return self.page.device_family_checked.get(self.text, False)
-    def is_enabled(self): return True
+    def is_enabled(self):
+        if self.role == "button" and self.text == "Save": return not self.page.saved
+        return True
     def click(self, timeout=None):
         if self.role == "checkbox":
             self.page.device_family_checked[self.text] = not self.page.device_family_checked[self.text]
@@ -136,6 +138,7 @@ class FakePage:
         self.upload_path = None
         self.goto_calls = 0
         self.goto_paths = []
+        self.reload_calls = 0
         self.combined_product_heading = False
         self.device_family_checked = {
             "Windows 10/11 Desktop": True,
@@ -143,6 +146,7 @@ class FakePage:
             "Windows 10/11 Xbox": False,
             "Windows 10 Team": False,
             "Windows 10 Mixed Reality": False,
+            "Let Microsoft decide whether to make this app available to any future device families": True,
         }
 
     def title(self):
@@ -166,7 +170,7 @@ class FakePage:
         self.goto_paths.append(url)
         self.url = url
     def wait_for_load_state(self, state=None, timeout=None): pass
-    def reload(self, wait_until=None, timeout=None): pass
+    def reload(self, wait_until=None, timeout=None): self.reload_calls += 1
     def wait_for_timeout(self, milliseconds): pass
 
 
@@ -360,11 +364,48 @@ class PartnerCenterBrowserTests(unittest.TestCase):
             port = PartnerCenterBrowserPort(page, config)
             with self.assertRaisesRegex(UploadError, "package rows"):
                 port.preflight_target(job, recovery_required=False)
+            navigation_count = len(page.goto_paths)
             report = port.preflight_target(job, recovery_required=True)
             self.assertEqual(report["status"], "READY_EXACT_DRAFT_TAB")
             self.assertEqual(report["existing_package_rows"], [job.file_name])
+            self.assertEqual(len(page.goto_paths), navigation_count,
+                             "save-only recovery must retain the current possibly-unsaved Packages page")
             self.assertEqual(page.upload_calls, 0)
             self.assertEqual(page.save_calls, 0)
+
+    def test_successful_save_receipt_reconciles_in_place_without_reload_or_save(self):
+        from uploader.receipts import new_execution_receipt
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp) / "FolderAutomationHub_1.0.0.0_x64_StoreDraft_UNSIGNED.msix"
+            self.make_package(package)
+            config = {
+                "schema_version": 1, **CONFIG, "repository": "owner/repo", "ref": "a" * 40,
+                "path": package.name, "version": "1.0.0.0", "destination": "microsoft_partner_center_existing_draft",
+                "identity_name": "OkinawaDesktopTools.FolderAutomationEngine",
+                "publisher": "CN=46263F21-A700-41DB-8C9B-114C22FB82FC", "architecture": "x64",
+                "known_warnings": [KNOWN_WARNING],
+                "device_family_settings": {"status": "OWNER_APPROVED",
+                    "approved_store_device_families": ["Windows 10/11 Desktop"]},
+                "packages_save_approval": {"approved_store_device_families": ["Windows 10/11 Desktop"],
+                    "future_device_families_enabled": True},
+            }
+            job = verify_file(config, package)
+            page = FakePage(job)
+            page.url = f"https://partner.microsoft.com/en-us/dashboard/products/{job.product_id}/submissions/{job.submission_id}/packages"
+            page.package_present = True
+            page.saved = True
+            receipt = new_execution_receipt(
+                product_id=job.product_id, submission_id=job.submission_id,
+                package_file_name=job.file_name, sha256=job.sha256, result="SAVED_AND_RECONCILED",
+                partner_center_confirmation="UI_PACKAGE_ROW_AND_VALIDATION_SHA_UNOBSERVABLE")
+            result = PartnerCenterBrowserPort(page, config).reconcile_saved_package_current_view(job, receipt)
+            self.assertEqual(result["status"], "DUPLICATE_CONFIRMED")
+            self.assertTrue(result["save_skipped"])
+            self.assertFalse(result["page_reloaded"])
+            self.assertEqual(page.goto_calls, 0)
+            self.assertEqual(page.reload_calls, 0)
+            self.assertEqual(page.save_calls, 0)
+            self.assertEqual(page.upload_calls, 0)
 
     def test_existing_filename_is_not_saved_again_without_hash_bound_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:

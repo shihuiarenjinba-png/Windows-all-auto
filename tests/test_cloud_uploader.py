@@ -6,7 +6,7 @@ import unittest
 import zipfile
 from pathlib import Path
 from uploader.core import JobLedger, UploadError, process_job, validate_config, verify_file
-from uploader.receipts import ReceiptJournal, new_execution_receipt
+from uploader.receipts import ReceiptJournal, new_execution_receipt, receipt_matches_job
 
 CONFIG = {"schema_version":1,"product_name":"Data Contract Auditor","product_id":"9PDL4ZWSB45P","submission_id":"1152921505702212222","repository":"shihuiarenjinba-png/csv-import-validator","ref":"107e59f2cbcde9c6ca88cf1aaf3d52262004e6e0","path":"pkg.msix","version":"1.0.0.0","destination":"microsoft_partner_center_existing_draft","identity_name":"OkinawaDesktopTools.DataContractAuditor","publisher":"CN=46263F21-A700-41DB-8C9B-114C22FB82FC","architecture":"x64","upload_approved":False}
 
@@ -48,6 +48,46 @@ class CloudUploaderTests(unittest.TestCase):
             p=Path(tmp)/"pkg.msix"; make_msix(p)
             job=verify_file(CONFIG,p,expected_sha256=hashlib.sha256(p.read_bytes()).hexdigest())
             self.assertEqual((job.product_id,job.submission_id),(CONFIG["product_id"],CONFIG["submission_id"]))
+
+    def test_package_save_reservation_is_exact_and_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); p=root/"pkg.msix"; make_msix(p)
+            job=verify_file(CONFIG,p,expected_sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+            with JobLedger(root/"ledger.sqlite3") as ledger:
+                self.assertEqual(ledger.reserve_package_save(job), ("RESERVED", 1))
+                self.assertEqual(ledger.reserve_package_save(job), ("RECONCILE_REQUIRED", 1))
+                ledger.finish_package_save(job,"UNKNOWN",receipt={"phase":"save-click-may-have-started"})
+                self.assertEqual(ledger.reserve_package_save(job), ("RECONCILE_REQUIRED", 1))
+
+    def test_saved_sqlite_receipt_is_reconcile_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); p=root/"pkg.msix"; make_msix(p)
+            digest=hashlib.sha256(p.read_bytes()).hexdigest()
+            job=verify_file(CONFIG,p,expected_sha256=digest)
+            receipt=new_execution_receipt(
+                product_id=job.product_id,submission_id=job.submission_id,
+                package_file_name=job.file_name,sha256=digest,result="SAVED_AND_RECONCILED",
+                partner_center_confirmation="UI_PACKAGE_ROW_AND_VALIDATION_SHA_UNOBSERVABLE")
+            with JobLedger(root/"ledger.sqlite3") as ledger:
+                self.assertEqual(ledger.reserve_package_save(job),("RESERVED",1))
+                ledger.finish_package_save(job,"SAVED",receipt=receipt)
+                self.assertEqual(ledger.reserve_package_save(job),("ALREADY_SAVED",1))
+                self.assertTrue(receipt_matches_job(ledger.package_save_receipt(job),job))
+
+    def test_saved_package_receipt_reconciles_exact_tuple_without_resave_classification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); p=root/"pkg.msix"; make_msix(p)
+            digest=hashlib.sha256(p.read_bytes()).hexdigest()
+            job=verify_file(CONFIG,p,expected_sha256=digest)
+            journal=ReceiptJournal(root/"receipts")
+            receipt=new_execution_receipt(
+                product_id=job.product_id,submission_id=job.submission_id,
+                package_file_name=job.file_name,sha256=digest,result="SAVED_AND_RECONCILED",
+                partner_center_confirmation="UI_PACKAGE_ROW_AND_VALIDATION_SHA_UNOBSERVABLE",
+                details={"save_clicked":True,"page_reloaded":True})
+            journal.append(receipt)
+            self.assertTrue(receipt_matches_job(receipt,job))
+            self.assertEqual(journal.classify(job),"EXACT_SUCCESS")
     def test_bad_hash_and_destination_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"pkg.msix"; make_msix(p)

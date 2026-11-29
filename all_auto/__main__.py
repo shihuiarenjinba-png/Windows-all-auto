@@ -5,6 +5,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -415,6 +416,28 @@ def main(argv: list[str] | None = None) -> int:
                         "assessment": "STATIC_DIAGNOSTIC_HOLD",
                         "error_type": type(exc).__name__, "launch_attempted": False,
                         "install_attempted": False,
+                    }
+                try:
+                    from .toolchain_execution import run_readonly_package_tools
+                    package_binding = report.get("package", {})
+                    run_id = uuid4().hex
+                    toolchain_root = (Path(__file__).resolve().parents[1] / ".store-workflow-runs" /
+                                      opts.product / "external-toolchain" / run_id)
+                    report["external_toolchain"] = run_readonly_package_tools(
+                        product_key=opts.product,
+                        product_type=("game" if config.get("submission_route") == "msix_pwa_game" else "app"),
+                        package=package,
+                        package_sha256=str(package_binding.get("sha256", "")),
+                        identity={"name": config.get("identity_name"), "publisher": config.get("publisher")},
+                        version=str(config.get("version", "")),
+                        architecture=str(config.get("architecture", "x64")),
+                        evidence_root=toolchain_root,
+                        repo_root=Path(__file__).resolve().parents[1],
+                    )
+                except (OSError, ValueError, subprocess.SubprocessError, UploadError) as exc:
+                    report["external_toolchain"] = {
+                        "status": "TOOLCHAIN_PREFLIGHT_HOLD", "error_type": type(exc).__name__,
+                        "error": str(exc)[:500], "partner_center_writes": False,
                     }
             # The orchestrator may only execute scopes explicitly persisted in
             # the exact product profile. DCA remains PLAN_ONLY until its owner

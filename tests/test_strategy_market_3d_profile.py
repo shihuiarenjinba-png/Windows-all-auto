@@ -47,8 +47,9 @@ class StrategyMarket3DProfileTests(unittest.TestCase):
         self.assertFalse(report["installed_package_qa"]["derivative_qa_satisfies_fixed_package_gate"])
         self.assertEqual(report["installed_package_qa"]["status"], "NOT_RUN")
         ids = {item["id"] for item in report["checks"]}
-        self.assertEqual(ids, set(report["installed_package_qa"]["required_checks"][i]["id"]
-                                  for i in range(len(report["installed_package_qa"]["required_checks"]))))
+        server_ids = {item["id"] for item in report["installed_package_qa"]["required_checks"]}
+        interactive_ids = set(report["installed_package_qa"]["windows_10_11_interactive"].get("required_checks", []))
+        self.assertEqual(ids, server_ids | interactive_ids)
         self.assertTrue(all(item["status"] == "NOT_RUN" for item in report["checks"]))
         self.assertFalse(report["store_write_performed"])
         self.assertFalse(report["certification_executed"])

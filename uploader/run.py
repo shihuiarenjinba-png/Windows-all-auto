@@ -8,7 +8,7 @@ from uploader.core import (JobLedger, UploadError, attach_manual_upload_observat
 from uploader.live_gates import package_save_only_hold_reason, package_write_hold_reason
 from uploader.partner_center_browser import PartnerCenterCDPConnection
 from uploader.receipts import (CONFIRMED_UI_STATES, ReceiptJournal, ReceiptJournalError,
-                               new_execution_receipt)
+                               new_execution_receipt, receipt_matches_job)
 
 CONFIG_ROOT = Path(__file__).parent / "config"
 
@@ -90,7 +90,7 @@ def main():
                     and receipt.get("submission_id") == config.get("submission_id")
                     and receipt.get("package_file_name") == profile_file_name
                     and str(receipt.get("sha256", "")).lower() == expected_profile_sha
-                    and receipt.get("result") == "SUCCEEDED"
+                    and receipt.get("result") in {"SUCCEEDED", "SUCCEEDED_RECONCILED", "SAVED_AND_RECONCILED"}
                     and receipt.get("partner_center_confirmation") in CONFIRMED_UI_STATES
                     for receipt in journal.records())
             except ReceiptJournalError as exc:
@@ -144,25 +144,78 @@ def main():
         job=verify_file(config,package,expected_sha256=expected,
                         max_bytes=int(config.get("max_bytes",4_000_000_000)))
         if args.execute and args.resume_save:
-            hold = package_save_only_hold_reason(config, package)
-            if hold:
-                raise UploadError(hold, "Shared staged-package Save approval/QA gate did not pass")
+            try:
+                prior_state = journal.classify(job)
+                prior_success = next((record for record in journal.records()
+                                      if receipt_matches_job(record, job)), None)
+            except ReceiptJournalError as exc:
+                raise UploadError("DURABLE_LEDGER_INVALID", "Durable receipt ledger is unreadable; refusing a Packages Save") from exc
+            if prior_state != "EXACT_SUCCESS":
+                hold = package_save_only_hold_reason(config, package)
+                if hold:
+                    raise UploadError(hold, "Shared staged-package Save approval/QA gate did not pass")
             browser_connection = PartnerCenterCDPConnection(cdp_discovery.endpoint, config)
             port = browser_connection.__enter__()
-            try:
-                preflight = port.preflight_target(job, recovery_required=True)
-                result = port.resume_uploaded_package_save_and_reconcile(
-                    job, package, config["manual_upload_observation"])
-                result["read_only_preflight"] = preflight
-            except Exception:
-                browser_connection.__exit__(None, None, None)
-                browser_connection = None
-                raise
+            with JobLedger(args.workdir/"ledger.sqlite3") as ledger:
+                try:
+                    # Exact historical success is reconcile-only. In particular,
+                    # do not revisit Save or reload/navigate away from a possibly
+                    # edited Packages form.
+                    preflight = port.preflight_target(job, recovery_required=True)
+                    if prior_state == "EXACT_SUCCESS":
+                        if prior_success is None:
+                            raise UploadError("RECONCILE_REQUIRED", "Exact successful receipt could not be loaded")
+                        result = port.reconcile_saved_package_current_view(job, prior_success)
+                        result["read_only_preflight"] = preflight
+                    elif prior_state == "IDENTITY_CONFLICT":
+                        result = {"status": "RECONCILE_REQUIRED", "reason": "PRIOR_RECEIPT_IDENTITY_CONFLICT",
+                                  "product_id": job.product_id, "submission_id": job.submission_id,
+                                  "package_file_name": job.file_name, "sha256": job.sha256,
+                                  "save_skipped": True, "file_reselected_or_uploaded": False}
+                    else:
+                        reservation, attempts = ledger.reserve_package_save(job)
+                        if reservation == "RESERVED":
+                            try:
+                                result = port.resume_uploaded_package_save_and_reconcile(
+                                    job, package, config["manual_upload_observation"])
+                                save_ok = result.get("status") == "SAVED_AND_RECONCILED"
+                                ledger_receipt = new_execution_receipt(
+                                    product_id=job.product_id, submission_id=job.submission_id,
+                                    package_file_name=job.file_name, sha256=job.sha256,
+                                    result="SAVED_AND_RECONCILED" if save_ok else "RECONCILE_REQUIRED",
+                                    partner_center_confirmation=("UI_PACKAGE_ROW_AND_VALIDATION_SHA_UNOBSERVABLE"
+                                                                  if save_ok else "UNKNOWN"),
+                                    details=result)
+                                ledger.finish_package_save(job, "SAVED" if save_ok else "UNKNOWN",
+                                                           receipt=ledger_receipt)
+                            except Exception:
+                                ledger.finish_package_save(job, "UNKNOWN", receipt={"reason": "SAVE_OUTCOME_REQUIRES_RECONCILIATION"})
+                                raise
+                        elif reservation == "ALREADY_SAVED":
+                            ledger_receipt = ledger.package_save_receipt(job)
+                            if ledger_receipt is None or not receipt_matches_job(ledger_receipt, job):
+                                result = {"status": "RECONCILE_REQUIRED", "reason": "SAVED_LEDGER_RECEIPT_INVALID",
+                                          "save_skipped": True, "file_reselected_or_uploaded": False,
+                                          "page_reloaded": False, "navigation_performed": False}
+                            else:
+                                result = port.reconcile_saved_package_current_view(job, ledger_receipt)
+                                result["save_ledger_state"] = "ALREADY_SAVED"
+                        else:
+                            result = {"status": "RECONCILE_REQUIRED", "reason": reservation,
+                                      "save_attempts": attempts, "product_id": job.product_id,
+                                      "submission_id": job.submission_id, "package_file_name": job.file_name,
+                                      "sha256": job.sha256, "save_skipped": True,
+                                      "file_reselected_or_uploaded": False,
+                                      "page_reloaded": False, "navigation_performed": False}
+                except Exception:
+                    browser_connection.__exit__(None, None, None)
+                    browser_connection = None
+                    raise
             outcome = str(result.get("status", "UNKNOWN"))
             confirmation = result.get("partner_center_confirmation", "UNKNOWN")
             _save_run_receipt(args.workdir, config, job, outcome, confirmation, result, journal)
             print(json.dumps(result, sort_keys=True))
-            return 0 if outcome == "SAVED_AND_RECONCILED" else 2
+            return 0 if outcome in {"SAVED_AND_RECONCILED", "DUPLICATE_CONFIRMED"} else 2
         if args.execute:
             try:
                 prior_state = journal.classify(job)

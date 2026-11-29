@@ -9,6 +9,8 @@ param(
     [Parameter(Mandatory = $true)][string]$ApplicationId,
     [string]$SmokeMarkerPath,
     [string]$PostLaunchScript,
+    [ValidatePattern('^[a-z0-9-]+/\d+$')][string]$FunctionalQaSchema = 'dca-installed-msix-gui-qa/1',
+    [string[]]$FunctionalQaRequiredChecks = @(),
     [ValidateSet('MarkerSmoke','ProcessLaunch')][string]$LaunchMode = 'MarkerSmoke',
     [ValidateRange(30,1800)][int]$OperationTimeoutSeconds = 300,
     [string]$OutputDirectory = $env:RUNNER_TEMP
@@ -185,11 +187,17 @@ public static class PackageActivation {
                 if ($LASTEXITCODE -ne 0) { throw "Installed-package functional QA failed: $LASTEXITCODE" }
                 if (-not (Test-Path -LiteralPath $functionalReceipt -PathType Leaf)) { throw 'Installed-package QA receipt is missing.' }
                 $functional = Get-Content -LiteralPath $functionalReceipt -Raw | ConvertFrom-Json
-                if ($functional.schema_version -ne 'dca-installed-msix-gui-qa/1' -or
+                if ($functional.schema_version -ne $FunctionalQaSchema -or
                     $functional.status -ne 'INSTALLED_PACKAGE_FUNCTIONAL_QA_PASS' -or
                     $functional.candidate_package_sha256 -ne $sourceHashBefore -or
                     $functional.store_write_performed -ne $false) { throw 'Installed-package QA receipt contract or package binding is invalid.' }
                 if (@($functional.checks | Where-Object { $_.status -ne 'PASS' }).Count -gt 0) { throw 'Installed-package QA contains a failed check.' }
+                if ($FunctionalQaRequiredChecks.Count -gt 0) {
+                    $byId = @{}
+                    foreach ($check in @($functional.checks)) { if ($check.id) { $byId[[string]$check.id] = [string]$check.status } }
+                    $missingChecks = @($FunctionalQaRequiredChecks | Where-Object { $byId[[string]$_] -ne 'PASS' })
+                    if ($missingChecks.Count -gt 0) { throw ('Installed-package QA is missing required PASS checks: ' + ($missingChecks -join ', ')) }
+                }
             } | Out-Null
             $launchMethod = 'AUMID_WITH_INSTALLED_PACKAGE_FUNCTIONAL_QA'
         }

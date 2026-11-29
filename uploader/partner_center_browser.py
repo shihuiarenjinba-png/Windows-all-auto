@@ -152,7 +152,11 @@ class PartnerCenterBrowserPort:
 
     def preflight_target(self, job: VerifiedJob, *, recovery_required: bool = False) -> dict[str, Any]:
         """Read-only route checks performed before a package attempt is reserved."""
-        packages_url = self._assert_target(job.product_id, job.submission_id)
+        # Recovery may be looking at a manually uploaded, unsaved Packages
+        # form. Never navigate away from it to prove identity; bind the current
+        # route in place and stop if the operator has another screen open.
+        packages_url = (self._assert_current_packages_target(job.product_id, job.submission_id)
+                        if recovery_required else self._assert_target(job.product_id, job.submission_id))
         meta = safe_page_metadata(self.page)
         expected_path = f"/en-us/dashboard/products/{job.product_id}/submissions/{job.submission_id}/packages"
         if meta["scheme"] != "https" or meta["hostname"] != PARTNER_HOST or meta["path"].rstrip("/") != expected_path:
@@ -166,6 +170,61 @@ class PartnerCenterBrowserPort:
                 "submission_id": job.submission_id, "hostname": meta["hostname"], "path": meta["path"],
                 "existing_package_rows": rows, "read_only": True, "file_selected": False, "save_clicked": False,
                 "packages_url": packages_url}
+
+    def _assert_current_packages_target(self, product_id: str, submission_id: str) -> str:
+        """Validate the current exact Packages page without navigation or reload."""
+        self._assert_session()
+        meta = safe_page_metadata(self.page)
+        expected_path = f"/en-us/dashboard/products/{product_id}/submissions/{submission_id}/packages"
+        if (meta["scheme"] != "https" or meta["hostname"] != PARTNER_HOST
+                or meta["path"].rstrip("/") != expected_path):
+            raise UploadError("RECONCILE_REQUIRED",
+                              "Current tab is not the exact Packages Draft; refusing navigation that could discard unsaved input")
+        self._one(self.page.get_by_role("link", name=self.config["product_name"], exact=True),
+                  "configured product breadcrumb")
+        return f"{PARTNER_ORIGIN}{expected_path}"
+
+    def reconcile_saved_package_current_view(self, job: VerifiedJob,
+                                             previous_receipt: dict[str, Any]) -> dict[str, Any]:
+        """Read-only verification for a prior Save receipt; never clicks or reloads."""
+        if not receipt_matches_job(previous_receipt, job):
+            raise UploadError("RECONCILE_REQUIRED", "Prior receipt does not bind the exact Product/Draft/file/SHA tuple")
+        packages_url = self._assert_current_packages_target(job.product_id, job.submission_id)
+        rows = [x.strip() for x in self.page.locator(PACKAGE_NAME_SELECTOR).all_text_contents() if x.strip()]
+        if rows.count(job.file_name) != 1:
+            raise UploadError("RECONCILE_REQUIRED", "Current Packages view does not contain exactly one receipt-bound file row")
+        state, warnings, errors = self._read_validation(job)
+        if errors or state not in {"WARNING", "VALIDATED"}:
+            raise UploadError("RECONCILE_REQUIRED", "Current package validation is not a known successful state")
+        if sorted(warnings) != sorted(self.config.get("known_warnings", [])):
+            raise UploadError("UNKNOWN_WARNING", "Current warning state differs from the exact profile allowlist")
+        settings = self.config.get("device_family_settings")
+        save_approval = self.config.get("packages_save_approval")
+        if not isinstance(settings, dict) or not isinstance(save_approval, dict):
+            raise UploadError("RECONCILE_REQUIRED", "Saved-state receipt lacks device-family expectation data")
+        current = sorted(label for label in STORE_DEVICE_FAMILY_LABELS.values()
+                         if self._one(self.page.get_by_role("checkbox", name=label, exact=True),
+                                      f"{label} checkbox").is_checked())
+        expected = sorted(settings.get("approved_store_device_families", []))
+        future_label = "Let Microsoft decide whether to make this app available to any future device families"
+        future = self._one(self.page.get_by_role("checkbox", name=future_label, exact=True),
+                           "future device-family checkbox").is_checked()
+        if current != expected or current != sorted(save_approval.get("approved_store_device_families", [])):
+            raise UploadError("RECONCILE_REQUIRED", "Current device-family choices differ from the saved receipt profile")
+        if not isinstance(save_approval.get("future_device_families_enabled"), bool) or future is not save_approval["future_device_families_enabled"]:
+            raise UploadError("RECONCILE_REQUIRED", "Current future-device-family choice differs from the saved receipt profile")
+        save = self._one(self.page.get_by_role("button", name="Save", exact=True), "Packages Save button")
+        if save.is_enabled():
+            raise UploadError("RECONCILE_REQUIRED", "Save is enabled; the current page may contain unsaved changes")
+        return {"status": "DUPLICATE_CONFIRMED", "current_partner_center_reconciled": True,
+                "partner_center_confirmed": True, "partner_center_confirmation": "UI_PACKAGE_ROW_AND_VALIDATION_SHA_UNOBSERVABLE",
+                "product_id": job.product_id, "submission_id": job.submission_id,
+                "package_file_name": job.file_name, "sha256": job.sha256,
+                "partner_center_sha256": None, "package_validation": state, "warnings": warnings,
+                "device_family_selection": {"approved_store_device_families": current,
+                                            "future_device_families_enabled": future},
+                "save_skipped": True, "file_reselected_or_uploaded": False,
+                "page_reloaded": False, "navigation_performed": False, "packages_url": packages_url}
 
     def _goto(self, url: str) -> None:
         # Do not hard-reload a route that is already open in the authenticated
@@ -358,7 +417,7 @@ class PartnerCenterBrowserPort:
     def resume_uploaded_package_save_and_reconcile(self, job: VerifiedJob, package_path: Path,
                                                    observation: dict[str, Any]) -> dict[str, Any]:
         """Save a previously uploaded, hash-bound package row without selecting or uploading a file."""
-        packages_url = self._assert_target(job.product_id, job.submission_id)
+        packages_url = self._assert_current_packages_target(job.product_id, job.submission_id)
         if (observation.get("status") != "UPLOADED_ANALYZED_PENDING_SAVE"
                 or observation.get("product_id") != job.product_id
                 or observation.get("submission_id") != job.submission_id
@@ -429,6 +488,13 @@ class PartnerCenterBrowserPort:
         final_state, final_warnings, final_errors = self._read_validation(job)
         if final_errors or final_state not in {"WARNING", "VALIDATED"} or sorted(final_warnings) != sorted(warnings):
             raise UploadError("UPLOAD_RESULT_UNCONFIRMED", "Reloaded package analysis or warning state changed")
+        final_labels = sorted(label for label in STORE_DEVICE_FAMILY_LABELS.values()
+                              if self._one(self.page.get_by_role("checkbox", name=label, exact=True),
+                                           f"{label} checkbox after Save").is_checked())
+        future_after = self._one(self.page.get_by_role("checkbox", name=future_label, exact=True),
+                                 "future device-family checkbox after Save").is_checked()
+        if final_labels != sorted(approved_labels) or future_after is not expected_future:
+            raise UploadError("UPLOAD_RESULT_UNCONFIRMED", "Reloaded device-family or future-family settings changed")
         return {
             "status": "SAVED_AND_RECONCILED",
             "partner_center_confirmed": True,

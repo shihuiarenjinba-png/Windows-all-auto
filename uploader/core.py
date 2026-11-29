@@ -248,6 +248,13 @@ class JobLedger:
                 FROM uploads""",
             codes * 2,
         )
+        # Packages Save is a distinct remote write from package upload. Keep an
+        # additive, exact-job ledger so save-only recovery cannot bypass the
+        # reservation/idempotency rules used by the upload path.
+        self.db.execute("""CREATE TABLE IF NOT EXISTS package_save_attempts (
+            job_key TEXT PRIMARY KEY, product_id TEXT NOT NULL, submission_id TEXT NOT NULL,
+            package_file_name TEXT NOT NULL, sha256 TEXT NOT NULL, status TEXT NOT NULL,
+            attempts INTEGER NOT NULL, updated_at TEXT NOT NULL, receipt_json TEXT NOT NULL DEFAULT '')""")
 
     def close(self):
         self.db.close()
@@ -269,6 +276,60 @@ class JobLedger:
             (job.product_id, job.submission_id, job.sha256),
         ).fetchone()
         return (str(legacy[0]), int(legacy[1])) if legacy else None
+
+    def package_save_state_for(self, job: VerifiedJob) -> tuple[str, int] | None:
+        row = self.db.execute("SELECT status,attempts FROM package_save_attempts WHERE job_key=?",
+                              (self.key(job),)).fetchone()
+        return (str(row[0]), int(row[1])) if row else None
+
+    def reserve_package_save(self, job: VerifiedJob) -> tuple[str, int]:
+        """Atomically reserve one exact Draft Save; uncertain prior attempts never repeat."""
+        from datetime import datetime, timezone
+        key = self.key(job)
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            row = self.db.execute("SELECT status,attempts,product_id,submission_id,package_file_name,sha256 "
+                                  "FROM package_save_attempts WHERE job_key=?", (key,)).fetchone()
+            if row:
+                status, attempts, product_id, submission_id, filename, digest = row
+                if (product_id, submission_id, filename, digest) != (
+                        job.product_id, job.submission_id, job.file_name, job.sha256):
+                    self.db.execute("ROLLBACK")
+                    return "RECONCILE_REQUIRED", int(attempts)
+                self.db.execute("ROLLBACK")
+                if status == "SAVED":
+                    return "ALREADY_SAVED", int(attempts)
+                return "RECONCILE_REQUIRED", int(attempts)
+            now = datetime.now(timezone.utc).isoformat()
+            self.db.execute("INSERT INTO package_save_attempts "
+                            "(job_key,product_id,submission_id,package_file_name,sha256,status,attempts,updated_at) "
+                            "VALUES(?,?,?,?,?,'IN_PROGRESS',1,?)",
+                            (key, job.product_id, job.submission_id, job.file_name, job.sha256, now))
+            self.db.execute("COMMIT")
+            return "RESERVED", 1
+        except Exception:
+            if self.db.in_transaction:
+                self.db.execute("ROLLBACK")
+            raise
+
+    def finish_package_save(self, job: VerifiedJob, status: str, *, receipt: dict[str, Any] | None = None) -> None:
+        from datetime import datetime, timezone
+        if status not in {"SAVED", "UNKNOWN", "RECONCILE_REQUIRED"}:
+            raise ValueError("illegal package-save status")
+        self.db.execute("UPDATE package_save_attempts SET status=?,updated_at=?,receipt_json=? WHERE job_key=?",
+                        (status, datetime.now(timezone.utc).isoformat(),
+                         json.dumps(receipt or {}, sort_keys=True), self.key(job)))
+
+    def package_save_receipt(self, job: VerifiedJob) -> dict[str, Any] | None:
+        row = self.db.execute("SELECT receipt_json FROM package_save_attempts WHERE job_key=? AND status='SAVED'",
+                              (self.key(job),)).fetchone()
+        if not row or not row[0]:
+            return None
+        try:
+            value = json.loads(row[0])
+        except json.JSONDecodeError:
+            return None
+        return value if isinstance(value, dict) else None
 
     def begin(self, job: VerifiedJob, *, dry_run: bool = False) -> tuple[str, int]:
         key = self.key(job)
