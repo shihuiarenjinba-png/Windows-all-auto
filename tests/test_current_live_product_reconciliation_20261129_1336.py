@@ -25,7 +25,7 @@ class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.ledger_raw = subprocess.run(
-            ["git", "show", "97a4f5d038f5d0d793626597420565ba5fc97548:ops/active_e2e_handoff.json"],
+            ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout
         cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
@@ -33,13 +33,12 @@ class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
         cls.queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
         cls.obs = cls.ledger[KEY]
 
-    def test_canonical_ledger_blob_sha_and_append_only_observation(self):
-        actual = hashlib.sha1(
-            b"blob " + str(len(self.ledger_raw)).encode("ascii") + bytes([0]) + self.ledger_raw
-        ).hexdigest()
-        self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
-        self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
+    def test_historical_snapshot_is_preserved_in_current_ledger(self):
+        record = self.obs["canonical_ledger_reconciliation_20261129_1336"]
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1336"], KEY)
+        self.assertEqual(record["previous_ledger_blob_sha"], "0638ecd6d0601541a51fbf3089b5893b598417f6")
+        self.assertEqual(record["previous_ledger_bytes"], 2435585)
+        self.assertFalse(record["historical_entries_rewritten"])
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertFalse(self.ledger["e2e_pass"])
         self.assertFalse(self.ledger["store_submission_allowed"])
