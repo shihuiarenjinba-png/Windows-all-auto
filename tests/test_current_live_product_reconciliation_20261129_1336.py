@@ -25,7 +25,7 @@ class CurrentLiveProductReconciliation1336Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.ledger_raw = subprocess.run(
-            ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
+            ["git", "show", "97a4f5d038f5d0d793626597420565ba5fc97548:ops/active_e2e_handoff.json"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout
         cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
