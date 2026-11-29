@@ -48,13 +48,14 @@ tools/build_windows_msix.py / tools/msix_handoff.py のpinned blobが必要）�
 
 ```powershell
 python -m all_auto.bridge_poll `
-  --factory-root "C:\work\AI-App-Factory" `
+  --factory-tools-root "C:\work\AI-App-Factory-pr144" `
+  --product-root "C:\work\Focus-Session-Desk-current-source" `
   --slug "focus-session-desk" `
   --approved-identity-file "C:\operator\approved-identity.json" `
   --out "D:\qa-handoff\focus-session-desk"
 ```
 
-- Windows上でのみ実行。IdentityファイルはFactory worktree外の絶対パスを指定する。
+- Windows上でのみ実行。Factory tools rootとproduct rootは別々に指定し、両方ともAI-App-Factoryのoriginを確認する。source SHA/branch/request IDはproduct rootだけから取得する。Identityファイルとoutputは両worktree外の絶対パスを指定する。
 - symlink/junction、path traversal、重複JSON key、oversize、source/branch/request mismatch、
   Store ID / Publisher / Package Name / four-part Version / Partner Center evidenceの不一致はHOLD。
 - Factoryの既存 `--approved-identity-file` CLIへ同じ外部ファイルパスを渡し、
