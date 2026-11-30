@@ -10,7 +10,7 @@
     "canonical_ledger_path": "ops/active_e2e_handoff.json",
     "canonical_ledger_blob_sha": "89ed08b797e7834e6e070e811b67573a9bf166b4",
     "canonical_ledger_bytes": 2671215,
-    "canonical_latest_execution_reconciliation_key": "latest_execution_reconciliation_20261201_0023",
+    "canonical_latest_execution_reconciliation_key": "latest_execution_reconciliation_20261130_1332",
     "pr165_head_sha": "c243f2846fc8131777f91c1d4ab4e445e1f358da",
     "pr165_base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
     "pr165_ahead_by": 438,
@@ -25,7 +25,11 @@
       46466052659,
       46466052742
     ],
-    "pr238_product_source_paths_changed": false
+    "pr238_product_source_paths_changed": false,
+    "canonical_current_execution_reconciliation_key": "latest_execution_reconciliation_20261201_0023",
+    "canonical_latest_execution_reconciliation_key_20261201_0023": "latest_execution_reconciliation_20261201_0023",
+    "canonical_current_execution_reconciliation_observed_at_utc": "2026-11-30T15:23:37Z",
+    "canonical_ledger_updated_at_utc": "2026-11-30T04:32:09Z"
   },
   "new_product_generation_allowed": false,
   "rules": {
@@ -684,11 +688,15 @@
     "canonical_ledger_path": "ops/active_e2e_handoff.json",
     "canonical_ledger_blob_sha": "89ed08b797e7834e6e070e811b67573a9bf166b4",
     "canonical_ledger_bytes": 2671215,
-    "canonical_latest_execution_reconciliation_key": "latest_execution_reconciliation_20261201_0023",
+    "canonical_latest_execution_reconciliation_key": "latest_execution_reconciliation_20261130_1332",
     "canonical_ledger_updated": false,
     "prior_overlay": "ops/active_e2e_handoff_overlay_20261201_0023.json",
     "prior_queue": "ops/completion_rush_queue_20261201_0023.json",
-    "historical_entries_preserved": true
+    "historical_entries_preserved": true,
+    "canonical_current_execution_reconciliation_key": "latest_execution_reconciliation_20261201_0023",
+    "canonical_latest_execution_reconciliation_key_20261201_0023": "latest_execution_reconciliation_20261201_0023",
+    "canonical_current_execution_reconciliation_observed_at_utc": "2026-11-30T15:23:37Z",
+    "canonical_ledger_updated_at_utc": "2026-11-30T04:32:09Z"
   },
   "local_code_sync_receipt_status": {
     "status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN",
