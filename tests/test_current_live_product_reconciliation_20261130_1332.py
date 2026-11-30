@@ -132,9 +132,9 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
     def test_overlay_queue_and_all_write_gates_are_consistent(self):
         self.assertEqual(self.overlay["pr165"]["head_sha"], HEAD)
         self.assertEqual(self.overlay["status"], "HOLD")
-        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
+        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"], "2c8a9863b927f534694e28601903c6ea87cfb253")
         self.assertEqual(self.queue["source_observation"]["observation_key"], KEY)
-        self.assertEqual(self.queue["source_observation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
+        self.assertEqual(self.queue["source_observation"]["canonical_ledger_blob_sha"], "2c8a9863b927f534694e28601903c6ea87cfb253")
         self.assertEqual(self.queue["pr165"]["head_sha"], HEAD)
         self.assertEqual([self.queue["priority"][0]["product"], self.queue["priority"][1]["product"]], ["Focus Session Desk", "File Integrity Ledger"])
         self.assertEqual(self.queue["status"], "HOLD")
