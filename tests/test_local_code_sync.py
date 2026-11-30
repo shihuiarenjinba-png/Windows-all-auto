@@ -208,7 +208,7 @@ class LocalCodeSyncTests(unittest.TestCase):
             fake = FakeGit()
             fake.dirty_slug = "offline-notes-canary"
             with patch.object(sync, "_git", fake):
-                with self.assertRaisesRegex(sync.SyncError, "DIRTY_WORKTREE:signal-sprint"):
+                with self.assertRaisesRegex(sync.SyncError, "DIRTY_WORKTREE:offline-notes-canary"):
                     sync.run_sync(MANIFEST, Path(tmp) / "workspace", run_id="dirty-run-0001")
             self.assertFalse(any(args and args[0] == "fetch" and cwd.name == "offline-notes-canary"
                                  for cwd, args in fake.calls if cwd is not None))
