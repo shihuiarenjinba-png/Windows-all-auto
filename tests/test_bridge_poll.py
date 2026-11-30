@@ -166,7 +166,8 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
         self.fixture=self.root/"factory-artifact"
         self.fixture.mkdir()
         self.source_sha=SHA
-        self.branch="codex/factory-bootstrap-20261026"
+        self.builder_sha="c"*40
+        self.branch="codex/focus-store-assets-gate-20261118"
         self.store_id="9PTESTING"
         self.slug="sample-app"
         self.request_id="app-"+self.slug+"-"+self.source_sha[:12]
@@ -212,10 +213,11 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
         self.refresh_archive()
         self.artifact_meta={
             "id":123,"name":NAME,"expired":False,
-            "workflow_run":{"id":555,"head_sha":self.source_sha},
+            "workflow_run":{"id":555,"head_sha":self.builder_sha},
             "digest":"sha256:"+hashlib.sha256(self.archive).hexdigest()
         }
-        self.custody_run={"id":555,"head_sha":self.source_sha,
+        self.custody_run={"id":555,"head_sha":self.builder_sha,
+            "head_branch":RUN["head_branch"],
             "status":"completed","conclusion":"success"}
         self.ledger=self.root/"ledger.json"
         self.ledger.write_text(json.dumps({"schema_version":1,
@@ -261,7 +263,7 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
                 items=[self.artifact] if REPO in route else []
                 return {"total_count":len(items),"artifacts":items}
             if "/actions/runs/" in route:
-                return RUN
+                return dict(RUN,head_sha=self.builder_sha)
             if "/branches/" in route:
                 return {"commit":{"sha":branch_sha}}
             if "/contents/" in route:
@@ -301,6 +303,8 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
         self.assertFalse(item["github_artifact_custody"]["e2e_pass"])
         self.assertEqual(item["factory_run_id"],555)
         self.assertEqual(item["factory_artifact_id"],123)
+        self.assertEqual(item["factory_builder_head_sha"],self.builder_sha)
+        self.assertEqual(item["factory_builder_branch"],RUN["head_branch"])
         folder=self.out/"packages"/"APP"/("sample-app-"+self.handoff["package_sha256"][:12])
         self.assertEqual({p.name for p in folder.iterdir()},
             {"handoff.json","package.msix","approved-identity.json",
@@ -308,6 +312,9 @@ class AppIdentityReturnTransportTests(unittest.TestCase):
         self.assertEqual((folder/"approved-identity.json").read_bytes(),self.identity_bytes)
         transport=json.loads((folder/"transport_receipt.json").read_text(encoding="utf-8"))
         self.assertEqual(transport["source_sha"],self.source_sha)
+        self.assertEqual(transport["source_branch"],self.branch)
+        self.assertEqual(transport["builder_run_sha"],self.builder_sha)
+        self.assertEqual(transport["builder_branch"],RUN["head_branch"])
         self.assertEqual(transport["package_version"],"1.0.0.0")
         self.assertEqual(transport["approved_identity_file_sha"],self.identity_blob_sha)
         self.assertFalse(transport["store_submission_allowed"])

@@ -105,6 +105,10 @@ class CustodyTests(unittest.TestCase):
         package_bytes = self.local.read_bytes()
         identity = {"name": "OkinawaDesktopTools.Test", "publisher": "CN=Test", "version": "1.0.0.0"}
         source = "a" * 40
+        builder_sha = "c" * 40
+        self.run["head_sha"] = builder_sha
+        self.run["head_branch"] = "codex/factory-builder-fixture"
+        self.artifact["workflow_run"]["head_sha"] = builder_sha
         repository = "https://github.com/shihuiarenjinba-png/AI-App-Factory"
         store_id = "9PTESTING"
         request_id = "app-request-1234"
@@ -148,6 +152,7 @@ class CustodyTests(unittest.TestCase):
         transport = {
             "schema_version": 1, "status": "SOURCE_BOUND_VERSION_APPROVED",
             "source_sha": source, "expected_head_sha": source, "factory_head_sha": source,
+            "builder_run_sha": builder_sha, "builder_branch": "codex/factory-builder-fixture",
             "source_repository": repository, "product_type": "APP", "source_factory": "AI-App-Factory",
             "package_sha256": self.digest, "package_bytes": len(package_bytes), "identity": identity,
             "approval_source": "partner_center", "package_version_gate": "PASS",
@@ -169,7 +174,8 @@ class CustodyTests(unittest.TestCase):
         archive = archive_buffer.getvalue()
         artifact = dict(self.artifact)
         artifact["digest"] = "sha256:" + hashlib.sha256(archive).hexdigest()
-        expected = dict(self.expected, identity=identity, repository="shihuiarenjinba-png/AI-App-Factory")
+        expected = dict(self.expected, identity=identity, repository="shihuiarenjinba-png/AI-App-Factory",
+                         run_head_sha=builder_sha)
         expected_path = Path(self.tmp.name) / "expected-bundle.json"
         expected_path.write_text(json.dumps(expected), encoding="utf-8")
         output = bundle / "github-custody.json"
@@ -194,6 +200,7 @@ class CustodyTests(unittest.TestCase):
         receipt = json.loads(output.read_text(encoding="utf-8"))
         self.assertEqual(receipt["status"], "CUSTODY_VERIFIED_ONLY")
         self.assertEqual(receipt["source_sha"], source)
+        self.assertEqual(receipt["run_head_sha"], builder_sha)
         self.assertFalse(receipt["e2e_pass"])
 
     def test_bundle_transport_receipt_requires_approved_identity_file(self):

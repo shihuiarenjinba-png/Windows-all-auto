@@ -36,11 +36,13 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
         owner, repo = repository.split("/")
         run_id, artifact_id = expected["run_id"], expected["artifact_id"]
         head = expected["source_sha"]
+        run_head = expected.get("run_head_sha", head)
         name = expected["artifact_name"]
         digest = expected["msix_sha256"]
         if not all(type(v) is int and v > 0 for v in (run_id, artifact_id)):
             return hold("ARTIFACT_IDS_INVALID")
-        if (not HEX40.fullmatch(head) or not HEX64.fullmatch(digest)
+        if (not HEX40.fullmatch(head) or not HEX40.fullmatch(run_head)
+                or not HEX64.fullmatch(digest)
                 or not isinstance(name, str) or not name):
             return hold("PIN_INVALID")
 
@@ -49,6 +51,7 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
             return hold("LOCAL_BUNDLE_LINKED")
         bundle_mode = local.is_dir()
         local_identity_bytes = None
+        transport = None
         if bundle_mode:
             children = list(local.iterdir())
             names = {p.name for p in children}
@@ -100,6 +103,7 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                 if (transport.get("status") != "SOURCE_BOUND_VERSION_APPROVED"
                         or transport.get("approval_source") != "partner_center"
                         or transport.get("source_sha") != head
+                        or transport.get("builder_run_sha", head) != run_head
                         or transport.get("expected_head_sha") != head
                         or transport.get("factory_head_sha") != head
                         or transport.get("package_sha256") != digest
@@ -148,11 +152,14 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
         base = "https://api.github.com/repos/{}/{}/actions".format(owner, repo)
         run = fetch_json(base + "/runs/" + str(run_id))
         artifact = fetch_json(base + "/artifacts/" + str(artifact_id))
-        if (run.get("head_sha") != head or run.get("status") != "completed"
+        if transport is not None and transport.get("builder_branch") is not None:
+            if transport.get("builder_branch") != run.get("head_branch"):
+                return hold("LOCAL_TRANSPORT_BUILDER_RUN_MISMATCH")
+        if (run.get("head_sha") != run_head or run.get("status") != "completed"
                 or run.get("conclusion") != "success"):
             return hold("RUN_HEAD_OR_STATUS_MISMATCH")
         if (artifact.get("workflow_run", {}).get("id") != run_id
-                or artifact.get("workflow_run", {}).get("head_sha") != head):
+                or artifact.get("workflow_run", {}).get("head_sha") != run_head):
             return hold("ARTIFACT_RUN_MISMATCH")
         if (artifact.get("id") != artifact_id or artifact.get("name") != name
                 or artifact.get("expired") is not False):
@@ -231,6 +238,7 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
             "msix_sha256": digest, "archive_sha256": archive_sha,
             "run_id": run_id, "artifact_id": artifact_id,
             "artifact_name": name, "repository": repository, "source_sha": head,
+            "run_head_sha": run_head,
             "signature": "NOT_VERIFIED", "checker": "NOT_VERIFIED", "gui": "NOT_VERIFIED",
         }
     except (KeyError, AttributeError, TypeError, ValueError, OSError,
