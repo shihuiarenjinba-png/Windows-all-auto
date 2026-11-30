@@ -205,11 +205,17 @@ class CurrentLedgerGateTests(unittest.TestCase):
             self.assertEqual(item["hold_class"], "DELIVERY_HOLD")
             self.assertTrue(item["product_frozen_for_package"])
             self.assertIsNone(item["package_version"])
-            self.assertIs(item["real_msix_created"], False)
-            source_sha = item.get("current_source_sha") or item.get("candidate_source_sha")
+            self.assertIs(item.get("real_msix_created", item.get("real_msix")), False)
+            if item.get("candidate_request_id"):
+                source_sha = item.get("candidate_source_sha") or item.get("current_source_sha")
+                request_id = item.get("candidate_request_id")
+            else:
+                source_sha = item.get("current_source_sha")
+                request_id = item.get("current_source_request_id") or item.get("current_request_id")
             self.assertTrue(source_sha)
+            self.assertTrue(request_id)
             identity = {
-                "request_id": item.get("current_source_request_id") or item.get("candidate_request_id"),
+                "request_id": request_id,
                 "source_sha": source_sha,
                 "verified_source_sha": "stale-source",
                 "expected_head_sha": source_sha,
