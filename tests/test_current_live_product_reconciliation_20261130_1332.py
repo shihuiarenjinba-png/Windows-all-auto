@@ -26,14 +26,12 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         cls.overlay_2140 = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_2140.json").read_text(encoding="utf-8"))
 
     def test_reconciliation_fix_is_stacked_on_ledger_append_and_observed_head(self):
+        history = set(subprocess.run(
+            ["git", "rev-list", "HEAD"],
+            check=True, cwd=ROOT, stdout=subprocess.PIPE, text=True
+        ).stdout.splitlines())
         for ancestor in (LEDGER_APPEND_COMMIT, HEAD):
-            result = subprocess.run(
-                ["git", "merge-base", "--is-ancestor", ancestor, "HEAD"],
-                check=False, cwd=ROOT,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(result.returncode, 0, msg=result.stderr or ancestor)
+            self.assertIn(ancestor, history, msg=f"{ancestor} is not reachable from the checked-out PR head")
 
     def test_canonical_ledger_hash_and_historical_pointer(self):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()

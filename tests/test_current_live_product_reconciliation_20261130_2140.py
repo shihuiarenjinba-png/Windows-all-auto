@@ -30,11 +30,11 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
         )
 
     def test_reconciliation_commit_is_stacked_on_observed_live_head(self):
-        result = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, "HEAD"],
-            check=False, cwd=ROOT, capture_output=True, text=True
-        )
-        self.assertEqual(result.returncode, 0, msg=result.stderr or OBSERVED_HEAD)
+        history = set(subprocess.run(
+            ["git", "rev-list", "HEAD"],
+            check=True, cwd=ROOT, stdout=subprocess.PIPE, text=True
+        ).stdout.splitlines())
+        self.assertIn(OBSERVED_HEAD, history, msg=f"{OBSERVED_HEAD} is not reachable from the checked-out PR head")
 
     def test_append_only_ledger_blob_and_current_pointer(self):
         digest = hashlib.sha1(
