@@ -30,11 +30,19 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
         )
 
     def test_reconciliation_commit_is_stacked_on_observed_live_head(self):
+        head_sha = subprocess.run(["git", "rev-parse", "HEAD"], check=True, cwd=ROOT, stdout=subprocess.PIPE, text=True).stdout.strip()
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], check=True, cwd=ROOT, stdout=subprocess.PIPE, text=True).stdout.strip()
         history = set(subprocess.run(
             ["git", "rev-list", "HEAD"],
             check=True, cwd=ROOT, stdout=subprocess.PIPE, text=True
         ).stdout.splitlines())
-        self.assertIn(OBSERVED_HEAD, history, msg=f"{OBSERVED_HEAD} is not reachable from the checked-out PR head")
+        object_type = subprocess.run(["git", "cat-file", "-t", OBSERVED_HEAD], check=False, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        merge_base = subprocess.run(["git", "merge-base", OBSERVED_HEAD, head_sha], check=False, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.assertIn(
+            OBSERVED_HEAD,
+            history,
+            msg=f"{OBSERVED_HEAD} is not reachable; root={root}; head={head_sha}; object_type={object_type.stdout.strip()}; merge_base={merge_base.stdout.strip()}; merge_error={merge_base.stderr.strip()}",
+        )
 
     def test_append_only_ledger_blob_and_current_pointer(self):
         digest = hashlib.sha1(
