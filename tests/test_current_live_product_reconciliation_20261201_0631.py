@@ -90,11 +90,17 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         )
 
     def test_metadata_commit_is_directly_stacked_on_observed_head_without_product_edits(self):
+        # Resolve the detached checkout to an explicit commit before checking
+        # ancestry. The workflow has already verified this exact target SHA.
+        repo_root = Path(git("rev-parse", "--show-toplevel")).resolve()
+        self.assertEqual(repo_root, ROOT.resolve())
+        current_head = git("rev-parse", "HEAD")
+        self.assertRegex(current_head, r"^[0-9a-f]{40}$")
         subprocess.run(
-            ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, "HEAD"],
+            ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, current_head],
             cwd=ROOT, check=True, capture_output=True, text=True
         )
-        self.assertNotEqual(git("rev-parse", "HEAD"), OBSERVED_HEAD)
+        self.assertNotEqual(current_head, OBSERVED_HEAD)
         self.assertEqual(
             git("rev-parse", "HEAD:ops/active_e2e_handoff.json"),
             self.current_overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"],
