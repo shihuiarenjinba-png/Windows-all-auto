@@ -18,7 +18,7 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.raw = subprocess.run(
             ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
-            check=True, stdout=subprocess.PIPE
+            check=True, cwd=ROOT, stdout=subprocess.PIPE
         ).stdout
         cls.ledger = json.loads(cls.raw.decode("utf-8"))
         cls.obs = cls.ledger[KEY]
@@ -32,7 +32,7 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
     def test_reconciliation_commit_is_stacked_on_observed_live_head(self):
         result = subprocess.run(
             ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, "HEAD"],
-            check=False, capture_output=True, text=True
+            check=False, cwd=ROOT, capture_output=True, text=True
         )
         self.assertEqual(result.returncode, 0, msg=result.stderr or OBSERVED_HEAD)
 
@@ -42,7 +42,7 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
         ).hexdigest()
         current_blob = subprocess.run(
             ["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
-            check=True, stdout=subprocess.PIPE, text=True
+            check=True, cwd=ROOT, stdout=subprocess.PIPE, text=True
         ).stdout.strip()
         self.assertEqual(digest, current_blob)
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)

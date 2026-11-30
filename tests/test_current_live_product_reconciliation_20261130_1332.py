@@ -18,7 +18,7 @@ CI_RUNS = [46343921674, 46343921690, 46343921669]
 class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.raw = subprocess.run(["git", "show", "HEAD:ops/active_e2e_handoff.json"], check=True, stdout=subprocess.PIPE).stdout
+        cls.raw = subprocess.run(["git", "show", "HEAD:ops/active_e2e_handoff.json"], check=True, cwd=ROOT, stdout=subprocess.PIPE).stdout
         cls.ledger = json.loads(cls.raw.decode("utf-8"))
         cls.obs = cls.ledger[KEY]
         cls.overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_1332.json").read_text(encoding="utf-8"))
@@ -29,7 +29,7 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         for ancestor in (LEDGER_APPEND_COMMIT, HEAD):
             result = subprocess.run(
                 ["git", "merge-base", "--is-ancestor", ancestor, "HEAD"],
-                check=False,
+                check=False, cwd=ROOT,
                 capture_output=True,
                 text=True,
             )
@@ -39,7 +39,7 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
         current_blob = subprocess.run(
             ["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
-            check=True, stdout=subprocess.PIPE, text=True
+            check=True, cwd=ROOT, stdout=subprocess.PIPE, text=True
         ).stdout.strip()
         self.assertEqual(digest, current_blob)
         self.assertEqual(self.overlay_2140["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
