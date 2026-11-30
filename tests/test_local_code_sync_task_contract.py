@@ -25,7 +25,8 @@ class LocalCodeSyncTaskContractTests(unittest.TestCase):
 
     def test_scheduler_execution_is_read_back_not_assumed(self):
         self.assertIn("Register-ScheduledTask", self.script)
-        self.assertIn("Start-ScheduledTask", self.script)
+        self.assertIn("$scheduledAt = (Get-Date).AddMinutes(2)", self.script)
+        self.assertIn("task_trigger_type = \"SCHEDULED_ONCE\"", self.script)
         self.assertIn("Get-ScheduledTaskInfo", self.script)
         self.assertIn("LastTaskResult", self.script)
         self.assertIn("TASK_SCHEDULER_EXECUTION_TIMEOUT", self.script)
