@@ -72,8 +72,8 @@ jobs:
         run: |
           target="${{ github.event.pull_request.head.sha || github.sha }}"
           target_ref="${{ github.event.pull_request.head.ref || github.ref_name }}"
-          # Fetch enough of the exact head branch to include the historical ledger commits.
-          git fetch --depth=1000 --no-tags origin "+refs/heads/${target_ref}:refs/remotes/origin/${target_ref}"
+          # actions/checkout uses fetch-depth: 0; refresh the exact branch without making the repository shallow.
+          git fetch --no-tags origin "+refs/heads/${target_ref}:refs/remotes/origin/${target_ref}"
           if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
             echo "SHALLOW_HISTORY_UNRESOLVED"
             exit 1
