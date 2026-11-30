@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "path": "ops/active_e2e_handoff_overlay_20261201_0438.json",
-  "observed_at_utc": "2026-11-30T19:44:46Z",
+  "observed_at_utc": "2026-11-30T19:47:03Z",
   "record_type": "SUPPLEMENTAL_OVERLAY_ONLY__CANONICAL_LEDGER_UNCHANGED",
   "reconciles_against": "ops/active_e2e_handoff.json; ops/active_e2e_handoff_overlay_20261201_0333.json; latest exact-head GitHub evidence",
   "repository": "shihuiarenjinba-png/Windows-all-auto",
@@ -100,12 +100,12 @@
     "state": "OPEN_DRAFT",
     "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
     "exact_head_ci_run_ids": [
-      46489345095,
-      46489345121,
-      46489345345
+      46498880465,
+      46498880383,
+      46498880287
     ],
-    "exact_head_checkout_sha": "0b6ac6ae44c2501fe11c53c53fb6ded4a661d867",
-    "offline_qa_tests": 791,
+    "exact_head_checkout_sha": "1e14ad0cec69c1222055afec9317262bc5e080a4",
+    "offline_qa_tests": 798,
     "offline_qa_ubuntu": "PASS",
     "offline_qa_windows": "PASS",
     "artifact_custody": "PASS",
@@ -123,13 +123,14 @@
     "product_source_changed": false,
     "real_product_msix": false,
     "product_e2e_status": "HOLD",
-    "verified_pr_head_sha": "0b6ac6ae44c2501fe11c53c53fb6ded4a661d867",
+    "verified_pr_head_sha": "1e14ad0cec69c1222055afec9317262bc5e080a4",
     "exact_head_ci_runs": {
-      "artifact_custody": 46489345095,
-      "offline_qa": 46489345121,
-      "transport_regression": 46489345345
+      "artifact_custody": 46498880465,
+      "offline_qa": 46498880383,
+      "transport_regression": 46498880287
     },
-    "exact_head_reconciled_after_0333_overlay": true
+    "exact_head_reconciled_after_0333_overlay": true,
+    "reconciliation_commit_ci_status": "PASS_ALL_THREE_RUNS"
   },
   "windows_all_auto_pr161": {
     "number": 161,
@@ -468,12 +469,18 @@
     "windows_checker_product_receipt": false,
     "local_gui_install_receipt": false,
     "product_e2e_pass": false,
-    "windows_all_auto_verified_head_sha": "0b6ac6ae44c2501fe11c53c53fb6ded4a661d867",
+    "windows_all_auto_verified_head_sha": "1e14ad0cec69c1222055afec9317262bc5e080a4",
     "factory_export_pr": 161,
     "factory_export_verified_head_sha": "967bca0e62d66beb9c1219c22168ed6b9d2aeebb",
     "factory_export_ci_status": "PASS_REQUIRED_LINUX_AND_WINDOWS_CONTRACT_JOBS",
     "factory_export_trigger": "PUSH_ONLY_ON_EXPLICIT_REQUEST_MARKER",
-    "factory_export_request_marker_committed": false
+    "factory_export_request_marker_committed": false,
+    "exact_head_ci_run_ids": [
+      46498880465,
+      46498880383,
+      46498880287
+    ],
+    "offline_qa_tests": 798
   },
   "local_code_sync_receipt_status": {
     "status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN",
