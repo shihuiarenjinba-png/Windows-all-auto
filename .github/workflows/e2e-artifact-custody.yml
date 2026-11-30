@@ -58,6 +58,13 @@ jobs:
             exit 1
           fi
           echo "EXACT_HEAD_CHECKOUT=$actual"
+          echo "IS_SHALLOW=$(git rev-parse --is-shallow-repository)"
+          echo "PR165_BASE=$(git rev-parse refs/remotes/origin/pr165-base)"
+          echo "E389_TYPE=$(git cat-file -t e389f6c0f2d24df3d5bb595b2551673e071d3ad9 || true)"
+          echo "BD434_TYPE=$(git cat-file -t bd4346387352718f092027ba8dbf1136b64bb64b || true)"
+          echo "E389_BASE_MERGE=$(git merge-base e389f6c0f2d24df3d5bb595b2551673e071d3ad9 refs/remotes/origin/pr165-base || true)"
+          echo "E389_HEAD_MERGE=$(git merge-base e389f6c0f2d24df3d5bb595b2551673e071d3ad9 HEAD || true)"
+          git log --oneline --decorate --graph --all --boundary -n 30
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
