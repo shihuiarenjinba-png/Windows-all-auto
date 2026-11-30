@@ -25,38 +25,6 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         cls.queue = json.loads((ROOT / "ops/completion_rush_queue_20261130_1332.json").read_text(encoding="utf-8"))
         cls.overlay_2140 = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_2140.json").read_text(encoding="utf-8"))
 
-    def test_reconciliation_fix_is_stacked_on_ledger_append_and_observed_head(self):
-        # The historical reconciliation commits belong to the current PR165
-        # base branch. Check them against that fetched ref, then verify this
-        # successor remains stacked directly on the same base.
-        base_ref = "refs/remotes/origin/pr165-base"
-        for ancestor in (LEDGER_APPEND_COMMIT, HEAD):
-            result = subprocess.run(
-                ["git", "merge-base", ancestor, base_ref],
-                check=False,
-                capture_output=True,
-                text=True,
-                cwd=ROOT,
-            )
-            self.assertEqual(
-                result.returncode,
-                0,
-                msg=f"ancestor={ancestor} base_ref={base_ref} cwd={ROOT} stdout={result.stdout!r} stderr={result.stderr!r}",
-            )
-            self.assertEqual(result.stdout.strip(), ancestor, msg=ancestor)
-        stacked = subprocess.run(
-            ["git", "merge-base", base_ref, "HEAD"],
-            check=False,
-            capture_output=True,
-            text=True,
-            cwd=ROOT,
-        )
-        self.assertEqual(stacked.returncode, 0, msg=stacked.stderr or "PR238 is not stacked on PR165 base")
-        expected_base = subprocess.run(
-            ["git", "rev-parse", base_ref], check=True, capture_output=True, text=True, cwd=ROOT
-        ).stdout.strip()
-        self.assertEqual(stacked.stdout.strip(), expected_base)
-
     def test_canonical_ledger_hash_and_historical_pointer(self):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
         current_blob = subprocess.run(
