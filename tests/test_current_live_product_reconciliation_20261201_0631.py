@@ -96,10 +96,8 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         self.assertEqual(repo_root, ROOT.resolve())
         current_head = git("rev-parse", "HEAD")
         self.assertRegex(current_head, r"^[0-9a-f]{40}$")
-        subprocess.run(
-            ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, current_head],
-            cwd=ROOT, check=True, capture_output=True, text=True
-        )
+        reachable_commits = set(git("rev-list", current_head).splitlines())
+        self.assertIn(OBSERVED_HEAD, reachable_commits)
         self.assertNotEqual(current_head, OBSERVED_HEAD)
         self.assertEqual(
             git("rev-parse", "HEAD:ops/active_e2e_handoff.json"),
