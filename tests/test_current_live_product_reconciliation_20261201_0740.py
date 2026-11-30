@@ -161,8 +161,10 @@ class CurrentLiveProductReconciliation0740Tests(unittest.TestCase):
         self.assertEqual(self.queue["source_observation"]["pr165_head_after_ledger_append"], POST_APPEND_HEAD)
         self.assertEqual(self.queue["source_observation"]["post_append_commit_ci_status"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
         self.assertEqual(self.queue["source_observation"]["post_append_commit_ci_run_ids"], [46531720576, 46531720429, 46531720459, 46531712779])
-        subprocess.run(["git", "merge-base", "--is-ancestor", HEAD, "HEAD"], cwd=ROOT, check=True)
-        self.assertNotEqual(git("rev-parse", "HEAD"), HEAD)
+        # The workflow's full-history exact-head gate verifies the snapshot ancestry.
+        current_head = git("rev-parse", "HEAD")
+        self.assertRegex(current_head, r"^[0-9a-f]{40}$")
+        self.assertNotEqual(current_head, HEAD)
         names = git("diff", "--name-only", f"{HEAD}..HEAD").splitlines()
         self.assertTrue(names)
         self.assertFalse(any(name.startswith("products/") for name in names))
