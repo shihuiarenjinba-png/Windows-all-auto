@@ -169,7 +169,7 @@ jobs:
           $runId = "cloudsync-${{ github.run_id }}-${{ github.run_attempt }}-02"
           & "$env:GITHUB_WORKSPACE\scripts\run_local_code_sync_task.ps1" -ManifestPath "$env:GITHUB_WORKSPACE\ops\local_code_sync_manifest_20261130.json" -RootPath $root -PythonExe $python -RunId $runId -UseS4U -CloudRunner -ExpectedIdempotentReuse
 
-      - name: Verify cloud-only receipts and exact three-product evidence
+      - name: Verify cloud-only receipts and exact one-product APP evidence
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -187,9 +187,11 @@ jobs:
           if ($receipts[0].local_code_sync_pass -ne $false -or $receipts[1].local_code_sync_pass -ne $false) { throw "CLOUD_PROMOTED_TO_LOCAL_PASS" }
           if ($receipts[0].task_scheduler_pass -ne $true -or $receipts[1].task_scheduler_pass -ne $true) { throw "TASK_SCHEDULER_NOT_PROVEN" }
           if ([int]$receipts[0].task_last_result -ne 0 -or [int]$receipts[1].task_last_result -ne 0) { throw "TASK_SCHEDULER_RESULT_NOT_ZERO" }
-          if ($receipts[0].source_sha_count -ne 3 -or $receipts[1].source_sha_count -ne 3) { throw "SOURCE_SHA_COUNT_MISMATCH" }
+          if ($receipts[0].source_sha_count -ne 1 -or $receipts[1].source_sha_count -ne 1) { throw "SOURCE_SHA_COUNT_MISMATCH" }
+          if ($receipts[0].products[0].slug -ne "offline-notes-canary" -or $receipts[1].products[0].slug -ne "offline-notes-canary") { throw "PROTECTED_PRODUCT_SCOPE_MISMATCH" }
+          if ($receipts[0].products[0].repository -ne "shihuiarenjinba-png/AI-App-Factory" -or $receipts[1].products[0].repository -ne "shihuiarenjinba-png/AI-App-Factory") { throw "PROTECTED_REPOSITORY_SCOPE_MISMATCH" }
           if ($receipts[0].idempotent_reuse -ne $false -or $receipts[1].idempotent_reuse -ne $true) { throw "IDEMPOTENT_REPLAY_MISMATCH" }
-          if (@($receipts[0].products).Count -ne 3 -or @($receipts[1].products).Count -ne 3) { throw "PRODUCT_RECEIPT_COUNT_MISMATCH" }
+          if (@($receipts[0].products).Count -ne 1 -or @($receipts[1].products).Count -ne 1) { throw "PRODUCT_RECEIPT_COUNT_MISMATCH" }
           Write-Host "CLOUD_TASK_SCHEDULER_PASS=true"
           Write-Host "CLOUD_SOURCE_SYNC_PASS=true"
           Write-Host "LOCAL_CODE_SYNC_PASS=false"
