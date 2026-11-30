@@ -36,9 +36,13 @@ class CurrentLiveProductReconciliation202612010820Tests(unittest.TestCase):
         cls.focus = cls.factory["focus_session_desk"]
         cls.integrity = cls.factory["file_integrity_ledger"]
 
-    def test_current_pointer_and_append_only_ledger_reconciliation(self):
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
+    def test_historical_pointer_and_append_only_ledger_reconciliation(self):
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0820"], KEY)
         self.assertIn(KEY, self.ledger)
+        current_key = self.ledger["current_execution_reconciliation_key"]
+        self.assertIn(current_key, self.ledger)
+        self.assertEqual(self.ledger[current_key]["status"], "HOLD")
+        self.assertIs(self.ledger[current_key]["e2e_pass"], False)
         self.assertEqual(self.observation["pr165"]["head_sha"], OBSERVED_HEAD)
         self.assertTrue(self.observation["canonical_ledger_reconciliation"]["append_only"])
         self.assertTrue(self.observation["canonical_ledger_reconciliation"]["historical_entries_preserved"])
@@ -107,17 +111,13 @@ class CurrentLiveProductReconciliation202612010820Tests(unittest.TestCase):
     def test_overlay_queue_and_ledger_blob_are_identical(self):
         self.assertEqual(self.overlay["current_execution_reconciliation_key"], KEY)
         self.assertEqual(self.queue["current_execution_reconciliation_key"], KEY)
-        # Read the Git object from HEAD; do not hash the checked-out working-tree
-        # file because Windows core.autocrlf can convert its line endings.
-        ledger_blob_sha = subprocess.run(
-            ["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
-            cwd=ROOT, check=True, capture_output=True, text=True,
-        ).stdout.strip()
-        self.assertEqual(ledger_blob_sha, LEDGER_BLOB_SHA)
+        # Read the immutable historical Git blob, not the checked-out working-tree
+        # file: later ledger appends change HEAD and Windows may convert line endings.
         ledger_object_bytes = subprocess.run(
-            ["git", "cat-file", "-p", ledger_blob_sha],
+            ["git", "cat-file", "-p", LEDGER_BLOB_SHA],
             cwd=ROOT, check=True, capture_output=True,
         ).stdout
+        self.assertEqual(git_blob_sha(ledger_object_bytes), LEDGER_BLOB_SHA)
         self.assertEqual(git_blob_sha(ledger_object_bytes), LEDGER_BLOB_SHA)
         self.assertEqual(self.overlay["canonical_ledger_blob_sha"], LEDGER_BLOB_SHA)
         self.assertEqual(self.queue["canonical_ledger_blob_sha"], LEDGER_BLOB_SHA)
