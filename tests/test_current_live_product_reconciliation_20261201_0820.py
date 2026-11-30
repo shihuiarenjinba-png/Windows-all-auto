@@ -107,26 +107,22 @@ class CurrentLiveProductReconciliation202612010820Tests(unittest.TestCase):
     def test_overlay_queue_and_ledger_blob_are_identical(self):
         self.assertEqual(self.overlay["current_execution_reconciliation_key"], KEY)
         self.assertEqual(self.queue["current_execution_reconciliation_key"], KEY)
-        # Hash the immutable Git object, not the checked-out working-tree file:
-        # Windows core.autocrlf may convert JSON line endings after checkout.
-        subprocess.run(
-            ["git", "merge-base", "--is-ancestor", SNAPSHOT_COMMIT, "HEAD"],
-            cwd=ROOT, check=True, capture_output=True,
-        )
-        snapshot_blob_sha = subprocess.run(
-            ["git", "rev-parse", f"{SNAPSHOT_COMMIT}:ops/active_e2e_handoff.json"],
+        # Read the Git object from HEAD; do not hash the checked-out working-tree
+        # file because Windows core.autocrlf can convert its line endings.
+        ledger_blob_sha = subprocess.run(
+            ["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
             cwd=ROOT, check=True, capture_output=True, text=True,
         ).stdout.strip()
-        self.assertEqual(snapshot_blob_sha, LEDGER_BLOB_SHA)
-        snapshot_ledger_bytes = subprocess.run(
-            ["git", "cat-file", "-p", snapshot_blob_sha],
+        self.assertEqual(ledger_blob_sha, LEDGER_BLOB_SHA)
+        ledger_object_bytes = subprocess.run(
+            ["git", "cat-file", "-p", ledger_blob_sha],
             cwd=ROOT, check=True, capture_output=True,
         ).stdout
-        self.assertEqual(git_blob_sha(snapshot_ledger_bytes), LEDGER_BLOB_SHA)
+        self.assertEqual(git_blob_sha(ledger_object_bytes), LEDGER_BLOB_SHA)
         self.assertEqual(self.overlay["canonical_ledger_blob_sha"], LEDGER_BLOB_SHA)
         self.assertEqual(self.queue["canonical_ledger_blob_sha"], LEDGER_BLOB_SHA)
-        self.assertEqual(self.overlay["canonical_ledger_bytes"], len(snapshot_ledger_bytes))
-        self.assertEqual(self.queue["canonical_ledger_bytes"], len(snapshot_ledger_bytes))
+        self.assertEqual(self.overlay["canonical_ledger_bytes"], len(ledger_object_bytes))
+        self.assertEqual(self.queue["canonical_ledger_bytes"], len(ledger_object_bytes))
         self.assertEqual(self.overlay["snapshot_commit_sha"], SNAPSHOT_COMMIT)
         self.assertEqual(self.overlay["snapshot_commit_parent_sha"], OBSERVED_HEAD)
         self.assertEqual(self.overlay["post_append_commit_ci"]["status"], "PENDING_AFTER_APPEND_COMMIT")
