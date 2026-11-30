@@ -62,7 +62,7 @@ class CurrentLiveProductReconciliation20261128_2238Tests(unittest.TestCase):
 
     def test_canonical_ledger_points_to_this_reconciliation_and_keeps_hold(self):
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261128_2238"], "latest_execution_reconciliation_20261128_2238")
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261129_2058")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1134")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2058"], "latest_execution_reconciliation_20261129_2058")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
