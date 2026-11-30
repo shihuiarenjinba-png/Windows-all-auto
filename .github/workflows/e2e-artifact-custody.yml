@@ -47,6 +47,7 @@ jobs:
         run: |
           target="${{ github.event.pull_request.head.sha || github.sha }}"
           git fetch --no-tags origin "$target"
+          git fetch --no-tags origin refs/heads/codex/e2e-artifact-custody-20261114:refs/remotes/origin/pr165-base
           git checkout --detach FETCH_HEAD
           actual="$(git rev-parse HEAD)"
           if [ "$actual" != "$target" ]; then
