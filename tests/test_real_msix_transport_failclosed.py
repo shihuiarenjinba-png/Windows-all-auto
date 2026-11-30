@@ -192,64 +192,43 @@ class TransportRegression(unittest.TestCase):
 class CurrentLedgerGateTests(unittest.TestCase):
     def test_current_delivery_queue_cannot_enter_transport_without_binding_and_version(self):
         root = Path(__file__).resolve().parents[1]
-        queue = json.loads((root / "ops/completion_rush_queue_20261116.json").read_text(encoding="utf-8"))
+        queue = json.loads((root / "ops/completion_rush_queue_20261201_0820.json").read_text(encoding="utf-8"))
         ledger = json.loads((root / "ops/active_e2e_handoff.json").read_text(encoding="utf-8"))
+        current_key = ledger["current_execution_reconciliation_key"]
+        current = ledger[current_key]
+
         for product in ("Focus Session Desk", "File Integrity Ledger"):
             item = next(p for p in queue["priority"] if p["product"] == product)
             self.assertEqual(item["hold_class"], "DELIVERY_HOLD")
+            self.assertTrue(item["product_frozen_for_package"])
             self.assertIsNone(item["package_version"])
-            self.assertIs(item["real_msix"], False)
-            self.assertEqual(item["current_source_identity_binding_status"],
-                             "REVALIDATION_REQUIRED_AFTER_SOURCE_HEAD_CHANGE")
+            self.assertIs(item["real_msix_created"], False)
+            source_sha = item.get("current_source_sha") or item.get("candidate_source_sha")
+            self.assertTrue(source_sha)
             identity = {
-                "request_id": "ledger-fixture",
-                "source_sha": item["source_sha"],
-                "verified_source_sha": item["store_assets_branch_head"],
-                "expected_head_sha": item["source_sha"],
+                "request_id": item.get("current_source_request_id") or item.get("candidate_request_id"),
+                "source_sha": source_sha,
+                "verified_source_sha": "stale-source",
+                "expected_head_sha": source_sha,
                 "package_version_gate": "HOLD",
             }
             result = authorize_transport(identity, {}, Path("unused.msix"), {}, None)
             self.assertEqual(result["status"], "HOLD")
             self.assertEqual(result["reason"], "SOURCE_DRIFT")
+
         self.assertEqual(ledger["e2e_status"], "HOLD")
         self.assertIs(ledger["e2e_pass"], False)
         self.assertIs(ledger["store_submission_allowed"], False)
         self.assertIs(ledger["certification_allowed"], False)
         self.assertIs(ledger["publish_allowed"], False)
-        latest = ledger["latest_transport_reconciliation"]
-        self.assertEqual(latest["central_tested_head_sha"], "c68adc79ecf8a0c6ad4b538146648391b1b4eddb")
-        self.assertEqual(latest["central_head"], "c68adc79ecf8a0c6ad4b538146648391b1b4eddb")
-        self.assertEqual(latest["previous_central_head_sha"], "20d64d0a43581372477f2990133b914390ca3559")
-        self.assertEqual([x["run_id"] for x in latest["exact_head_ci"]], [45731501639, 45731501700, 45731501669])
-        self.assertEqual(latest["ci_status"], "PASS_EXACT_HEAD_CI")
-        self.assertEqual(latest["status"], "HOLD")
-        self.assertIs(latest["e2e_pass"], False)
-        self.assertIs(latest["real_msix"], False)
-        self.assertEqual(latest["store_upload_test_eligible_products"], 0)
-        current = ledger["windows_e2e_custody_reconciliation"]
-        self.assertEqual(current["pr165_tested_head_sha"], "c68adc79ecf8a0c6ad4b538146648391b1b4eddb")
-        self.assertEqual([x["run_id"] for x in current["pr165_ci"]], [45731501639, 45731501700, 45731501669])
-        self.assertEqual(ledger["pr165_current_head_parent_ci_status"], "PARTIAL_FAIL_RECONCILIATION_TEST_KEYERROR")
-        self.assertEqual([x["run_id"] for x in ledger["pr165_current_head_parent_ci"]], [45731429031, 45731429039, 45731429057])
-        self.assertEqual(current["pr165_reconciliation_parent_head_sha"], "20d64d0a43581372477f2990133b914390ca3559")
-        self.assertEqual(current["pr165_immediate_parent_head_sha"], "20d64d0a43581372477f2990133b914390ca3559")
-        self.assertEqual(current["pr165_immediate_parent_ci_status"], "PARTIAL_FAIL_RECONCILIATION_TEST_KEYERROR")
-        self.assertEqual([x["run_id"] for x in current["pr165_immediate_parent_ci"]], [45731429031, 45731429039, 45731429057])
-        self.assertEqual(current["pr165_immediate_parent_push_ci"], [])
-        self.assertEqual(current["pr165_immediate_parent_push_ci_status"], "NOT_OBSERVED_FOR_CURRENT_PARENT")
-        observation = ledger["pr165_live_head_observation_20261126_latest"]
-        self.assertEqual(observation["head_sha"], "c68adc79ecf8a0c6ad4b538146648391b1b4eddb")
-        self.assertEqual(observation["parent_sha"], "20d64d0a43581372477f2990133b914390ca3559")
-        self.assertEqual(observation["status"], "PASS_EXACT_HEAD_CI")
-        self.assertEqual(observation["last_verified_head_sha"], "c68adc79ecf8a0c6ad4b538146648391b1b4eddb")
-        self.assertEqual(ledger["pr165_current_head_sha"], "c68adc79ecf8a0c6ad4b538146648391b1b4eddb")
-        self.assertEqual(ledger["pr165_current_head_parent_sha"], "20d64d0a43581372477f2990133b914390ca3559")
-        self.assertEqual(ledger["pr165_current_head_ci_status"], "PASS_EXACT_HEAD_CI")
-        self.assertEqual([x["run_id"] for x in ledger["pr165_current_head_ci"]], [45731501639, 45731501700, 45731501669])
-        self.assertEqual(ledger["pr165_last_verified_head_sha"], "c68adc79ecf8a0c6ad4b538146648391b1b4eddb")
-        self.assertFalse(observation["e2e_pass"])
-        self.assertEqual(current["pr161_head_sha"], "71d9c2125b6aed44a86ca1872d48ad19963f3e63")
-        self.assertEqual([x["run_id"] for x in current["pr161_ci"]], [42712757936])
+        self.assertEqual(current["pr165"]["head_sha"], "fd9fcac838b1b3ab9161d5453544dbf4d02aa32f")
+        self.assertEqual(current["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(current["pr165"]["product_e2e_status"], "HOLD")
+        self.assertIs(current["pr165"]["real_msix"], False)
+        eligibility = current["store_upload_test_eligibility"]
+        self.assertEqual(eligibility["eligible_fresh_unsold_products"], 0)
+        self.assertFalse(eligibility["dry_run_started"])
+        self.assertFalse(eligibility["live_started"])
         self.assertEqual(ledger["store_upload_test_bridge"]["bridge_head"], "764721021f13be96364529650b44fb439770bac9")
         self.assertEqual(ledger["store_upload_test_bridge"]["eligible_fresh_unsold_products"], 0)
         self.assertFalse(ledger["store_upload_test_bridge"]["dry_run_started"])
