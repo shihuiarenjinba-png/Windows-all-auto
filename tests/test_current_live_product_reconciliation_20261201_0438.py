@@ -26,11 +26,11 @@ class CurrentLiveProductReconciliation202612010438Tests(unittest.TestCase):
     def test_pr240_exact_head_ci_is_reconciled_without_product_e2e_claim(self):
         p = self.overlay["pr240"]
         self.assertEqual(p["number"], 240)
-        self.assertEqual(p["verified_pr_head_sha"], "0b6ac6ae44c2501fe11c53c53fb6ded4a661d867")
+        self.assertEqual(p["verified_pr_head_sha"], "1e14ad0cec69c1222055afec9317262bc5e080a4")
         self.assertEqual(p["exact_head_checkout_sha"], p["verified_pr_head_sha"])
-        self.assertEqual(p["exact_head_ci_run_ids"], [46489345095, 46489345121, 46489345345])
+        self.assertEqual(p["exact_head_ci_run_ids"], [46498880465, 46498880383, 46498880287])
         self.assertEqual(p["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
-        self.assertEqual(p["offline_qa_tests"], 791)
+        self.assertEqual(p["offline_qa_tests"], 798)
         self.assertTrue(p["contract_change"] == "PRODUCT_SOURCE_SHA_AND_FACTORY_BUILDER_RUN_SHA_ARE_SEPARATELY_BOUND")
         self.assertFalse(p["product_source_changed"])
         self.assertFalse(p["real_product_msix"])
