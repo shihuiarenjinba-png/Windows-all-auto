@@ -222,6 +222,24 @@ class CurrentLiveProductReconciliation202612010835Tests(unittest.TestCase):
         self.assertEqual(self.observation["local_code_sync_receipt_status"],
                          "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN")
 
+    def test_exact_head_workflows_do_not_reintroduce_shallow_history(self):
+        workflows = [
+            ".github/workflows/e2e-artifact-custody.yml",
+            ".github/workflows/windows-e2e-transport-regression.yml",
+            ".github/workflows/offline-qa.yml",
+        ]
+        for relative_path in workflows:
+            workflow = (ROOT / relative_path).read_text(encoding="utf-8")
+            self.assertIn("fetch-depth: 0", workflow, relative_path)
+            self.assertIn("git fetch --no-tags origin", workflow, relative_path)
+            self.assertNotIn("--depth=1000", workflow, relative_path)
+            self.assertIn("SHALLOW_HISTORY_UNRESOLVED", workflow, relative_path)
+        for relative_path in workflows[:2]:
+            workflow = (ROOT / relative_path).read_text(encoding="utf-8")
+            self.assertIn("ops/active_e2e_handoff_overlay_20261201_0835.json", workflow)
+            self.assertIn("ops/completion_rush_queue_20261201_0835.json", workflow)
+            self.assertIn("test_current_live_product_reconciliation_20261201_0835.py", workflow)
+
     def test_overlay_and_queue_match_the_current_observation(self):
         self.assertEqual(self.overlay["current_execution_reconciliation_key"], KEY)
         self.assertEqual(self.overlay["pr165"]["head_sha"], OBSERVED_HEAD)
