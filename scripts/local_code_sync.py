@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed exact-source local code sync for the initial three-product cohort.
+"""Fail-closed exact-source local code sync for the single permitted APP product.
 
 This is source checkout/custody only. It does not build packages, read Identity,
 install products, contact Partner Center, or authorize Store actions.
@@ -25,20 +25,6 @@ EXPECTED_PRODUCTS = (
         "repository": "shihuiarenjinba-png/AI-App-Factory",
         "branch": "codex/app-canary-offline-notes-20261027",
         "source_sha": "b83702c8948991cc3bd31745db5df64afaf6010f",
-    },
-    {
-        "slug": "signal-sprint",
-        "product": "Signal Sprint",
-        "repository": "shihuiarenjinba-png/AI-Game-Factory",
-        "branch": "codex/signal-sprint-frozen-source-ref-20261124",
-        "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
-    },
-    {
-        "slug": "prism-route-3d",
-        "product": "Prism Route 3D",
-        "repository": "shihuiarenjinba-png/3d-game-factory",
-        "branch": "codex/prism-tower1-hud-clearance-fix-20261103",
-        "source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
     },
 )
 EXPECTED_SAFETY = {
@@ -88,8 +74,8 @@ def _load_manifest(path: Path) -> tuple[dict[str, Any], bytes]:
     if not isinstance(data.get("generated_at_utc"), str) or not UTC_STAMP.fullmatch(data["generated_at_utc"]):
         raise SyncError("MANIFEST_TIMESTAMP_INVALID")
     products = data.get("products")
-    if not isinstance(products, list) or len(products) != 3:
-        raise SyncError("EXACTLY_THREE_PRODUCTS_REQUIRED")
+    if not isinstance(products, list) or len(products) != 1:
+        raise SyncError("EXACTLY_ONE_ALLOWED_PRODUCT_REQUIRED")
     if products != list(EXPECTED_PRODUCTS):
         raise SyncError("PRODUCT_SOURCE_PIN_MISMATCH")
     for item in products:
@@ -330,8 +316,8 @@ def run_sync(
             for product in manifest["products"]
         ]
         measured = [record["measured_source_sha"] for record in records]
-        if len(records) != 3 or len(set(record["slug"] for record in records)) != 3:
-            raise SyncError("EXACTLY_THREE_MEASURED_PRODUCTS_REQUIRED")
+        if len(records) != 1 or len(set(record["slug"] for record in records)) != 1:
+            raise SyncError("EXACTLY_ONE_MEASURED_PRODUCT_REQUIRED")
         if measured != [product["source_sha"] for product in manifest["products"]]:
             raise SyncError("MEASURED_SOURCE_SHA_SET_MISMATCH")
         if any(
@@ -350,7 +336,7 @@ def run_sync(
             "execution_environment": environment,
             "source_sync_pass": True,
             "local_code_sync_pass": False,
-            "source_sha_count": 3,
+            "source_sha_count": len(records),
             "products": records,
             "product_e2e_pass": False,
             "e2e_pass": False,
