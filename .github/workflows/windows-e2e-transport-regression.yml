@@ -62,14 +62,13 @@ jobs:
           fi
           git cat-file -e "${target}^{commit}"
           git checkout --detach "$target"
-          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29 b546c9ed1d494ea4751af452e75695f69e5460d2 3f16d376506e3a37c487aa8bf57598a8ea47b41f ec4efe31acf0d9ec5067e4619a47244483f1b588 e3115a7d4f90335e4dfb6ee93738d7570757d241 958c28ad5cf172af82a8f24b7ecaefaa868b99b4 c243f2846fc8131777f91c1d4ab4e445e1f358da; do
-            if git cat-file -e "${pinned}^{commit}" 2>/dev/null; then
-              parents="$(git show -s --format=%P "$pinned")"
-              merge_base="$(git merge-base "$pinned" "$target" 2>/dev/null || true)"
-              echo "HISTORICAL_COMMIT=$pinned PARENTS=$parents MERGE_BASE=$merge_base"
-            else
-              echo "HISTORICAL_COMMIT_MISSING=$pinned"
+          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29; do
+            git cat-file -e "${pinned}^{commit}"
+            if ! git merge-base --is-ancestor "$pinned" "$target"; then
+              echo "HISTORICAL_ANCESTRY_MISMATCH=$pinned"
+              exit 1
             fi
+            echo "HISTORICAL_ANCESTRY_VERIFIED=$pinned"
           done
           count="$(git rev-list --count "$target")"
           parents="$(git show -s --format=%P "$target")"

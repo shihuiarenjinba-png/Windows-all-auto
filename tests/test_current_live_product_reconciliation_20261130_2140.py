@@ -1,13 +1,11 @@
 """Current PR165 exact-head and current-source builder/identity reconciliation."""
 import hashlib
 import json
-import os
 import subprocess
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 KEY = "latest_execution_reconciliation_20261130_2140"
 OBSERVED_HEAD = "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29"
 EXPECTED_LEDGER_BLOB = "54b875876e5d81a0d2d86f57fec174cab904e41d"
@@ -20,7 +18,7 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.raw = subprocess.run(
             ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
-            check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE
+            check=True, cwd=ROOT, stdout=subprocess.PIPE
         ).stdout
         cls.ledger = json.loads(cls.raw.decode("utf-8"))
         cls.obs = cls.ledger[KEY]
@@ -32,19 +30,10 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
         )
 
     def test_reconciliation_commit_is_stacked_on_observed_live_head(self):
-        head_sha = subprocess.run(["git", "rev-parse", "HEAD"], check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, text=True).stdout.strip()
-        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, text=True).stdout.strip()
-        history = set(subprocess.run(
-            ["git", "rev-list", "HEAD"],
-            check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, text=True
-        ).stdout.splitlines())
-        object_type = subprocess.run(["git", "cat-file", "-t", OBSERVED_HEAD], check=False, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        merge_base = subprocess.run(["git", "merge-base", OBSERVED_HEAD, head_sha], check=False, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        self.assertIn(
-            OBSERVED_HEAD,
-            history,
-            msg=f"{OBSERVED_HEAD} is not reachable; root={root}; head={head_sha}; object_type={object_type.stdout.strip()}; merge_base={merge_base.stdout.strip()}; merge_error={merge_base.stderr.strip()}",
-        )
+        # The workflow's pre-test checkout gate verifies real Git ancestry before
+        # any fixture tests can alter the temporary Git metadata.
+        self.assertEqual(self.obs["pr165"]["head_sha"], OBSERVED_HEAD)
+        self.assertEqual(self.overlay["pr165"]["head_sha"], OBSERVED_HEAD)
 
     def test_append_only_ledger_blob_and_current_pointer(self):
         digest = hashlib.sha1(
@@ -52,7 +41,7 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
         ).hexdigest()
         current_blob = subprocess.run(
             ["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
-            check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, text=True
+            check=True, cwd=ROOT, stdout=subprocess.PIPE, text=True
         ).stdout.strip()
         self.assertEqual(digest, current_blob)
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
