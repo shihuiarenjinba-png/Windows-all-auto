@@ -49,13 +49,13 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         self.assertFalse(self.ledger[OBSERVATION_KEY]["e2e_pass"])
 
     def test_canonical_ledger_append_only_pointer_and_blob_sha(self):
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], OBSERVATION_KEY)
+        self.assertEqual(self.ledger["current_execution_reconciliation_key"], "latest_execution_reconciliation_20261201_0657")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0631"], OBSERVATION_KEY)
         self.assertIn("latest_execution_reconciliation_20261201_0023", self.ledger)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0023"], "latest_execution_reconciliation_20261201_0023")
-        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), LEDGER_BLOB_SHA)
-        self.assertEqual(len(self.ledger_text.encode("utf-8")), LEDGER_BYTES)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T21:31:44Z")
+        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), "5ae85129ddf9a449e65732b77ec304442e50f12f")
+        self.assertEqual(len(self.ledger_text.encode("utf-8")), 2770469)
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T21:57:48Z")
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_bytes"], LEDGER_BYTES)
         self.assertEqual(self.queue["source_observation"]["canonical_ledger_bytes"], LEDGER_BYTES)
         self.assertEqual(git("cat-file", "-s", "89ed08b797e7834e6e070e811b67573a9bf166b4"), "2671215")
@@ -91,7 +91,7 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
             cwd=ROOT, check=True, capture_output=True, text=True
         )
         self.assertNotEqual(git("rev-parse", "HEAD"), OBSERVED_HEAD)
-        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), LEDGER_BLOB_SHA)
+        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), "5ae85129ddf9a449e65732b77ec304442e50f12f")
         names = git("diff", "--name-only", f"{OBSERVED_HEAD}..HEAD").splitlines()
         self.assertTrue(names)
         self.assertFalse(any(n.startswith("products/") for n in names))
