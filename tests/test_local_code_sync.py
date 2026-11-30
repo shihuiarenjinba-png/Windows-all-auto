@@ -94,21 +94,28 @@ class LocalCodeSyncTests(unittest.TestCase):
         target.write_bytes(MANIFEST.read_bytes())
         return target
 
-    def test_manifest_pins_exact_three_products_and_safety_policy(self):
+    def test_manifest_pins_only_the_permitted_app_product_and_safety_policy(self):
         data, raw = sync._load_manifest(MANIFEST)
-        self.assertEqual(len(data["products"]), 3)
+        self.assertEqual(len(data["products"]), 1)
         self.assertEqual(data["products"], list(sync.EXPECTED_PRODUCTS))
         self.assertEqual(data["safety"], sync.EXPECTED_SAFETY)
         self.assertTrue(raw)
 
-    def test_manifest_rejects_a_fourth_product(self):
+    def test_manifest_rejects_any_second_product(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = self._manifest_copy(Path(tmp))
             data = json.loads(path.read_text(encoding="utf-8"))
             data["products"].append(dict(data["products"][0]))
             path.write_text(json.dumps(data), encoding="utf-8")
-            with self.assertRaisesRegex(sync.SyncError, "EXACTLY_THREE_PRODUCTS_REQUIRED"):
+            with self.assertRaisesRegex(sync.SyncError, "EXACTLY_ONE_ALLOWED_PRODUCT_REQUIRED"):
                 sync._load_manifest(path)
+
+    def test_manifest_excludes_protected_gdk_and_godot_repositories(self):
+        data, _ = sync._load_manifest(MANIFEST)
+        repositories = {item["repository"] for item in data["products"]}
+        self.assertEqual(repositories, {"shihuiarenjinba-png/AI-App-Factory"})
+        self.assertNotIn("shihuiarenjinba-png/AI-Game-Factory", repositories)
+        self.assertNotIn("shihuiarenjinba-png/3d-game-factory", repositories)
 
     def test_manifest_rejects_identity_or_package_fields(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -119,7 +126,7 @@ class LocalCodeSyncTests(unittest.TestCase):
             with self.assertRaisesRegex(sync.SyncError, "PRODUCT_SOURCE_PIN_MISMATCH"):
                 sync._load_manifest(path)
 
-    def test_exactly_three_independently_measured_shas_are_recorded(self):
+    def test_exactly_one_allowed_source_sha_is_recorded(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake = FakeGit()
             with patch.object(sync, "_git", fake):
@@ -127,10 +134,10 @@ class LocalCodeSyncTests(unittest.TestCase):
             self.assertEqual(result["status"], "PASS")
             self.assertTrue(result["source_sync_pass"])
             self.assertFalse(result["local_code_sync_pass"])
-            self.assertEqual(result["source_sha_count"], 3)
+            self.assertEqual(result["source_sha_count"], 1)
             self.assertEqual(result["source_shas"], [item["source_sha"] for item in sync.EXPECTED_PRODUCTS])
             receipt = json.loads(Path(result["main_receipt"]).read_text(encoding="utf-8"))
-            self.assertEqual(len(receipt["products"]), 3)
+            self.assertEqual(len(receipt["products"]), 1)
             for item in receipt["products"]:
                 self.assertEqual(item["remote_branch_sha"], item["fetched_sha"])
                 self.assertEqual(item["fetched_sha"], item["measured_source_sha"])
@@ -152,7 +159,7 @@ class LocalCodeSyncTests(unittest.TestCase):
             self.assertEqual(Path(second["main_receipt"]).read_bytes(), first_bytes)
             second_run = json.loads(Path(second["run_receipt"]).read_text(encoding="utf-8"))
             self.assertTrue(second_run["idempotent_reuse"])
-            self.assertEqual(second_run["source_sha_count"], 3)
+            self.assertEqual(second_run["source_sha_count"], 1)
             self.assertFalse(second_run["local_code_sync_pass"])
 
     def test_cloud_runner_never_claims_local_code_sync_pass(self):
@@ -171,10 +178,10 @@ class LocalCodeSyncTests(unittest.TestCase):
     def test_remote_branch_drift_holds_before_fetch_or_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake = FakeGit()
-            fake.remote_drift = "signal-sprint"
+            fake.remote_drift = "offline-notes-canary"
             root = Path(tmp) / "workspace"
             with patch.object(sync, "_git", fake):
-                with self.assertRaisesRegex(sync.SyncError, "REMOTE_BRANCH_DRIFT:signal-sprint"):
+                with self.assertRaisesRegex(sync.SyncError, "REMOTE_BRANCH_DRIFT:offline-notes-canary"):
                     sync.run_sync(MANIFEST, root, run_id="drift-run-0001")
             self.assertFalse((root / ".local-code-sync" / "receipt.json").exists())
             mutating_git_ops = {"init", "fetch", "checkout"}
@@ -186,19 +193,19 @@ class LocalCodeSyncTests(unittest.TestCase):
     def test_remote_branch_moving_during_fetch_holds(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake = FakeGit()
-            fake.drift_on_second_read = "prism-route-3d"
+            fake.drift_on_second_read = "offline-notes-canary"
             with patch.object(sync, "_git", fake):
-                with self.assertRaisesRegex(sync.SyncError, "REMOTE_BRANCH_MOVED_DURING_SYNC:prism-route-3d"):
+                with self.assertRaisesRegex(sync.SyncError, "REMOTE_BRANCH_MOVED_DURING_SYNC:offline-notes-canary"):
                     sync.run_sync(MANIFEST, Path(tmp) / "workspace", run_id="moving-run-0001")
 
     def test_dirty_worktree_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake = FakeGit()
-            fake.dirty_slug = "signal-sprint"
+            fake.dirty_slug = "offline-notes-canary"
             with patch.object(sync, "_git", fake):
                 with self.assertRaisesRegex(sync.SyncError, "DIRTY_WORKTREE:signal-sprint"):
                     sync.run_sync(MANIFEST, Path(tmp) / "workspace", run_id="dirty-run-0001")
-            self.assertFalse(any(args and args[0] == "fetch" and cwd.name == "signal-sprint"
+            self.assertFalse(any(args and args[0] == "fetch" and cwd.name == "offline-notes-canary"
                                  for cwd, args in fake.calls if cwd is not None))
 
     def test_existing_wrong_origin_is_a_hard_hold(self):
@@ -227,9 +234,9 @@ class LocalCodeSyncTests(unittest.TestCase):
     def test_fetched_sha_mismatch_holds(self):
         with tempfile.TemporaryDirectory() as tmp:
             fake = FakeGit()
-            fake.fetch_override["prism-route-3d"] = "e" * 40
+            fake.fetch_override["offline-notes-canary"] = "e" * 40
             with patch.object(sync, "_git", fake):
-                with self.assertRaisesRegex(sync.SyncError, "FETCHED_SHA_MISMATCH:prism-route-3d"):
+                with self.assertRaisesRegex(sync.SyncError, "FETCHED_SHA_MISMATCH:offline-notes-canary"):
                     sync.run_sync(MANIFEST, Path(tmp) / "workspace", run_id="fetch-run-0001")
 
     def test_tampered_create_only_receipt_cannot_be_replaced(self):
