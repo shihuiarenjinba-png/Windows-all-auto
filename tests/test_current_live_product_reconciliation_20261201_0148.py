@@ -37,8 +37,21 @@ class CurrentLiveProductReconciliation0148Tests(unittest.TestCase):
         self.assertEqual(digest, LEDGER_BLOB)
         self.assertEqual(
             self.ledger["latest_execution_reconciliation_key"],
+            "latest_execution_reconciliation_20261130_1332",
+        )
+        self.assertEqual(
+            self.ledger["current_execution_reconciliation_key"],
             "latest_execution_reconciliation_20261201_0023",
         )
+        self.assertEqual(
+            self.ledger["latest_execution_reconciliation_key_20261201_0023"],
+            "latest_execution_reconciliation_20261201_0023",
+        )
+        self.assertEqual(
+            self.ledger["current_execution_reconciliation_observed_at_utc"],
+            "2026-11-30T15:23:37Z",
+        )
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T04:32:09Z")
         self.assertEqual(
             self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"],
             LEDGER_BLOB,
