@@ -3,7 +3,14 @@ on:
   pull_request:
     paths:
       - 'scripts/github_artifact_custody.py'
+      - 'scripts/local_handoff_pull.py'
+      - 'scripts/local_checker_queue.py'
+      - 'tests/test_local_handoff_pull.py'
+      - 'tests/test_github_artifact_redirect_security.py'
+      - '.github/workflows/e2e-artifact-custody.yml'
       - 'all_auto/bridge_poll.py'
+      - 'all_auto/local_app_identity_intake.py'
+      - 'tests/test_local_app_identity_intake.py'
       - 'all_auto/handoff_bridge.py'
       - 'tests/test_bridge_poll.py'
       - 'tests/test_handoff_bridge.py'
@@ -26,6 +33,15 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261130_1332.json'
       - 'ops/completion_rush_queue_20261130_1332.json'
       - 'tests/test_current_live_product_reconciliation_20261130_1332.py'
+      - 'ops/active_e2e_handoff_overlay_20261130_1402.json'
+      - 'ops/completion_rush_queue_20261130_1402.json'
+      - 'tests/test_current_live_product_reconciliation_20261130_1402.py'
+      - 'ops/active_e2e_handoff_overlay_20261129_2141.json'
+      - 'ops/completion_rush_queue_20261129_2141.json'
+      - 'tests/test_current_live_product_reconciliation_20261129_2141.py'
+      - 'ops/active_e2e_handoff_overlay_20261130_0029.json'
+      - 'ops/completion_rush_queue_20261130_0029.json'
+      - 'tests/test_current_live_product_reconciliation_20261130_0029.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
@@ -56,12 +72,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Local no-secret APP Identity-return build handoff regression
+        run: python -m unittest discover -s tests -p 'test_local_app_identity_intake.py' -v
       - name: Factory APP identity artifact intake regression
         run: python -m unittest discover -s tests -p 'test_bridge_poll.py' -v
       - name: Strict handoff receipt regression
         run: python -m unittest discover -s tests -p 'test_handoff_bridge.py' -v
       - name: Local checker handoff contract regression
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
+      - name: Local pull custody regression
+        run: python -m unittest discover -s tests -p 'test_local_handoff_pull.py' -v
+      - name: Redirect credential regression
+        run: python -m unittest discover -s tests -p 'test_github_artifact_redirect_security.py' -v
       - name: Fail-closed transport regression
         run: python -m unittest discover -s tests -p 'test_real_msix_transport_failclosed.py' -v
       - name: Current ledger reconciliation regression 0248
@@ -74,6 +96,14 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1349.py' -v
       - name: Current ledger reconciliation regression 1554
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1554.py' -v
+      - name: Current ledger reconciliation regression 1332
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_1332.py' -v
+      - name: Current execution reconciliation regression 1402
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_1402.py' -v
+      - name: Current transport and product reconciliation regression 2141
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_2141.py' -v
+      - name: Current transport, identity intake and product reconciliation regression 0029
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_0029.py' -v
       - name: Historical snapshot pointer compatibility 2137
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2137.py' -v
       - name: Historical snapshot pointer compatibility 2238
