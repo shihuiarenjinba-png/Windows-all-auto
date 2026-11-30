@@ -32,6 +32,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261201_0023.json'
       - 'ops/completion_rush_queue_20261201_0023.json'
       - 'tests/test_current_live_product_reconciliation_20261201_0023.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0602.json'
+      - 'ops/completion_rush_queue_20261201_0602.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0602.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
@@ -62,7 +65,7 @@ jobs:
           fi
           git cat-file -e "${target}^{commit}"
           git checkout --detach "$target"
-          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29 e3115a7d4f90335e4dfb6ee93738d7570757d241; do
+          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29 e3115a7d4f90335e4dfb6ee93738d7570757d241 234354c095894648e6c3e1cc96c94115e8ee2baa; do
             git cat-file -e "${pinned}^{commit}"
             if ! git merge-base --is-ancestor "$pinned" "$target"; then
               echo "HISTORICAL_ANCESTRY_MISMATCH=$pinned"
@@ -105,6 +108,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_2140.py' -v
       - name: Current ledger reconciliation regression 0023
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0023.py' -v
+      - name: Current ledger reconciliation regression 0602
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0602.py' -v
       - name: Historical snapshot pointer compatibility 2137
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2137.py' -v
       - name: Historical snapshot pointer compatibility 2238
