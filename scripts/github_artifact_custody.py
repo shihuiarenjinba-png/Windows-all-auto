@@ -103,8 +103,6 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
                         or transport.get("approval_source") != "partner_center"
                         or transport.get("source_sha") != head
                         or transport.get("builder_run_sha", head) != run_head
-                        or (transport.get("builder_branch") is not None
-                            and transport.get("builder_branch") != run.get("head_branch"))
                         or transport.get("expected_head_sha") != head
                         or transport.get("factory_head_sha") != head
                         or transport.get("package_sha256") != digest
@@ -153,6 +151,9 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
         base = "https://api.github.com/repos/{}/{}/actions".format(owner, repo)
         run = fetch_json(base + "/runs/" + str(run_id))
         artifact = fetch_json(base + "/artifacts/" + str(artifact_id))
+        if transport is not None and transport.get("builder_branch") is not None:
+            if transport.get("builder_branch") != run.get("head_branch"):
+                return hold("LOCAL_TRANSPORT_BUILDER_RUN_MISMATCH")
         if (run.get("head_sha") != run_head or run.get("status") != "completed"
                 or run.get("conclusion") != "success"):
             return hold("RUN_HEAD_OR_STATUS_MISMATCH")
