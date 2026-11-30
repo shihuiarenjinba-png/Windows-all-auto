@@ -57,6 +57,8 @@ class LocalCodeSyncTaskContractTests(unittest.TestCase):
         self.assertNotIn("3d-game-factory", self.script)
         self.assertNotIn("AI-Game-Factory", json.dumps(self.manifest))
         self.assertNotIn("3d-game-factory", json.dumps(self.manifest))
+        self.assertFalse(self.manifest["safety"]["protected_repo_read"])
+        self.assertIn("protected_repo_read = $false", self.script)
 
     def test_replay_requires_expected_immutable_receipt_reuse(self):
         self.assertIn("[switch]$ExpectedIdempotentReuse", self.script)
