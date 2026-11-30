@@ -118,8 +118,8 @@ function Assert-ReceiptBinding(
     }
     if ($MainReceipt.execution_environment -ne $ExpectedEnvironment -or
         $MainReceipt.manifest_sha256 -ne $ExpectedManifestSha -or
-        $MainReceipt.source_sha_count -ne 3 -or
-        @($MainReceipt.products).Count -ne 3) {
+        $MainReceipt.source_sha_count -ne 1 -or
+        @($MainReceipt.products).Count -ne 1) {
         throw "SOURCE_SYNC_RECEIPT_MANIFEST_OR_COUNT_MISMATCH"
     }
 
@@ -146,7 +146,7 @@ function Assert-ReceiptBinding(
             throw "SOURCE_SYNC_RECEIPT_EXACT_SOURCE_MISMATCH"
         }
     }
-    if ($seen.Count -ne 3) {
+    if ($seen.Count -ne 1) {
         throw "SOURCE_SYNC_RECEIPT_PRODUCT_SET_MISMATCH"
     }
 
@@ -163,10 +163,10 @@ function Assert-ReceiptBinding(
     }
     $expectedShas = @($Manifest.products | ForEach-Object { $_.source_sha })
     $actualShas = @($RunReceipt.source_shas)
-    if ($actualShas.Count -ne 3) {
+    if ($actualShas.Count -ne 1) {
         throw "SOURCE_SYNC_RUN_RECEIPT_SHA_COUNT_INVALID"
     }
-    for ($index = 0; $index -lt 3; $index++) {
+    for ($index = 0; $index -lt 1; $index++) {
         if ($actualShas[$index] -ne $expectedShas[$index]) {
             throw "SOURCE_SYNC_RUN_RECEIPT_SHA_ORDER_INVALID"
         }
@@ -196,6 +196,9 @@ if (-not (Test-Path -LiteralPath $pythonPath -PathType Leaf)) {
 }
 
 $manifest = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+if (@($manifest.products).Count -ne 1 -or $manifest.products[0].slug -ne "offline-notes-canary" -or $manifest.products[0].repository -ne "shihuiarenjinba-png/AI-App-Factory") {
+    throw "MANIFEST_PRODUCT_SCOPE_INVALID"
+}
 $manifestSha = Get-Sha256 $ManifestPath
 $isCloud = $CloudRunner.IsPresent -or ($env:GITHUB_ACTIONS -eq "true")
 $expectedEnvironment = if ($isCloud) { "GITHUB_ACTIONS" } else { "LOCAL_WORKSTATION" }
@@ -309,7 +312,7 @@ try {
         main_receipt_sha256 = $mainReceiptSha
         run_receipt_sha256 = $runReceiptSha
         source_sync_pass = $true
-        source_sha_count = 3
+        source_sha_count = 1
         products = @($mainReceipt.products)
         idempotent_reuse = [bool]$runReceipt.idempotent_reuse
         local_code_sync_pass = [bool]$localPass
