@@ -39,30 +39,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
           fetch-depth: 0
           persist-credentials: false
       - name: Pin exact PR head for evidence checks
         shell: bash
         run: |
           target="${{ github.event.pull_request.head.sha || github.sha }}"
-          # Ledger ancestry checks require full history; keep the exact PR head pinned.
-          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
-            git fetch --no-tags --unshallow origin "$target"
-          else
-            git fetch --no-tags origin "$target"
-          fi
-          fetched="$(git rev-parse FETCH_HEAD)"
-          if [ "$fetched" != "$target" ]; then
-            echo "FETCHED_HEAD_MISMATCH expected=$target actual=$fetched"
-            exit 1
-          fi
+          # Checkout the PR head branch with full history, then pin the event SHA.
           if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
             echo "SHALLOW_HISTORY_UNRESOLVED"
             exit 1
           fi
           git cat-file -e "${target}^{commit}"
           git checkout --detach "$target"
+          count="$(git rev-list --count "$target")"
+          parents="$(git show -s --format=%P "$target")"
+          echo "HISTORY_COMMIT_COUNT=$count"
+          echo "EXACT_HEAD_PARENTS=$parents"
           actual="$(git rev-parse HEAD)"
           if [ "$actual" != "$target" ]; then
             echo "EXACT_HEAD_MISMATCH expected=$target actual=$actual"
