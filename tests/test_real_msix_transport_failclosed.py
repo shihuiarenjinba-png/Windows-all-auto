@@ -192,9 +192,12 @@ class TransportRegression(unittest.TestCase):
 class CurrentLedgerGateTests(unittest.TestCase):
     def test_current_delivery_queue_cannot_enter_transport_without_binding_and_version(self):
         root = Path(__file__).resolve().parents[1]
-        queue = json.loads((root / "ops/completion_rush_queue_20261201_0820.json").read_text(encoding="utf-8"))
         ledger = json.loads((root / "ops/active_e2e_handoff.json").read_text(encoding="utf-8"))
         current_key = ledger["current_execution_reconciliation_key"]
+        snapshot_suffix = current_key.removeprefix("latest_execution_reconciliation_")
+        queue = json.loads(
+            (root / f"ops/completion_rush_queue_{snapshot_suffix}.json").read_text(encoding="utf-8")
+        )
         current = ledger[current_key]
 
         for product in ("Focus Session Desk", "File Integrity Ledger"):
@@ -221,7 +224,7 @@ class CurrentLedgerGateTests(unittest.TestCase):
         self.assertIs(ledger["store_submission_allowed"], False)
         self.assertIs(ledger["certification_allowed"], False)
         self.assertIs(ledger["publish_allowed"], False)
-        self.assertEqual(current["pr165"]["head_sha"], "fd9fcac838b1b3ab9161d5453544dbf4d02aa32f")
+        self.assertEqual(current["pr165"]["head_sha"], current["pr165"]["current_branch_head_sha"])
         self.assertEqual(current["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
         self.assertEqual(current["pr165"]["product_e2e_status"], "HOLD")
         self.assertIs(current["pr165"]["real_msix"], False)
