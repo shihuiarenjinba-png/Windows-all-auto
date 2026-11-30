@@ -303,7 +303,7 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
     if custody.get("status")!="CUSTODY_VERIFIED_ONLY":
         raise ValueError("SOURCE_ARTIFACT_CUSTODY_HOLD:"+str(custody.get("reason","UNKNOWN")))
     _write_once(downloaded/"github-custody.json",
-                (json.dumps(custody,ensure_ascii=False,sort_keys=True)+"\\n").encode("utf-8"))
+                (json.dumps(custody,ensure_ascii=False,sort_keys=True)+"\n").encode("utf-8"))
     return product_source_sha
 
 def intake(ledger_path:Path,out:Path)->dict:
