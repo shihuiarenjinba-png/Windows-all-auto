@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261201_0438.json",
+  "created_at_utc": "2026-11-30T19:44:46Z",
+  "source_overlay": "ops/active_e2e_handoff_overlay_20261201_0438.json",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "new_products_allowed": false,
+  "completion_rush": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "status": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "request_id": "app-focus-session-desk-b6b69464a9c7",
+      "current_identity": "STALE_HISTORICAL_SOURCE_MISMATCH",
+      "authoritative_version": null,
+      "source_pinned_export_pr": 161,
+      "windows_transport_pr": 240,
+      "builder_workflow_ci": "PASS_REQUIRED_LINUX_AND_WINDOWS_CONTRACT_JOBS",
+      "bridge_contract_ci": "PASS",
+      "workflow_dispatched": false,
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "windows_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "product_e2e_pass": false,
+      "market_fit_score": 47,
+      "sale_threshold": 80,
+      "blockers": [
+        "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "REAL_MSIX_NOT_BUILT",
+        "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED"
+      ],
+      "builder_head_sha": "967bca0e62d66beb9c1219c22168ed6b9d2aeebb",
+      "workflow_trigger": "PUSH_ONLY_ON_EXPLICIT_REQUEST_MARKER",
+      "request_marker_path": "ops/focus-session-desk-msix-export.request.json",
+      "request_marker_committed": false
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "status": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "request_id": "app-file-integrity-ledger-33d612be2774",
+      "current_identity": "404_NOT_FOUND",
+      "authoritative_version": null,
+      "pr95_pr115_divergence": "DIVERGED__2_COMMITS_EACH",
+      "workflow_dispatched": false,
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "windows_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "product_e2e_pass": false,
+      "market_fit_score": 60,
+      "sale_threshold": 80,
+      "blockers": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "REVIEWED_PR95_PR115_INTEGRATION_REQUIRED",
+        "REAL_MSIX_NOT_BUILT",
+        "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED"
+      ]
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "GAME",
+      "status": "SOURCE_REBIND_REQUIRED",
+      "old_approved_identity_source_sha": "15fdcb52e46e35e6de8e87c55af99719c21e09b9",
+      "current_source_sha": "4c22875c",
+      "old_identity_reuse_allowed": false,
+      "cas_allowed": false,
+      "package_version": null
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "status": "LOCAL_CODE_SYNC_HOLD",
+      "local_exact_three_sha_receipt": "NOT_OBSERVED",
+      "msixvc_status": "HOLD"
+    }
+  ],
+  "transport_pipeline": {
+    "source_pinned_factory_export_pr": 161,
+    "windows_all_auto_bridge_pr": 240,
+    "source_sha_and_builder_run_sha_separated": true,
+    "exact_head_contract_ci": "PASS_ALL_THREE_RUNS",
+    "real_package_received": false,
+    "factory_export_head_sha": "967bca0e62d66beb9c1219c22168ed6b9d2aeebb",
+    "factory_export_ci": "PASS_REQUIRED_LINUX_AND_WINDOWS_CONTRACT_JOBS",
+    "factory_export_trigger": "PUSH_ONLY_ON_EXPLICIT_REQUEST_MARKER",
+    "request_marker_committed": false,
+    "windows_transport_verified_head_sha": "0b6ac6ae44c2501fe11c53c53fb6ded4a661d867"
+  },
+  "store_upload_test_batch": {
+    "max_candidates": 20,
+    "eligible_fresh_unsold": 0,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 0,
+    "unknown": 0,
+    "error": 0
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false
+  },
+  "next_action": "Obtain the current-source Partner Center approved Identity and authoritative four-part Package Version for Focus Session Desk. Do not reuse the tracked historical Identity or infer Version. After the external approved Identity secret is updated through the operator path, commit the exact request marker on the pinned Factory builder branch to trigger the unsigned QA MSIX export; then pass the artifact through Windows-all-auto PR240 custody/backlog and local checker/GUI. File Integrity follows after its own current-source Identity/Version and reviewed PR95/PR115 integration."
+}
