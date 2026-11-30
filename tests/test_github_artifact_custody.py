@@ -503,7 +503,7 @@ class CurrentProductExeArtifactCustody20261126Tests(unittest.TestCase):
 
 
 
-class CurrentPr165Reconciliation133835Tests(unittest.TestCase):
+class HistoricalPr165Reconciliation133835Tests(unittest.TestCase):
     def test_latest_pr165_head_and_downstream_receipts_remain_separate(self):
         root = Path(__file__).resolve().parents[1]
         ledger = json.loads((root / "ops" / "active_e2e_handoff.json").read_text(encoding="utf-8"))
@@ -520,7 +520,14 @@ class CurrentPr165Reconciliation133835Tests(unittest.TestCase):
         self.assertEqual([x["run_id"] for x in observation["exact_head_ci"]], [45824011236, 45824011171, 45824011205])
         self.assertTrue(all(x["head_sha"] == head and x["conclusion"] == "success" for x in observation["exact_head_ci"]))
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261130_1134"], "latest_execution_reconciliation_20261130_1134")
-        self.assertEqual(ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1332")
+        current_key = ledger["current_execution_reconciliation_key"]
+        self.assertEqual(ledger["latest_execution_reconciliation_key"], current_key)
+        self.assertEqual(current_key, "latest_execution_reconciliation_20261201_0835")
+        self.assertIn(current_key, ledger)
+        current_observation = ledger[current_key]
+        self.assertEqual(current_observation["pr165"]["head_sha"], "1f89d9dbeba6d40609980eea7ae472c9306b2012")
+        self.assertEqual(current_observation["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertIs(current_observation["pr165"]["real_msix"], False)
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_1554"], "latest_execution_reconciliation_20261129_1554")
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_2058"], "latest_execution_reconciliation_20261129_2058")
