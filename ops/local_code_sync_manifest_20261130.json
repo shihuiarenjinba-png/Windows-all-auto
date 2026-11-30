@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "LOCAL_CODE_SYNC_MANIFEST",
-  "generated_at_utc": "2026-11-30T10:00:00Z",
+  "generated_at_utc": "2026-11-30T11:56:29Z",
   "products": [
     {
       "slug": "offline-notes-canary",
@@ -18,6 +18,7 @@
     "product_source_write": false,
     "main_release_write": false,
     "merge": false,
-    "force_push": false
+    "force_push": false,
+    "protected_repo_read": false
   }
 }
