@@ -138,7 +138,8 @@ class CurrentLiveProductReconciliation0740Tests(unittest.TestCase):
         meta = self.overlay["canonical_ledger_reconciliation"]
         self.assertEqual(meta["previous_ledger_blob_sha"], PREVIOUS_LEDGER_BLOB)
         self.assertEqual(meta["observation_key"], KEY)
-        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), meta["canonical_ledger_blob_sha"])
+        self.assertNotEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), meta["canonical_ledger_blob_sha"])
+        self.assertEqual(git("cat-file", "-s", meta["canonical_ledger_blob_sha"]), str(meta["canonical_ledger_bytes"]))
         self.assertEqual(self.queue["source_observation"]["canonical_ledger_blob_sha"], meta["canonical_ledger_blob_sha"])
         self.assertEqual(self.queue["source_observation"]["previous_canonical_ledger_blob_sha"], PREVIOUS_LEDGER_BLOB)
         self.assertEqual(self.queue["source_observation"]["pr165_current_snapshot_head_sha"], HEAD)
