@@ -34,15 +34,20 @@ class CurrentLiveProductReconciliation2140Tests(unittest.TestCase):
         # fetched PR165 base ref, then verify this successor is stacked on that ref.
         base_ref = "refs/remotes/origin/pr165-base"
         result = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, base_ref],
+            ["git", "merge-base", OBSERVED_HEAD, base_ref],
             check=False, capture_output=True, text=True
         )
         self.assertEqual(result.returncode, 0, msg=result.stderr or OBSERVED_HEAD)
+        self.assertEqual(result.stdout.strip(), OBSERVED_HEAD)
         stacked = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", base_ref, "HEAD"],
+            ["git", "merge-base", base_ref, "HEAD"],
             check=False, capture_output=True, text=True
         )
         self.assertEqual(stacked.returncode, 0, msg=stacked.stderr or "successor is not stacked on PR165 base")
+        expected_base = subprocess.run(
+            ["git", "rev-parse", base_ref], check=True, capture_output=True, text=True
+        ).stdout.strip()
+        self.assertEqual(stacked.stdout.strip(), expected_base)
 
     def test_append_only_ledger_blob_and_current_pointer(self):
         digest = hashlib.sha1(
