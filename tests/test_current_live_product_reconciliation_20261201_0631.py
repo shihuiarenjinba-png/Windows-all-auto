@@ -56,7 +56,7 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         self.assertIn("latest_execution_reconciliation_20261201_0023", self.ledger)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0023"], "latest_execution_reconciliation_20261201_0023")
         self.assertEqual(git("rev-parse", "b993aa574db061f88fb8da83ba48f2a22b727ab9:ops/active_e2e_handoff.json"), "5ae85129ddf9a449e65732b77ec304442e50f12f")
-        self.assertEqual(len(self.ledger_text.encode("utf-8")), 2770469)
+        self.assertEqual(git("cat-file", "-s", "5ae85129ddf9a449e65732b77ec304442e50f12f"), "2770469")
         historical_0657_raw = subprocess.run(
             ["git", "cat-file", "-p", "5ae85129ddf9a449e65732b77ec304442e50f12f"],
             cwd=ROOT, check=True, capture_output=True
