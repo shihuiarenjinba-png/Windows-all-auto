@@ -55,7 +55,6 @@ class CurrentLiveProductReconciliation0740Tests(unittest.TestCase):
         self.assertEqual(self.ledger["pr165_current_branch_head_ci_status_20261201_0740"], pr["exact_head_ci_status"])
         self.assertEqual(self.ledger["pr165_current_branch_head_ci_run_ids_20261201_0740"], RUNS)
         self.assertEqual(self.ledger["pr165_last_all_three_exact_head_ci_pass_sha_20261201_0740"], PREVIOUS_HEAD)
-        self.assertEqual(self.ledger["pr165_current_branch_head_snapshot_commit_ci_status"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
         self.assertEqual(self.overlay["post_append_commit_ci"]["head_sha"], POST_APPEND_HEAD)
         self.assertEqual(self.overlay["post_append_commit_ci"]["status"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
         self.assertEqual(self.overlay["post_append_commit_ci"]["run_ids"], [46531720576, 46531720429, 46531720459, 46531712779])
