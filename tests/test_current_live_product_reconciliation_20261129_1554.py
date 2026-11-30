@@ -1,4 +1,4 @@
-"""Historical 15:54 snapshot plus current 20:38 Windows E2E reconciliation."""
+"""Historical 15:54 and 20:58 snapshots plus current 11:34 reconciliation."""
 import hashlib
 import json
 import subprocess
@@ -33,8 +33,8 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         ).hexdigest()
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-29T11:58:53Z")
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], CURRENT_KEY)
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T02:34:31Z")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1134")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2058"], CURRENT_KEY)
@@ -194,8 +194,8 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
 
     def test_latest_queue_matches_current_ledger_and_preserves_safety(self):
         q = self.queue
-        self.assertEqual(q["source_observation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
-        self.assertEqual(q["source_observation"]["canonical_ledger_bytes"], EXPECTED_LEDGER_BYTES)
+        self.assertEqual(q["source_observation"]["canonical_ledger_blob_sha"], self.ledger["latest_execution_reconciliation_20261130_1134"]["canonical_ledger_reconciliation"]["previous_ledger_blob_sha"])
+        self.assertEqual(q["source_observation"]["canonical_ledger_bytes"], self.ledger["latest_execution_reconciliation_20261130_1134"]["canonical_ledger_reconciliation"]["previous_ledger_bytes"])
         self.assertEqual(q["source_observation"]["observation_key"], CURRENT_KEY)
         self.assertEqual(q["pr165"]["head_sha"], CURRENT_HEAD)
         self.assertEqual(q["pr165"]["exact_head_ci_run_ids"], CURRENT_RUNS)
