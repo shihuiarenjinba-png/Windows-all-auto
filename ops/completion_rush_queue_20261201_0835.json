@@ -9,9 +9,9 @@
     "observed_at_utc": "2026-11-30T23:35:55Z",
     "previous_ledger_blob_sha": "a907cf8fa7cd37a9ac3b324e77a30631d8652152",
     "previous_ledger_bytes": 2908601,
-    "canonical_ledger_blob_sha": "PENDING_LEDGER_APPEND",
-    "canonical_ledger_bytes": null,
-    "canonical_ledger_commit_sha": null,
+    "canonical_ledger_blob_sha": "4e48a56268f0598e9fda36faddb23e59c55b03ee",
+    "canonical_ledger_bytes": 2992871,
+    "canonical_ledger_commit_sha": "c74b00d426632121770a18f5a7a9d3b61861e303",
     "pr165_verified_head_sha": "1f89d9dbeba6d40609980eea7ae472c9306b2012",
     "pr165_exact_head_ci_status": "PASS_ALL_THREE_RUNS",
     "pr165_exact_head_ci_run_ids": [
@@ -24,7 +24,8 @@
     "product_code_head_sha": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
     "product_code_to_snapshot_commits": 142,
     "product_source_paths_changed": false,
-    "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT"
+    "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
+    "snapshot_commit_parent_sha": "cd0576dc1b90a132d804487cc41f073591266229"
   },
   "new_product_generation_allowed": false,
   "rules": {
@@ -892,7 +893,7 @@
     "historical_entries_preserved": true,
     "append_only": true,
     "observation_key": "latest_execution_reconciliation_20261201_0835",
-    "snapshot_commit_parent_sha": null,
+    "snapshot_commit_parent_sha": "cd0576dc1b90a132d804487cc41f073591266229",
     "snapshot_metadata_commit_ci": "PENDING_AFTER_APPEND_COMMIT"
   },
   "local_code_sync_receipt_status": {
@@ -1233,7 +1234,7 @@
   },
   "post_append_commit_ci": {
     "head_sha": null,
-    "parent_sha": null,
+    "parent_sha": "cd0576dc1b90a132d804487cc41f073591266229",
     "status": "PENDING_AFTER_APPEND_COMMIT",
     "run_ids": [],
     "runs": []
@@ -1394,9 +1395,10 @@
     "upstream_gate": "CURRENT_SOURCE_APPROVED_IDENTITY_AND_AUTHORITATIVE_VERSION",
     "downstream_transport_ready_for_real_artifact": true
   },
-  "snapshot_commit_sha": null,
-  "snapshot_commit_parent_sha": "1f89d9dbeba6d40609980eea7ae472c9306b2012",
+  "snapshot_commit_sha": "c74b00d426632121770a18f5a7a9d3b61861e303",
+  "snapshot_commit_parent_sha": "cd0576dc1b90a132d804487cc41f073591266229",
   "snapshot_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
-  "canonical_ledger_blob_sha": "PENDING_LEDGER_APPEND",
-  "canonical_ledger_bytes": null
+  "canonical_ledger_blob_sha": "4e48a56268f0598e9fda36faddb23e59c55b03ee",
+  "canonical_ledger_bytes": 2992871,
+  "canonical_ledger_commit_sha": "c74b00d426632121770a18f5a7a9d3b61861e303"
 }
