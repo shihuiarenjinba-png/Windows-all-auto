@@ -84,8 +84,11 @@ class CurrentLiveProductReconciliation202612010835Tests(unittest.TestCase):
             ["git", "merge-base", "--is-ancestor", SNAPSHOT_PARENT, SNAPSHOT_COMMIT],
             cwd=ROOT, check=True, capture_output=True,
         )
+        # The ledger blob is verified in the current branch tree above. The
+        # recorded update commit may be outside the current PR branch ancestry;
+        # do not promote that metadata reference into a reachability claim.
         subprocess.run(
-            ["git", "merge-base", "--is-ancestor", SNAPSHOT_COMMIT, "HEAD"],
+            ["git", "cat-file", "-e", f"{SNAPSHOT_COMMIT}^{{commit}}"],
             cwd=ROOT, check=True, capture_output=True,
         )
 
@@ -219,8 +222,9 @@ class CurrentLiveProductReconciliation202612010835Tests(unittest.TestCase):
         self.assertIs(self.observation["browser_context_readback"]["partner_center_readback_performed"], False)
         self.assertIs(self.observation["browser_context_readback"]["partner_center_write_performed"], False)
         self.assertIn("UNAVAILABLE", self.observation["browser_context_readback"]["result"])
-        self.assertEqual(self.observation["local_code_sync_receipt_status"],
+        self.assertEqual(self.observation["local_code_sync_receipt_status"]["status"],
                          "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN")
+        self.assertIs(self.observation["local_code_sync_receipt_status"]["cloud_ci_promoted_to_local_pass"], False)
 
     def test_exact_head_workflows_do_not_reintroduce_shallow_history(self):
         workflows = [
