@@ -177,7 +177,11 @@ class LocalCodeSyncTests(unittest.TestCase):
                 with self.assertRaisesRegex(sync.SyncError, "REMOTE_BRANCH_DRIFT:signal-sprint"):
                     sync.run_sync(MANIFEST, root, run_id="drift-run-0001")
             self.assertFalse((root / ".local-code-sync" / "receipt.json").exists())
-            self.assertFalse(any(args and args[0] == "fetch" for _, args in fake.calls))
+            mutating_git_ops = {"init", "fetch", "checkout"}
+            self.assertFalse(
+                any(args and args[0] in mutating_git_ops for _, args in fake.calls),
+                "all remote refs must be preflighted before any product worktree mutation",
+            )
 
     def test_remote_branch_moving_during_fetch_holds(self):
         with tempfile.TemporaryDirectory() as tmp:
