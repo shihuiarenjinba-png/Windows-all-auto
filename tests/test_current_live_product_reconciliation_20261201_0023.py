@@ -56,7 +56,8 @@ class CurrentLiveProductReconciliation0023Tests(unittest.TestCase):
                            check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, text=True).stdout.strip(),
             EXPECTED_LEDGER_BLOB,
         )
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
+        # The 0023 record remains immutable history; the current pointer advances independently.
+        self.assertIn(KEY, self.ledger)
         self.assertEqual(self.ledger["current_execution_reconciliation_observed_at_utc"], "2026-11-30T15:23:37Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0023"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1332")

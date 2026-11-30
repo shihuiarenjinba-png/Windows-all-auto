@@ -49,7 +49,9 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         self.assertFalse(self.ledger[OBSERVATION_KEY]["e2e_pass"])
 
     def test_canonical_ledger_append_only_pointer_and_blob_sha(self):
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], "latest_execution_reconciliation_20261201_0657")
+        self.assertIn("latest_execution_reconciliation_20261201_0657", self.ledger)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_20261201_0657"]["pr165"]["head_sha"],
+                         "2afb9793e344cfe02e8121e96210a0108b1e9ca8")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0631"], OBSERVATION_KEY)
         self.assertIn("latest_execution_reconciliation_20261201_0023", self.ledger)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0023"], "latest_execution_reconciliation_20261201_0023")

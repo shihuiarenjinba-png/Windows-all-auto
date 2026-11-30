@@ -19,6 +19,7 @@ from urllib.parse import quote, urlparse
 
 from scripts.github_artifact_custody import github_clients, verify_custody
 from .handoff_bridge import inspect_msix, stage_bundle, validate_bundle
+from .local_app_identity_intake import prepare_local_app_identity_handoff
 
 OWNER="shihuiarenjinba-png"
 FACTORIES=("AI-App-Factory","AI-Game-Factory","3d-game-factory")
@@ -357,10 +358,30 @@ def intake(ledger_path:Path,out:Path)->dict:
 
 def main(argv=None):
     p=argparse.ArgumentParser()
-    p.add_argument("--ledger",type=Path,required=True)
-    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--ledger",type=Path)
+    p.add_argument("--out",type=Path)
+    p.add_argument("--factory-tools-root",type=Path)
+    p.add_argument("--product-root",type=Path)
+    p.add_argument("--slug")
+    p.add_argument("--approved-identity-file",type=Path)
     args=p.parse_args(argv)
     try:
+        identity_mode=any((args.factory_tools_root,args.product_root,args.slug,args.approved_identity_file))
+        if identity_mode:
+            if not all((args.factory_tools_root,args.product_root,args.slug,args.approved_identity_file,args.out)) or args.ledger:
+                raise ValueError("APP_IDENTITY_MODE_ARGUMENTS_INVALID")
+            result=prepare_local_app_identity_handoff(
+                args.factory_tools_root,args.product_root,args.slug,args.approved_identity_file,args.out
+            )
+            print(json.dumps({
+                "status":result["status"],
+                "product_slug":result["product_slug"],
+                "bundle":str(Path(result["bundle_path"])),
+                "receipt":str(Path(result["receipt_path"])),
+            }))
+            return 0
+        if not args.ledger or not args.out:
+            raise ValueError("FACTORY_POLL_MODE_REQUIRES_LEDGER_AND_OUT")
         args.out.mkdir(parents=True,exist_ok=True)
         print(json.dumps(intake(args.ledger,args.out)))
         return 0
