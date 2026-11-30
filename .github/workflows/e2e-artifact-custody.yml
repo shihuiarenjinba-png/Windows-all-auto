@@ -33,8 +33,11 @@ on:
       - 'ops/completion_rush_queue_20261201_0631.json'
       - 'tests/test_current_live_product_reconciliation_20261201_0631.py'
       - 'ops/active_e2e_handoff_overlay_20261201_0657.json'
+      - 'ops/active_e2e_handoff_overlay_20261201_0740.json'
       - 'ops/completion_rush_queue_20261201_0657.json'
+      - 'ops/completion_rush_queue_20261201_0740.json'
       - 'tests/test_current_live_product_reconciliation_20261201_0657.py'
+      - 'tests/test_current_live_product_reconciliation_20261201_0740.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
@@ -112,6 +115,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0631.py' -v
       - name: Current ledger reconciliation regression 0657
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0657.py' -v
+      - name: Current ledger reconciliation regression 0740
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0740.py' -v
       - name: Historical snapshot pointer compatibility 2137
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2137.py' -v
       - name: Historical snapshot pointer compatibility 2238

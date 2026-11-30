@@ -24,6 +24,7 @@ class CurrentLiveProductReconciliation0657Tests(unittest.TestCase):
         cls.ledger = json.loads((ROOT / "ops/active_e2e_handoff.json").read_text(encoding="utf-8"))
         cls.overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261201_0657.json").read_text(encoding="utf-8"))
         cls.queue = json.loads((ROOT / "ops/completion_rush_queue_20261201_0657.json").read_text(encoding="utf-8"))
+        cls.current_overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261201_0740.json").read_text(encoding="utf-8"))
 
     def test_exact_observed_pr165_head_and_three_ci_runs(self):
         pr = self.overlay["pr165"]
@@ -43,14 +44,18 @@ class CurrentLiveProductReconciliation0657Tests(unittest.TestCase):
         subprocess.run(["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, "HEAD"], cwd=ROOT, check=True)
 
     def test_append_only_canonical_ledger_and_historical_blob(self):
-        canonical_sha = self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"]
-        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), canonical_sha)
-        self.assertEqual(self.queue["source_observation"]["canonical_ledger_blob_sha"], canonical_sha)
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
+        historical_sha = self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"]
+        self.assertEqual(self.queue["source_observation"]["canonical_ledger_blob_sha"], historical_sha)
+        self.assertEqual(git("cat-file", "-t", historical_sha), "blob")
+        current_meta = self.current_overlay["canonical_ledger_reconciliation"]
+        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), current_meta["canonical_ledger_blob_sha"])
+        self.assertEqual(self.ledger["current_execution_reconciliation_key"], current_meta["observation_key"])
         self.assertEqual(self.ledger[KEY]["pr165"]["head_sha"], OBSERVED_HEAD)
+        self.assertEqual(self.ledger[current_meta["observation_key"]]["pr165"]["head_sha"], self.current_overlay["pr165"]["head_sha"])
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertFalse(self.ledger["e2e_pass"])
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["previous_ledger_blob_sha"], PREVIOUS_LEDGER_BLOB)
+        self.assertEqual(current_meta["previous_ledger_blob_sha"], historical_sha)
         subprocess.run(["git", "cat-file", "-e", PREVIOUS_LEDGER_BLOB], cwd=ROOT, check=True)
 
     def test_focus_and_file_integrity_remain_delivery_hold(self):
