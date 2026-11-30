@@ -90,7 +90,7 @@ jobs:
       - name: Current ledger reconciliation regression 1349
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1349.py' -v
       - name: Current ledger reconciliation regression 1554
-        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_1554.py' -v
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1554.py' -v
       - name: Current live PR165 reconciliation 1332
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_1332.py' -v
       - name: Current live PR165 reconciliation 1921
