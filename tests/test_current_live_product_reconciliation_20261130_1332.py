@@ -36,19 +36,26 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
                 check=False,
                 capture_output=True,
                 text=True,
+                cwd=ROOT,
             )
-            self.assertEqual(result.returncode, 0, msg=result.stderr or ancestor)
+            self.assertEqual(
+                result.returncode,
+                0,
+                msg=f"ancestor={ancestor} base_ref={base_ref} cwd={ROOT} stdout={result.stdout!r} stderr={result.stderr!r}",
+            )
             self.assertEqual(result.stdout.strip(), ancestor, msg=ancestor)
         stacked = subprocess.run(
             ["git", "merge-base", base_ref, "HEAD"],
             check=False,
             capture_output=True,
             text=True,
+            cwd=ROOT,
         )
         self.assertEqual(stacked.returncode, 0, msg=stacked.stderr or "PR238 is not stacked on PR165 base")
-        self.assertEqual(stacked.stdout.strip(), subprocess.run(
-            ["git", "rev-parse", base_ref], check=True, capture_output=True, text=True
-        ).stdout.strip())
+        expected_base = subprocess.run(
+            ["git", "rev-parse", base_ref], check=True, capture_output=True, text=True, cwd=ROOT
+        ).stdout.strip()
+        self.assertEqual(stacked.stdout.strip(), expected_base)
 
     def test_canonical_ledger_hash_and_historical_pointer(self):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
