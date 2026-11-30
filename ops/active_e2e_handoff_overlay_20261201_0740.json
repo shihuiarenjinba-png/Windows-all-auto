@@ -114,7 +114,7 @@
     "current_branch_head_changed_files": [
       "ops/active_e2e_handoff_overlay_20261201_0657.json"
     ],
-    "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
+    "post_append_commit_ci_status": "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION",
     "current_branch_head_ci_status": "PARTIAL_FAIL_OFFLINE_QA_STALE_HISTORICAL_POINTER_ASSERTION",
     "current_branch_head_ci_run_ids": [
       46523326367,
@@ -123,7 +123,7 @@
     ],
     "current_branch_head_parent_ci_status": "NOT_OBSERVED_FOR_CURRENT_PARENT",
     "current_branch_head_parent_ci": [],
-    "current_branch_head_snapshot_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
+    "current_branch_head_snapshot_commit_ci_status": "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION",
     "current_branch_head_ahead_by": 461,
     "current_branch_head_behind_by": 0,
     "current_branch_head_delta": {
@@ -142,6 +142,79 @@
         "tests/test_github_artifact_custody.py"
       ],
       "product_source_paths_changed": false
+    },
+    "last_verified_head_sha": "c68adc79ecf8a0c6ad4b538146648391b1b4eddb",
+    "last_all_three_exact_head_ci_pass_head_sha": "2afb9793e344cfe02e8121e96210a0108b1e9ca8",
+    "last_all_three_exact_head_ci_pass_run_ids": [
+      46519290846,
+      46519290870,
+      46519290864
+    ],
+    "post_append_commit_ci_run_ids": [
+      46531720576,
+      46531720429,
+      46531720459,
+      46531712779
+    ],
+    "post_append_commit_ci": {
+      "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+      "parent_sha": "b993aa574db061f88fb8da83ba48f2a22b727ab9",
+      "status": "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION",
+      "run_ids": [
+        46531720576,
+        46531720429,
+        46531720459,
+        46531712779
+      ],
+      "runs": [
+        {
+          "run_id": 46531720576,
+          "job_id": 142247090281,
+          "conclusion": "failure",
+          "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+          "exact_head": true,
+          "workflow": "Windows E2E transport fail-closed regression",
+          "failed_test": "test_real_msix_transport_failclosed.CurrentLedgerGateTests.test_current_delivery_queue_cannot_enter_transport_without_binding_and_version"
+        },
+        {
+          "run_id": 46531720429,
+          "job_id": 142247089372,
+          "conclusion": "success",
+          "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+          "exact_head": true,
+          "workflow": "GitHub artifact custody fail-closed regression"
+        },
+        {
+          "run_id": 46531720459,
+          "job_ids": [
+            142247089472,
+            142247089947
+          ],
+          "conclusion": "failure",
+          "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+          "exact_head": true,
+          "workflow": "Windows-all-auto Offline QA (pull_request)",
+          "failed_test": "test_real_msix_transport_failclosed.CurrentLedgerGateTests.test_current_delivery_queue_cannot_enter_transport_without_binding_and_version"
+        },
+        {
+          "run_id": 46531712779,
+          "job_ids": [
+            142247062654,
+            142247063068
+          ],
+          "conclusion": "failure",
+          "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+          "exact_head": true,
+          "workflow": "Windows-all-auto Offline QA (push)",
+          "failed_test": "test_real_msix_transport_failclosed.CurrentLedgerGateTests.test_current_delivery_queue_cannot_enter_transport_without_binding_and_version"
+        }
+      ],
+      "failed_test": "test_real_msix_transport_failclosed.CurrentLedgerGateTests.test_current_delivery_queue_cannot_enter_transport_without_binding_and_version",
+      "expected_last_verified_head_sha": "c68adc79ecf8a0c6ad4b538146648391b1b4eddb",
+      "actual_last_verified_head_sha": "2afb9793e344cfe02e8121e96210a0108b1e9ca8",
+      "distinct_failed_assertions": 1,
+      "failed_offline_matrix_jobs": 4,
+      "transport_and_offline_failure_scope": "legacy root last-verified pointer only; custody workflow passed; 0740 snapshot regression itself passed in custody and offline QA"
     }
   },
   "pr161": {
@@ -579,17 +652,19 @@
     "error": 0
   },
   "canonical_ledger_reconciliation": {
-    "status": "APPEND_ONLY_UPDATE_APPLIED",
-    "previous_ledger_commit_sha": "c856b221fb8525e92136fc16659bf63125e855d9",
-    "previous_ledger_blob_sha": "5ae85129ddf9a449e65732b77ec304442e50f12f",
-    "previous_ledger_bytes": 2770469,
+    "status": "APPEND_ONLY_METADATA_CORRECTION",
+    "previous_ledger_commit_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+    "previous_ledger_blob_sha": "d30d259e50955eff239d2022f168d1bc9f4ad0bc",
+    "previous_ledger_bytes": 2810017,
     "historical_entries_preserved": true,
     "append_only": true,
     "observation_key": "latest_execution_reconciliation_20261201_0740",
-    "snapshot_metadata_commit_ci": "PENDING_AFTER_APPEND_COMMIT",
-    "snapshot_commit_parent_sha": "b993aa574db061f88fb8da83ba48f2a22b727ab9",
-    "canonical_ledger_blob_sha": "d30d259e50955eff239d2022f168d1bc9f4ad0bc",
-    "canonical_ledger_bytes": 2810017
+    "snapshot_metadata_commit_ci": "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION",
+    "snapshot_commit_parent_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+    "canonical_ledger_blob_sha": "5e998ea619b4002d656a4d3112bc3fb9c6a3f08a",
+    "canonical_ledger_bytes": 2817076,
+    "metadata_correction_commit_ci_status": "PENDING_AFTER_METADATA_CORRECTION_COMMIT",
+    "ledger_updated_at_utc": "2026-11-30T22:55:13Z"
   },
   "safety": {
     "e2e_status": "HOLD",
@@ -819,7 +894,7 @@
       }
     }
   },
-  "next_action": "Repair the stale historical pointer assertions, then require all three workflows to pass on the new exact PR165 head. Keep product E2E HOLD: Focus has a stale tracked Identity, File Integrity current Identity readback is 404, neither has an authoritative four-part Version, the hardened builder is not integrated with either current product source, and no real product MSIX exists. Do not invoke the legacy builder/MakeAppx, modify 00-owned PNGs, or perform Partner Center writes.",
+  "next_action": "The b6e6 metadata commit exposed one legacy last-verified pointer assertion. Preserve c68adc as the legacy verified pointer and separately record 2afb9793 as the last all-three exact-head CI pass. Rerun all three exact-head workflows on the correction commit. Product E2E remains HOLD until current-source approved Identity, authoritative Version, hardened-builder integration, and owned assets are independently complete.",
   "browser_context_readback": {
     "attempted": true,
     "result": "UNAVAILABLE__BROWSER_ACCESS_REQUIRES_ORIGINATING_BROWSER_CONTEXT",
@@ -1085,5 +1160,66 @@
     "scope": "test-only; transport and custody regression workflows passed; no product source, PNG, identity, version, or Store state changed.",
     "corrective_action": "Remove mutable current-pointer assertions from the historical test and validate current state only through the latest timestamped reconciliation."
   },
-  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261201_0740"
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261201_0740",
+  "post_append_commit_ci": {
+    "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+    "parent_sha": "b993aa574db061f88fb8da83ba48f2a22b727ab9",
+    "status": "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION",
+    "run_ids": [
+      46531720576,
+      46531720429,
+      46531720459,
+      46531712779
+    ],
+    "runs": [
+      {
+        "run_id": 46531720576,
+        "job_id": 142247090281,
+        "conclusion": "failure",
+        "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+        "exact_head": true,
+        "workflow": "Windows E2E transport fail-closed regression",
+        "failed_test": "test_real_msix_transport_failclosed.CurrentLedgerGateTests.test_current_delivery_queue_cannot_enter_transport_without_binding_and_version"
+      },
+      {
+        "run_id": 46531720429,
+        "job_id": 142247089372,
+        "conclusion": "success",
+        "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+        "exact_head": true,
+        "workflow": "GitHub artifact custody fail-closed regression"
+      },
+      {
+        "run_id": 46531720459,
+        "job_ids": [
+          142247089472,
+          142247089947
+        ],
+        "conclusion": "failure",
+        "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+        "exact_head": true,
+        "workflow": "Windows-all-auto Offline QA (pull_request)",
+        "failed_test": "test_real_msix_transport_failclosed.CurrentLedgerGateTests.test_current_delivery_queue_cannot_enter_transport_without_binding_and_version"
+      },
+      {
+        "run_id": 46531712779,
+        "job_ids": [
+          142247062654,
+          142247063068
+        ],
+        "conclusion": "failure",
+        "head_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+        "exact_head": true,
+        "workflow": "Windows-all-auto Offline QA (push)",
+        "failed_test": "test_real_msix_transport_failclosed.CurrentLedgerGateTests.test_current_delivery_queue_cannot_enter_transport_without_binding_and_version"
+      }
+    ],
+    "failed_test": "test_real_msix_transport_failclosed.CurrentLedgerGateTests.test_current_delivery_queue_cannot_enter_transport_without_binding_and_version",
+    "expected_last_verified_head_sha": "c68adc79ecf8a0c6ad4b538146648391b1b4eddb",
+    "actual_last_verified_head_sha": "2afb9793e344cfe02e8121e96210a0108b1e9ca8",
+    "distinct_failed_assertions": 1,
+    "failed_offline_matrix_jobs": 4,
+    "transport_and_offline_failure_scope": "legacy root last-verified pointer only; custody workflow passed; 0740 snapshot regression itself passed in custody and offline QA"
+  },
+  "metadata_updated_at_utc": "2026-11-30T22:55:13Z"
 }

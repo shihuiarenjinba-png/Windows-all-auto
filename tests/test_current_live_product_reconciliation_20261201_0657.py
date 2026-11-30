@@ -55,7 +55,8 @@ class CurrentLiveProductReconciliation0657Tests(unittest.TestCase):
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertFalse(self.ledger["e2e_pass"])
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["previous_ledger_blob_sha"], PREVIOUS_LEDGER_BLOB)
-        self.assertEqual(current_meta["previous_ledger_blob_sha"], historical_sha)
+        self.assertEqual(current_meta["previous_ledger_blob_sha"], "d30d259e50955eff239d2022f168d1bc9f4ad0bc")
+        self.assertEqual(git("cat-file", "-t", current_meta["previous_ledger_blob_sha"]), "blob")
         subprocess.run(["git", "cat-file", "-e", PREVIOUS_LEDGER_BLOB], cwd=ROOT, check=True)
 
     def test_focus_and_file_integrity_remain_delivery_hold(self):

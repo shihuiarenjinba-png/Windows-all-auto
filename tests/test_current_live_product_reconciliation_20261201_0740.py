@@ -9,7 +9,9 @@ HEAD = "b993aa574db061f88fb8da83ba48f2a22b727ab9"
 PARENT = "7b1db69e43059c2f5e0934b6a246161da497befb"
 PREVIOUS_HEAD = "2afb9793e344cfe02e8121e96210a0108b1e9ca8"
 KEY = "latest_execution_reconciliation_20261201_0740"
-PREVIOUS_LEDGER_BLOB = "5ae85129ddf9a449e65732b77ec304442e50f12f"
+PREVIOUS_LEDGER_BLOB = "d30d259e50955eff239d2022f168d1bc9f4ad0bc"
+HISTORICAL_LEDGER_BLOB = "5ae85129ddf9a449e65732b77ec304442e50f12f"
+POST_APPEND_HEAD = "b6e6ac7a5302b600985accb20d4d7636e32fe46f"
 RUNS = [46523326367, 46523326136, 46523326118]
 
 
@@ -50,7 +52,12 @@ class CurrentLiveProductReconciliation0740Tests(unittest.TestCase):
         self.assertEqual(self.ledger["pr165_current_branch_head_parent_sha"], PARENT)
         self.assertEqual(self.ledger["pr165_current_branch_head_ci_status"], pr["exact_head_ci_status"])
         self.assertEqual(self.ledger["pr165_current_branch_head_ci_run_ids"], RUNS)
-        self.assertEqual(self.ledger["pr165_last_verified_head_sha"], PREVIOUS_HEAD)
+        self.assertEqual(self.ledger["pr165_last_verified_head_sha"], "c68adc79ecf8a0c6ad4b538146648391b1b4eddb")
+        self.assertEqual(self.ledger["pr165_last_all_three_exact_head_ci_pass_sha_20261201_0740"], PREVIOUS_HEAD)
+        self.assertEqual(self.ledger["pr165_current_branch_head_snapshot_commit_ci_status"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
+        self.assertEqual(self.overlay["post_append_commit_ci"]["head_sha"], POST_APPEND_HEAD)
+        self.assertEqual(self.overlay["post_append_commit_ci"]["status"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
+        self.assertEqual(self.overlay["post_append_commit_ci"]["run_ids"], [46531720576, 46531720429, 46531720459, 46531712779])
         self.assertEqual(pr["product_e2e_status"], "HOLD")
         for field in ("real_msix", "github_backlog_receipt", "local_pull_receipt", "local_checker_receipt", "local_gui_install_receipt"):
             self.assertFalse(pr[field])
@@ -138,6 +145,12 @@ class CurrentLiveProductReconciliation0740Tests(unittest.TestCase):
         self.assertEqual(self.queue["source_observation"]["exact_head_ci_run_ids"], RUNS)
         self.assertEqual(self.ledger[KEY]["canonical_ledger_reconciliation"]["snapshot_commit_parent_sha"], HEAD)
         self.assertEqual(git("cat-file", "-t", PREVIOUS_LEDGER_BLOB), "blob")
+        self.assertEqual(git("cat-file", "-t", HISTORICAL_LEDGER_BLOB), "blob")
+        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["snapshot_commit_parent_sha"], POST_APPEND_HEAD)
+        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["snapshot_metadata_commit_ci"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
+        self.assertEqual(self.queue["source_observation"]["pr165_head_after_ledger_append"], POST_APPEND_HEAD)
+        self.assertEqual(self.queue["source_observation"]["post_append_commit_ci_status"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
+        self.assertEqual(self.queue["source_observation"]["post_append_commit_ci_run_ids"], [46531720576, 46531720429, 46531720459, 46531712779])
         subprocess.run(["git", "merge-base", "--is-ancestor", HEAD, "HEAD"], cwd=ROOT, check=True)
         self.assertNotEqual(git("rev-parse", "HEAD"), HEAD)
         names = git("diff", "--name-only", f"{HEAD}..HEAD").splitlines()
