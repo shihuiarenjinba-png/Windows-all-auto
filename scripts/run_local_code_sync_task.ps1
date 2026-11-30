@@ -157,7 +157,7 @@ function Assert-ReceiptBinding(
         $RunReceipt.source_sync_pass -ne $true -or
         $RunReceipt.protected_repo_read -ne $false -or
         $RunReceipt.local_code_sync_pass -ne $false -or
-        $RunReceipt.source_sha_count -ne 3 -or
+        $RunReceipt.source_sha_count -ne 1 -or
         $RunReceipt.product_e2e_pass -ne $false -or
         $RunReceipt.e2e_pass -ne $false -or
         $RunReceipt.idempotent_reuse -ne $ExpectReuse) {
