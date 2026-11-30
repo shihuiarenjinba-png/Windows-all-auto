@@ -106,7 +106,8 @@ function Assert-ReceiptBinding(
     if ($MainReceipt.status -ne "PASS" -or $MainReceipt.source_sync_pass -ne $true) {
         throw "SOURCE_SYNC_RECEIPT_NOT_PASS"
     }
-    if ($MainReceipt.local_code_sync_pass -ne $false -or
+    if ($MainReceipt.protected_repo_read -ne $false -or
+        $MainReceipt.local_code_sync_pass -ne $false -or
         $MainReceipt.product_e2e_pass -ne $false -or
         $MainReceipt.e2e_pass -ne $false) {
         throw "SOURCE_SYNC_RECEIPT_AUTHORITY_INVALID"
@@ -154,6 +155,7 @@ function Assert-ReceiptBinding(
         $RunReceipt.run_id -ne $ExpectedRunId -or
         $RunReceipt.execution_environment -ne $ExpectedEnvironment -or
         $RunReceipt.source_sync_pass -ne $true -or
+        $RunReceipt.protected_repo_read -ne $false -or
         $RunReceipt.local_code_sync_pass -ne $false -or
         $RunReceipt.source_sha_count -ne 3 -or
         $RunReceipt.product_e2e_pass -ne $false -or
@@ -198,6 +200,9 @@ if (-not (Test-Path -LiteralPath $pythonPath -PathType Leaf)) {
 $manifest = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
 if (@($manifest.products).Count -ne 1 -or $manifest.products[0].slug -ne "offline-notes-canary" -or $manifest.products[0].repository -ne "shihuiarenjinba-png/AI-App-Factory") {
     throw "MANIFEST_PRODUCT_SCOPE_INVALID"
+}
+foreach ($field in @("identity_read", "package_bytes", "store_write", "protected_repo_read", "product_source_write", "main_release_write", "merge", "force_push")) {
+    if ($manifest.safety.$field -ne $false) { throw "MANIFEST_SAFETY_POLICY_INVALID" }
 }
 $manifestSha = Get-Sha256 $ManifestPath
 $isCloud = $CloudRunner.IsPresent -or ($env:GITHUB_ACTIONS -eq "true")
@@ -312,6 +317,7 @@ try {
         main_receipt_sha256 = $mainReceiptSha
         run_receipt_sha256 = $runReceiptSha
         source_sync_pass = $true
+        protected_repo_read = $false
         source_sha_count = 1
         products = @($mainReceipt.products)
         idempotent_reuse = [bool]$runReceipt.idempotent_reuse
