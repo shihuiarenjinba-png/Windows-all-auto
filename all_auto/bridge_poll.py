@@ -266,7 +266,7 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
     }
     if (any(approved.get(key)!=value for key,value in approved_expected.items())
             or not isinstance(version,str)
-            or not re.fullmatch(r"\\d+\\.\\d+\\.\\d+\\.\\d+",version)
+            or not re.fullmatch(r"\d+\.\d+\.\d+\.\d+",version)
             or not isinstance(verifier,str) or not 3<=len(verifier)<=100
             or any(ord(c)<32 or ord(c)==127 for c in verifier)
             or not evidence_valid):
@@ -288,7 +288,7 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
         "prebuilt_exe_sha256":exe_sha
     }
     _write_once(downloaded/"transport_receipt.json",
-                (json.dumps(transport,ensure_ascii=False,sort_keys=True)+"\\n").encode("utf-8"))
+                (json.dumps(transport,ensure_ascii=False,sort_keys=True)+"\n").encode("utf-8"))
     token=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         raise ValueError("GITHUB_TOKEN_REQUIRED_FOR_CUSTODY")
