@@ -139,11 +139,17 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
             b"blob "+str(len(approved_identity_bytes)).encode("ascii")+b"\0"+approved_identity_bytes
         ).hexdigest()
         source=data.get("source_sha")
+        builder_run_sha=transport_receipt.get("builder_run_sha",source)
+        builder_branch=transport_receipt.get("builder_branch",transport_receipt.get("source_branch"))
         if (transport_receipt.get("schema_version")!=1
                 or transport_receipt.get("status")!="SOURCE_BOUND_VERSION_APPROVED"
                 or transport_receipt.get("source_sha")!=source
                 or transport_receipt.get("expected_head_sha")!=source
                 or transport_receipt.get("factory_head_sha")!=source
+                or not isinstance(builder_run_sha,str) or not SHA40.fullmatch(builder_run_sha)
+                or not isinstance(builder_branch,str)
+                or not re.fullmatch(r"codex/[A-Za-z0-9._/-]+",builder_branch)
+                or ".." in builder_branch or "//" in builder_branch
                 or transport_receipt.get("source_repository")!=repo
                 or transport_receipt.get("product_type")!="APP"
                 or transport_receipt.get("source_factory")!="AI-App-Factory"
@@ -224,6 +230,7 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
         if (custody_receipt.get("status")!="CUSTODY_VERIFIED_ONLY"
                 or custody_receipt.get("e2e_pass") is not False
                 or custody_receipt.get("source_sha")!=source
+                or custody_receipt.get("run_head_sha",source)!=builder_run_sha
                 or custody_receipt.get("msix_sha256")!=data.get("package_sha256")
                 or type(custody_receipt.get("run_id")) is not int or custody_receipt["run_id"]<=0
                 or type(custody_receipt.get("artifact_id")) is not int or custody_receipt["artifact_id"]<=0
@@ -311,6 +318,8 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
     result.update(immutable)
     if transport_receipt is not None:
         result["transport_receipt_sha256"]=sha256(receipt_path.read_bytes()).hexdigest()
+        result["factory_builder_run_sha"]=builder_run_sha
+        result["factory_builder_branch"]=builder_branch
         result["approved_identity_file_sha"]=approved_identity_git_blob_sha
         result["transport_receipt"]=transport_receipt
         result["github_artifact_custody"]=custody_receipt
