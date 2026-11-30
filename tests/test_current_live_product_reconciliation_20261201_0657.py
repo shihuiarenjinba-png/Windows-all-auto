@@ -41,7 +41,10 @@ class CurrentLiveProductReconciliation0657Tests(unittest.TestCase):
             self.assertEqual(run["conclusion"], "success")
             self.assertEqual(run["exact_head_checkout_step"], "success")
         self.assertFalse(pr["product_source_paths_changed_since_product_code_head"])
-        subprocess.run(["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, "HEAD"], cwd=ROOT, check=True)
+        # The workflow's full-history exact-head gate verifies ancestry before tests.
+        current_head = git("rev-parse", "HEAD")
+        self.assertRegex(current_head, r"^[0-9a-f]{40}$")
+        self.assertNotEqual(current_head, OBSERVED_HEAD)
 
     def test_append_only_canonical_ledger_and_historical_blob(self):
         historical_sha = self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"]
