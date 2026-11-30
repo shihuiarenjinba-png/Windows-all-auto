@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261130_2125.json",
+  "observed_at_utc": "2026-11-30T12:19:00Z",
+  "record_type": "CURRENT_PR165_APP_DELIVERY_AND_GITHUB_INGRESS_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "pr165": {
+    "number": 165,
+    "state": "OPEN_DRAFT",
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+    "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "head_ahead_by": 432,
+    "head_behind_by": 0,
+    "latest_canonical_snapshot_head_sha": "e389f6c0f2d24df3d5bb595b2551673e071d3ad9",
+    "delta_from_latest_canonical_snapshot": {
+      "ahead_by": 4,
+      "behind_by": 0,
+      "product_source_paths_changed": false
+    },
+    "product_code_head_sha": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
+    "product_code_to_current_head_commits": 86,
+    "product_source_paths_changed_since_product_code_head": false,
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46356970725,
+        "job_id": 141643212891,
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+        "exact_head": true,
+        "checkout_marker": "EXACT_HEAD_CHECKOUT=c49f406cc6d837045432d9c8eeeaf9e6ffb92c29"
+      },
+      {
+        "run_id": 46356970733,
+        "job_id": 141643212955,
+        "workflow": "Windows E2E transport fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+        "exact_head": true,
+        "checkout_marker": "EXACT_HEAD_CHECKOUT=c49f406cc6d837045432d9c8eeeaf9e6ffb92c29"
+      },
+      {
+        "run_id": 46356970710,
+        "job_ids": [
+          141643212675,
+          141643212868
+        ],
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+        "exact_head": true,
+        "tests_per_os": 756,
+        "windows_skipped": 2,
+        "ubuntu_skipped": 0
+      }
+    ],
+    "exact_head_artifact_count": 0,
+    "product_e2e_status": "HOLD",
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_code_sync_receipt": "NOT_OBSERVED",
+    "merge_allowed": false,
+    "force_push_allowed": false
+  },
+  "pr237": {
+    "number": 237,
+    "branch": "codex/36-pr165-custody-identity-intake-restack-20261130-1540",
+    "observed_head_before_snapshot_commit": "3cbc87f4ad51106dfa14969b0c873d61af031cbe",
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46416652188,
+        "job_id": 141840948125,
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "3cbc87f4ad51106dfa14969b0c873d61af031cbe",
+        "exact_head": true,
+        "checkout_marker": "EXACT_HEAD_CHECKOUT=3cbc87f4ad51106dfa14969b0c873d61af031cbe"
+      },
+      {
+        "run_id": 46416652249,
+        "job_ids": [
+          141840948296,
+          141840948722
+        ],
+        "workflow": "Windows E2E transport fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "3cbc87f4ad51106dfa14969b0c873d61af031cbe",
+        "exact_head": true,
+        "checkout_marker": "EXACT_HEAD_CHECKOUT=3cbc87f4ad51106dfa14969b0c873d61af031cbe"
+      },
+      {
+        "run_id": 46416652062,
+        "job_ids": [
+          141840946960,
+          141840947688
+        ],
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "head_sha": "3cbc87f4ad51106dfa14969b0c873d61af031cbe",
+        "exact_head": true,
+        "tests_per_os": 817,
+        "windows_skipped": 3,
+        "ubuntu_skipped": 0
+      }
+    ],
+    "exact_head_artifact_count": 1,
+    "local_code_sync_fix": "ALL_PINNED_REMOTE_REFS_PREFLIGHTED_BEFORE_ANY_WORKTREE_MUTATION",
+    "remote_drift_regression": "PASS_ON_WINDOWS_AND_UBUNTU",
+    "product_e2e": false,
+    "base_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+    "comparison_to_pr165": {
+      "status": "ahead",
+      "ahead_by": 54,
+      "behind_by": 0
+    },
+    "ci_receipt_artifact_count": 1,
+    "product_package_artifact_count": 0,
+    "cloud_scheduler_receipt_artifact": {
+      "artifact_id": 15378086249,
+      "artifact_name": "cloud-local-code-sync-scheduler-receipts",
+      "size_bytes": 1969,
+      "digest": "sha256:a53c02ecfddb7abb5a6941e9defe92fdb8519a293de734930e230be397034c15",
+      "run_id": 46416652249,
+      "head_sha": "3cbc87f4ad51106dfa14969b0c873d61af031cbe",
+      "expired": false,
+      "expires_at": "2026-12-07T12:18:41Z",
+      "downloaded_sha256_verified": true
+    },
+    "cloud_windows_scheduler": {
+      "status": "PASS",
+      "job_id": 141840948722,
+      "exact_head_checkout_marker": "EXACT_HEAD_CHECKOUT=3cbc87f4ad51106dfa14969b0c873d61af031cbe",
+      "execution_environment": "GITHUB_ACTIONS",
+      "task_scheduler_pass": true,
+      "task_last_result": 0,
+      "source_sync_pass": true,
+      "local_code_sync_pass": false,
+      "product_e2e_pass": false,
+      "protected_repo_read": false,
+      "receipt_count": 2,
+      "first_run_idempotent_reuse": false,
+      "replay_idempotent_reuse": true,
+      "source_sha_count": 1,
+      "product_slug": "offline-notes-canary",
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "branch": "codex/app-canary-offline-notes-20261027",
+      "source_sha": "b83702c8948991cc3bd31745db5df64afaf6010f",
+      "worktree_clean": true,
+      "manifest_sha256": "a8e10c25c5df9f39031fa59c8cb61864598bbaa9d5b561044605d9e4171d6019"
+    },
+    "local_code_sync_scope": [
+      "Offline Notes Canary"
+    ],
+    "local_code_sync_pass": false,
+    "product_source_paths_changed": false
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "comparison_to_pr165": {
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 435
+    },
+    "workflow_run_id": 42712757936,
+    "conclusion": "success",
+    "checkout_ref": "refs/remotes/pull/161/merge",
+    "exact_head_checkout_marker_observed": false,
+    "scope": "Identity-state classification/offline QA only"
+  },
+  "pr171": {
+    "number": 171,
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "comparison_to_pr165": {
+      "status": "diverged",
+      "ahead_by": 75,
+      "behind_by": 435
+    },
+    "pr_workflow_run_id": 44437197470,
+    "pr_workflow_conclusion": "success",
+    "pr_checkout_ref": "refs/remotes/pull/171/merge",
+    "push_workflow_run_id": 44437190317,
+    "push_workflow_conclusion": "success",
+    "push_checkout_branch": "codex/ollama-local-qa-supervisor-20261116",
+    "exact_head_checkout_marker_observed": false,
+    "store_upload_bridge_present": true,
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false
+  },
+  "products": {
+    "focus_session_desk": {
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_pr": 94,
+      "current_source_branch": "codex/focus-store-assets-gate-20261118",
+      "current_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "approved_identity": {
+        "path": "products/focus-session-desk/store/approved-identity.json",
+        "blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+        "tracked_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+        "current_source_binding_status": "STALE_HISTORICAL_SOURCE_MISMATCH",
+        "current_source_reuse_allowed": false,
+        "version_field_present": false,
+        "package_version_gate": "HOLD",
+        "tracked_request_id": "app-focus-session-desk-8b00bc4e9082",
+        "tracked_source_branch": "codex/app-cohort-focus-controller-20261028",
+        "store_id": "9P6452C61N7B",
+        "package_name": "OkinawaDesktopTools.FocusSessionDesk",
+        "publisher": "CN=46263F21-A700-41DB-8C9B-114C22FB82FC",
+        "signature_status": "PRE_IDENTITY_EXE_NOT_MSIX",
+        "historical_package_sha256": "04b2d7e4eae215855217285f07f8835ffe3cf60dc5aab24ede141d28f563416d"
+      },
+      "current_source_request": {
+        "request_id": "app-focus-session-desk-b6b69464a9c7",
+        "source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+        "workflow_run_id": 45925933012,
+        "workflow_head_sha": "26cf8aa81e1c4ed0775eaae087d7911832b5c90f",
+        "artifact_id": 15166202971,
+        "artifact_digest": "sha256:8f1862039297711a68bc33e8e25bea8cfc85f9926b269f0b2136bfa9986b503a",
+        "artifact_sha256_verified": true,
+        "status": "DRY_RUN",
+        "official_identity_status": "UNVERIFIED",
+        "store_id": null,
+        "name": null,
+        "publisher": null,
+        "package_version": null,
+        "package_status": "NOT_BUILT",
+        "github_return_status": "NOT_APPLIED",
+        "next_stage": "LOCAL_WINDOWS_BUILD_NOT_IMPLEMENTED"
+      },
+      "store_assets": {
+        "owner": "00",
+        "visual_signoff": "PASS",
+        "bytes_modified_by_36": false,
+        "msix_embedding": "NOT_VERIFIED",
+        "asset_paths": [
+          "StoreLogo.png",
+          "Square150.png",
+          "Square44.png"
+        ]
+      },
+      "market_fit": {
+        "last_recorded_provisional_score": 47,
+        "sale_threshold": 80,
+        "sale_ready": false
+      },
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "windows_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "product_e2e_pass": false,
+      "blockers": [
+        "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "REAL_MSIX_NOT_BUILT",
+        "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED"
+      ]
+    },
+    "file_integrity_ledger": {
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_pr": 115,
+      "current_source_branch": "codex/integrity-pr95-source-request-integration-20261125",
+      "current_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "approved_identity": {
+        "path": "products/file-integrity-ledger/store/approved-identity.json",
+        "readback": "404_NOT_FOUND",
+        "current_source_binding_status": "NO_CURRENT_SOURCE_APPROVED_IDENTITY",
+        "historical_source_sha": "d1108d12f7d1697af30400f97c7db39cba5e6791",
+        "current_source_reuse_allowed": false
+      },
+      "current_source_request": {
+        "request_id": "app-file-integrity-ledger-33d612be2774",
+        "source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "workflow_run_id": 45422895649,
+        "workflow_head_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "artifact_id": 14934034365,
+        "artifact_digest": "sha256:697528b3b0769e3962eebfa0efcdcb026618cd378d97fc60c4f234017882527e",
+        "artifact_sha256_verified": true,
+        "status": "DRY_RUN",
+        "official_identity_status": "UNVERIFIED",
+        "store_id": null,
+        "name": null,
+        "publisher": null,
+        "package_version": null,
+        "package_status": "NOT_BUILT",
+        "github_return_status": "NOT_APPLIED",
+        "next_stage": "LOCAL_WINDOWS_BUILD_NOT_IMPLEMENTED"
+      },
+      "pr95_pr115_divergence": {
+        "status": "DIVERGED",
+        "pr95_head_sha": "73807c8d9c3bf5e9fc4bf6355910512435f3bc20",
+        "pr115_head_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "pr95_ahead_by": 2,
+        "pr115_ahead_by": 2,
+        "integration_performed": false,
+        "merge_base_sha": "f77a59d52705473a3633f0f6eae868e1ec6d6297",
+        "changed_files_from_pr95_head": [
+          ".github/workflows/factory-ci.yml",
+          ".github/workflows/integrity-native-gui.yml",
+          ".github/workflows/integrity-package-request.yml",
+          ".github/workflows/integrity-store-assets-gate.yml",
+          "package_handoff_request.py",
+          "products/file-integrity-ledger/main.py",
+          "products/file-integrity-ledger/tests/windows_exe_gui_smoke.py",
+          "tests/test_package_handoff_request.py"
+        ]
+      },
+      "store_assets": {
+        "owner": "00",
+        "visual_review": "PASS",
+        "bytes_modified_by_36": false,
+        "msix_embedding": "NOT_VERIFIED",
+        "asset_paths": [
+          "StoreLogo.png",
+          "Square150.png",
+          "Square44.png"
+        ]
+      },
+      "market_fit": {
+        "last_recorded_provisional_score": 60,
+        "sale_threshold": 80,
+        "sale_ready": false
+      },
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "windows_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "product_e2e_pass": false,
+      "blockers": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "REAL_MSIX_NOT_BUILT",
+        "PR95_PR115_REVIEWED_INTEGRATION_REQUIRED"
+      ]
+    }
+  },
+  "transport_contract": {
+    "status": "IMPLEMENTED_FAIL_CLOSED_FIXTURE_TESTED",
+    "archive_run_head_digest_and_package_bytes_verified_in_contract": true,
+    "local_create_only_custody_receipt_required_before_checker": true,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "physical_local_pull_receipt": false,
+    "product_windows_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "product_e2e_pass": false,
+    "local_app_identity_intake_ready_after_external_approval": true,
+    "local_windows_build_required": true,
+    "github_backlog_receipt_required_before_local_pull": true,
+    "checker_receipt_does_not_promote_to_gui_or_e2e": true,
+    "github_backlog_ingress_status": "HOLD_MISSING_FACTORY_READ_TOKEN_OR_APPROVED_PRIVATE_UPLOAD_TARGET",
+    "factory_artifact_intake_run_id": 46343383445,
+    "factory_read_token_available": false,
+    "local_msix_to_actions_artifact_channel": "NOT_IMPLEMENTED",
+    "public_package_upload_authorized": false
+  },
+  "first_unconnected_interval": {
+    "status": "BLOCKED_BEFORE_REAL_PRODUCT_MSIX_AND_GITHUB_CUSTODY",
+    "reason": "CURRENT_SOURCE_IDENTITY_AND_AUTHORITATIVE_VERSION_MISSING; FACTORY_READ_TOKEN_GATE_EMPTY; NO_APPROVED_PRIVATE_PACKAGE_INGRESS",
+    "focus": [
+      "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+      "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED"
+    ],
+    "file_integrity": [
+      "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+      "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+      "PR95_PR115_REVIEWED_INTEGRATION_REQUIRED"
+    ],
+    "github_backlog": [
+      "FACTORY_MSIX_INTAKE_REQUIRES_FACTORY_READ_TOKEN",
+      "LOCAL_NO_SECRET_INTAKE_CREATES_LOCAL_HANDOFF_ONLY_NOT_GITHUB_ARTIFACT",
+      "NO_PRIVATE_REPOSITORY_TARGET_IN_CONNECTED_ACCOUNT",
+      "PUBLIC_PACKAGE_UPLOAD_NOT_AUTHORIZED"
+    ],
+    "factory_artifact_intake_run_id": 46343383445,
+    "factory_artifact_intake_gate_ready": false,
+    "factory_artifact_count": 0,
+    "makeappx_product_build_invoked": false
+  },
+  "local_code_sync": {
+    "implementation_branch": "codex/36-pr165-custody-identity-intake-restack-20261130-1540",
+    "implementation_head_before_snapshot_commit": "3cbc87f4ad51106dfa14969b0c873d61af031cbe",
+    "status": "CLOUD_WINDOWS_TASK_SCHEDULER_PASS__USER_PC_NOT_VERIFIED",
+    "remote_ref_preflight": "ALL_PINNED_REFS_BEFORE_ANY_WORKTREE_INIT_FETCH_OR_CHECKOUT",
+    "regression_test": "test_remote_branch_drift_holds_before_fetch_or_receipt",
+    "test_result": "PASS_ON_WINDOWS_AND_UBUNTU",
+    "physical_local_code_sync_receipt": "NOT_OBSERVED",
+    "local_code_sync_pass": false,
+    "cloud_ci_promoted_to_local_pass": false,
+    "external_repositories_fetched_or_modified": true,
+    "cloud_windows_scheduler_run_id": 46416652249,
+    "cloud_windows_scheduler_job_id": 141840948722,
+    "cloud_scheduler_receipt_artifact_id": 15378086249,
+    "cloud_scheduler_receipt_artifact_sha256": "a53c02ecfddb7abb5a6941e9defe92fdb8519a293de734930e230be397034c15",
+    "cloud_scheduler_receipt_count": 2,
+    "cloud_task_scheduler_pass": true,
+    "cloud_source_sync_pass": true,
+    "cloud_product_scope": [
+      "offline-notes-canary"
+    ],
+    "cloud_product_source_sha": "b83702c8948991cc3bd31745db5df64afaf6010f",
+    "cloud_idempotent_replay_verified": true,
+    "external_repositories_fetched": [
+      "shihuiarenjinba-png/AI-App-Factory"
+    ],
+    "external_repositories_modified": [],
+    "protected_repositories_12_24_fetched_or_modified": false
+  },
+  "local_code_sync_receipt_status": {
+    "status": "CLOUD_WINDOWS_RECEIPTS_VERIFIED__USER_PC_RECEIPT_NOT_OBSERVED",
+    "user_pc_exact_three_sha_receipt": "NOT_OBSERVED",
+    "scheduled_task_receipt": "CLOUD_GITHUB_ACTIONS_VERIFIED_ONLY",
+    "cloud_scheduler_run_id": 46416652249,
+    "cloud_scheduler_receipt_artifact_id": 15378086249,
+    "cloud_scheduler_receipt_artifact_sha256": "a53c02ecfddb7abb5a6941e9defe92fdb8519a293de734930e230be397034c15",
+    "cloud_scheduler_receipt_count": 2,
+    "cloud_source_sync_pass": true,
+    "cloud_task_scheduler_pass": true,
+    "local_code_sync_pass": false,
+    "cloud_ci_promoted_to_local_pass": false
+  },
+  "store_upload_test": {
+    "bridge_pr": 171,
+    "eligible_fresh_unsold_products": 0,
+    "status": "NOT_RUN_NO_PRODUCT_MEETS_ALL_GATES",
+    "dry_run_started": false,
+    "live_started": false,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "batch_summary": {
+      "total": 2,
+      "dry_run_done": 0,
+      "draft_saved": 0,
+      "hold": 2,
+      "unknown": 0,
+      "error": 0
+    }
+  },
+  "canonical_ledger_reconciliation": {
+    "status": "APPEND_ONLY_OVERLAY_SUPPLEMENT__CANONICAL_LEDGER_PRESERVED",
+    "canonical_ledger_blob_sha": "2c8a9863b927f534694e28601903c6ea87cfb253",
+    "canonical_ledger_bytes": 2592872,
+    "prior_canonical_observation_key": "latest_execution_reconciliation_20261130_1332",
+    "overlay_observation_key": "latest_execution_reconciliation_20261130_2125",
+    "canonical_ledger_rewritten": false,
+    "historical_entries_preserved": true
+  },
+  "safety": {
+    "e2e_status": "HOLD",
+    "e2e_pass": false,
+    "partner_center_readback": "NOT_PERFORMED__ORIGINATING_AUTHENTICATED_BROWSER_CONTEXT_UNAVAILABLE",
+    "partner_center_write": false,
+    "identity_write": false,
+    "version_write": false,
+    "png_generation_or_modification": false,
+    "product_source_changed": false,
+    "repositories_12_24_touched": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "main_release_write_allowed": false,
+    "factory_read_token_available": false,
+    "public_package_upload_allowed": false,
+    "private_artifact_target_available": false,
+    "local_msix_to_github_artifact_channel": false
+  },
+  "local_app_identity_intake_contract": {
+    "status": "READY_TO_RUN_ON_WINDOWS_AFTER_OPERATOR_IDENTITY_FILE",
+    "windows_only": true,
+    "external_identity_file_outside_both_worktrees": true,
+    "no_github_secret_required": true,
+    "required_identity_fields": [
+      "reviewed=true",
+      "source=partner_center",
+      "operator_verified=true",
+      "source_repository",
+      "source_branch",
+      "source_sha",
+      "verified_source_sha",
+      "expected_head_sha",
+      "request_id",
+      "store_id",
+      "name",
+      "publisher",
+      "version (four-part)",
+      "display_name",
+      "package_version_gate (PASS/APPROVED/VERIFIED)",
+      "verified_by",
+      "evidence_url (/dashboard/products/<StoreID>/identity)"
+    ],
+    "request_binding_rule": "request_id=app-<slug>-<current_source_sha_first_12>",
+    "factory_cli_pin": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "pr": 144,
+      "branch": "codex/app-identity-handoff-bundle-20261129",
+      "head_sha": "bbbfcf35fac714916b470178647c9e04ed3dc6ec",
+      "build_windows_msix_blob_sha": "5657eb0197c11c1f2d3dba90a9578898dcdadab5",
+      "msix_handoff_blob_sha": "0af522a214540a412ac3cc85742913c4812aabe5",
+      "verified": true
+    },
+    "partner_center_write": false,
+    "identity_write": false,
+    "version_write": false,
+    "produces_local_handoff_only": true,
+    "github_backlog_upload": false,
+    "requires_separate_approved_artifact_ingress": true,
+    "public_repo_upload_permitted": false
+  },
+  "factory_artifact_intake": {
+    "workflow_path": ".github/workflows/factory-msix-intake.yml",
+    "latest_scheduled_run_id": 46343383445,
+    "head_sha": "6820408da4e15f2c2b0956734f7ea5d7f5699aa7",
+    "branch": "codex/windows-all-auto-integration-20261026",
+    "event": "schedule",
+    "conclusion": "success",
+    "gate": "FACTORY_READ_TOKEN",
+    "gate_ready": false,
+    "gate_log": "HOLD: configure secret FACTORY_READ_TOKEN (actions:read on Factory repositories)",
+    "transfer_performed": false,
+    "artifact_count": 0,
+    "local_msix_upload_supported": false,
+    "current_product_artifacts_available": false
+  },
+  "package_ingress_safety": {
+    "connected_account_owner": "shihuiarenjinba-png",
+    "connected_owner_repo_count": 100,
+    "private_repo_count": 0,
+    "windows_all_auto_visibility": "public",
+    "ai_app_factory_visibility": "public",
+    "private_package_target_found": false,
+    "public_package_upload_authorized": false,
+    "release_write_allowed": false,
+    "self_hosted_runner_workflow_configured": false,
+    "local_msix_to_actions_artifact_channel": "NOT_IMPLEMENTED"
+  }
+}

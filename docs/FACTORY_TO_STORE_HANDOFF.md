@@ -37,6 +37,43 @@ Windows-all-autoが自動取得・検証し、ローカルPCが引き取り、�
   python -m scripts.local_handoff_pull --target "<承認済みQA保管フォルダ>"
   を実行。無人実行を希望する場合だけ PowerShell登録スクリプトを実行する。
 
+## no-secret ローカルIdentity返却・MSIX handoff
+
+Factory PR #144 の pinned CLI を使い、Partner Centerで確認した
+approved-identity.json をWindows PC上の外部ファイルとして受け取る経路を追加した。
+GitHub Secret APPROVED_IDENTITY_JSON_B64 は作成・設定・読取しない。
+
+Windows-all-auto の作業ツリーから次を実行する。Factory tools checkoutはPR #144の
+pinned CLI blobを含むbranch、product checkoutはFocusのPR #94またはFile IntegrityのPR #115のcurrent source branchを指定する。PR #95は旧系統なので、PR #115とのsource divergenceをレビューするまで使用しない。
+
+```powershell
+python -m all_auto.bridge_poll `
+  --factory-tools-root "C:\work\AI-App-Factory-pr144" `
+  --product-root "C:\work\Focus-Session-Desk-current-source" `
+  --slug "focus-session-desk" `
+  --approved-identity-file "C:\operator\approved-identity.json" `
+  --out "D:\qa-handoff\focus-session-desk"
+```
+
+- Windows上でのみ実行。Factory tools rootとproduct rootは別々に指定し、両方ともAI-App-Factoryのoriginを確認する。source SHA/branch/request IDはproduct rootだけから取得する。Identityファイルとoutputは両worktree外の絶対パスを指定する。
+- symlink/junction、path traversal、重複JSON key、oversize、source/branch/request mismatch、
+  Store ID / Publisher / Package Name / four-part Version / Partner Center evidenceの不一致はHOLD。
+- Factoryの既存 `--approved-identity-file` CLIへ同じ外部ファイルパスを渡し、
+  build前後のbytesを再照合する。MakeAppx build receiptとMSIX SHAを確認し、
+  `handoff.json` / `package.msix` / `approved-identity.json` の3点を検証する。
+- 製品worktreeはread-only。署名、インストール、Partner Centerアクセス、
+  GitHub upload、Store writeは行わない。Secret/tokenも要求しない。
+- `local-app-identity-intake.json` は local build handoff receiptのみ。
+  `github_artifact_custody` / backlog / local pull / checker / GUI / product E2E は
+  すべて未実施のまま false。これはGitHub backlog receiptではない。
+- PFN / Package SIDは現在のFactory approved-Identity schemaからMSIXへ伝搬されない。
+  ファイルに含まれる場合も形式検査のみで、package/installed registrationとの一致証明ではない。
+  推測・自動生成しない。
+
+現在のFocus/Fileはcurrent-source approved Identityとauthoritative four-part Versionが
+未受領のため、このコマンドを実製品に実行していない。synthetic fixture testsは
+契約検証のみであり、real product MSIXを作った証拠ではない。
+
 ## 未完成で必ず止める工程
 
 **現在のFactoryは依然として15分ごとの連続開発が稼働していない。**

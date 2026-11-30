@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261130_2108.json",
+  "generated_at_utc": "2026-11-30T12:08:30Z",
+  "record_type": "EXISTING_PRODUCT_COMPLETION_RUSH_QUEUE",
+  "status": "HOLD",
+  "new_product_allowed": false,
+  "source_observation": {
+    "observation_key": "latest_execution_reconciliation_20261130_2108",
+    "pr165_current_head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+    "canonical_ledger_blob_sha": "2c8a9863b927f534694e28601903c6ea87cfb253",
+    "overlay_path": "ops/active_e2e_handoff_overlay_20261130_2108.json",
+    "pr237_observed_head_sha": "f443bab7949738e50b9b61422eedc224679a5aee"
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "identity_status": "STALE_HISTORICAL_SOURCE_MISMATCH",
+      "package_version": null,
+      "blockers": [
+        "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "REAL_MSIX_NOT_BUILT",
+        "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED"
+      ],
+      "assets_owner": "00",
+      "next_action": "Receive a current-source Partner Center approved Identity and authoritative four-part Package Version as an external operator file; then run the no-secret Windows intake against exact source/request/Identity/Version/assets and generate the real MSIX only after all gates pass.",
+      "current_source_request_id": "app-focus-session-desk-b6b69464a9c7",
+      "request_workflow_run_id": 45925933012,
+      "request_artifact_id": 15166202971,
+      "request_artifact_sha256": "8f1862039297711a68bc33e8e25bea8cfc85f9926b269f0b2136bfa9986b503a"
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "identity_status": "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+      "package_version": null,
+      "blockers": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "PR95_PR115_REVIEWED_INTEGRATION_REQUIRED",
+        "REAL_MSIX_NOT_BUILT"
+      ],
+      "assets_owner": "00",
+      "next_action": "After Focus, review the 2/2 PR95/PR115 divergence, then receive a current-source approved Identity and authoritative four-part Package Version; do not reuse historical Identity.",
+      "current_source_request_id": "app-file-integrity-ledger-33d612be2774",
+      "request_workflow_run_id": 45422895649,
+      "request_artifact_id": 14934034365,
+      "request_artifact_sha256": "697528b3b0769e3962eebfa0efcdcb026618cd378d97fc60c4f234017882527e"
+    }
+  ],
+  "deferred_lanes": [
+    {
+      "product": "Prism Route 3D",
+      "status": "NOT_TOUCHED_THIS_RUN",
+      "reason": "Protected 3D repository was not opened; historical Identity reuse remains prohibited."
+    },
+    {
+      "product": "Signal Sprint",
+      "status": "NOT_TOUCHED_THIS_RUN",
+      "reason": "Protected GDK repository was not opened; no ordinary MSIX route is used."
+    }
+  ],
+  "transport": {
+    "status": "IMPLEMENTED_FAIL_CLOSED_FIXTURE_TESTED",
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "windows_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "product_e2e_pass": false,
+    "local_app_identity_intake_ready_after_external_approval": true,
+    "factory_cli_pin_verified": true
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "batch_summary": {
+      "total": 2,
+      "dry_run_done": 0,
+      "draft_saved": 0,
+      "hold": 2,
+      "unknown": 0,
+      "error": 0
+    }
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "partner_center_write": false,
+    "identity_write": false,
+    "version_write": false,
+    "png_generation_or_modification": false,
+    "repositories_12_24_touched": false
+  },
+  "local_code_sync": {
+    "status": "CLOUD_WINDOWS_TASK_SCHEDULER_PASS__USER_PC_NOT_VERIFIED",
+    "run_id": 46414915088,
+    "artifact_id": 15376570934,
+    "receipt_count": 2,
+    "source_scope": [
+      "offline-notes-canary"
+    ],
+    "source_sha": "b83702c8948991cc3bd31745db5df64afaf6010f",
+    "idempotent_replay_verified": true,
+    "local_code_sync_pass": false
+  }
+}

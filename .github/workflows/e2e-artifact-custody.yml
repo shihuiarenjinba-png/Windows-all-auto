@@ -5,6 +5,13 @@ on:
       - 'scripts/github_artifact_custody.py'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
+      - 'all_auto/local_app_identity_intake.py'
+      - 'scripts/local_handoff_pull.py'
+      - 'scripts/local_checker_queue.py'
+      - 'tests/test_local_app_identity_intake.py'
+      - 'tests/test_local_handoff_pull.py'
+      - 'tests/test_github_artifact_redirect_security.py'
+      - 'docs/FACTORY_TO_STORE_HANDOFF.md'
       - 'tests/test_github_artifact_custody.py'
       - 'tests/test_bridge_poll.py'
       - 'tests/test_handoff_bridge.py'
@@ -20,6 +27,15 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261130_1332.json'
       - 'ops/completion_rush_queue_20261130_1332.json'
       - 'tests/test_current_live_product_reconciliation_20261130_1332.py'
+      - 'ops/active_e2e_handoff_overlay_20261130_1921.json'
+      - 'ops/completion_rush_queue_20261130_1921.json'
+      - 'tests/test_current_live_product_reconciliation_20261130_1921.py'
+      - 'ops/active_e2e_handoff_overlay_20261130_2108.json'
+      - 'ops/completion_rush_queue_20261130_2108.json'
+      - 'tests/test_current_live_product_reconciliation_20261130_2108.py'
+      - 'ops/active_e2e_handoff_overlay_20261130_2125.json'
+      - 'ops/completion_rush_queue_20261130_2125.json'
+      - 'tests/test_current_live_product_reconciliation_20261130_2125.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
@@ -58,6 +74,12 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_handoff_bridge.py' -v
       - name: Local checker handoff contract regression
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
+      - name: Local APP no-secret Identity intake regression
+        run: python -m unittest discover -s tests -p 'test_local_app_identity_intake.py' -v
+      - name: Local artifact pull custody regression
+        run: python -m unittest discover -s tests -p 'test_local_handoff_pull.py' -v
+      - name: Cross-origin artifact redirect security regression
+        run: python -m unittest discover -s tests -p 'test_github_artifact_redirect_security.py' -v
       - name: Current ledger reconciliation regression 0248
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
       - name: Current ledger reconciliation regression 0440
@@ -66,6 +88,12 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1554.py' -v
       - name: Current ledger reconciliation regression 1332
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_1332.py' -v
+      - name: Current live PR165 reconciliation 1921
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_1921.py' -v
+      - name: Current live PR165 reconciliation 2108
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_2108.py' -v
+      - name: Current GitHub ingress reconciliation 2125
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_2125.py' -v
       - name: Historical snapshot pointer compatibility 2137
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2137.py' -v
       - name: Historical snapshot pointer compatibility 2238

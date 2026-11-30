@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261130_1921.json",
+  "observed_at_utc": "2026-11-30T10:21:48Z",
+  "record_type": "CURRENT_PR165_HEAD_EXACT_CI_AND_APP_DELIVERY_HOLD_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "pr165": {
+    "number": 165,
+    "state": "OPEN_DRAFT",
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+    "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "head_ahead_by": 432,
+    "head_behind_by": 0,
+    "latest_canonical_snapshot_head_sha": "e389f6c0f2d24df3d5bb595b2551673e071d3ad9",
+    "delta_from_latest_canonical_snapshot": {
+      "ahead_by": 4,
+      "behind_by": 0,
+      "product_source_paths_changed": false
+    },
+    "product_code_head_sha": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
+    "product_code_to_current_head_commits": 86,
+    "product_source_paths_changed_since_product_code_head": false,
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46356970725,
+        "job_id": 141643212891,
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+        "exact_head": true,
+        "checkout_marker": "EXACT_HEAD_CHECKOUT=c49f406cc6d837045432d9c8eeeaf9e6ffb92c29"
+      },
+      {
+        "run_id": 46356970733,
+        "job_id": 141643212955,
+        "workflow": "Windows E2E transport fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+        "exact_head": true,
+        "checkout_marker": "EXACT_HEAD_CHECKOUT=c49f406cc6d837045432d9c8eeeaf9e6ffb92c29"
+      },
+      {
+        "run_id": 46356970710,
+        "job_ids": [
+          141643212675,
+          141643212868
+        ],
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "head_sha": "c49f406cc6d837045432d9c8eeeaf9e6ffb92c29",
+        "exact_head": true,
+        "tests_per_os": 756,
+        "windows_skipped": 2,
+        "ubuntu_skipped": 0
+      }
+    ],
+    "exact_head_artifact_count": 0,
+    "product_e2e_status": "HOLD",
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_code_sync_receipt": "NOT_OBSERVED",
+    "merge_allowed": false,
+    "force_push_allowed": false
+  },
+  "pr237": {
+    "number": 237,
+    "branch": "codex/36-pr165-custody-identity-intake-restack-20261130-1540",
+    "observed_head_before_snapshot_commit": "72e66c5f985adb70c918b85de73c5bc5f487f32a",
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46400075835,
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "72e66c5f985adb70c918b85de73c5bc5f487f32a",
+        "exact_head": true
+      },
+      {
+        "run_id": 46400075720,
+        "workflow": "Windows E2E transport fail-closed regression",
+        "conclusion": "success",
+        "head_sha": "72e66c5f985adb70c918b85de73c5bc5f487f32a",
+        "exact_head": true
+      },
+      {
+        "run_id": 46400075733,
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "head_sha": "72e66c5f985adb70c918b85de73c5bc5f487f32a",
+        "exact_head": true,
+        "tests_per_os": 801,
+        "windows_skipped": 3,
+        "ubuntu_skipped": 0
+      }
+    ],
+    "exact_head_artifact_count": 0,
+    "local_code_sync_fix": "ALL_PINNED_REMOTE_REFS_PREFLIGHTED_BEFORE_ANY_WORKTREE_MUTATION",
+    "remote_drift_regression": "PASS_ON_WINDOWS_AND_UBUNTU",
+    "product_e2e": false
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "comparison_to_pr165": {
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 435
+    },
+    "workflow_run_id": 42712757936,
+    "conclusion": "success",
+    "checkout_ref": "refs/remotes/pull/161/merge",
+    "exact_head_checkout_marker_observed": false,
+    "scope": "Identity-state classification/offline QA only"
+  },
+  "pr171": {
+    "number": 171,
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "comparison_to_pr165": {
+      "status": "diverged",
+      "ahead_by": 75,
+      "behind_by": 435
+    },
+    "pr_workflow_run_id": 44437197470,
+    "pr_workflow_conclusion": "success",
+    "pr_checkout_ref": "refs/remotes/pull/171/merge",
+    "push_workflow_run_id": 44437190317,
+    "push_workflow_conclusion": "success",
+    "push_checkout_branch": "codex/ollama-local-qa-supervisor-20261116",
+    "exact_head_checkout_marker_observed": false,
+    "store_upload_bridge_present": true,
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false
+  },
+  "products": {
+    "focus_session_desk": {
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_pr": 94,
+      "current_source_branch": "codex/focus-store-assets-gate-20261118",
+      "current_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "approved_identity": {
+        "path": "products/focus-session-desk/store/approved-identity.json",
+        "blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+        "tracked_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+        "current_source_binding_status": "STALE_HISTORICAL_SOURCE_MISMATCH",
+        "current_source_reuse_allowed": false,
+        "version_field_present": false,
+        "package_version_gate": "HOLD"
+      },
+      "current_source_request": {
+        "request_id": "app-focus-session-desk-b6b69464a9c7",
+        "workflow_run_id": 45925933012,
+        "artifact_id": 15166202971,
+        "status": "DRY_RUN",
+        "official_identity_status": "UNVERIFIED",
+        "package_version": null,
+        "package_status": "NOT_BUILT",
+        "github_return_status": "NOT_APPLIED"
+      },
+      "store_assets": {
+        "owner": "00",
+        "visual_signoff": "PASS",
+        "bytes_modified_by_36": false,
+        "msix_embedding": "NOT_VERIFIED"
+      },
+      "market_fit": {
+        "last_recorded_provisional_score": 47,
+        "sale_threshold": 80,
+        "sale_ready": false
+      },
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "windows_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "product_e2e_pass": false,
+      "blockers": [
+        "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "REAL_MSIX_NOT_BUILT",
+        "STORE_ASSET_MSIX_EMBEDDING_NOT_VERIFIED"
+      ]
+    },
+    "file_integrity_ledger": {
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_pr": 115,
+      "current_source_branch": "codex/integrity-pr95-source-request-integration-20261125",
+      "current_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "approved_identity": {
+        "path": "products/file-integrity-ledger/store/approved-identity.json",
+        "readback": "404_NOT_FOUND",
+        "current_source_binding_status": "NO_CURRENT_SOURCE_APPROVED_IDENTITY",
+        "historical_source_sha": "d1108d12f7d1697af30400f97c7db39cba5e6791",
+        "current_source_reuse_allowed": false
+      },
+      "current_source_request": {
+        "request_id": "app-file-integrity-ledger-33d612be2774",
+        "workflow_run_id": 45422895649,
+        "artifact_id": 14934034365,
+        "status": "DRY_RUN",
+        "official_identity_status": "UNVERIFIED",
+        "package_version": null,
+        "package_status": "NOT_BUILT",
+        "github_return_status": "NOT_APPLIED"
+      },
+      "pr95_pr115_divergence": {
+        "status": "DIVERGED",
+        "pr95_head_sha": "73807c8d9c3bf5e9fc4bf6355910512435f3bc20",
+        "pr115_head_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "pr95_ahead_by": 2,
+        "pr115_ahead_by": 2,
+        "integration_performed": false
+      },
+      "store_assets": {
+        "owner": "00",
+        "visual_review": "PASS",
+        "bytes_modified_by_36": false,
+        "msix_embedding": "NOT_VERIFIED"
+      },
+      "market_fit": {
+        "last_recorded_provisional_score": 60,
+        "sale_threshold": 80,
+        "sale_ready": false
+      },
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "windows_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "product_e2e_pass": false,
+      "blockers": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+        "REAL_MSIX_NOT_BUILT",
+        "PR95_PR115_REVIEWED_INTEGRATION_REQUIRED"
+      ]
+    }
+  },
+  "transport_contract": {
+    "status": "IMPLEMENTED_FAIL_CLOSED_FIXTURE_TESTED",
+    "archive_run_head_digest_and_package_bytes_verified_in_contract": true,
+    "local_create_only_custody_receipt_required_before_checker": true,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "physical_local_pull_receipt": false,
+    "product_windows_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "product_e2e_pass": false
+  },
+  "first_unconnected_interval": {
+    "status": "BLOCKED_BEFORE_REAL_PRODUCT_MSIX",
+    "reason": "CURRENT_SOURCE_APPROVED_IDENTITY_AND_AUTHORITATIVE_FOUR_PART_VERSION_NOT_AVAILABLE",
+    "focus": [
+      "CURRENT_SOURCE_OFFICIAL_IDENTITY_RETURN_REQUIRED",
+      "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED"
+    ],
+    "file_integrity": [
+      "CURRENT_SOURCE_APPROVED_IDENTITY_ABSENT_404",
+      "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_REQUIRED",
+      "PR95_PR115_REVIEWED_INTEGRATION_REQUIRED"
+    ],
+    "makeappx_product_build_invoked": false
+  },
+  "local_code_sync": {
+    "implementation_branch": "codex/36-pr165-custody-identity-intake-restack-20261130-1540",
+    "implementation_head_before_snapshot_commit": "72e66c5f985adb70c918b85de73c5bc5f487f32a",
+    "status": "CI_FIXTURE_PASS_ONLY",
+    "remote_ref_preflight": "ALL_PINNED_REFS_BEFORE_ANY_WORKTREE_INIT_FETCH_OR_CHECKOUT",
+    "regression_test": "test_remote_branch_drift_holds_before_fetch_or_receipt",
+    "test_result": "PASS_ON_WINDOWS_AND_UBUNTU",
+    "physical_local_code_sync_receipt": "NOT_OBSERVED",
+    "local_code_sync_pass": false,
+    "cloud_ci_promoted_to_local_pass": false,
+    "external_repositories_fetched_or_modified": false
+  },
+  "local_code_sync_receipt_status": {
+    "status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_LIBRARY_OR_CURRENT_CHAT",
+    "user_pc_exact_three_sha_receipt": "NOT_OBSERVED",
+    "scheduled_task_receipt": "NOT_OBSERVED",
+    "cloud_ci_promoted_to_local_pass": false
+  },
+  "store_upload_test": {
+    "bridge_pr": 171,
+    "eligible_fresh_unsold_products": 0,
+    "status": "NOT_RUN_NO_PRODUCT_MEETS_ALL_GATES",
+    "dry_run_started": false,
+    "live_started": false,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0
+  },
+  "canonical_ledger_reconciliation": {
+    "status": "APPEND_ONLY_OVERLAY_SUPPLEMENT__CANONICAL_LEDGER_PRESERVED",
+    "canonical_ledger_blob_sha": "2c8a9863b927f534694e28601903c6ea87cfb253",
+    "canonical_ledger_bytes": 2592872,
+    "prior_canonical_observation_key": "latest_execution_reconciliation_20261130_1332",
+    "overlay_observation_key": "latest_execution_reconciliation_20261130_1921",
+    "canonical_ledger_rewritten": false,
+    "historical_entries_preserved": true
+  },
+  "safety": {
+    "e2e_status": "HOLD",
+    "e2e_pass": false,
+    "partner_center_readback": "NOT_PERFORMED__ORIGINATING_AUTHENTICATED_BROWSER_CONTEXT_UNAVAILABLE",
+    "partner_center_write": false,
+    "identity_write": false,
+    "version_write": false,
+    "png_generation_or_modification": false,
+    "product_source_changed": false,
+    "repositories_12_24_touched": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "main_release_write_allowed": false
+  }
+}
