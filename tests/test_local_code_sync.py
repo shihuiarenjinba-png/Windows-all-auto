@@ -99,6 +99,7 @@ class LocalCodeSyncTests(unittest.TestCase):
         self.assertEqual(len(data["products"]), 1)
         self.assertEqual(data["products"], list(sync.EXPECTED_PRODUCTS))
         self.assertEqual(data["safety"], sync.EXPECTED_SAFETY)
+        self.assertFalse(data["safety"]["protected_repo_read"])
         self.assertTrue(raw)
 
     def test_manifest_rejects_any_second_product(self):
@@ -142,6 +143,7 @@ class LocalCodeSyncTests(unittest.TestCase):
                 self.assertEqual(item["remote_branch_sha"], item["fetched_sha"])
                 self.assertEqual(item["fetched_sha"], item["measured_source_sha"])
                 self.assertTrue(item["worktree_clean"])
+            self.assertFalse(receipt["protected_repo_read"])
             self.assertFalse(receipt["local_code_sync_pass"])
             self.assertFalse(receipt["product_e2e_pass"])
             self.assertFalse(receipt["e2e_pass"])
@@ -160,6 +162,7 @@ class LocalCodeSyncTests(unittest.TestCase):
             second_run = json.loads(Path(second["run_receipt"]).read_text(encoding="utf-8"))
             self.assertTrue(second_run["idempotent_reuse"])
             self.assertEqual(second_run["source_sha_count"], 1)
+            self.assertFalse(second_run["protected_repo_read"])
             self.assertFalse(second_run["local_code_sync_pass"])
 
     def test_cloud_runner_never_claims_local_code_sync_pass(self):
@@ -172,6 +175,8 @@ class LocalCodeSyncTests(unittest.TestCase):
                 )
             receipt = json.loads(Path(result["main_receipt"]).read_text(encoding="utf-8"))
             self.assertEqual(receipt["execution_environment"], "GITHUB_ACTIONS")
+            self.assertFalse(receipt["protected_repo_read"])
+            self.assertFalse(result["protected_repo_read"])
             self.assertFalse(receipt["local_code_sync_pass"])
             self.assertFalse(result["local_code_sync_pass"])
 
