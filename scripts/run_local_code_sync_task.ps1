@@ -236,15 +236,14 @@ try {
     $argumentLine = ($pythonArguments | ForEach-Object { ConvertTo-WindowsArgument ([string]$_) }) -join " "
 
     $action = New-ScheduledTaskAction -Execute $pythonPath -Argument $argumentLine -WorkingDirectory $repoRoot
-    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddHours(1)
+    $scheduledAt = (Get-Date).AddMinutes(2)
+    $trigger = New-ScheduledTaskTrigger -Once -At $scheduledAt
     $principal = New-ScheduledTaskPrincipal -UserId $currentUser -LogonType $logonType -RunLevel Limited
     $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 8) -MultipleInstances IgnoreNew -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 
     Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Description "One-shot exact-source local code sync; no package, Identity, or Store authority." | Out-Null
     $registered = $true
 
-    $startedAt = Get-Date
-    Start-ScheduledTask -TaskName $taskName
     $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
     $completed = $false
     $taskInfo = $null
@@ -255,7 +254,7 @@ try {
         $taskInfo = Get-ScheduledTaskInfo -TaskName $taskName
         $taskState = [string](Get-ScheduledTask -TaskName $taskName).State
         $hasRun = ($taskInfo.LastRunTime -gt [datetime]::MinValue) -and
-                  ($taskInfo.LastRunTime -ge $startedAt.AddSeconds(-2))
+                  ($taskInfo.LastRunTime -ge $scheduledAt.AddSeconds(-5))
         if ($hasRun -and $taskState -ne "Running") {
             $completed = $true
             break
@@ -301,7 +300,8 @@ try {
         task_name = $taskName
         task_principal = $currentUser
         task_logon_type = $logonType
-        task_trigger_type = "REGISTERED_ONCE_AND_STARTED_BY_TASK_SCHEDULER"
+        task_trigger_type = "SCHEDULED_ONCE"
+        task_scheduled_time_utc = $scheduledAt.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
         task_state_after_completion = $taskState
         task_last_result = [int]$taskInfo.LastTaskResult
         task_last_run_time_utc = $taskInfo.LastRunTime.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
