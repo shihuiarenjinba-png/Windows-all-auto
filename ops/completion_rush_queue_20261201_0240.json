@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "path": "ops/completion_rush_queue_20261201_0240.json",
+  "generated_at": "2026-11-30T17:40:36Z",
+  "policy": "COMPLETION_RUSH_EXISTING_PRODUCTS_ONLY",
+  "supersedes_current_snapshot": "ops/completion_rush_queue_20261201_0148.json",
+  "source_observation": {
+    "observation_key": "latest_execution_reconciliation_20261201_0240",
+    "observed_at_utc": "2026-11-30T17:40:36Z",
+    "canonical_ledger_path": "ops/active_e2e_handoff.json",
+    "canonical_ledger_blob_sha": "89ed08b797e7834e6e070e811b67573a9bf166b4",
+    "canonical_ledger_bytes": 2671215,
+    "canonical_latest_execution_reconciliation_key": "latest_execution_reconciliation_20261130_1332",
+    "canonical_current_execution_reconciliation_key": "latest_execution_reconciliation_20261201_0023",
+    "pr165_head_sha": "c243f2846fc8131777f91c1d4ab4e445e1f358da",
+    "pr238_observed_head_sha": "77536ca74e02f49389699edbc96fdc6c39dd62ac",
+    "pr238_base_sha": "c243f2846fc8131777f91c1d4ab4e445e1f358da",
+    "pr238_ahead_by": 26,
+    "pr238_behind_by": 0,
+    "pr238_exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "pr238_exact_head_ci_run_ids": [
+      46467119860,
+      46467120218,
+      46467119817
+    ],
+    "pr238_product_source_paths_changed": false
+  },
+  "status": "HOLD",
+  "e2e_pass": false,
+  "new_product_generation_allowed": false,
+  "rules": {
+    "functional_hold": "Improve only existing product functionality where a concrete functional defect is evidenced.",
+    "delivery_hold": "Do not add features. Advance current-source Identity/Version binding, real package, custody, backlog, local pull, checker and Windows QA.",
+    "freeze_for_package": "When no FUNCTIONAL_HOLD remains, freeze product code except reviewed package-blocking changes.",
+    "never_guess": [
+      "Identity",
+      "Publisher",
+      "PFN",
+      "SID",
+      "Package Version"
+    ],
+    "png_owner": "00",
+    "png_modification_by_36_allowed": false,
+    "product_source_write_in_this_pass": false
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_pr": 94,
+      "current_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "current_request_id": "app-focus-session-desk-b6b69464a9c7",
+      "current_request_status": "DRY_RUN__PACKAGE_NOT_BUILT__OFFICIAL_IDENTITY_UNVERIFIED",
+      "current_identity_binding": "STALE_HISTORICAL_SOURCE_MISMATCH",
+      "package_version": null,
+      "real_msix": false,
+      "store_assets_owner": "00",
+      "store_asset_msix_embedding": "NOT_VERIFIED",
+      "market_fit_score": 47,
+      "sale_threshold": 80,
+      "sale_decision": "MARKET_FIT_HOLD__DO_NOT_SELL_BELOW_80",
+      "next_action": "Current-source Partner Center Identity and authoritative four-part Package Version are required; do not reuse historical Identity or infer Version. Builder integration must be reviewed before final Identity binding."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_pr": 115,
+      "current_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "current_request_id": "app-file-integrity-ledger-33d612be2774",
+      "current_request_status": "DRY_RUN__PACKAGE_NOT_BUILT__OFFICIAL_IDENTITY_UNVERIFIED",
+      "current_source_identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "real_msix": false,
+      "store_assets_owner": "00",
+      "store_asset_msix_embedding": "NOT_VERIFIED",
+      "market_fit_score": 60,
+      "sale_threshold": 80,
+      "sale_decision": "MARKET_FIT_HOLD__DO_NOT_SELL_BELOW_80",
+      "pr95_pr115_divergence": "DIVERGED_2_AHEAD_2_BEHIND",
+      "next_action": "Review PR95/PR115 divergence, then obtain a current-source approved Identity and authoritative four-part Package Version. No historical Identity reuse or MakeAppx while held."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "functional_hold": false,
+      "current_source_revalidation_this_pass": "NOT_PERFORMED",
+      "historical_identity_reuse_allowed": false,
+      "cas_allowed": false,
+      "real_msix": false
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "state": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "functional_hold": true,
+      "product_frozen_for_package": false,
+      "real_msixvc": false,
+      "package_version": null
+    }
+  ],
+  "canonical_ledger_reconciliation": {
+    "status": "SUPPLEMENTAL_OVERLAY_ONLY__CANONICAL_LEDGER_UNCHANGED",
+    "canonical_ledger_blob_sha": "89ed08b797e7834e6e070e811b67573a9bf166b4",
+    "canonical_ledger_bytes": 2671215,
+    "canonical_ledger_updated": false,
+    "canonical_latest_execution_reconciliation_key": "latest_execution_reconciliation_20261130_1332",
+    "canonical_current_execution_reconciliation_key": "latest_execution_reconciliation_20261201_0023"
+  },
+  "pr238": {
+    "number": 238,
+    "observed_head_sha": "77536ca74e02f49389699edbc96fdc6c39dd62ac",
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci_run_ids": [
+      46467119860,
+      46467120218,
+      46467119817
+    ],
+    "product_e2e_status": "HOLD",
+    "real_product_msix": false,
+    "artifact_count": 0
+  },
+  "store_upload_test_eligibility": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false
+  }
+}
