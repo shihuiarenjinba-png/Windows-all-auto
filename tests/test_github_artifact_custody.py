@@ -518,7 +518,7 @@ class CurrentPr165Reconciliation133835Tests(unittest.TestCase):
         self.assertEqual(observation["head_sha"], head)
         self.assertEqual([x["run_id"] for x in observation["exact_head_ci"]], [45824011236, 45824011171, 45824011205])
         self.assertTrue(all(x["head_sha"] == head and x["conclusion"] == "success" for x in observation["exact_head_ci"]))
-        self.assertEqual(ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261129_2058")
+        self.assertEqual(ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1134")
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_1554"], "latest_execution_reconciliation_20261129_1554")
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_2058"], "latest_execution_reconciliation_20261129_2058")
