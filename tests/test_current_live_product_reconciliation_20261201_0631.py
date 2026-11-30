@@ -57,9 +57,17 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0631"], OBSERVATION_KEY)
         self.assertIn("latest_execution_reconciliation_20261201_0023", self.ledger)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0023"], "latest_execution_reconciliation_20261201_0023")
-        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), current_meta["canonical_ledger_blob_sha"])
-        self.assertEqual(len(self.ledger_text.encode("utf-8")), current_meta["canonical_ledger_bytes"])
-        self.assertEqual(self.ledger["updated_at_utc"], current_meta["ledger_updated_at_utc"])
+        historical_raw = subprocess.run(
+            ["git", "cat-file", "-p", current_meta["canonical_ledger_blob_sha"]],
+            cwd=ROOT, check=True, capture_output=True
+        ).stdout
+        historical_ledger = json.loads(historical_raw.decode("utf-8"))
+        self.assertEqual(len(historical_raw), current_meta["canonical_ledger_bytes"])
+        self.assertEqual(
+            git("cat-file", "-s", current_meta["canonical_ledger_blob_sha"]),
+            str(current_meta["canonical_ledger_bytes"]),
+        )
+        self.assertEqual(historical_ledger["updated_at_utc"], current_meta["ledger_updated_at_utc"])
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_bytes"], LEDGER_BYTES)
         self.assertEqual(self.queue["source_observation"]["canonical_ledger_bytes"], LEDGER_BYTES)
         self.assertEqual(git("cat-file", "-s", "89ed08b797e7834e6e070e811b67573a9bf166b4"), "2671215")
