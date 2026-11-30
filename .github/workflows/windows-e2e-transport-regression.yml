@@ -185,6 +185,7 @@ jobs:
           if ($receipts[0].status -ne "PASS" -or $receipts[1].status -ne "PASS") { throw "SCHEDULER_RECEIPT_NOT_PASS" }
           if ($receipts[0].execution_environment -ne "GITHUB_ACTIONS" -or $receipts[1].execution_environment -ne "GITHUB_ACTIONS") { throw "CLOUD_ENVIRONMENT_MISMATCH" }
           if ($receipts[0].local_code_sync_pass -ne $false -or $receipts[1].local_code_sync_pass -ne $false) { throw "CLOUD_PROMOTED_TO_LOCAL_PASS" }
+          if ($receipts[0].protected_repo_read -ne $false -or $receipts[1].protected_repo_read -ne $false) { throw "PROTECTED_REPO_READ_GUARD_INVALID" }
           if ($receipts[0].task_scheduler_pass -ne $true -or $receipts[1].task_scheduler_pass -ne $true) { throw "TASK_SCHEDULER_NOT_PROVEN" }
           if ([int]$receipts[0].task_last_result -ne 0 -or [int]$receipts[1].task_last_result -ne 0) { throw "TASK_SCHEDULER_RESULT_NOT_ZERO" }
           if ($receipts[0].source_sha_count -ne 1 -or $receipts[1].source_sha_count -ne 1) { throw "SOURCE_SHA_COUNT_MISMATCH" }
