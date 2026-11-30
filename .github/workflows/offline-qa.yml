@@ -19,13 +19,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - name: Pin exact PR head for evidence checks
         shell: bash
         run: |
           target="${{ github.event.pull_request.head.sha || github.sha }}"
-          git fetch --no-tags --depth=1 origin "$target"
-          git checkout --detach FETCH_HEAD
+          # Ledger ancestry checks require full history; keep the exact PR head pinned.
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            git fetch --no-tags --unshallow origin "$target"
+          fi
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            echo "SHALLOW_HISTORY_UNRESOLVED"
+            exit 1
+          fi
+          git cat-file -e "${target}^{commit}"
+          git checkout --detach "$target"
           actual="$(git rev-parse HEAD)"
           if [ "$actual" != "$target" ]; then
             echo "EXACT_HEAD_MISMATCH expected=$target actual=$actual"
