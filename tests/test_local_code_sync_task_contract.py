@@ -71,7 +71,7 @@ class LocalCodeSyncTaskContractTests(unittest.TestCase):
         self.assertIn("run_local_code_sync_task.ps1", self.workflow)
         self.assertIn("-UseS4U -CloudRunner", self.workflow)
         self.assertIn("-ExpectedIdempotentReuse", self.workflow)
-        self.assertIn("local-code-sync/scheduler-runs/*.json", self.workflow)
+        self.assertIn(".local-code-sync/scheduler-runs/*.json", self.workflow)
         self.assertIn("actions/upload-artifact@v4", self.workflow)
         self.assertNotIn("actions: write", self.workflow)
 
