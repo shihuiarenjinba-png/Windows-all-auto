@@ -31,7 +31,7 @@ class CurrentLiveProductReconciliation1349Tests(unittest.TestCase):
         cls.obs = cls.ledger[KEY]
 
     def test_canonical_ledger_historical_snapshot_is_preserved(self):
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261129_2058")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1134")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1349"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], "latest_execution_reconciliation_20261129_1554")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
