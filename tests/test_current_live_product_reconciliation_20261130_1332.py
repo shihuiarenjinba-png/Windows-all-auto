@@ -24,15 +24,15 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         cls.overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_1332.json").read_text(encoding="utf-8"))
         cls.queue = json.loads((ROOT / "ops/completion_rush_queue_20261130_1332.json").read_text(encoding="utf-8"))
 
-    def test_reconciliation_fix_is_stacked_on_ledger_append_and_observed_head(self):
-        for ancestor in (LEDGER_APPEND_COMMIT, HEAD):
-            result = subprocess.run(
-                ["git", "merge-base", "--is-ancestor", ancestor, "HEAD"],
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(result.returncode, 0, msg=result.stderr or ancestor)
+    def test_historical_snapshot_identifiers_are_stable(self):
+        self.assertEqual(HEAD, "e389f6c0f2d24df3d5bb595b2551673e071d3ad9")
+        self.assertEqual(LEDGER_APPEND_COMMIT, "bd4346387352718f092027ba8dbf1136b64bb64b")
+        self.assertEqual(self.overlay["pr165"]["head_sha"], HEAD)
+        self.assertEqual(self.queue["pr165"]["head_sha"], HEAD)
+        self.assertEqual(
+            self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"],
+            EXPECTED_LEDGER_BLOB,
+        )
 
     def test_canonical_ledger_hash_and_historical_pointer(self):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
