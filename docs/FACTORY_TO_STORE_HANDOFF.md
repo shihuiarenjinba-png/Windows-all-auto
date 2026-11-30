@@ -44,7 +44,7 @@ approved-identity.json をWindows PC上の外部ファイルとして受け取�
 GitHub Secret APPROVED_IDENTITY_JSON_B64 は作成・設定・読取しない。
 
 Windows-all-auto の作業ツリーから次を実行する。Factory tools checkoutはPR #144の
-pinned CLI blobを含むbranch、product checkoutはPR #94または#95のcurrent source branchを指定する。
+pinned CLI blobを含むbranch、product checkoutはFocusのPR #94またはFile IntegrityのPR #115のcurrent source branchを指定する。PR #95は旧系統なので、PR #115とのsource divergenceをレビューするまで使用しない。
 
 ```powershell
 python -m all_auto.bridge_poll `
