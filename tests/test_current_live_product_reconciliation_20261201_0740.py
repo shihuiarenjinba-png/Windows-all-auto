@@ -9,9 +9,11 @@ HEAD = "b993aa574db061f88fb8da83ba48f2a22b727ab9"
 PARENT = "7b1db69e43059c2f5e0934b6a246161da497befb"
 PREVIOUS_HEAD = "2afb9793e344cfe02e8121e96210a0108b1e9ca8"
 KEY = "latest_execution_reconciliation_20261201_0740"
-PREVIOUS_LEDGER_BLOB = "d30d259e50955eff239d2022f168d1bc9f4ad0bc"
+PREVIOUS_LEDGER_BLOB = "5e998ea619b4002d656a4d3112bc3fb9c6a3f08a"
+PREVIOUS_CORRECTION_BLOB = "d30d259e50955eff239d2022f168d1bc9f4ad0bc"
 HISTORICAL_LEDGER_BLOB = "5ae85129ddf9a449e65732b77ec304442e50f12f"
 POST_APPEND_HEAD = "b6e6ac7a5302b600985accb20d4d7636e32fe46f"
+METADATA_CORRECTION_HEAD = "03e13f010f7727adc3698bbdffec13f37d198dc1"
 RUNS = [46523326367, 46523326136, 46523326118]
 
 
@@ -145,9 +147,17 @@ class CurrentLiveProductReconciliation0740Tests(unittest.TestCase):
         self.assertEqual(self.queue["source_observation"]["exact_head_ci_run_ids"], RUNS)
         self.assertEqual(self.ledger[KEY]["canonical_ledger_reconciliation"]["snapshot_commit_parent_sha"], HEAD)
         self.assertEqual(git("cat-file", "-t", PREVIOUS_LEDGER_BLOB), "blob")
+        self.assertEqual(git("cat-file", "-t", PREVIOUS_CORRECTION_BLOB), "blob")
         self.assertEqual(git("cat-file", "-t", HISTORICAL_LEDGER_BLOB), "blob")
-        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["snapshot_commit_parent_sha"], POST_APPEND_HEAD)
-        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["snapshot_metadata_commit_ci"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
+        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["snapshot_commit_parent_sha"], METADATA_CORRECTION_HEAD)
+        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["snapshot_metadata_commit_ci"], "PASS_ALL_THREE_EXACT_HEAD_CI")
+        self.assertEqual(self.overlay["metadata_correction_commit_ci"]["head_sha"], METADATA_CORRECTION_HEAD)
+        self.assertEqual(self.overlay["metadata_correction_commit_ci"]["status"], "PASS_ALL_THREE_EXACT_HEAD_CI")
+        self.assertEqual(self.overlay["metadata_correction_commit_ci"]["run_ids"], [46532399253, 46532399267, 46532399252])
+        self.assertEqual(self.ledger["correction_reconciliation_20261201_0755"]["correction_commit_ci_status"], "PASS_ALL_THREE_EXACT_HEAD_CI")
+        self.assertEqual(self.ledger["correction_reconciliation_20261201_0755"]["correction_commit_ci_run_ids"], [46532399253, 46532399267, 46532399252])
+        self.assertEqual(self.ledger["pr165_metadata_branch_head_sha_20261201_0800"], METADATA_CORRECTION_HEAD)
+        self.assertEqual(self.ledger["pr165_metadata_branch_head_ci_status_20261201_0800"], "PASS_ALL_THREE_EXACT_HEAD_CI")
         self.assertEqual(self.queue["source_observation"]["pr165_head_after_ledger_append"], POST_APPEND_HEAD)
         self.assertEqual(self.queue["source_observation"]["post_append_commit_ci_status"], "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION")
         self.assertEqual(self.queue["source_observation"]["post_append_commit_ci_run_ids"], [46531720576, 46531720429, 46531720459, 46531712779])

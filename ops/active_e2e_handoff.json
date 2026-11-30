@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-11-30T22:55:13Z",
+  "updated_at_utc": "2026-11-30T23:00:00Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -60402,6 +60402,79 @@
       46531720459,
       46531712779
     ],
-    "correction_commit_ci_status": "PENDING_AFTER_METADATA_CORRECTION_COMMIT"
-  }
+    "correction_commit_ci_status": "PASS_ALL_THREE_EXACT_HEAD_CI",
+    "correction_commit_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+    "correction_commit_ci_run_ids": [
+      46532399253,
+      46532399267,
+      46532399252
+    ],
+    "correction_commit_ci": {
+      "head_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+      "parent_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+      "status": "PASS_ALL_THREE_EXACT_HEAD_CI",
+      "run_ids": [
+        46532399253,
+        46532399267,
+        46532399252
+      ],
+      "runs": [
+        {
+          "run_id": 46532399253,
+          "conclusion": "success",
+          "event": "pull_request",
+          "workflow": "Windows E2E transport fail-closed regression",
+          "head_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+          "exact_head": true,
+          "checkout_step": "success",
+          "url": "https://github.com/shihuiarenjinba/Windows-all-auto/actions/runs/46532399253"
+        },
+        {
+          "run_id": 46532399267,
+          "conclusion": "success",
+          "event": "pull_request",
+          "workflow": "GitHub artifact custody fail-closed regression",
+          "head_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+          "exact_head": true,
+          "checkout_step": "success",
+          "url": "https://github.com/shihuiarenjinba/Windows-all-auto/actions/runs/46532399267"
+        },
+        {
+          "run_id": 46532399252,
+          "conclusion": "success",
+          "event": "pull_request",
+          "workflow": "Windows-all-auto Offline QA",
+          "head_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+          "exact_head": true,
+          "checkout_step": "success",
+          "jobs": [
+            {
+              "job_id": 142249476537,
+              "name": "Offline preflight tests (ubuntu-latest)",
+              "conclusion": "success"
+            },
+            {
+              "job_id": 142249477166,
+              "name": "Offline preflight tests (windows-latest)",
+              "conclusion": "success"
+            }
+          ],
+          "url": "https://github.com/shihuiarenjinba/Windows-all-auto/actions/runs/46532399252"
+        }
+      ]
+    }
+  },
+  "pr165_metadata_branch_head_sha_20261201_0800": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+  "pr165_metadata_branch_head_ci_status_20261201_0800": "PASS_ALL_THREE_EXACT_HEAD_CI",
+  "pr165_metadata_branch_head_ci_run_ids_20261201_0800": [
+    46532399253,
+    46532399267,
+    46532399252
+  ],
+  "pr165_last_all_three_exact_head_ci_pass_metadata_sha_20261201_0800": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+  "pr165_last_all_three_exact_head_ci_pass_metadata_run_ids_20261201_0800": [
+    46532399253,
+    46532399267,
+    46532399252
+  ]
 }

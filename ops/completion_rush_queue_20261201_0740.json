@@ -5,11 +5,11 @@
   "policy": "COMPLETION_RUSH_EXISTING_PRODUCTS_ONLY",
   "supersedes_current_snapshot": "ops/completion_rush_queue_20261201_0657.json",
   "source_observation": {
-    "previous_canonical_ledger_blob_sha": "d30d259e50955eff239d2022f168d1bc9f4ad0bc",
-    "canonical_ledger_blob_sha": "5e998ea619b4002d656a4d3112bc3fb9c6a3f08a",
-    "previous_canonical_ledger_bytes": 2810017,
-    "canonical_ledger_bytes": 2817076,
-    "previous_canonical_ledger_commit_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+    "previous_canonical_ledger_blob_sha": "5e998ea619b4002d656a4d3112bc3fb9c6a3f08a",
+    "canonical_ledger_blob_sha": "84bf867bbcb6e2650b1bdba358a0b09b763b8ec1",
+    "previous_canonical_ledger_bytes": 2817076,
+    "canonical_ledger_bytes": 2819737,
+    "previous_canonical_ledger_commit_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
     "canonical_ledger_append_status": "APPEND_ONLY_UPDATE_APPLIED__LATEST_PR165_HEAD_RECONCILED",
     "observation_key": "latest_execution_reconciliation_20261201_0740",
     "pr165_product_code_head_sha": "71f07b71bf13374f78320fb1e5f9882c8f37b63e",
@@ -50,13 +50,20 @@
       ],
       "product_source_paths_changed": false
     },
-    "snapshot_metadata_commit_ci": "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION",
+    "snapshot_metadata_commit_ci": "PASS_ALL_THREE_EXACT_HEAD_CI",
     "post_append_commit_ci_status": "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION",
     "post_append_commit_ci_run_ids": [
       46531720576,
       46531720429,
       46531720459,
       46531712779
+    ],
+    "metadata_correction_commit_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+    "metadata_correction_commit_ci_status": "PASS_ALL_THREE_EXACT_HEAD_CI",
+    "metadata_correction_commit_ci_run_ids": [
+      46532399253,
+      46532399267,
+      46532399252
     ]
   },
   "new_product_generation_allowed": false,
@@ -841,19 +848,25 @@
     "merge_allowed": false
   },
   "canonical_ledger_reconciliation": {
-    "status": "APPEND_ONLY_METADATA_CORRECTION",
-    "previous_ledger_commit_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
-    "previous_ledger_blob_sha": "d30d259e50955eff239d2022f168d1bc9f4ad0bc",
-    "previous_ledger_bytes": 2810017,
+    "status": "APPEND_ONLY_METADATA_CI_RECONCILIATION",
+    "previous_ledger_commit_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+    "previous_ledger_blob_sha": "5e998ea619b4002d656a4d3112bc3fb9c6a3f08a",
+    "previous_ledger_bytes": 2817076,
     "historical_entries_preserved": true,
     "append_only": true,
     "observation_key": "latest_execution_reconciliation_20261201_0740",
-    "snapshot_metadata_commit_ci": "PARTIAL_FAIL_LEGACY_LAST_VERIFIED_POINTER_ASSERTION",
-    "snapshot_commit_parent_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
-    "canonical_ledger_blob_sha": "5e998ea619b4002d656a4d3112bc3fb9c6a3f08a",
-    "canonical_ledger_bytes": 2817076,
-    "metadata_correction_commit_ci_status": "PENDING_AFTER_METADATA_CORRECTION_COMMIT",
-    "ledger_updated_at_utc": "2026-11-30T22:55:13Z"
+    "snapshot_metadata_commit_ci": "PASS_ALL_THREE_EXACT_HEAD_CI",
+    "snapshot_commit_parent_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+    "canonical_ledger_blob_sha": "84bf867bbcb6e2650b1bdba358a0b09b763b8ec1",
+    "canonical_ledger_bytes": 2819737,
+    "metadata_correction_commit_ci_status": "PENDING_AFTER_LEDGER_CI_RECONCILIATION_COMMIT",
+    "metadata_correction_commit_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+    "metadata_correction_commit_ci_run_ids": [
+      46532399253,
+      46532399267,
+      46532399252
+    ],
+    "ledger_updated_at_utc": "2026-11-30T23:00:00Z"
   },
   "local_code_sync_receipt_status": {
     "status": "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN",
@@ -1310,5 +1323,59 @@
     "failed_offline_matrix_jobs": 4,
     "transport_and_offline_failure_scope": "legacy root last-verified pointer only; custody workflow passed; 0740 snapshot regression itself passed in custody and offline QA"
   },
-  "metadata_updated_at_utc": "2026-11-30T22:55:13Z"
+  "metadata_updated_at_utc": "2026-11-30T23:00:00Z",
+  "metadata_correction_commit_ci": {
+    "head_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+    "parent_sha": "b6e6ac7a5302b600985accb20d4d7636e32fe46f",
+    "status": "PASS_ALL_THREE_EXACT_HEAD_CI",
+    "run_ids": [
+      46532399253,
+      46532399267,
+      46532399252
+    ],
+    "runs": [
+      {
+        "run_id": 46532399253,
+        "conclusion": "success",
+        "event": "pull_request",
+        "workflow": "Windows E2E transport fail-closed regression",
+        "head_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+        "exact_head": true,
+        "checkout_step": "success",
+        "url": "https://github.com/shihuiarenjinba/Windows-all-auto/actions/runs/46532399253"
+      },
+      {
+        "run_id": 46532399267,
+        "conclusion": "success",
+        "event": "pull_request",
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "head_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+        "exact_head": true,
+        "checkout_step": "success",
+        "url": "https://github.com/shihuiarenjinba/Windows-all-auto/actions/runs/46532399267"
+      },
+      {
+        "run_id": 46532399252,
+        "conclusion": "success",
+        "event": "pull_request",
+        "workflow": "Windows-all-auto Offline QA",
+        "head_sha": "03e13f010f7727adc3698bbdffec13f37d198dc1",
+        "exact_head": true,
+        "checkout_step": "success",
+        "jobs": [
+          {
+            "job_id": 142249476537,
+            "name": "Offline preflight tests (ubuntu-latest)",
+            "conclusion": "success"
+          },
+          {
+            "job_id": 142249477166,
+            "name": "Offline preflight tests (windows-latest)",
+            "conclusion": "success"
+          }
+        ],
+        "url": "https://github.com/shihuiarenjinba/Windows-all-auto/actions/runs/46532399252"
+      }
+    ]
+  }
 }
