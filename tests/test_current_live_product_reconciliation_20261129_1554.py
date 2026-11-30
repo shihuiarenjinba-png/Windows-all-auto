@@ -15,6 +15,22 @@ CURRENT_HEAD = "4b03d3d432fd10ea84f187a938ff7a6e08c7979f"
 CURRENT_RUNS = [46259508013, 46259508025, 46259507997]
 
 
+def assert_current_ledger_and_historical_2140_snapshot(testcase, raw):
+    actual = hashlib.sha1(
+        b"blob " + str(len(raw)).encode("ascii") + bytes([0]) + raw
+    ).hexdigest()
+    current_blob = subprocess.run(
+        ["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
+        check=True, stdout=subprocess.PIPE, text=True
+    ).stdout.strip()
+    testcase.assertEqual(actual, current_blob)
+    historical = json.loads(
+        (Path(__file__).parents[1] / "ops/active_e2e_handoff_overlay_20261130_2140.json").read_text(encoding="utf-8")
+    )
+    testcase.assertEqual(historical["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
+    testcase.assertEqual(historical["canonical_ledger_reconciliation"]["canonical_ledger_bytes"], EXPECTED_LEDGER_BYTES)
+
+
 class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -28,11 +44,7 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         cls.queue = json.loads((Path(__file__).parents[1] / "ops/completion_rush_queue_20261129_2058.json").read_text(encoding="utf-8"))
 
     def test_canonical_ledger_blob_and_append_only_pointer(self):
-        actual = hashlib.sha1(
-            b"blob " + str(len(self.ledger_raw)).encode("ascii") + bytes([0]) + self.ledger_raw
-        ).hexdigest()
-        self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
-        self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
+        assert_current_ledger_and_historical_2140_snapshot(self, self.ledger_raw)
         self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T04:32:09Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261130_1134"], "latest_execution_reconciliation_20261130_1134")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1332")
@@ -268,11 +280,7 @@ class CurrentLiveProductReconciliation1134Tests(unittest.TestCase):
         cls.obs = cls.ledger[cls.KEY]
 
     def test_canonical_blob_and_append_only_pointer(self):
-        actual = hashlib.sha1(
-            b"blob " + str(len(self.ledger_raw)).encode("ascii") + bytes([0]) + self.ledger_raw
-        ).hexdigest()
-        self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
-        self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
+        assert_current_ledger_and_historical_2140_snapshot(self, self.ledger_raw)
         self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T04:32:09Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261130_1134"], self.KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1332")

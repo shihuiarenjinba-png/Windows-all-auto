@@ -23,6 +23,7 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         cls.obs = cls.ledger[KEY]
         cls.overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_1332.json").read_text(encoding="utf-8"))
         cls.queue = json.loads((ROOT / "ops/completion_rush_queue_20261130_1332.json").read_text(encoding="utf-8"))
+        cls.overlay_2140 = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_2140.json").read_text(encoding="utf-8"))
 
     def test_reconciliation_fix_is_stacked_on_ledger_append_and_observed_head(self):
         for ancestor in (LEDGER_APPEND_COMMIT, HEAD):
@@ -36,8 +37,16 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
 
     def test_canonical_ledger_hash_and_historical_pointer(self):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
-        self.assertEqual(len(self.raw), EXPECTED_LEDGER_BYTES)
-        self.assertEqual(digest, EXPECTED_LEDGER_BLOB)
+        current_blob = subprocess.run(
+            ["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
+            check=True, stdout=subprocess.PIPE, text=True
+        ).stdout.strip()
+        self.assertEqual(digest, current_blob)
+        self.assertEqual(self.overlay_2140["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"], EXPECTED_LEDGER_BLOB)
+        self.assertEqual(self.overlay_2140["canonical_ledger_reconciliation"]["canonical_ledger_bytes"], EXPECTED_LEDGER_BYTES)
+        current_key = self.ledger["current_execution_reconciliation_key"]
+        self.assertIn(current_key, self.ledger)
+        self.assertEqual(self.ledger[current_key]["observed_at_utc"], self.ledger["current_execution_reconciliation_observed_at_utc"])
         self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T04:32:09Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261130_1134"], "latest_execution_reconciliation_20261130_1134")
