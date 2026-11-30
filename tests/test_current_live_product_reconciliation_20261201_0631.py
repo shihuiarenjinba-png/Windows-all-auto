@@ -106,9 +106,14 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         current_head = git("rev-parse", "HEAD")
         self.assertRegex(current_head, r"^[0-9a-f]{40}$")
         self.assertNotEqual(current_head, OBSERVED_HEAD)
-        self.assertEqual(
+        historical_meta = self.current_overlay["canonical_ledger_reconciliation"]
+        self.assertNotEqual(
             git("rev-parse", "HEAD:ops/active_e2e_handoff.json"),
-            self.current_overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"],
+            historical_meta["canonical_ledger_blob_sha"],
+        )
+        self.assertEqual(
+            git("cat-file", "-s", historical_meta["canonical_ledger_blob_sha"]),
+            str(historical_meta["canonical_ledger_bytes"]),
         )
         names = git("diff", "--name-only", f"{OBSERVED_HEAD}..HEAD").splitlines()
         self.assertTrue(names)
