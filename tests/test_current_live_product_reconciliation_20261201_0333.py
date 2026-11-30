@@ -28,7 +28,7 @@ class CurrentLiveProductReconciliation202612010333Tests(unittest.TestCase):
         self.assertEqual(p["number"], 240)
         self.assertEqual(p["implementation_head_sha"], "effa2b1dc9bf639563b741fa488786de79699cfb")
         self.assertEqual(p["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
-        self.assertTrue(p["exact_head_checkout_verified"])
+        self.assertEqual(p["exact_head_checkout_sha"], p["implementation_head_sha"])
         self.assertTrue(p["contract_change"] == "PRODUCT_SOURCE_SHA_AND_FACTORY_BUILDER_RUN_SHA_ARE_SEPARATELY_BOUND")
         self.assertFalse(p["product_source_changed"])
         self.assertFalse(p["real_product_msix"])
