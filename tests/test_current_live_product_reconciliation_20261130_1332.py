@@ -66,7 +66,11 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         self.assertEqual(f["identity"]["current_source_binding_status"], "STALE_HISTORICAL_SOURCE_MISMATCH")
         self.assertFalse(f["identity"]["current_source_official_return_received"])
         self.assertFalse(f["identity"]["tracked_identity_version_field_present"])
-        self.assertEqual(f["identity"]["tracked_identity_package_version_gate"], "HOLD")
+        self.assertEqual(f["package_version_status"], "AUTHORITATIVE_VALUE_REQUIRED")
+        self.assertEqual(
+            self.obs["authoritative_version_discovery"]["focus_session_desk"]["tracked_identity_package_version_gate"],
+            "HOLD",
+        )
         self.assertIsNone(f["package_version"])
         self.assertEqual(f["current_source_request"]["status"], "DRY_RUN")
         self.assertEqual(f["current_source_request"]["package_status"], "NOT_BUILT")
