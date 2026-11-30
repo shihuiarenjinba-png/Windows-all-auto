@@ -1,5 +1,25 @@
 name: GitHub artifact custody fail-closed regression
 on:
+  push:
+    branches:
+      - 'codex/36-pr165-restack-identity-intake-local-sync-20261201-0631'
+    paths:
+      - 'scripts/github_artifact_custody.py'
+      - 'all_auto/bridge_poll.py'
+      - 'all_auto/local_app_identity_intake.py'
+      - 'scripts/local_handoff_pull.py'
+      - 'scripts/local_checker_queue.py'
+      - 'scripts/local_code_sync.py'
+      - 'scripts/run_local_code_sync_task.ps1'
+      - 'ops/local_code_sync_manifest_20261130.json'
+      - 'tests/test_local_app_identity_intake.py'
+      - 'tests/test_github_artifact_redirect_security.py'
+      - 'tests/test_local_checker_queue.py'
+      - 'tests/test_local_handoff_pull.py'
+      - 'tests/test_local_code_sync.py'
+      - 'tests/test_local_code_sync_task_contract.py'
+      - '.github/workflows/e2e-artifact-custody.yml'
+      - '.github/workflows/windows-e2e-transport-regression.yml'
   pull_request:
     paths:
       - 'scripts/github_artifact_custody.py'

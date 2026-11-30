@@ -10,6 +10,7 @@ on:
       - 'tests/test_local_code_sync.py'
       - 'tests/test_local_code_sync_task_contract.py'
       - '.github/workflows/windows-e2e-transport-regression.yml'
+      - '.github/workflows/e2e-artifact-custody.yml'
   pull_request:
     paths:
       - 'scripts/github_artifact_custody.py'
