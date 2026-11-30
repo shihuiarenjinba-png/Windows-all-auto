@@ -32,6 +32,17 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261201_0631.json'
       - 'ops/completion_rush_queue_20261201_0631.json'
       - 'tests/test_current_live_product_reconciliation_20261201_0631.py'
+      - 'all_auto/local_app_identity_intake.py'
+      - 'scripts/local_handoff_pull.py'
+      - 'scripts/local_code_sync.py'
+      - 'scripts/run_local_code_sync_task.ps1'
+      - 'ops/local_code_sync_manifest_20261130.json'
+      - 'docs/FACTORY_TO_STORE_HANDOFF.md'
+      - 'tests/test_local_app_identity_intake.py'
+      - 'tests/test_github_artifact_redirect_security.py'
+      - 'tests/test_local_handoff_pull.py'
+      - 'tests/test_local_code_sync.py'
+      - 'tests/test_local_code_sync_task_contract.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
@@ -62,7 +73,7 @@ jobs:
           fi
           git cat-file -e "${target}^{commit}"
           git checkout --detach "$target"
-          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29 e3115a7d4f90335e4dfb6ee93738d7570757d241 234354c095894648e6c3e1cc96c94115e8ee2baa 42ae1163e6ed74c3f899a8505a46797d164b149f; do
+          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29 e3115a7d4f90335e4dfb6ee93738d7570757d241 234354c095894648e6c3e1cc96c94115e8ee2baa 42ae1163e6ed74c3f899a8505a46797d164b149f 2afb9793e344cfe02e8121e96210a0108b1e9ca8; do
             git cat-file -e "${pinned}^{commit}"
             if ! git merge-base --is-ancestor "$pinned" "$target"; then
               echo "HISTORICAL_ANCESTRY_MISMATCH=$pinned"
@@ -91,6 +102,16 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_handoff_bridge.py' -v
       - name: Local checker handoff contract regression
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
+      - name: Local APP Identity handoff regression
+        run: python -m unittest discover -s tests -p 'test_local_app_identity_intake.py' -v
+      - name: Cross-origin artifact redirect security regression
+        run: python -m unittest discover -s tests -p 'test_github_artifact_redirect_security.py' -v
+      - name: Local artifact pull regression
+        run: python -m unittest discover -s tests -p 'test_local_handoff_pull.py' -v
+      - name: Local code sync source receipt regression
+        run: python -m unittest discover -s tests -p 'test_local_code_sync.py' -v
+      - name: Local code sync task contract regression
+        run: python -m unittest discover -s tests -p 'test_local_code_sync_task_contract.py' -v
       - name: Current ledger reconciliation regression 0248
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
       - name: Current ledger reconciliation regression 0440
