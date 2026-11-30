@@ -26,14 +26,25 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         cls.overlay_2140 = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_2140.json").read_text(encoding="utf-8"))
 
     def test_reconciliation_fix_is_stacked_on_ledger_append_and_observed_head(self):
+        # The historical reconciliation commits belong to the current PR165
+        # base branch. Check them against that fetched ref, then verify this
+        # successor remains stacked directly on the same base.
+        base_ref = "refs/remotes/origin/pr165-base"
         for ancestor in (LEDGER_APPEND_COMMIT, HEAD):
             result = subprocess.run(
-                ["git", "merge-base", "--is-ancestor", ancestor, "HEAD"],
+                ["git", "merge-base", "--is-ancestor", ancestor, base_ref],
                 check=False,
                 capture_output=True,
                 text=True,
             )
             self.assertEqual(result.returncode, 0, msg=result.stderr or ancestor)
+        stacked = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", base_ref, "HEAD"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(stacked.returncode, 0, msg=stacked.stderr or "PR238 is not stacked on PR165 base")
 
     def test_canonical_ledger_hash_and_historical_pointer(self):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
