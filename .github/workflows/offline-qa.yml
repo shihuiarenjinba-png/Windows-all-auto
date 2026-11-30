@@ -37,6 +37,21 @@ jobs:
             exit 1
           fi
           echo "EXACT_HEAD_CHECKOUT=$actual"
+          for ancestor in bd4346387352718f092027ba8dbf1136b64bb64b e389f6c0f2d24df3d5bb595b2551673e071d3ad9; do
+            merge_base="$(git merge-base "$ancestor" refs/remotes/origin/pr165-base)"
+            echo "PR165_HISTORICAL_ANCESTOR=$ancestor MERGE_BASE=$merge_base"
+            if [ "$merge_base" != "$ancestor" ]; then
+              echo "PR165_HISTORICAL_ANCESTRY_MISMATCH=$ancestor"
+              exit 1
+            fi
+          done
+          base_sha="$(git rev-parse refs/remotes/origin/pr165-base)"
+          stacked_base="$(git merge-base "$base_sha" HEAD)"
+          echo "PR238_STACKED_BASE=$base_sha MERGE_BASE=$stacked_base"
+          if [ "$stacked_base" != "$base_sha" ]; then
+            echo "PR238_NOT_STACKED_ON_PR165_BASE"
+            exit 1
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
