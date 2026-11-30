@@ -32,6 +32,7 @@ EXPECTED_SAFETY = {
     "package_bytes": False,
     "store_write": False,
     "product_source_write": False,
+    "protected_repo_read": False,
     "main_release_write": False,
     "merge": False,
     "force_push": False,
