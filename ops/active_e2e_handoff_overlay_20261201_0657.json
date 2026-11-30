@@ -833,5 +833,215 @@
     "behind_by": 22,
     "mergeable": false,
     "decision": "DO_NOT_BLIND_MERGE__SELECTIVELY_RESTACK_UNIQUE_LOCAL_INTAKE_AND_LOCAL_CODE_SYNC_FILES_AFTER_PATH_REVIEW"
+  },
+  "builder_integration_reconciliation_20261201_0631": {
+    "repository": "shihuiarenjinba-png/AI-App-Factory",
+    "status": "NO_BRANCH_CURRENTLY_HAS_BOTH_CURRENT_PRODUCT_SOURCE_AND_HARDENED_BUILDER",
+    "current_product_branches": [
+      {
+        "product": "Focus Session Desk",
+        "current_source_pr": 94,
+        "current_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+        "current_source_branch": "codex/focus-store-assets-gate-20261118",
+        "builder_path": "tools/build_windows_msix.py",
+        "builder_blob_sha": "2eb916689b6be961f76190674524e4f0ef440d0b",
+        "builder_line_count": 171,
+        "source_sha_binding_check": false,
+        "request_id_binding_check": false,
+        "package_version_gate_enforced": false,
+        "identity_file_tracked": true,
+        "safe_for_current_store_package": false
+      },
+      {
+        "product": "File Integrity Ledger",
+        "current_source_pr": 115,
+        "current_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "current_source_branch": "codex/integrity-pr95-source-request-integration-20261125",
+        "builder_path": "tools/build_windows_msix.py",
+        "builder_blob_sha": "2eb916689b6be961f76190674524e4f0ef440d0b",
+        "builder_line_count": 171,
+        "source_sha_binding_check": false,
+        "request_id_binding_check": false,
+        "package_version_gate_enforced": false,
+        "identity_file_present": false,
+        "safe_for_current_store_package": false
+      }
+    ],
+    "hardened_builder": {
+      "pr": 126,
+      "head_sha": "857769d89fb19fc21d737d59f8cb72bb2ba0ad4b",
+      "builder_blob_sha": "b9c8f896f6acc621024854bd226f37bbf2f26e01",
+      "source_sha_binding_check": true,
+      "request_id_binding_check": true,
+      "package_version_gate_enforced": true,
+      "requires_untracked_external_approved_identity": true,
+      "product_preflight_makeappx_invoked": false,
+      "qa_fixture_makeappx_invoked": true,
+      "qa_fixture_class": "QA_FIXTURE_ONLY_NOT_PRODUCT",
+      "focus_main_py_at_builder_head": "404_NOT_FOUND",
+      "file_integrity_main_py_at_builder_head": "404_NOT_FOUND"
+    },
+    "external_identity_input": {
+      "pr": 144,
+      "head_sha": "bbbfcf35fac714916b470178647c9e04ed3dc6ec",
+      "base_pr": 126,
+      "current_focus_main_py": "404_NOT_FOUND",
+      "current_file_integrity_main_py": "404_NOT_FOUND",
+      "current_focus_approved_identity_file": "404_NOT_FOUND",
+      "current_file_approved_identity_file": "404_NOT_FOUND",
+      "workflow_secret_read": false
+    },
+    "decision": "DO_NOT_RUN_LEGACY_BUILDER_WITH_STALE_OR_UNVERIFIED_IDENTITY; REVIEWED_BUILDER_INTEGRATION_MUST_PRECEDE_FINAL_SOURCE_IDENTITY_REBIND",
+    "read_back_at_utc": "2026-11-30T15:23:37Z",
+    "current_product_branches_direct_readback": [
+      {
+        "product": "Focus Session Desk",
+        "pr": 94,
+        "source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+        "builder_blob_sha": "2eb916689b6be961f76190674524e4f0ef440d0b",
+        "product_main_py_present": true,
+        "hardened_builder_present": false,
+        "approved_identity_blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+        "approved_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4"
+      },
+      {
+        "product": "File Integrity Ledger",
+        "pr": 115,
+        "source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "builder_blob_sha": "2eb916689b6be961f76190674524e4f0ef440d0b",
+        "product_main_py_present": true,
+        "hardened_builder_present": false,
+        "approved_identity_readback": "404_NOT_FOUND"
+      }
+    ],
+    "hardened_builder_direct_tree_readback": [
+      {
+        "pr": 126,
+        "head_sha": "857769d89fb19fc21d737d59f8cb72bb2ba0ad4b",
+        "builder_blob_sha": "b9c8f896f6acc621024854bd226f37bbf2f26e01",
+        "focus_main_py": "404_NOT_FOUND",
+        "file_integrity_main_py": "404_NOT_FOUND"
+      },
+      {
+        "pr": 144,
+        "head_sha": "bbbfcf35fac714916b470178647c9e04ed3dc6ec",
+        "builder_blob_sha": "5657eb0197c11c1f2d3dba90a9578898dcdadab5",
+        "focus_main_py": "404_NOT_FOUND",
+        "file_integrity_main_py": "404_NOT_FOUND"
+      }
+    ]
+  },
+  "asset_dimension_contract_reconciliation_20261201_0631": {
+    "status": "UNRESOLVED_TEST_CONTRACT_CONFLICT__NO_REAL_MSIX_TESTED",
+    "current_product_asset_gate": {
+      "focus_pr94_store_logo": "300x300",
+      "file_pr115_store_logo": "300x300",
+      "square150": "150x150",
+      "square44": "44x44"
+    },
+    "hardened_builder_pr126": {
+      "head_sha": "857769d89fb19fc21d737d59f8cb72bb2ba0ad4b",
+      "asset_dimensions": {
+        "StoreLogo.png": [
+          300,
+          300
+        ],
+        "Square150.png": [
+          150,
+          150
+        ],
+        "Square44.png": [
+          44,
+          44
+        ]
+      },
+      "copy_source_bytes_unchanged": true
+    },
+    "windows_all_auto_pr165_fixture": {
+      "head_sha": "e3115a7d4f90335e4dfb6ee93738d7570757d241",
+      "expected_dimensions": {
+        "StoreLogo.png": [
+          50,
+          50
+        ],
+        "Square150.png": [
+          150,
+          150
+        ],
+        "Square44.png": [
+          44,
+          44
+        ]
+      },
+      "source": "tests/test_real_msix_transport_failclosed.py"
+    },
+    "scope_note": "The 50x50 assertion is in the PR165 transport regression fixture; actual production intake behavior has not been proven against a real product MSIX.",
+    "png_bytes_modified_by_36": false,
+    "read_back_at_utc": "2026-11-30T15:23:37Z",
+    "current_product_asset_bytes_readback": {
+      "asset_owner": "00",
+      "read_only": true,
+      "modified_by_36": false,
+      "focus_session_desk": {
+        "source_pr": 94,
+        "source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+        "assets": {
+          "StoreLogo.png": {
+            "git_blob_sha": "8017427aabf0e30168a88353588dc2ffdc2cba6d",
+            "bytes": 360393,
+            "dimensions": [
+              300,
+              300
+            ]
+          },
+          "Square150.png": {
+            "git_blob_sha": "c6060306f202b662831039b95b1352689da023c7",
+            "bytes": 90223,
+            "dimensions": [
+              150,
+              150
+            ]
+          },
+          "Square44.png": {
+            "git_blob_sha": "466a795ea01e34a28ac1db9aa7dcf3308464dbd0",
+            "bytes": 7856,
+            "dimensions": [
+              44,
+              44
+            ]
+          }
+        }
+      },
+      "file_integrity_ledger": {
+        "source_pr": 115,
+        "source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+        "assets": {
+          "StoreLogo.png": {
+            "git_blob_sha": "e3c9a9426a1971f21175b9b045d4d5fef83f97d5",
+            "bytes": 360393,
+            "dimensions": [
+              300,
+              300
+            ]
+          },
+          "Square150.png": {
+            "git_blob_sha": "df892bd2fcf7b56f9facd94054b2b1385313b030",
+            "bytes": 90223,
+            "dimensions": [
+              150,
+              150
+            ]
+          },
+          "Square44.png": {
+            "git_blob_sha": "d57e7a25d2a9eaa2b54d00c610f3a1ad7d4a4d49",
+            "bytes": 7856,
+            "dimensions": [
+              44,
+              44
+            ]
+          }
+        }
+      }
+    }
   }
 }
