@@ -167,7 +167,12 @@ def _ensure_directory(path: Path, reason: str) -> None:
         raise SyncError(reason + "_UNAVAILABLE")
 
 
-def _sync_product(root: Path, product: dict[str, str]) -> dict[str, Any]:
+def _sync_product(
+    root: Path,
+    product: dict[str, str],
+    *,
+    remote_before_sha: str,
+) -> dict[str, Any]:
     slug = product["slug"]
     repo_dir = root / slug
     if repo_dir.is_symlink():
@@ -181,7 +186,9 @@ def _sync_product(root: Path, product: dict[str, str]) -> dict[str, Any]:
 
     url = "https://github.com/" + product["repository"] + ".git"
     ref = "refs/heads/" + product["branch"]
-    remote_before = _remote_branch_sha(url, product["branch"])
+    remote_before = remote_before_sha
+    if not SHA40.fullmatch(remote_before):
+        raise SyncError("REMOTE_BRANCH_SHA_INVALID")
     if remote_before != product["source_sha"]:
         raise SyncError("REMOTE_BRANCH_DRIFT:" + slug)
 
@@ -308,7 +315,20 @@ def run_sync(
             stream.flush()
             os.fsync(stream.fileno())
 
-        records = [_sync_product(root, product) for product in manifest["products"]]
+        # Preflight every pinned remote ref before mutating any product worktree.
+        # A later product's branch drift must not leave earlier products partially fetched.
+        remote_pins: dict[str, str] = {}
+        for product in manifest["products"]:
+            url = "https://github.com/" + product["repository"] + ".git"
+            remote_sha = _remote_branch_sha(url, product["branch"])
+            if remote_sha != product["source_sha"]:
+                raise SyncError("REMOTE_BRANCH_DRIFT:" + product["slug"])
+            remote_pins[product["slug"]] = remote_sha
+
+        records = [
+            _sync_product(root, product, remote_before_sha=remote_pins[product["slug"]])
+            for product in manifest["products"]
+        ]
         measured = [record["measured_source_sha"] for record in records]
         if len(records) != 3 or len(set(record["slug"] for record in records)) != 3:
             raise SyncError("EXACTLY_THREE_MEASURED_PRODUCTS_REQUIRED")
