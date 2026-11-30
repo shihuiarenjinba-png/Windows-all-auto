@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "path": "ops/completion_rush_queue_20261130_1032.json",
+  "generated_at": "2026-11-30T01:32:15Z",
+  "policy": "COMPLETION_RUSH_EXISTING_PRODUCTS_ONLY",
+  "supersedes_current_snapshot": "ops/completion_rush_queue_20261130_0032.json",
+  "source_observation": {
+    "canonical_ledger_blob_sha": "c8a967bc02a471d30cf5ecc9b04e1f6d9ba16934",
+    "canonical_ledger_bytes": 2554483,
+    "canonical_ledger_latest_key": "latest_execution_reconciliation_20261129_2058",
+    "canonical_ledger_modified": false,
+    "observed_at_utc": "2026-11-30T01:32:15Z",
+    "pr165_head_sha": "1b95502850a8472893b614a4617b893ffa7951e2",
+    "pr165_exact_head_ci_run_ids": [
+      46260234013,
+      46260234017,
+      46260234018
+    ],
+    "pr230_head_sha": "72b490f5cce22c3cff4001c56ff3b4c91fdf2603",
+    "pr230_exact_head_ci_run_ids": [
+      46269562792,
+      46269562761,
+      46269562770
+    ],
+    "pr231_head_sha": "bd27da5c604ca58d0000ada71d5db69761cc2348",
+    "pr231_exact_head_ci_run_ids": [
+      46279172484,
+      46279172500,
+      46279172493
+    ],
+    "pr234_head_sha": "b0eab722ba89f3cca1df08ad376f47ebb935655c",
+    "pr234_exact_head_ci_run_ids": [
+      46329980439,
+      46329980425,
+      46329980325
+    ],
+    "snapshot_parent_sha": "b0eab722ba89f3cca1df08ad376f47ebb935655c",
+    "snapshot_commit_sha": null
+  },
+  "new_product_generation_allowed": false,
+  "rules": {
+    "functional_hold": "Only improve an existing product when its paid value, core function, beginner UX, safety or stability is deficient.",
+    "delivery_hold": "Do not add features. Resolve current-source approved Identity and authoritative Version, then build and transport the exact real package through custody, backlog, local pull, checker and Windows QA.",
+    "freeze_for_package": "When no FUNCTIONAL_HOLD remains, freeze product code except package-blocking defects.",
+    "never_guess": [
+      "Identity",
+      "Publisher",
+      "PFN",
+      "SID",
+      "Package Version"
+    ],
+    "asset_ownership": "00 exclusively owns Store PNG creation and modification; this lane must not regenerate or edit those bytes."
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_pr": 94,
+      "current_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "approved_identity_file_present": true,
+      "approved_identity_blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+      "approved_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+      "current_identity_binding": "STALE_HISTORICAL_SOURCE_MISMATCH",
+      "current_source_official_identity_return_received": false,
+      "authoritative_four_part_package_version": null,
+      "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+      "store_assets_owner": "00",
+      "store_assets_present": true,
+      "visual_signoff": "PASS",
+      "msix_asset_embedding": "NOT_VERIFIED",
+      "real_msix": false,
+      "market_fit_score": 47,
+      "sale_threshold": 80,
+      "sale_decision": "MARKET_FIT_HOLD__DO_NOT_SELL_BELOW_80",
+      "next_action": "Obtain the current-source Partner Center approved Identity and authoritative four-part Package Version. Do not use historical source 8b00bc4e or edit PNGs. Then run PR231 intake + PR126 exact-source preflight and build the real MSIX."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_pr": 115,
+      "current_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "current_source_approved_identity_readback": "404_NOT_FOUND",
+      "authoritative_four_part_package_version": null,
+      "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+      "pr95_pr115_divergence": "DIVERGED_2_AHEAD_2_BEHIND",
+      "store_assets_owner": "00",
+      "store_assets_preserved_from_pr95": true,
+      "asset_staging_map_status": "PASS_MAPPING_ONLY",
+      "msix_asset_embedding": "NOT_VERIFIED",
+      "real_msix": false,
+      "market_fit_score": 60,
+      "sale_threshold": 80,
+      "sale_decision": "MARKET_FIT_HOLD__DO_NOT_SELL_BELOW_80",
+      "next_action": "After Focus, obtain current-source approved Identity and authoritative four-part Package Version. Preserve PR95/PR115 divergence until reviewed integration; do not regenerate PNGs."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+      "historical_identity_source_sha": "15fdcb52e46e35e6de8e87c55af99719c21e09b9",
+      "current_source_identity_rebind": "HOLD",
+      "old_identity_cas_reuse_allowed": false,
+      "authoritative_four_part_package_version": null,
+      "physical_qa_sessions": "0/6",
+      "real_msix": false,
+      "next_action": "Complete exact export and independent QA, then obtain current-source Identity rebind and authoritative Version. Never reuse the old source Identity."
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "state": "POST_IDENTITY_UPGRADE",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "functional_hold": true,
+      "product_frozen_for_package": false,
+      "current_candidate_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "real_windows_uia_pass": false,
+      "gdk_package_version": null,
+      "real_msixvc": false,
+      "next_action": "Complete exact Windows UIA proof and GDK Version/SDK/assets before MSIXVC."
+    }
+  ],
+  "transport": {
+    "github_artifact_custody_contract": "IMPLEMENTED_AND_CI_VERIFIED",
+    "local_pull_contract": "IMPLEMENTED_AND_CI_VERIFIED",
+    "local_checker_input_contract": "IMPLEMENTED_AND_CI_VERIFIED",
+    "local_no_secret_identity_intake": "IMPLEMENTED_AND_CI_VERIFIED",
+    "external_current_source_identity_received": false,
+    "real_product_msix": false,
+    "github_backlog_receipt": false,
+    "physical_local_pull_receipt": false,
+    "windows_checker_product_receipt": false,
+    "gui_install_receipt": false,
+    "local_code_sync_receipt": "NOT_OBSERVED",
+    "product_e2e_status": "HOLD"
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "e2e_pass": false,
+  "store_submission_allowed": false,
+  "certification_allowed": false,
+  "publish_allowed": false,
+  "snapshot_lineage": {
+    "observed_parent_pr234_head_sha": "b0eab722ba89f3cca1df08ad376f47ebb935655c",
+    "snapshot_parent_sha": "b0eab722ba89f3cca1df08ad376f47ebb935655c",
+    "snapshot_commit_sha": null,
+    "snapshot_commit_sha_note": "Intentionally null because the snapshot commit cannot contain its own SHA."
+  }
+}
