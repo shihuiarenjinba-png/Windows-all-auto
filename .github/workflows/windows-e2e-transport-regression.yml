@@ -1,5 +1,15 @@
 name: Windows E2E transport fail-closed regression
 on:
+  push:
+    branches:
+      - 'codex/36-pr165-custody-identity-intake-restack-20261130-1540'
+    paths:
+      - 'scripts/local_code_sync.py'
+      - 'scripts/run_local_code_sync_task.ps1'
+      - 'ops/local_code_sync_manifest_20261130.json'
+      - 'tests/test_local_code_sync.py'
+      - 'tests/test_local_code_sync_task_contract.py'
+      - '.github/workflows/windows-e2e-transport-regression.yml'
   pull_request:
     paths:
       - 'scripts/github_artifact_custody.py'
