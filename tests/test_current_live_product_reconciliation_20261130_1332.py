@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KEY = "latest_execution_reconciliation_20261130_1332"
 HEAD = "e389f6c0f2d24df3d5bb595b2551673e071d3ad9"
+LEDGER_APPEND_COMMIT = "bd4346387352718f092027ba8dbf1136b64bb64b"
 PREVIOUS_HEAD = "1b95502850a8472893b614a4617b893ffa7951e2"
 EXPECTED_LEDGER_BLOB = "2c8a9863b927f534694e28601903c6ea87cfb253"
 EXPECTED_LEDGER_BYTES = 2592872
@@ -23,9 +24,11 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         cls.overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_1332.json").read_text(encoding="utf-8"))
         cls.queue = json.loads((ROOT / "ops/completion_rush_queue_20261130_1332.json").read_text(encoding="utf-8"))
 
-    def test_commit_is_stacked_on_observed_live_head(self):
+    def test_reconciliation_fix_is_stacked_on_ledger_append_and_observed_head(self):
         parent = subprocess.run(["git", "rev-parse", "HEAD^"], check=True, capture_output=True, text=True).stdout.strip()
-        self.assertEqual(parent, HEAD)
+        grandparent = subprocess.run(["git", "rev-parse", "HEAD^^"], check=True, capture_output=True, text=True).stdout.strip()
+        self.assertEqual(parent, LEDGER_APPEND_COMMIT)
+        self.assertEqual(grandparent, HEAD)
 
     def test_canonical_ledger_hash_and_historical_pointer(self):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()

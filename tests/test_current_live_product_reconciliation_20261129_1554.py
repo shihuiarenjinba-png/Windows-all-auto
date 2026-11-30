@@ -1,12 +1,12 @@
-"""Historical 15:54 and 20:58 snapshots plus current 11:34 reconciliation."""
+"""Historical 15:54 and 20:58 snapshots plus current 11:34/13:32 reconciliation."""
 import hashlib
 import json
 import subprocess
 import unittest
 from pathlib import Path
 
-EXPECTED_LEDGER_BYTES = 2572209
-EXPECTED_LEDGER_BLOB = "ae93eb84bbfad9c07b93d532f3223984ec88ed71"
+EXPECTED_LEDGER_BYTES = 2592872
+EXPECTED_LEDGER_BLOB = "2c8a9863b927f534694e28601903c6ea87cfb253"
 KEY = "latest_execution_reconciliation_20261129_1554"
 HEAD = "858d82504b4704d4a5bf5532d3352c22afe1ddec"
 CI_RUNS = [46226819553, 46226819489, 46226819488]
@@ -33,8 +33,9 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
         ).hexdigest()
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T02:34:31Z")
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1134")
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T04:32:09Z")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261130_1134"], "latest_execution_reconciliation_20261130_1134")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1332")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_1554"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2058"], CURRENT_KEY)
@@ -272,8 +273,9 @@ class CurrentLiveProductReconciliation1134Tests(unittest.TestCase):
         ).hexdigest()
         self.assertEqual(len(self.ledger_raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(actual, EXPECTED_LEDGER_BLOB)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T02:34:31Z")
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], self.KEY)
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T04:32:09Z")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261130_1134"], self.KEY)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1332")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261129_2058"],
                          "latest_execution_reconciliation_20261129_2058")
         self.assertEqual(
