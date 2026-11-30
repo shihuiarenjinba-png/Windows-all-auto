@@ -139,8 +139,8 @@ def _write_once(path:Path,raw:bytes)->None:
 
 
 def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
-                                artifact:dict,source_sha:str)->None:
-    """Validate the official Identity return carried by the immutable Factory artifact."""
+                                artifact:dict,builder_sha:str)->str:
+    """Validate a source-pinned APP Identity return from a separate builder workflow."""
     if repository!=OWNER+"/AI-App-Factory":
         raise ValueError("APP_FACTORY_REPOSITORY_MISMATCH")
     if downloaded.is_symlink() or not downloaded.is_dir():
@@ -163,7 +163,9 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
         raise ValueError("APP_HANDOFF_METADATA_INVALID") from exc
     if not isinstance(handoff,dict):
         raise ValueError("APP_HANDOFF_METADATA_INVALID")
-    branch=run.get("head_branch")
+    builder_branch=run.get("head_branch")
+    source_branch=handoff.get("source_branch")
+    product_source_sha=handoff.get("source_sha")
     slug=handoff.get("slug")
     store_id=handoff.get("store_id")
     display_name=handoff.get("display_name")
@@ -172,22 +174,27 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
     package_sha=handoff.get("package_sha256")
     package_bytes=handoff.get("package_bytes")
     exe_sha=handoff.get("prebuilt_exe_sha256")
-    expected_request=("app-"+slug+"-"+source_sha[:12] if isinstance(slug,str) else None)
-    if (not isinstance(source_sha,str) or not re.fullmatch(r"[0-9a-f]{40}",source_sha)
-            or run.get("head_sha")!=source_sha
-            or not isinstance(branch,str)
-            or not re.fullmatch(r"codex/[A-Za-z0-9._/-]+",branch)
-            or ".." in branch or "//" in branch
+    expected_request=("app-"+slug+"-"+product_source_sha[:12]
+                      if isinstance(slug,str) and isinstance(product_source_sha,str) else None)
+    if (not isinstance(builder_sha,str) or not re.fullmatch(r"[0-9a-f]{40}",builder_sha)
+            or run.get("head_sha")!=builder_sha
+            or not isinstance(builder_branch,str)
+            or not re.fullmatch(r"codex/[A-Za-z0-9._/-]+",builder_branch)
+            or ".." in builder_branch or "//" in builder_branch
+            or not isinstance(product_source_sha,str)
+            or not re.fullmatch(r"[0-9a-f]{40}",product_source_sha)
+            or not isinstance(source_branch,str)
+            or not re.fullmatch(r"codex/[A-Za-z0-9._/-]+",source_branch)
+            or ".." in source_branch or "//" in source_branch
             or not isinstance(slug,str) or not re.fullmatch(r"[a-z][a-z0-9-]{3,39}",slug)
             or handoff.get("schema_version")!=1
             or handoff.get("type")!="app"
             or handoff.get("product_type")!="APP"
             or handoff.get("source_factory")!="AI-App-Factory"
             or handoff.get("source_repository")!="https://github.com/"+repository
-            or handoff.get("source_branch")!=branch
-            or handoff.get("source_sha")!=source_sha
-            or handoff.get("expected_head_sha")!=source_sha
-            or handoff.get("factory_head_sha")!=source_sha
+            or handoff.get("source_sha")!=product_source_sha
+            or handoff.get("expected_head_sha")!=product_source_sha
+            or handoff.get("factory_head_sha")!=product_source_sha
             or handoff.get("request_id")!=expected_request
             or not isinstance(request_id,str)
             or not isinstance(store_id,str) or not re.fullmatch(r"[A-Za-z0-9]{8,32}",store_id)
@@ -204,10 +211,10 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
                    for key in ("name","publisher","version"))):
         raise ValueError("APP_HANDOFF_SOURCE_BINDING_INVALID")
     try:
-        branch_data=api("repos/"+repository+"/branches/"+quote(branch,safe=""))
+        branch_data=api("repos/"+repository+"/branches/"+quote(source_branch,safe=""))
     except (RuntimeError,ValueError,json.JSONDecodeError) as exc:
         raise ValueError("SOURCE_BRANCH_HEAD_UNAVAILABLE") from exc
-    if branch_data.get("commit",{}).get("sha")!=source_sha:
+    if branch_data.get("commit",{}).get("sha")!=product_source_sha:
         raise ValueError("SOURCE_BRANCH_DRIFT")
     approved_identity_bytes=identity_path.read_bytes()
     approved_identity_blob_sha=_git_blob_sha(approved_identity_bytes)
@@ -250,23 +257,25 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
     approved_expected={
         "reviewed":True,"source":"partner_center","request_id":request_id,
         "product_type":"APP","source_factory":"AI-App-Factory",
-        "source_repository":repository,"source_branch":branch,
-        "source_sha":source_sha,"verified_source_sha":source_sha,
-        "expected_head_sha":source_sha,"store_id":store_id,
+        "source_repository":repository,"source_branch":source_branch,
+        "source_sha":product_source_sha,"verified_source_sha":product_source_sha,
+        "expected_head_sha":product_source_sha,"store_id":store_id,
         "name":identity["name"],"publisher":identity["publisher"],
         "version":identity["version"],"display_name":display_name,
         "package_version_gate":"PASS","operator_verified":True,
     }
     if (any(approved.get(key)!=value for key,value in approved_expected.items())
             or not isinstance(version,str)
-            or not re.fullmatch(r"\d+\.\d+\.\d+\.\d+",version)
+            or not re.fullmatch(r"\\d+\\.\\d+\\.\\d+\\.\\d+",version)
             or not isinstance(verifier,str) or not 3<=len(verifier)<=100
             or any(ord(c)<32 or ord(c)==127 for c in verifier)
             or not evidence_valid):
         raise ValueError("APP_APPROVED_IDENTITY_RETURN_MISMATCH")
     transport={
         "schema_version":1,"status":"SOURCE_BOUND_VERSION_APPROVED",
-        "source_sha":source_sha,"expected_head_sha":source_sha,"factory_head_sha":source_sha,
+        "source_sha":product_source_sha,"expected_head_sha":product_source_sha,
+        "factory_head_sha":product_source_sha,
+        "builder_run_sha":builder_sha,"builder_branch":builder_branch,
         "source_repository":handoff["source_repository"],
         "product_type":"APP","source_factory":"AI-App-Factory",
         "package_sha256":package_sha,"package_bytes":package_bytes,
@@ -275,17 +284,18 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
         "store_submission_allowed":False,"certification_allowed":False,"publish_allowed":False,
         "approved_identity_file_sha":approved_identity_blob_sha,
         "verified_by":verifier,"evidence_url":evidence,"request_id":request_id,
-        "source_branch":branch,"store_id":store_id,"display_name":display_name,
+        "source_branch":source_branch,"store_id":store_id,"display_name":display_name,
         "prebuilt_exe_sha256":exe_sha
     }
     _write_once(downloaded/"transport_receipt.json",
-                (json.dumps(transport,ensure_ascii=False,sort_keys=True)+"\n").encode("utf-8"))
+                (json.dumps(transport,ensure_ascii=False,sort_keys=True)+"\\n").encode("utf-8"))
     token=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         raise ValueError("GITHUB_TOKEN_REQUIRED_FOR_CUSTODY")
     fetch_json,fetch_bytes=github_clients(token)
     expected={"repository":repository,"run_id":run.get("id"),
-        "artifact_id":artifact.get("id"),"source_sha":source_sha,
+        "artifact_id":artifact.get("id"),"source_sha":product_source_sha,
+        "run_head_sha":builder_sha,
         "artifact_name":artifact.get("name"),"msix_sha256":package_sha,
         "slug":slug,"type":"app","source_repository":handoff["source_repository"],
         "identity":identity}
@@ -293,8 +303,8 @@ def _prepare_app_identity_return(downloaded:Path,repository:str,run:dict,
     if custody.get("status")!="CUSTODY_VERIFIED_ONLY":
         raise ValueError("SOURCE_ARTIFACT_CUSTODY_HOLD:"+str(custody.get("reason","UNKNOWN")))
     _write_once(downloaded/"github-custody.json",
-                (json.dumps(custody,ensure_ascii=False,sort_keys=True)+"\n").encode("utf-8"))
-
+                (json.dumps(custody,ensure_ascii=False,sort_keys=True)+"\\n").encode("utf-8"))
+    return product_source_sha
 
 def intake(ledger_path:Path,out:Path)->dict:
     if not os.environ.get("GH_TOKEN"):
@@ -317,7 +327,8 @@ def intake(ledger_path:Path,out:Path)->dict:
             attempted+=1
             run_id=artifact["workflow_run"]["id"]
             run=api("repos/"+repository+"/actions/runs/"+str(run_id))
-            source_sha=verified_run(run,repository,artifact)
+            builder_sha=verified_run(run,repository,artifact)
+            source_sha=builder_sha
             name=artifact["name"]
             if not name[len(PREFIX):].replace("-","").isalnum():
                 raise ValueError("unsafe artifact name")
@@ -328,9 +339,13 @@ def intake(ledger_path:Path,out:Path)->dict:
             if repository==OWNER+"/AI-App-Factory":
                 preview=json.loads((downloaded/"handoff.json").read_text(encoding="utf-8"))
                 if isinstance(preview,dict) and preview.get("type")=="app" and preview.get("factory_head_sha") is not None:
-                    _prepare_app_identity_return(downloaded,repository,run,artifact,source_sha)
+                    source_sha=_prepare_app_identity_return(
+                        downloaded,repository,run,artifact,builder_sha
+                    )
             checked=validate_bundle(downloaded,source_sha)
-            if checked.get("source_branch") and checked["source_branch"]!=run["head_branch"]:
+            if (checked.get("source_branch")
+                    and checked["source_branch"]!=run["head_branch"]
+                    and checked.get("factory_head_sha") is None):
                 raise ValueError("Factory source_branch / Actions branch mismatch")
             if checked.get("request_id"):
                 key=checked["product_type"]+":"+checked["request_id"]
@@ -342,6 +357,8 @@ def intake(ledger_path:Path,out:Path)->dict:
                 request_sources[key]=checked["source_sha"]
             result["factory_run_id"]=run_id
             result["factory_artifact_id"]=artifact["id"]
+            result["factory_builder_head_sha"]=builder_sha
+            result["factory_builder_branch"]=run["head_branch"]
             staged.append(result)
             processed.add(artifact["id"])
     (out/"queue.json").write_text(json.dumps({
