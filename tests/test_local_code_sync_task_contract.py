@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "run_local_code_sync_task.ps1"
-WORKFLOW = ROOT / ".github" / "workflows" / "local-code-sync-cloud-windows.yml"
+WORKFLOW = ROOT / ".github" / "workflows" / "windows-e2e-transport-regression.yml"
 
 
 class LocalCodeSyncTaskContractTests(unittest.TestCase):
