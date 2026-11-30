@@ -64,6 +64,27 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["previous_ledger_blob_sha"], "89ed08b797e7834e6e070e811b67573a9bf166b4")
         self.assertEqual(self.queue["source_observation"]["previous_canonical_ledger_blob_sha"], "89ed08b797e7834e6e070e811b67573a9bf166b4")
 
+    def test_historical_0023_ledger_blob_remains_immutable_and_reachable(self):
+        historical_raw = subprocess.run(
+            ["git", "cat-file", "-p", "89ed08b797e7834e6e070e811b67573a9bf166b4"],
+            cwd=ROOT, check=True, capture_output=True
+        ).stdout
+        historical = json.loads(historical_raw.decode("utf-8"))
+        self.assertEqual(len(historical_raw), 2671215)
+        self.assertEqual(historical["updated_at_utc"], "2026-11-30T04:32:09Z")
+        self.assertEqual(
+            historical["latest_execution_reconciliation_key_20261201_0023"],
+            "latest_execution_reconciliation_20261201_0023",
+        )
+        self.assertEqual(
+            historical["current_execution_reconciliation_key"],
+            "latest_execution_reconciliation_20261201_0023",
+        )
+        self.assertNotEqual(
+            git("rev-parse", "HEAD:ops/active_e2e_handoff.json"),
+            "89ed08b797e7834e6e070e811b67573a9bf166b4",
+        )
+
     def test_metadata_commit_is_directly_stacked_on_observed_head_without_product_edits(self):
         subprocess.run(
             ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, "HEAD"],
