@@ -84,7 +84,7 @@ class LocalCodeSyncTaskContractTests(unittest.TestCase):
     def test_cloud_workflow_executes_two_windows_scheduler_runs_and_uploads_only_receipts(self):
         self.assertIn("runs-on: windows-latest", self.workflow)
         self.assertIn("push:", self.workflow)
-        self.assertIn("codex/36-pr165-custody-identity-intake-restack-20261130-1540", self.workflow)
+        self.assertIn("codex/36-pr165-restack-identity-intake-local-sync-20261201-0631", self.workflow)
         self.assertIn("EXACT_HEAD_CHECKOUT=", self.workflow)
         self.assertIn("run_local_code_sync_task.ps1", self.workflow)
         self.assertIn("-UseS4U -CloudRunner", self.workflow)

@@ -1,5 +1,15 @@
 name: Windows E2E transport fail-closed regression
 on:
+  push:
+    branches:
+      - 'codex/36-pr165-restack-identity-intake-local-sync-20261201-0631'
+    paths:
+      - 'scripts/local_code_sync.py'
+      - 'scripts/run_local_code_sync_task.ps1'
+      - 'ops/local_code_sync_manifest_20261130.json'
+      - 'tests/test_local_code_sync.py'
+      - 'tests/test_local_code_sync_task_contract.py'
+      - '.github/workflows/windows-e2e-transport-regression.yml'
   pull_request:
     paths:
       - 'scripts/github_artifact_custody.py'
@@ -142,3 +152,98 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2238.py' -v
       - name: Historical snapshot pointer compatibility 2256
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2256.py' -v
+
+  cloud-windows-scheduler:
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Verify exact HEAD
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $target = "${{ github.event.pull_request.head.sha || github.sha }}"
+          git fetch --no-tags --depth=1 origin $target
+          if ($LASTEXITCODE -ne 0) { throw "EXACT_HEAD_FETCH_FAILED" }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw "EXACT_HEAD_CHECKOUT_FAILED" }
+          $actual = (git rev-parse HEAD).Trim()
+          if ($actual -ne $target) { throw "EXACT_HEAD_MISMATCH expected=$target actual=$actual" }
+          Write-Host "EXACT_HEAD_CHECKOUT=$actual"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Exact-source and receipt regression
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python -m unittest discover -s tests -p 'test_local_code_sync.py' -v
+          if ($LASTEXITCODE -ne 0) { throw "LOCAL_CODE_SYNC_UNIT_TEST_FAILED" }
+          python -m unittest discover -s tests -p 'test_local_code_sync_task_contract.py' -v
+          if ($LASTEXITCODE -ne 0) { throw "LOCAL_CODE_SYNC_TASK_CONTRACT_TEST_FAILED" }
+
+      - name: Execute first source sync through Task Scheduler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $root = Join-Path $env:RUNNER_TEMP "local-code-sync"
+          $python = (Get-Command python -ErrorAction Stop).Source
+          $runId = "cloudsync-${{ github.run_id }}-${{ github.run_attempt }}-01"
+          & "$env:GITHUB_WORKSPACE\scripts\run_local_code_sync_task.ps1" -ManifestPath "$env:GITHUB_WORKSPACE\ops\local_code_sync_manifest_20261130.json" -RootPath $root -PythonExe $python -RunId $runId -UseS4U -CloudRunner
+
+      - name: Execute idempotent replay through Task Scheduler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $root = Join-Path $env:RUNNER_TEMP "local-code-sync"
+          $python = (Get-Command python -ErrorAction Stop).Source
+          $runId = "cloudsync-${{ github.run_id }}-${{ github.run_attempt }}-02"
+          & "$env:GITHUB_WORKSPACE\scripts\run_local_code_sync_task.ps1" -ManifestPath "$env:GITHUB_WORKSPACE\ops\local_code_sync_manifest_20261130.json" -RootPath $root -PythonExe $python -RunId $runId -UseS4U -CloudRunner -ExpectedIdempotentReuse
+
+      - name: Verify cloud-only receipts and exact one-product APP evidence
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $root = Join-Path $env:RUNNER_TEMP "local-code-sync"
+          $receiptDir = Join-Path $root ".local-code-sync\scheduler-runs"
+          $run1 = "cloudsync-${{ github.run_id }}-${{ github.run_attempt }}-01"
+          $run2 = "cloudsync-${{ github.run_id }}-${{ github.run_attempt }}-02"
+          $receipts = @(
+            Get-Content -LiteralPath (Join-Path $receiptDir ($run1 + ".json")) -Raw | ConvertFrom-Json
+            Get-Content -LiteralPath (Join-Path $receiptDir ($run2 + ".json")) -Raw | ConvertFrom-Json
+          )
+          if ($receipts.Count -ne 2) { throw "SCHEDULER_RECEIPT_COUNT_MISMATCH" }
+          if ($receipts[0].status -ne "PASS" -or $receipts[1].status -ne "PASS") { throw "SCHEDULER_RECEIPT_NOT_PASS" }
+          if ($receipts[0].execution_environment -ne "GITHUB_ACTIONS" -or $receipts[1].execution_environment -ne "GITHUB_ACTIONS") { throw "CLOUD_ENVIRONMENT_MISMATCH" }
+          if ($receipts[0].local_code_sync_pass -ne $false -or $receipts[1].local_code_sync_pass -ne $false) { throw "CLOUD_PROMOTED_TO_LOCAL_PASS" }
+          if ($receipts[0].protected_repo_read -ne $false -or $receipts[1].protected_repo_read -ne $false) { throw "PROTECTED_REPO_READ_GUARD_INVALID" }
+          if ($receipts[0].task_scheduler_pass -ne $true -or $receipts[1].task_scheduler_pass -ne $true) { throw "TASK_SCHEDULER_NOT_PROVEN" }
+          if ([int]$receipts[0].task_last_result -ne 0 -or [int]$receipts[1].task_last_result -ne 0) { throw "TASK_SCHEDULER_RESULT_NOT_ZERO" }
+          if ($receipts[0].source_sha_count -ne 1 -or $receipts[1].source_sha_count -ne 1) { throw "SOURCE_SHA_COUNT_MISMATCH" }
+          if ($receipts[0].products[0].slug -ne "offline-notes-canary" -or $receipts[1].products[0].slug -ne "offline-notes-canary") { throw "PROTECTED_PRODUCT_SCOPE_MISMATCH" }
+          if ($receipts[0].products[0].repository -ne "shihuiarenjinba-png/AI-App-Factory" -or $receipts[1].products[0].repository -ne "shihuiarenjinba-png/AI-App-Factory") { throw "PROTECTED_REPOSITORY_SCOPE_MISMATCH" }
+          if ($receipts[0].idempotent_reuse -ne $false -or $receipts[1].idempotent_reuse -ne $true) { throw "IDEMPOTENT_REPLAY_MISMATCH" }
+          if (@($receipts[0].products).Count -ne 1 -or @($receipts[1].products).Count -ne 1) { throw "PRODUCT_RECEIPT_COUNT_MISMATCH" }
+          Write-Host "CLOUD_TASK_SCHEDULER_PASS=true"
+          Write-Host "CLOUD_SOURCE_SYNC_PASS=true"
+          Write-Host "LOCAL_CODE_SYNC_PASS=false"
+          Write-Host "PRODUCT_E2E_PASS=false"
+
+      - name: Upload sanitized scheduler receipts only
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-local-code-sync-scheduler-receipts
+          path: ${{ runner.temp }}/local-code-sync/.local-code-sync/scheduler-runs/*.json
+          if-no-files-found: error
+          retention-days: 7
