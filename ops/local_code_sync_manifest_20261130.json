@@ -9,20 +9,6 @@
       "repository": "shihuiarenjinba-png/AI-App-Factory",
       "branch": "codex/app-canary-offline-notes-20261027",
       "source_sha": "b83702c8948991cc3bd31745db5df64afaf6010f"
-    },
-    {
-      "slug": "signal-sprint",
-      "product": "Signal Sprint",
-      "repository": "shihuiarenjinba-png/AI-Game-Factory",
-      "branch": "codex/signal-sprint-frozen-source-ref-20261124",
-      "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78"
-    },
-    {
-      "slug": "prism-route-3d",
-      "product": "Prism Route 3D",
-      "repository": "shihuiarenjinba-png/3d-game-factory",
-      "branch": "codex/prism-tower1-hud-clearance-fix-20261103",
-      "source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d"
     }
   ],
   "safety": {
