@@ -336,6 +336,7 @@ def run_sync(
             "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
             "execution_environment": environment,
             "source_sync_pass": True,
+            "protected_repo_read": False,
             "local_code_sync_pass": False,
             "source_sha_count": len(records),
             "products": records,
@@ -359,6 +360,7 @@ def run_sync(
             "status": "PASS",
             "execution_environment": environment,
             "source_sync_pass": True,
+            "protected_repo_read": False,
             "local_code_sync_pass": False,
             "idempotent_reuse": not created,
             "main_receipt_sha256": receipt_sha,
@@ -376,6 +378,7 @@ def run_sync(
         return {
             "status": "PASS",
             "source_sync_pass": True,
+            "protected_repo_read": False,
             "local_code_sync_pass": False,
             "execution_environment": environment,
             "idempotent_reuse": not created,
