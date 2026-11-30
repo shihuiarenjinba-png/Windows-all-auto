@@ -321,9 +321,11 @@ class HandoffBridgeTests(unittest.TestCase):
             "package_version_gate":version_gate,"operator_verified":True,
             "verified_by":verifier,"evidence_url":evidence,
         }
+        builder_sha="c"*40
         transport={
             "schema_version":1,"status":"SOURCE_BOUND_VERSION_APPROVED",
             "source_sha":source,"expected_head_sha":source,"factory_head_sha":source,
+            "builder_run_sha":builder_sha,"builder_branch":"codex/factory-builder-fixture",
             "source_repository":self.info["source_repository"],
             "product_type":"APP","source_factory":"AI-App-Factory",
             "package_sha256":digest,"package_bytes":self.info["package_bytes"],
@@ -339,7 +341,7 @@ class HandoffBridgeTests(unittest.TestCase):
         self.write_approved_identity(approved_identity,transport)
         custody={
             "status":"CUSTODY_VERIFIED_ONLY","e2e_pass":False,
-            "source_sha":source,"msix_sha256":digest,
+            "source_sha":source,"run_head_sha":builder_sha,"msix_sha256":digest,
             "run_id":123456,"artifact_id":654321,
             "repository":"shihuiarenjinba-png/AI-App-Factory",
             "archive_sha256":"d"*64,
@@ -425,12 +427,21 @@ class HandoffBridgeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"does not identify this Store product"):
             validate_bundle(self.source,self.info["source_sha"])
 
+    def test_app_transport_rejects_custody_for_a_different_builder_run(self):
+        transport,custody=self.transport_receipts()
+        custody["run_head_sha"]="e"*40
+        self.write_transport_receipts(transport,custody)
+        with self.assertRaisesRegex(ValueError,"independent GitHub artifact custody receipt invalid"):
+            validate_bundle(self.source,self.info["source_sha"])
+
     def test_app_transport_accepts_source_bound_identity_and_custody_but_never_store_authorizes(self):
         transport,custody=self.transport_receipts(version_gate="PASS")
         self.write_transport_receipts(transport,custody)
         result=stage_bundle(self.source,self.root/"queue",self.info["source_sha"])
         self.assertEqual(result["source_sha"],self.info["source_sha"])
         self.assertEqual(result["transport_receipt"]["package_version_gate"],"PASS")
+        self.assertEqual(result["factory_builder_run_sha"],transport["builder_run_sha"])
+        self.assertEqual(result["factory_builder_branch"],transport["builder_branch"])
         self.assertEqual(result["approved_identity_file_sha"],transport["approved_identity_file_sha"])
         self.assertEqual(result["github_artifact_custody"]["status"],"CUSTODY_VERIFIED_ONLY")
         self.assertIs(result["github_artifact_custody"]["e2e_pass"],False)
