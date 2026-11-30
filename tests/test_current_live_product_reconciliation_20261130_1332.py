@@ -32,19 +32,23 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
         base_ref = "refs/remotes/origin/pr165-base"
         for ancestor in (LEDGER_APPEND_COMMIT, HEAD):
             result = subprocess.run(
-                ["git", "merge-base", "--is-ancestor", ancestor, base_ref],
+                ["git", "merge-base", ancestor, base_ref],
                 check=False,
                 capture_output=True,
                 text=True,
             )
             self.assertEqual(result.returncode, 0, msg=result.stderr or ancestor)
+            self.assertEqual(result.stdout.strip(), ancestor, msg=ancestor)
         stacked = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", base_ref, "HEAD"],
+            ["git", "merge-base", base_ref, "HEAD"],
             check=False,
             capture_output=True,
             text=True,
         )
         self.assertEqual(stacked.returncode, 0, msg=stacked.stderr or "PR238 is not stacked on PR165 base")
+        self.assertEqual(stacked.stdout.strip(), subprocess.run(
+            ["git", "rev-parse", base_ref], check=True, capture_output=True, text=True
+        ).stdout.strip())
 
     def test_canonical_ledger_hash_and_historical_pointer(self):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
