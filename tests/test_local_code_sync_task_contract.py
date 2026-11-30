@@ -25,6 +25,7 @@ class LocalCodeSyncTaskContractTests(unittest.TestCase):
 
     def test_scheduler_execution_is_read_back_not_assumed(self):
         self.assertIn("Register-ScheduledTask", self.script)
+        self.assertNotIn("Start-ScheduledTask", self.script)
         self.assertIn("$scheduledAt = (Get-Date).AddMinutes(2)", self.script)
         self.assertIn("task_trigger_type = \"SCHEDULED_ONCE\"", self.script)
         self.assertIn("Get-ScheduledTaskInfo", self.script)
@@ -68,10 +69,13 @@ class LocalCodeSyncTaskContractTests(unittest.TestCase):
 
     def test_cloud_workflow_executes_two_windows_scheduler_runs_and_uploads_only_receipts(self):
         self.assertIn("runs-on: windows-latest", self.workflow)
+        self.assertIn("push:", self.workflow)
+        self.assertIn("codex/36-pr165-custody-identity-intake-restack-20261130-1540", self.workflow)
         self.assertIn("EXACT_HEAD_CHECKOUT=", self.workflow)
         self.assertIn("run_local_code_sync_task.ps1", self.workflow)
         self.assertIn("-UseS4U -CloudRunner", self.workflow)
         self.assertIn("-ExpectedIdempotentReuse", self.workflow)
+        self.assertIn("task_trigger_type = \"SCHEDULED_ONCE\"", self.script)
         self.assertIn(".local-code-sync/scheduler-runs/*.json", self.workflow)
         self.assertIn("actions/upload-artifact@v4", self.workflow)
         self.assertNotIn("actions: write", self.workflow)
