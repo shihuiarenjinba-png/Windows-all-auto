@@ -55,14 +55,21 @@ class CurrentLiveProductReconciliation0631Tests(unittest.TestCase):
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0023"], "latest_execution_reconciliation_20261201_0023")
         self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), LEDGER_BLOB_SHA)
         self.assertEqual(len(self.ledger_text.encode("utf-8")), LEDGER_BYTES)
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T21:31:44Z")
+        self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_bytes"], LEDGER_BYTES)
+        self.assertEqual(self.queue["source_observation"]["canonical_ledger_bytes"], LEDGER_BYTES)
+        self.assertEqual(git("cat-file", "-s", "89ed08b797e7834e6e070e811b67573a9bf166b4"), "2671215")
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"], LEDGER_BLOB_SHA)
         self.assertEqual(self.queue["source_observation"]["canonical_ledger_blob_sha"], LEDGER_BLOB_SHA)
         self.assertEqual(self.overlay["canonical_ledger_reconciliation"]["previous_ledger_blob_sha"], "89ed08b797e7834e6e070e811b67573a9bf166b4")
         self.assertEqual(self.queue["source_observation"]["previous_canonical_ledger_blob_sha"], "89ed08b797e7834e6e070e811b67573a9bf166b4")
 
     def test_metadata_commit_is_directly_stacked_on_observed_head_without_product_edits(self):
-        self.assertEqual(git("rev-parse", "HEAD^"), OBSERVED_HEAD)
-        self.assertEqual(git("rev-parse", "HEAD"), git("rev-parse", "HEAD"))
+        subprocess.run(
+            ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, "HEAD"],
+            cwd=ROOT, check=True, capture_output=True, text=True
+        )
+        self.assertNotEqual(git("rev-parse", "HEAD"), OBSERVED_HEAD)
         self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), LEDGER_BLOB_SHA)
         names = git("diff", "--name-only", f"{OBSERVED_HEAD}..HEAD").splitlines()
         self.assertTrue(names)

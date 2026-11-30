@@ -19,8 +19,10 @@ CI_RUNS = [46423935865, 46423935884, 46423935860]
 class CurrentLiveProductReconciliation0023Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # Read the immutable 0023 ledger blob from Git history. The live
+        # canonical ledger is allowed to advance; this test pins this snapshot.
         cls.raw = subprocess.run(
-            ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
+            ["git", "cat-file", "-p", EXPECTED_LEDGER_BLOB],
             check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE
         ).stdout
         cls.ledger = json.loads(cls.raw.decode("utf-8"))
@@ -44,6 +46,16 @@ class CurrentLiveProductReconciliation0023Tests(unittest.TestCase):
         digest = hashlib.sha1(b"blob " + str(len(self.raw)).encode("ascii") + bytes([0]) + self.raw).hexdigest()
         self.assertEqual(len(self.raw), EXPECTED_LEDGER_BYTES)
         self.assertEqual(digest, EXPECTED_LEDGER_BLOB)
+        self.assertEqual(
+            subprocess.run(["git", "cat-file", "-t", EXPECTED_LEDGER_BLOB],
+                           check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, text=True).stdout.strip(),
+            "blob",
+        )
+        self.assertNotEqual(
+            subprocess.run(["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
+                           check=True, cwd=ROOT, env=GIT_ENV, stdout=subprocess.PIPE, text=True).stdout.strip(),
+            EXPECTED_LEDGER_BLOB,
+        )
         self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
         self.assertEqual(self.ledger["current_execution_reconciliation_observed_at_utc"], "2026-11-30T15:23:37Z")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0023"], KEY)

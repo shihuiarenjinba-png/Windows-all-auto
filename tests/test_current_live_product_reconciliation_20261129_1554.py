@@ -38,7 +38,11 @@ class CurrentLiveProductReconciliation1554Tests(unittest.TestCase):
             ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout
-        cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
+        historical_raw = subprocess.run(
+            ["git", "cat-file", "-p", "89ed08b797e7834e6e070e811b67573a9bf166b4"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout
+        cls.ledger = json.loads(historical_raw.decode("utf-8"))
         cls.obs = cls.ledger[KEY]
         cls.current = cls.ledger[CURRENT_KEY]
         cls.queue = json.loads((Path(__file__).parents[1] / "ops/completion_rush_queue_20261129_2058.json").read_text(encoding="utf-8"))
@@ -276,7 +280,11 @@ class CurrentLiveProductReconciliation1134Tests(unittest.TestCase):
             ["git", "show", "HEAD:ops/active_e2e_handoff.json"],
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         ).stdout
-        cls.ledger = json.loads(cls.ledger_raw.decode("utf-8"))
+        historical_raw = subprocess.run(
+            ["git", "cat-file", "-p", "89ed08b797e7834e6e070e811b67573a9bf166b4"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout
+        cls.ledger = json.loads(historical_raw.decode("utf-8"))
         cls.obs = cls.ledger[cls.KEY]
 
     def test_canonical_blob_and_append_only_pointer(self):

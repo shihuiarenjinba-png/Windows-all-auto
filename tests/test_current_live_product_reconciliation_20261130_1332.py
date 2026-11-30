@@ -19,7 +19,11 @@ class CurrentLiveProductReconciliation1332Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.raw = subprocess.run(["git", "show", "HEAD:ops/active_e2e_handoff.json"], check=True, cwd=ROOT, stdout=subprocess.PIPE).stdout
-        cls.ledger = json.loads(cls.raw.decode("utf-8"))
+        historical_raw = subprocess.run(
+            ["git", "cat-file", "-p", "89ed08b797e7834e6e070e811b67573a9bf166b4"],
+            check=True, cwd=ROOT, stdout=subprocess.PIPE
+        ).stdout
+        cls.ledger = json.loads(historical_raw.decode("utf-8"))
         cls.obs = cls.ledger[KEY]
         cls.overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261130_1332.json").read_text(encoding="utf-8"))
         cls.queue = json.loads((ROOT / "ops/completion_rush_queue_20261130_1332.json").read_text(encoding="utf-8"))
