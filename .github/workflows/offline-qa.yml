@@ -35,7 +35,7 @@ jobs:
           fi
           git cat-file -e "${target}^{commit}"
           git checkout --detach "$target"
-          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29; do
+          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29 e3115a7d4f90335e4dfb6ee93738d7570757d241; do
             git cat-file -e "${pinned}^{commit}"
             if ! git merge-base --is-ancestor "$pinned" "$target"; then
               echo "HISTORICAL_ANCESTRY_MISMATCH=$pinned"
