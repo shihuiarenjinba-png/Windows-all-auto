@@ -51,6 +51,7 @@ def verify_custody(expected, local_bundle, fetch_json, fetch_bytes):
             return hold("LOCAL_BUNDLE_LINKED")
         bundle_mode = local.is_dir()
         local_identity_bytes = None
+        transport = None
         if bundle_mode:
             children = list(local.iterdir())
             names = {p.name for p in children}
