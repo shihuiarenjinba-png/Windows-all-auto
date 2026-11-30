@@ -37,7 +37,7 @@ def git_text(*args):
 
 
 def git_blob_sha(data):
-    header = b"blob " + str(len(data)).encode("ascii") + b"\\0"
+    header = b"blob " + str(len(data)).encode("ascii") + b"\0"
     return hashlib.sha1(header + data).hexdigest()
 
 
@@ -219,7 +219,7 @@ class CurrentLiveProductReconciliation202612010835Tests(unittest.TestCase):
         self.assertIs(self.observation["browser_context_readback"]["partner_center_readback_performed"], False)
         self.assertIs(self.observation["browser_context_readback"]["partner_center_write_performed"], False)
         self.assertIn("UNAVAILABLE", self.observation["browser_context_readback"]["result"])
-        self.assertEqual(self.observation["local_code_sync_receipt_status"]["status"],
+        self.assertEqual(self.observation["local_code_sync_receipt_status"],
                          "NOT_OBSERVED__NO_USER_PC_RECEIPT_IN_CURRENT_RUN")
 
     def test_overlay_and_queue_match_the_current_observation(self):
