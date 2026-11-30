@@ -524,10 +524,10 @@
   },
   "canonical_ledger_reconciliation": {
     "status": "APPEND_ONLY_UPDATE_APPLIED",
-    "previous_ledger_blob_sha": "5ae85129ddf9a449e65732b77ec304442e50f12f",
-    "previous_ledger_bytes": 2770369,
-    "canonical_ledger_blob_sha": "9e119da54659acd6bdb755eccb268eb37afa1a19",
-    "canonical_ledger_bytes": 2783049,
+    "previous_ledger_blob_sha": "9e119da54659acd6bdb755eccb268eb37afa1a19",
+    "previous_ledger_bytes": 2783049,
+    "canonical_ledger_blob_sha": "ad6bbaf401bad97d65c946d71b9330db3164690e",
+    "canonical_ledger_bytes": 2796123,
     "historical_entries_preserved": true,
     "append_only": true,
     "observation_key": "latest_execution_reconciliation_20261201_0708"

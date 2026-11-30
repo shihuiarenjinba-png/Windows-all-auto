@@ -44,7 +44,7 @@ class CurrentLiveProductReconciliation0657Tests(unittest.TestCase):
 
     def test_append_only_canonical_ledger_and_historical_blob(self):
         canonical_sha = self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"]
-        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), canonical_sha)
+        self.assertEqual(git("rev-parse", f"{OBSERVED_HEAD}:ops/active_e2e_handoff.json"), canonical_sha)
         self.assertEqual(self.queue["source_observation"]["canonical_ledger_blob_sha"], canonical_sha)
         # This snapshot is historical; the newest overlay regression owns the mutable current pointer.
         self.assertIn(KEY, self.ledger)

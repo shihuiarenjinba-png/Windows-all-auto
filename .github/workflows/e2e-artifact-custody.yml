@@ -2,7 +2,7 @@ name: GitHub artifact custody fail-closed regression
 on:
   push:
     branches:
-      - 'codex/36-pr165-restack-identity-intake-local-sync-20261201-0631'
+      - 'codex/**'
     paths:
       - 'scripts/github_artifact_custody.py'
       - 'all_auto/bridge_poll.py'

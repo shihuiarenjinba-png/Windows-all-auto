@@ -1,4 +1,5 @@
 import json
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,12 @@ PARENT_HEAD = "7b1db69e43059c2f5e0934b6a246161da497befb"
 PR241_HEAD = "1df44a6bad077d2adcf6a12bb52c5b579e71623c"
 
 
+
+def git(*args):
+    return subprocess.run(
+        ["git", *args], cwd=ROOT, check=True, capture_output=True, text=True
+    ).stdout.strip()
+
 class CurrentLiveProductReconciliationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -23,6 +30,11 @@ class CurrentLiveProductReconciliationTests(unittest.TestCase):
         self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
         self.assertIn(KEY, self.ledger)
         self.assertEqual(self.ledger[KEY]["pr165"]["head_sha"], OBSERVED_HEAD)
+        self.assertEqual(self.ledger[KEY]["pr165"]["current_branch_head_parent_sha"], PARENT_HEAD)
+        self.assertEqual(self.ledger["updated_at_utc"], "2026-11-30T22:08:53Z")
+        canonical_sha = self.overlay["canonical_ledger_reconciliation"]["canonical_ledger_blob_sha"]
+        self.assertEqual(git("rev-parse", "HEAD:ops/active_e2e_handoff.json"), canonical_sha)
+        self.assertEqual(self.queue["source_observation"]["canonical_ledger_blob_sha"], canonical_sha)
         self.assertEqual(self.ledger["pr165_current_branch_head_sha"], OBSERVED_HEAD)
         self.assertEqual(self.ledger["pr165_current_branch_head_parent_sha"], PARENT_HEAD)
         self.assertEqual(self.ledger["pr165_current_branch_head_ci_status"], "PARTIAL_FAIL_OFFLINE_QA")

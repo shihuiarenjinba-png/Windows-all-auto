@@ -2,7 +2,7 @@ name: Windows E2E transport fail-closed regression
 on:
   push:
     branches:
-      - 'codex/36-pr165-restack-identity-intake-local-sync-20261201-0631'
+      - 'codex/**'
     paths:
       - 'scripts/local_code_sync.py'
       - 'scripts/run_local_code_sync_task.ps1'
