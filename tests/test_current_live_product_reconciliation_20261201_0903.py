@@ -55,7 +55,16 @@ class CurrentLiveProductReconciliation202612010903Tests(unittest.TestCase):
         self.assertEqual(self.queue["supplemental_observation_key"], SUPPLEMENTAL_KEY)
 
     def test_canonical_ledger_git_object_is_exact_and_parent_head_is_retained(self):
-        self.assertEqual(git_text("rev-parse", "HEAD:ops/active_e2e_handoff.json"), LEDGER_BLOB_SHA)
+        # The 09:03 supplemental observation deliberately points to the
+        # immutable 08:35 ledger blob. The current HEAD has a later append-only
+        # reconciliation, so verify the historical blob at its snapshot commit.
+        current_blob = git_text("rev-parse", "HEAD:ops/active_e2e_handoff.json")
+        snapshot_commit = self.overlay["canonical_ledger_commit_sha"]
+        self.assertEqual(
+            git_text("rev-parse", f"{snapshot_commit}:ops/active_e2e_handoff.json"),
+            LEDGER_BLOB_SHA,
+        )
+        self.assertNotEqual(current_blob, LEDGER_BLOB_SHA)
         self.assertEqual(git_text("cat-file", "-t", LEDGER_BLOB_SHA), "blob")
         self.assertEqual(int(git_text("cat-file", "-s", LEDGER_BLOB_SHA)), LEDGER_BYTES)
         self.assertEqual(self.overlay["canonical_ledger_commit_sha"],

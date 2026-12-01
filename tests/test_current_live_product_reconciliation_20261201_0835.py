@@ -67,12 +67,21 @@ class CurrentLiveProductReconciliation202612010835Tests(unittest.TestCase):
     def test_canonical_ledger_git_object_is_exact_and_platform_independent(self):
         head_blob = git_text("rev-parse", "HEAD:ops/active_e2e_handoff.json")
         snapshot_blob = git_text("rev-parse", f"{SNAPSHOT_COMMIT}:ops/active_e2e_handoff.json")
-        self.assertEqual(head_blob, LEDGER_BLOB_SHA)
+        # This 08:35 observation is immutable historical evidence. Later
+        # append-only ledger commits must not make its old blob the current HEAD.
         self.assertEqual(snapshot_blob, LEDGER_BLOB_SHA)
+        self.assertNotEqual(head_blob, LEDGER_BLOB_SHA)
         self.assertEqual(git_text("cat-file", "-t", LEDGER_BLOB_SHA), "blob")
         ledger_bytes = git_bytes("cat-file", "-p", LEDGER_BLOB_SHA)
         self.assertEqual(git_blob_sha(ledger_bytes), LEDGER_BLOB_SHA)
         self.assertEqual(len(ledger_bytes), LEDGER_BYTES)
+        current_bytes = git_bytes("cat-file", "-p", head_blob)
+        self.assertEqual(git_blob_sha(current_bytes), head_blob)
+        current_ledger = json.loads(current_bytes)
+        self.assertEqual(
+            current_ledger["latest_execution_reconciliation_key_20261201_1032"],
+            "latest_execution_reconciliation_20261201_1032",
+        )
         self.assertEqual(self.overlay["canonical_ledger_blob_sha"], LEDGER_BLOB_SHA)
         self.assertEqual(self.queue["canonical_ledger_blob_sha"], LEDGER_BLOB_SHA)
         self.assertEqual(self.overlay["canonical_ledger_bytes"], LEDGER_BYTES)
