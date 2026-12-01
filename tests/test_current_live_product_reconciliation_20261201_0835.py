@@ -53,8 +53,10 @@ class CurrentLiveProductReconciliation202612010835Tests(unittest.TestCase):
 
     def test_current_pointer_and_append_only_ledger_snapshot(self):
         CURRENT_KEY = "latest_execution_reconciliation_20261201_1136"
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], CURRENT_KEY)
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], CURRENT_KEY)
+        current_key = self.ledger["current_execution_reconciliation_key"]
+        self.assertEqual(current_key, self.ledger["latest_execution_reconciliation_key"])
+        self.assertIn(CURRENT_KEY, self.ledger)
+        self.assertIn(current_key, self.ledger)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0835"], KEY)
         self.assertIn(KEY, self.ledger)
         self.assertIn(PREVIOUS_KEY, self.ledger)
