@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T06:52:00Z",
+  "updated_at_utc": "2026-12-01T07:02:00Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -64594,5 +64594,12 @@
   "pr165_live_head_reconciled_as_of_20261201_1537": true,
   "current_e2e_status_20261201_1537": "HOLD",
   "current_e2e_pass_20261201_1537": false,
-  "post_append_commit_ci_status_20261201_1537": "PENDING_AFTER_APPEND_COMMIT"
+  "post_append_commit_ci_status_20261201_1537": "PENDING_AFTER_APPEND_COMMIT",
+  "post_workflow_path_update_trigger_20261201_1537": {
+    "workflow_definition_head_before_trigger": "ac3f56cdadf0a1698c6df4e0904ece3285522dd8",
+    "trigger_path": "ops/active_e2e_handoff.json",
+    "trigger_reason": "Run the updated exact-head workflows after adding the 1537 overlay/test paths and steps",
+    "exact_head_ci_status": "PENDING",
+    "no_product_source_changes": true
+  }
 }
