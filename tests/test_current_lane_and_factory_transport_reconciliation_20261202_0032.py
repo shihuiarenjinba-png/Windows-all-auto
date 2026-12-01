@@ -66,8 +66,8 @@ class CurrentLaneAndFactoryTransportReconciliationTests(unittest.TestCase):
     def test_local_and_store_e2e_are_not_promoted(self):
         local = OVERLAY["local_windows"]
         self.assertFalse(local["local_artifact_custody_receipt"])
-        self.assertFalse(local["windows_checker"])
-        self.assertFalse(local["gui_install_or_launch"])
+        self.assertEqual(local["windows_checker"], "NOT_RUN")
+        self.assertEqual(local["gui_install_or_launch"], "NOT_RUN")
         self.assertFalse(local["e2e_pass"])
         store = OVERLAY["store_upload_test"]
         self.assertEqual(store["hold"], 2)
