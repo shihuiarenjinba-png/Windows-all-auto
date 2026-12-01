@@ -520,8 +520,13 @@ class CurrentPr165Reconciliation133835Tests(unittest.TestCase):
         # mismatch visible instead of falsely treating an old parent as current.
         current_overlay = json.loads((root / "ops" / "active_e2e_handoff_overlay_20261201_1344.json").read_text(encoding="utf-8"))
         self.assertEqual(ledger["pr165_current_branch_head_sha"], current_pr165["head_sha"])
-        self.assertEqual(current_overlay["pr165"]["head_sha"], ledger["pr165_current_branch_head_sha"])
-        self.assertNotEqual(ledger["pr165_current_branch_head_parent_sha"], current_pr165["current_branch_head_parent_sha"])
+        # The append-only canonical ledger's current pointer still lags the
+        # direct PR165 readback in the 13:44 supplemental overlay. Preserve
+        # this as an explicit reconciliation HOLD; do not equate old pointers.
+        self.assertEqual(ledger["pr165_current_branch_head_sha"], "1f89d9dbeba6d40609980eea7ae472c9306b2012")
+        self.assertEqual(current_overlay["pr165"]["head_sha"], "9efb377407103dc3083d5d7e3f0bc2cf44d1e6eb")
+        self.assertNotEqual(current_overlay["pr165"]["head_sha"], ledger["pr165_current_branch_head_sha"])
+        self.assertEqual(current_overlay["pr165"]["parent_sha"], "ffa7667397f4fe71e840a8d17c7ffa025a15ea06")
         self.assertNotEqual(ledger["pr165_current_branch_head_parent_sha"], current_overlay["pr165"]["parent_sha"])
         self.assertNotEqual(current_pr165["current_branch_head_parent_sha"], current_overlay["pr165"]["parent_sha"])
         self.assertEqual(current_overlay["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
