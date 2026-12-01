@@ -83,6 +83,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261201_2036.json'
       - 'ops/completion_rush_queue_20261201_2036.json'
       - 'tests/test_current_live_product_reconciliation_20261201_2036.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_2050.json'
+      - 'ops/completion_rush_queue_20261201_2050.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_2050.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
@@ -197,6 +200,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2002.py' -v
       - name: Current live-head and Focus/File reconciliation 2036
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2036.py' -v
+      - name: Current live-head and Store asset blob reconciliation 2050
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2050.py' -v
       - name: Historical snapshot pointer compatibility 2137
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2137.py' -v
       - name: Historical snapshot pointer compatibility 2238
