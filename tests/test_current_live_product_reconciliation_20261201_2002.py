@@ -24,7 +24,7 @@ class CurrentLiveProductReconciliation2002Tests(unittest.TestCase):
     def test_canonical_ledger_is_preserved_and_supplemental_pointer_advances(self):
         raw = (OPS / "active_e2e_handoff.json").read_bytes()
         normalized = raw.replace(b"\r\n", b"\n")
-        git_blob_sha = hashlib.sha1(b"blob " + str(len(normalized)).encode("ascii") + b"\\0" + normalized).hexdigest()
+        git_blob_sha = hashlib.sha1(b"blob " + str(len(normalized)).encode("ascii") + b"\0" + normalized).hexdigest()
         self.assertEqual(git_blob_sha, "3234405170082cf88d0d5700c8d6cecb2c46cb48")
         self.assertEqual(self.overlay["canonical_ledger_parent"]["blob_sha"], git_blob_sha)
         self.assertEqual(self.overlay["canonical_ledger_parent"]["commit_sha"], "dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4")
