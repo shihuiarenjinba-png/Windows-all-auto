@@ -304,6 +304,22 @@ class PrivateMsixIngressTests(unittest.TestCase):
         self.assertEqual(result["reason"], "PRIVATE_INGRESS_READBACK_MISMATCH")
         self.assertFalse(result["product_e2e_pass"])
 
+
+    def test_destination_id_path_traversal_is_rejected(self):
+        destination = dict(DESTINATION, destination_id="../../public")
+        transport = FakePrivateArtifactTransport()
+        result = ingest_private_msix_bundle(make_bundle(), destination, transport)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertEqual(result["reason"], "PRIVATE_DESTINATION_ID_INVALID")
+        self.assertEqual(transport.write_count, 0)
+
+    def test_registration_type_mismatch_fails_closed(self):
+        bundle = make_bundle()
+        bundle["registration_type"] = "GAME_MSIXVC"
+        result = ingest_private_msix_bundle(bundle, DESTINATION, FakePrivateArtifactTransport())
+        self.assertEqual(result["status"], "HOLD")
+        self.assertEqual(result["reason"], "REGISTRATION_TYPE_MISMATCH")
+
     def test_missing_transport_adapter_is_hold(self):
         result = ingest_private_msix_bundle(make_bundle(), DESTINATION, None)
         self.assertEqual(result["status"], "HOLD")

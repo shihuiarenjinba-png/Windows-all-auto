@@ -27,6 +27,7 @@ SHA40 = re.compile(r"^[0-9a-f]{40}$")
 SHA64 = re.compile(r"^[0-9a-f]{64}$")
 BRANCH = re.compile(r"^codex/[A-Za-z0-9._/-]{1,120}$")
 VERSION = re.compile(r"^\d{1,5}\.\d{1,5}\.\d{1,5}\.\d{1,5}$")
+PACKAGE_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]{2,49}$")
 STORE_ID = re.compile(r"^[A-Za-z0-9]{8,32}$")
 REGISTRATION_TYPE = "MSIX_OR_PWA_APP"
 PNG_SIZES = {
@@ -87,6 +88,7 @@ def _validate_msix(package: bytes, identity: dict) -> None:
             _require(1 <= len(members) <= 2000, "MSIX_ENTRY_COUNT_INVALID")
             normalized = [item.filename.replace("\\", "/").casefold() for item in members]
             _require(len(normalized) == len(set(normalized)), "MSIX_DUPLICATE_MEMBER")
+            _require(archive.testzip() is None, "MSIX_ARCHIVE_CRC_INVALID")
             for item in members:
                 name = item.filename.replace("\\", "/")
                 _require(
@@ -219,8 +221,10 @@ def _validate_bundle(bundle: dict) -> tuple[dict, bytes, str, str, str]:
     )
     _require(
         isinstance(store_id, str) and STORE_ID.fullmatch(store_id) and
-        isinstance(name, str) and 3 <= len(name) <= 50 and
-        isinstance(publisher, str) and publisher.startswith("CN="),
+        isinstance(name, str) and PACKAGE_NAME.fullmatch(name) and
+        isinstance(publisher, str) and publisher.startswith("CN=") and len(publisher) <= 512 and
+        all(ord(char) >= 32 and ord(char) != 127 for char in publisher) and
+        isinstance(identity.get("display_name"), str) and 1 <= len(identity["display_name"]) <= 100,
         "IDENTITY_PACKAGE_FIELDS_INVALID",
     )
     _require(
@@ -234,10 +238,15 @@ def _validate_bundle(bundle: dict) -> tuple[dict, bytes, str, str, str]:
     )
     evidence = identity.get("evidence_url")
     parsed = urlparse(evidence) if isinstance(evidence, str) else None
+    try:
+        evidence_port = parsed.port if parsed is not None else None
+    except ValueError:
+        evidence_port = -1
     _require(
         parsed is not None and parsed.scheme == "https" and
         parsed.hostname in {"partner.microsoft.com", "partnercenter.microsoft.com"} and
-        parsed.port in {None, 443} and not parsed.username and not parsed.password and
+        evidence_port in {None, 443} and not parsed.username and not parsed.password and
+        not parsed.query and not parsed.fragment and
         parsed.path.rstrip("/").casefold().endswith(
             ("/dashboard/products/" + store_id + "/identity").casefold()
         ),
@@ -252,7 +261,8 @@ def _validate_bundle(bundle: dict) -> tuple[dict, bytes, str, str, str]:
     _require(
         handoff.get("identity") == {
             "name": name, "publisher": publisher, "version": version
-        } and handoff.get("store_id") == store_id,
+        } and handoff.get("store_id") == store_id and
+        handoff.get("display_name") == identity.get("display_name"),
         "HANDOFF_IDENTITY_VERSION_MISMATCH",
     )
     digest = sha256(package).hexdigest()
@@ -306,7 +316,8 @@ def _validate_destination(destination: dict) -> dict:
     destination_id = destination.get("destination_id")
     _require(
         isinstance(destination_id, str) and
-        re.fullmatch(r"[A-Za-z0-9._/-]{3,160}", destination_id) is not None,
+        re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,79}", destination_id) is not None and
+        ".." not in destination_id,
         "PRIVATE_DESTINATION_ID_INVALID",
     )
     forbidden = ("token", "secret", "password", "authorization", "credential")
