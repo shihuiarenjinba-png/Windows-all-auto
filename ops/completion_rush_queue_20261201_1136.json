@@ -8,7 +8,7 @@
     "previous_observation_key": "latest_execution_reconciliation_20261201_1032",
     "observed_at_utc": "2026-12-01T02:36:42Z",
     "canonical_ledger_parent_blob_sha": "15a0120f1597c3c28ed4c1fa026faeab7a4b449f",
-    "canonical_ledger_parent_bytes": 3041424,
+    "canonical_ledger_parent_bytes": 3041540,
     "canonical_ledger_parent_commit_sha": "9efb377407103dc3083d5d7e3f0bc2cf44d1e6eb",
     "pr165_verified_head_sha": "9efb377407103dc3083d5d7e3f0bc2cf44d1e6eb",
     "pr165_exact_head_ci_status": "PASS_ALL_THREE_RUNS",
