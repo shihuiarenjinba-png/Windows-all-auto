@@ -8,6 +8,7 @@ KEY = "latest_execution_reconciliation_20261201_1640"
 OLD_KEY = "latest_execution_reconciliation_20261201_1605"
 HEAD = "d80f13df97311476fa711581799f52a9802c32cc"
 PARENT = "a8be60528415861de0085bb10b0abc940ef70a3c"
+POST_APPEND_HEAD = "bf3a69b1105ea9583af162b6dd758ee9ac582ffc"
 RUN_IDS = {46599808690, 46599808915, 46599808658}
 
 
@@ -39,7 +40,20 @@ class CurrentLiveProductReconciliation1640Tests(unittest.TestCase):
         self.assertIs(self.ledger["e2e_pass"], False)
         self.assertEqual(self.overlay["current_e2e_status"], "HOLD")
         self.assertIs(self.overlay["e2e_pass"], False)
-        self.assertEqual(self.ledger["post_append_commit_ci_status_20261201_1640"], "PENDING_AFTER_APPEND_COMMIT")
+        self.assertEqual(self.ledger["post_append_commit_ci_status_20261201_1640"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(self.ledger["post_append_commit_ci_run_ids_20261201_1640"], [46601457129, 46601457169, 46601457216])
+        self.assertEqual(self.ledger["post_append_commit_ci_head_sha_20261201_1640"], POST_APPEND_HEAD)
+        self.assertEqual(self.overlay["post_append_commit_ci_status"], "PENDING_AFTER_APPEND_COMMIT")
+        self.assertEqual(self.overlay["post_append_commit_ci_run_ids"], [])
+        detail = self.ledger["post_append_commit_ci_detail_20261201_1640"]
+        self.assertEqual(detail["head_sha"], POST_APPEND_HEAD)
+        self.assertEqual(detail["status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(detail["run_ids"], [46601457129, 46601457169, 46601457216])
+        self.assertTrue(all(run["conclusion"] == "success" and run["head_sha"] == POST_APPEND_HEAD for run in detail["runs"]))
+        self.assertEqual(detail["runs"][2]["test_count"], 897)
+        self.assertEqual(detail["runs"][2]["skipped"], 3)
+        self.assertEqual(detail["supplemental_push_run"]["conclusion"], "success")
+        self.assertIs(detail["product_e2e_pass"], False)
         self.assertEqual(self.overlay["post_append_commit_ci_status"], "PENDING_AFTER_APPEND_COMMIT")
         self.assertEqual(self.overlay["snapshot_commit_parent_sha"], HEAD)
 

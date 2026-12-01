@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T07:40:12Z",
+  "updated_at_utc": "2026-12-01T07:49:36Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -26169,8 +26169,8 @@
     "decision": "NO_BLIND_RESTACK__ALL_RELEVANT_CHANGES_ALREADY_PRESENT_OR_SUPERSEDED",
     "merge_allowed": false
   },
-  "last_reconciled_at_utc": "2026-12-01T07:40:12Z",
-  "last_reconciled_basis": "PR165 exact live branch head d80f13df was checked directly; all three exact-head PR workflows and the supplemental push Offline QA succeeded. Historical snapshot-pointer tests were repaired. Focus remains stale-Identity/current-Identity/Version HOLD; File Integrity remains source-lineage/current-Identity/Version HOLD. No real MSIX, GitHub backlog, local pull/checker/GUI receipt, local Windows receipt, or eligible fresh Store product.",
+  "last_reconciled_at_utc": "2026-12-01T07:49:36Z",
+  "last_reconciled_basis": "The 2026-12-01 16:40 append commit bf3a69b was checked at its exact PR head: both dedicated fail-closed regressions and Offline QA passed on Windows and Ubuntu; Offline QA ran 897 tests with 3 skips. The snapshot's point-in-time pending marker remains in the immutable overlay; the top-level post-append receipt records the completed result.",
   "pr165_previous_tested_head_sha": "1d02a0307c6ce456b25c3d4fafa40362078f7c0a",
   "pr165_previous_tested_head_ci": [
     {
@@ -62537,7 +62537,7 @@
     "product_source_paths_changed": false
   },
   "pr165_current_branch_head_snapshot_commit_ci_status_20261201_0820": "PENDING_AFTER_APPEND_COMMIT",
-  "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
+  "post_append_commit_ci_status": "PASS_ALL_THREE_RUNS",
   "latest_execution_reconciliation_key_20261201_0835": "latest_execution_reconciliation_20261201_0835",
   "latest_execution_reconciliation_20261201_0835": {
     "schema_version": 1,
@@ -67704,8 +67704,12 @@
   ],
   "current_e2e_status_20261201_1640": "HOLD",
   "current_e2e_pass_20261201_1640": false,
-  "post_append_commit_ci_status_20261201_1640": "PENDING_AFTER_APPEND_COMMIT",
-  "post_append_commit_ci_run_ids_20261201_1640": [],
+  "post_append_commit_ci_status_20261201_1640": "PASS_ALL_THREE_RUNS",
+  "post_append_commit_ci_run_ids_20261201_1640": [
+    46601457129,
+    46601457169,
+    46601457216
+  ],
   "pr165_current_branch_head_sha_20261201_1640": "d80f13df97311476fa711581799f52a9802c32cc",
   "pr165_current_branch_head_parent_sha_20261201_1640": "a8be60528415861de0085bb10b0abc940ef70a3c",
   "pr165_current_branch_head_ci_status_20261201_1640": "PASS_ALL_THREE_RUNS",
@@ -67718,5 +67722,83 @@
   "pr161_exact_head_ci_status_20261201_1640": "SUCCESS",
   "pr161_exact_head_ci_run_id_20261201_1640": 43403424936,
   "pr171_exact_head_ci_status_20261201_1640": "SUCCESS",
-  "pr171_exact_head_ci_run_id_20261201_1640": 44437197470
+  "pr171_exact_head_ci_run_id_20261201_1640": 44437197470,
+  "post_append_commit_ci_head_sha_20261201_1640": "bf3a69b1105ea9583af162b6dd758ee9ac582ffc",
+  "post_append_commit_ci_observed_at_utc_20261201_1640": "2026-12-01T07:49:36Z",
+  "post_append_commit_ci_detail_20261201_1640": {
+    "head_sha": "bf3a69b1105ea9583af162b6dd758ee9ac582ffc",
+    "observed_at_utc": "2026-12-01T07:49:36Z",
+    "status": "PASS_ALL_THREE_RUNS",
+    "run_ids": [
+      46601457129,
+      46601457169,
+      46601457216
+    ],
+    "runs": [
+      {
+        "run_id": 46601457129,
+        "name": "Windows E2E transport fail-closed regression",
+        "job_id": 142483428546,
+        "head_sha": "bf3a69b1105ea9583af162b6dd758ee9ac582ffc",
+        "step_1640": "success",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46601457169,
+        "name": "GitHub artifact custody fail-closed regression",
+        "job_id": 142483428707,
+        "head_sha": "bf3a69b1105ea9583af162b6dd758ee9ac582ffc",
+        "step_1640": "success",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46601457216,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "bf3a69b1105ea9583af162b6dd758ee9ac582ffc",
+        "jobs": [
+          {
+            "job_id": 142483428821,
+            "os": "windows-latest",
+            "conclusion": "success"
+          },
+          {
+            "job_id": 142483429118,
+            "os": "ubuntu-latest",
+            "conclusion": "success"
+          }
+        ],
+        "test_count": 897,
+        "skipped": 3,
+        "conclusion": "success"
+      }
+    ],
+    "supplemental_push_run": {
+      "run_id": 46601452964,
+      "name": "Windows-all-auto Offline QA",
+      "head_sha": "bf3a69b1105ea9583af162b6dd758ee9ac582ffc",
+      "jobs": [
+        {
+          "job_id": 142483415162,
+          "os": "ubuntu-latest",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 142483415560,
+          "os": "windows-latest",
+          "conclusion": "success"
+        }
+      ],
+      "test_count": 897,
+      "skipped": 3,
+      "conclusion": "success"
+    },
+    "product_e2e_pass": false
+  },
+  "post_append_commit_ci_run_ids": [
+    46601457129,
+    46601457169,
+    46601457216
+  ],
+  "post_append_commit_ci_head_sha": "bf3a69b1105ea9583af162b6dd758ee9ac582ffc",
+  "post_append_commit_ci_observed_at_utc": "2026-12-01T07:49:36Z"
 }
