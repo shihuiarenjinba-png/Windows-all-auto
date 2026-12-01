@@ -116,6 +116,12 @@ class CurrentLiveProductReconciliation1136Tests(unittest.TestCase):
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_1136"], KEY)
         self.assertEqual(self.ledger[KEY], self.overlay)
+        self.assertEqual(self.overlay["canonical_ledger_parent"]["bytes"], 3041424)
+        byte_reconciliation = self.queue["source_observation"]["parent_ledger_byte_count_reconciliation"]
+        self.assertEqual(byte_reconciliation["historical_overlay_recorded_bytes"], 3041424)
+        self.assertEqual(byte_reconciliation["git_object_revalidated_bytes"], PARENT_LEDGER_BYTES)
+        self.assertEqual(byte_reconciliation["delta_bytes"], 116)
+        self.assertIs(byte_reconciliation["historical_overlay_modified"], False)
         self.assertIn("latest_execution_reconciliation_20261201_1032", self.ledger)
         self.assertIn("latest_execution_reconciliation_20261201_0835", self.ledger)
         self.assertEqual(self.ledger["updated_at_utc"], "2026-12-01T02:36:42Z")
