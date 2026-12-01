@@ -30,6 +30,13 @@ class CurrentLiveProductReconciliation1844Tests(unittest.TestCase):
         self.assertEqual(self.ledger["latest_execution_reconciliation_20261201_1731"], self.previous)
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertFalse(self.ledger["e2e_pass"])
+        self.assertEqual(self.ledger["post_append_commit_ci_status_20261201_1844"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(self.ledger["post_append_commit_ci_head_sha_20261201_1844"], "26a7ba05b3ec051b7d71335b6c4a24b68083a526")
+        self.assertEqual(self.ledger["post_append_commit_ci_run_ids_20261201_1844"], [46620575155, 46620575144, 46620575365])
+        resolution = self.ledger["post_append_commit_ci_resolution_20261201_1851"]
+        self.assertEqual(resolution["head_sha"], "26a7ba05b3ec051b7d71335b6c4a24b68083a526")
+        self.assertEqual(resolution["status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(resolution["runs"][2]["test_count"], 916)
 
     def test_pr165_exact_head_ci_is_green_but_product_e2e_is_hold(self):
         pr = self.overlay["pr165"]
