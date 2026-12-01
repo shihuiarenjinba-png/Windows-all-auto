@@ -169,6 +169,7 @@ def pull_private_backlog(destination_repository: str, branch: str, manifest_path
             "source_repository": source_repository,
             "source_sha": source_sha,
             "source_branch": source_branch,
+            "product_slug": slug,
             "request_id": request_id,
             "registration_type": registration_type,
             "package_version": package_version,
