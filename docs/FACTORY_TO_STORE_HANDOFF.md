@@ -66,3 +66,16 @@ Windows-all-autoが自動取得・検証し、ローカルPCが引き取り、�
 「初めて実MSIXをFactoryから転送し中央のArtifactへ保存PASS」→
 「ローカル実機MSIX動作/画像取得PASS」→「Partner Center下書き保存PASS」→
 「審査提出PASS」を別々に報告する。下流を推測でPASSへ昇格させない。
+
+
+## Private MSIX ingress contract — 2026-12-02
+
+scripts/private_msix_ingress.py now defines the **contract only** for the missing local MSIX → private backlog edge.
+
+- The input binds product slug, Factory repository/branch/source SHA, deterministic request ID, MSIX_OR_PWA_APP registration type, approved four-part Version, package SHA-256 and the MakeAppx builder receipt.
+- The destination must be explicitly approved, private and create-only. The reservation key binds product + request + source; the object path additionally contains the package SHA-256.
+- An identical replay returns EXISTING_VERIFIED without another write. Different bytes or tuple values under the same reservation return CONFLICT. A separate download/readback must match the uploaded bytes exactly.
+- Dry-run performs zero writes and zero reads. Authentication/transport errors fail closed without echoing exception text or credential material.
+- Tests use an in-memory fake transport only. No production GitHub Actions artifact adapter, private destination, credential, self-hosted runner, or live upload is configured. Do not substitute a public repository or Release, and do not create a GitHub Secret to bypass this gap.
+
+This contract does not build a product MSIX and does not advance the Focus/File gates. Their current-source approved Identity and authoritative four-part Package Version are still missing. A future production adapter requires an approved private destination and explicit authorization for create-only upload plus independent download/readback.

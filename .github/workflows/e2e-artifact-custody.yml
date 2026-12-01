@@ -5,6 +5,10 @@ on:
       - 'scripts/github_artifact_custody.py'
       - 'scripts/local_handoff_pull.py'
       - 'scripts/local_checker_queue.py'
+      - 'scripts/private_msix_ingress.py'
+      - 'tests/test_private_msix_ingress_contract.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_0000.json'
+      - 'ops/completion_rush_queue_20261202_0000.json'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
       - 'all_auto/local_app_identity_intake.py'
@@ -226,3 +230,6 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2238.py' -v
       - name: Historical snapshot pointer compatibility 2256
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2256.py' -v
+
+      - name: Private MSIX ingress fake-transport contract regression
+        run: python -m unittest discover -s tests -p 'test_private_msix_ingress_contract.py' -v
