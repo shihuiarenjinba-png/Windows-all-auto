@@ -183,7 +183,6 @@ def pull_private_backlog(destination_repository: str, branch: str, manifest_path
             "checker": "NOT_VERIFIED",
             "gui": "NOT_VERIFIED",
             "product_e2e_pass": False,
-            "verified_at_utc": datetime.now(timezone.utc).isoformat(),
         }
         if dry_run:
             return {
