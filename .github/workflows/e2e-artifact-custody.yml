@@ -17,6 +17,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261201_1136.json'
       - 'ops/completion_rush_queue_20261201_1136.json'
       - 'tests/test_current_live_product_reconciliation_20261201_1136.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_1304.json'
+      - 'ops/completion_rush_queue_20261201_1304.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_1304.py'
       - 'scripts/github_artifact_custody.py'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
@@ -142,6 +145,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_local_code_sync_task_contract.py' -v
       - name: Current live product reconciliation 1136
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1136.py' -v
+      - name: Current live product reconciliation 1304
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1304.py' -v
       - name: Current ledger reconciliation regression 0248
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
       - name: Current ledger reconciliation regression 0440
