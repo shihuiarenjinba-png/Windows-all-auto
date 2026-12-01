@@ -24,7 +24,9 @@ class CurrentLiveProductReconciliation1934Tests(unittest.TestCase):
         # The canonical ledger is deliberately preserved. The latest 19:34
         # observation is carried by its timestamped overlay and queue.
         raw = (OPS / "active_e2e_handoff.json").read_bytes()
-        git_blob_sha = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+        # Windows checkout may expand LF to CRLF; normalize before Git blob hashing.
+        normalized = raw.replace(b"\r\n", b"\n")
+        git_blob_sha = hashlib.sha1(b"blob " + str(len(normalized)).encode("ascii") + b"\0" + normalized).hexdigest()
         self.assertEqual(git_blob_sha, "3234405170082cf88d0d5700c8d6cecb2c46cb48")
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261201_1844")
         self.assertEqual(self.ledger["current_execution_reconciliation_key"], "latest_execution_reconciliation_20261201_1844")
