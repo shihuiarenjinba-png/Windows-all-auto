@@ -230,11 +230,11 @@ class CurrentLedgerGateTests(unittest.TestCase):
         self.assertIs(ledger["store_submission_allowed"], False)
         self.assertIs(ledger["certification_allowed"], False)
         self.assertIs(ledger["publish_allowed"], False)
-        self.assertEqual(current["pr165"]["head_sha"], current["pr165"]["current_branch_head_sha"])
+        self.assertEqual(current["pr165"]["head_sha"], current["pr165"]["current_branch_head_sha_at_observation"])
         self.assertEqual(current["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
         self.assertEqual(current["pr165"]["product_e2e_status"], "HOLD")
         self.assertIs(current["pr165"]["real_msix"], False)
-        eligibility = current["store_upload_test_eligibility"]
+        eligibility = current["store_upload_test"]
         self.assertEqual(eligibility["eligible_fresh_unsold_products"], 0)
         self.assertFalse(eligibility["dry_run_started"])
         self.assertFalse(eligibility["live_started"])

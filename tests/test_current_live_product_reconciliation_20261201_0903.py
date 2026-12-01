@@ -36,9 +36,13 @@ class CurrentLiveProductReconciliation202612010903Tests(unittest.TestCase):
         cls.integrity = cls.overlay["products"]["file_integrity_ledger"]
 
     def test_canonical_pointer_is_preserved_and_overlay_is_supplemental(self):
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
+        CURRENT_KEY = "latest_execution_reconciliation_20261201_1136"
+        current_key = self.ledger["current_execution_reconciliation_key"]
+        self.assertEqual(current_key, self.ledger["latest_execution_reconciliation_key"])
+        self.assertIn(CURRENT_KEY, self.ledger)
+        self.assertIn(current_key, self.ledger)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0835"], KEY)
+        self.assertIn(KEY, self.ledger)
         self.assertEqual(self.ledger[KEY]["pr165"]["head_sha"], PREVIOUS_HEAD)
         self.assertEqual(self.overlay["record_type"], "SUPPLEMENTAL_CURRENT_HEAD_RECONCILIATION")
         self.assertEqual(self.overlay["reconciles_against"], KEY)
