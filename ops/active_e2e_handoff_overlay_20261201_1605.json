@@ -126,7 +126,8 @@
     "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
     "post_append_commit_ci_run_ids": [],
     "code_integration_head_sha": "6370973646f49519e162af1fdbcb02313fdd3f54",
-    "current_branch_head_observed_at_utc": "2026-12-01T07:05:26Z"
+    "current_branch_head_observed_at_utc": "2026-12-01T07:05:26Z",
+    "current_branch_head_sha": "cc90f673819e15130f81e01e2f2c95baf8e9cf55"
   },
   "pr161": {
     "pr_number": 161,
@@ -576,5 +577,16 @@
   "post_append_commit_ci_run_ids": [],
   "snapshot_scope": "APPROVED_INFRASTRUCTURE_AND_OPERATIONS_ONLY__NO_PRODUCT_SOURCE_OR_STORE_ASSET_BYTES_CHANGED__NO_PARTNER_CENTER_OR_STORE_WRITE",
   "current_e2e_status": "HOLD",
-  "observation_summary": "PR165 current head cc90f673 is identical to the live branch and has all three exact-head CI workflows green; the no-secret intake and archive/local-checker custody gates remain fail-closed. Focus is blocked by a stale historical Identity and missing current-source Identity/Version; File Integrity is blocked by unresolved source lineage, missing Identity and Version. No real product MSIX, GitHub backlog, local pull/checker/GUI receipt, eligible fresh Store candidate, or local Windows code-sync receipt exists. E2E remains HOLD."
+  "observation_summary": "PR165 current head cc90f673 is identical to the live branch and has all three exact-head CI workflows green; the no-secret intake and archive/local-checker custody gates remain fail-closed. Focus is blocked by a stale historical Identity and missing current-source Identity/Version; File Integrity is blocked by unresolved source lineage, missing Identity and Version. No real product MSIX, GitHub backlog, local pull/checker/GUI receipt, eligible fresh Store candidate, or local Windows code-sync receipt exists. E2E remains HOLD.",
+  "store_upload_test_eligibility": {
+    "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0
+  }
 }

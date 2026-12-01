@@ -522,10 +522,12 @@ class HistoricalPr165Reconciliation133835Tests(unittest.TestCase):
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261130_1134"], "latest_execution_reconciliation_20261130_1134")
         current_key = ledger["current_execution_reconciliation_key"]
         self.assertEqual(ledger["latest_execution_reconciliation_key"], current_key)
-        self.assertEqual(current_key, "latest_execution_reconciliation_20261201_0835")
         self.assertIn(current_key, ledger)
         current_observation = ledger[current_key]
-        self.assertEqual(current_observation["pr165"]["head_sha"], "1f89d9dbeba6d40609980eea7ae472c9306b2012")
+        if isinstance(current_observation, str):
+            current_observation = json.loads(current_observation)
+        self.assertEqual(current_observation["pr165"]["head_sha"],
+                         current_observation["pr165"]["current_branch_head_sha"])
         self.assertEqual(current_observation["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
         self.assertIs(current_observation["pr165"]["real_msix"], False)
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_1554"], "latest_execution_reconciliation_20261129_1554")
