@@ -251,6 +251,7 @@ def extract_bundle_archive(raw: bytes) -> dict:
             or handoff.get("factory_head_sha") != source_sha or handoff.get("slug") != slug
             or handoff.get("request_id") != request_id or handoff.get("source_branch") != source_branch
             or _repo_name(handoff.get("source_repository")) != source_repo
+            or manifest.get("source_repository_url") != handoff.get("source_repository")
             or handoff.get("package_sha256") != package_sha or handoff.get("package_bytes") != len(package_raw)
             or handoff.get("identity") != identity_fields):
         raise ValueError("PRIVATE_BACKLOG_HANDOFF_BINDING_MISMATCH")
