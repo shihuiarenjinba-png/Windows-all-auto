@@ -18,6 +18,7 @@ PACKAGE_NAME = "OkinawaDesktopTools.FocusSessionDesk"
 PUBLISHER = "CN=TEST_PUBLISHER"
 VERSION = "1.0.0.0"
 STORE_ID = "9PTESTING"
+EXE_BYTES = b"MZ\\x90\\x00synthetic-builder-fixture-not-a-runnable-product"
 SLUG = "focus-session-desk"
 REQUEST_ID = "app-" + SLUG + "-" + SOURCE_SHA[:12]
 REGISTRATION_TYPE = "MSIX_OR_PWA_APP"
@@ -27,7 +28,9 @@ def make_msix(extra: bytes = b"") -> bytes:
     manifest = (
         '<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
         '<Identity Name="' + PACKAGE_NAME + '" Publisher="' + PUBLISHER
-        + '" Version="' + VERSION + '"/></Package>'
+        + '" Version="' + VERSION + '"/>'
+        '<Applications><Application Id="App" Executable="main.exe" '
+        'EntryPoint="Windows.FullTrustApplication"/></Applications></Package>'
     ).encode("utf-8")
     blockmap = b'<BlockMap xmlns="http://schemas.microsoft.com/appx/2010/blockmap"/>'
     content_types = b'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>'
@@ -37,6 +40,7 @@ def make_msix(extra: bytes = b"") -> bytes:
         archive.writestr("AppxManifest.xml", manifest)
         archive.writestr("AppxBlockMap.xml", blockmap)
         archive.writestr("[Content_Types].xml", content_types)
+        archive.writestr("main.exe", EXE_BYTES)
         if extra:
             archive.writestr("payload.bin", extra)
     return output.getvalue()
@@ -88,7 +92,7 @@ def make_fixture(root: Path, package_extra: bytes = b"") -> tuple[Path, Path, by
         "source_branch": "codex/focus-session-desk",
         "store_id": STORE_ID,
         "display_name": "Focus Session Desk",
-        "prebuilt_exe_sha256": "b" * 64,
+        "prebuilt_exe_sha256": hashlib.sha256(EXE_BYTES).hexdigest(),
         "package_version_gate": "PASS",
         "approved_identity_file_sha": _git_blob_sha1(identity_raw),
     }
