@@ -8,6 +8,15 @@ QUEUE = json.loads((ROOT / "ops/completion_rush_queue_20261202_0032.json").read_
 
 
 class CurrentLaneAndFactoryTransportReconciliationTests(unittest.TestCase):
+
+    def test_canonical_ledger_blob_is_pinned_and_unchanged(self):
+        ledger = OVERLAY["canonical_ledger"]
+        self.assertEqual(ledger["path"], "ops/active_e2e_handoff.json")
+        self.assertEqual(ledger["blob_sha"], "3234405170082cf88d0d5700c8d6cecb2c46cb48")
+        self.assertEqual(ledger["parent_commit"], "dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4")
+        self.assertEqual(ledger["status"], "PRESERVED")
+        self.assertEqual(ledger["e2e_status"], "HOLD")
+
     def test_pr161_and_pr165_exact_heads_remain_distinct(self):
         self.assertEqual(OVERLAY["pr161"]["head_sha"], "71d9c2125b6aed44a86ca1872d48ad19963f3e63")
         self.assertTrue(OVERLAY["pr161"]["branch_head_matches"])
