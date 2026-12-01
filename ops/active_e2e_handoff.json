@@ -26120,8 +26120,8 @@
     "decision": "NO_BLIND_RESTACK__ALL_RELEVANT_CHANGES_ALREADY_PRESENT_OR_SUPERSEDED",
     "merge_allowed": false
   },
-  "last_reconciled_at_utc": "2026-12-01T09:48:38.966Z",
-  "last_reconciled_basis": "Direct PR165 exact-head CI verification on 2e2e0c54 plus current Focus/File source-identity/version reconciliation. Historical pointer-only CI failure at a31ab2f was corrected in the 16:40 and 17:31 tests; exact-head transport, custody and Offline QA are now green. Focus has only a stale historical Identity and no authoritative four-part Version for its current source; File Integrity has no Identity, no Version and unresolved PR95/PR115 lineage. No real MSIX, private artifact ingress, local Windows receipt, backlog, checker, GUI or product E2E PASS.",
+  "last_reconciled_at_utc": "2026-12-01T09:53:13.831Z",
+  "last_reconciled_basis": "Follow-up verification of the 18:44 append chain: PR165 head 26a7ba05 passed exact-head transport, custody, and Windows/Ubuntu Offline QA, including the new 12-test 18:44 reconciliation in both specialized workflows. Product E2E remains HOLD because Focus/File still lack a valid current-source approved Identity and authoritative four-part Version; no real MSIX, private backlog ingress, local Windows receipt, or checker/GUI proof exists.",
   "pr165_previous_tested_head_sha": "1d02a0307c6ce456b25c3d4fafa40362078f7c0a",
   "pr165_previous_tested_head_ci": [
     {
@@ -72374,8 +72374,12 @@
   "pr161_exact_head_ci_run_id_20261201_1844": 43403424936,
   "pr171_exact_head_ci_status_20261201_1844": "SUCCESS_EXACT_BRANCH_SHA",
   "pr171_exact_head_ci_run_id_20261201_1844": 44437190317,
-  "post_append_commit_ci_status_20261201_1844": "PENDING_AFTER_APPEND_COMMIT",
-  "post_append_commit_ci_run_ids_20261201_1844": [],
+  "post_append_commit_ci_status_20261201_1844": "PASS_ALL_THREE_RUNS",
+  "post_append_commit_ci_run_ids_20261201_1844": [
+    46620575155,
+    46620575144,
+    46620575365
+  ],
   "pr165_intermediate_test_failures_20261201_1844": {
     "failed_head_sha": "a31ab2f35c686309cd242875e8fac966cbc8e336",
     "failed_run_ids": [
@@ -72440,5 +72444,79 @@
     "local_to_github_artifact_upload_blocker": "NO_APPROVED_PRIVATE_ARTIFACT_INGRESS_OR_VERIFIED_SELF_HOSTED_RUNNER",
     "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
     "post_append_commit_ci_run_ids": []
-  }
+  },
+  "post_append_commit_ci_head_sha_20261201_1844": "26a7ba05b3ec051b7d71335b6c4a24b68083a526",
+  "post_append_commit_ci_observed_at_utc_20261201_1844": "2026-12-01T09:53:13.831Z",
+  "post_append_commit_ci_resolution_20261201_1851": {
+    "status": "PASS_ALL_THREE_RUNS",
+    "head_sha": "26a7ba05b3ec051b7d71335b6c4a24b68083a526",
+    "observed_at_utc": "2026-12-01T09:53:13.831Z",
+    "run_ids": [
+      46620575155,
+      46620575144,
+      46620575365
+    ],
+    "runs": [
+      {
+        "run_id": 46620575155,
+        "job_id": 142548924363,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "26a7ba05b3ec051b7d71335b6c4a24b68083a526",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "new_reconciliation_tests": 12
+      },
+      {
+        "run_id": 46620575144,
+        "job_id": 142548923906,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "26a7ba05b3ec051b7d71335b6c4a24b68083a526",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "new_reconciliation_tests": 12
+      },
+      {
+        "run_id": 46620575365,
+        "jobs": [
+          {
+            "job_id": 142548925244,
+            "os": "windows-latest",
+            "head_sha": "26a7ba05b3ec051b7d71335b6c4a24b68083a526",
+            "exact_head_checkout": true,
+            "conclusion": "success",
+            "test_count": 916,
+            "skipped": 3
+          },
+          {
+            "job_id": 142548924727,
+            "os": "ubuntu-latest",
+            "head_sha": "26a7ba05b3ec051b7d71335b6c4a24b68083a526",
+            "exact_head_checkout": true,
+            "conclusion": "success",
+            "test_count": 916,
+            "skipped": 0
+          }
+        ],
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "26a7ba05b3ec051b7d71335b6c4a24b68083a526",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "test_count": 916,
+        "skipped": 3
+      }
+    ],
+    "product_e2e_status": "HOLD",
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_checker_receipt": false,
+    "product_e2e_pass": false
+  },
+  "pr165_current_branch_head_after_1844_append_sha": "26a7ba05b3ec051b7d71335b6c4a24b68083a526",
+  "pr165_current_branch_head_after_1844_append_ci_status": "PASS_ALL_THREE_RUNS",
+  "pr165_current_branch_head_after_1844_append_ci_run_ids": [
+    46620575155,
+    46620575144,
+    46620575365
+  ],
+  "pr165_current_branch_head_after_1844_append_observed_at_utc": "2026-12-01T09:53:13.831Z"
 }
