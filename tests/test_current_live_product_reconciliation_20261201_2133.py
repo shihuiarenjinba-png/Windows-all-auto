@@ -37,8 +37,8 @@ class CurrentLiveProductReconciliation2133Tests(unittest.TestCase):
 
     def test_canonical_ledger_is_immutable_and_supplemental_snapshot_advances(self):
         raw = (OPS / "active_e2e_handoff.json").read_bytes()
-        normalized = raw.replace(b"\\r\\n", b"\\n")
-        blob_sha = hashlib.sha1(b"blob " + str(len(normalized)).encode("ascii") + b"\\0" + normalized).hexdigest()
+        normalized = raw.replace(bytes((13, 10)), bytes((10,)))
+        blob_sha = hashlib.sha1(b"blob " + str(len(normalized)).encode("ascii") + bytes((0,)) + normalized).hexdigest()
         self.assertEqual(blob_sha, "3234405170082cf88d0d5700c8d6cecb2c46cb48")
         self.assertEqual(self.overlay["canonical_ledger_parent"]["blob_sha"], blob_sha)
         self.assertEqual(self.overlay["canonical_ledger_parent"]["commit_sha"], "dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4")

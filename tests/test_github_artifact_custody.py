@@ -267,7 +267,7 @@ class CustodyTests(unittest.TestCase):
         version = "1.2.3.4"  # Synthetic fixture only; NOT an approved product version.
         with zipfile.ZipFile(self.local, "w") as z:
             # Synthetic assets exercise the transport gate without claiming production readiness.
-            for asset, size in (("StoreLogo.png", 50), ("Square150.png", 150), ("Square44.png", 44)):
+            for asset, size in (("StoreLogo.png", 300), ("Square150.png", 150), ("Square44.png", 44)):
                 ihdr = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)
                 chunk = b"IHDR" + ihdr
                 png = (b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + chunk
