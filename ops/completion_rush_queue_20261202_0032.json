@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "observed_at_jst": "2026-12-02T00:32:04+09:00",
+  "source_pr165_head": "aef2efa646e121d17344dd5c2ad57025204c36a6",
+  "source_pr161_head": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+  "completion_policy": "Existing products only; no new product generation; no feature work while delivery-only package gates are pending.",
+  "priority_order": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "state": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "blockers": [
+        "AUTHORITATIVE_APPROVED_IDENTITY_NOT_COLLECTED",
+        "AUTHORITATIVE_FOUR_PART_VERSION_UNAVAILABLE",
+        "CURRENT_SOURCE_PREFLIGHT_PIN_NOT_UPDATED",
+        "FACTORY_READ_TOKEN_EMPTY",
+        "FACTORY_PRODUCER_IDENTITY_BUNDLE_PR144_NOT_INTEGRATED"
+      ],
+      "next": "Obtain official Identity and Version for this exact source/request; do not reuse PR94 Identity or infer Version."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "source_pr": 160,
+      "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "request_id": "app-file-integrity-ledger-632d68e490cd",
+      "state": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "blockers": [
+        "AUTHORITATIVE_APPROVED_IDENTITY_NOT_COLLECTED",
+        "AUTHORITATIVE_FOUR_PART_VERSION_UNAVAILABLE",
+        "FACTORY_READ_TOKEN_EMPTY",
+        "FACTORY_PRODUCER_IDENTITY_BUNDLE_PR144_NOT_INTEGRATED"
+      ],
+      "next": "Use PR162's exact PR160 source/request preflight; wait for official Identity and Version before product MakeAppx."
+    }
+  ],
+  "factory_artifact_route": {
+    "status": "IMPLEMENTED_BUT_BLOCKED",
+    "first_transport_blocker": "FACTORY_READ_TOKEN_EMPTY",
+    "last_run_id": 46570735438,
+    "processed_artifact_count": 0,
+    "local_pull_ready": false
+  },
+  "producer_bundle": {
+    "status": "OWNER_00_DEPENDENCY",
+    "pr": 144,
+    "head_sha": "bbbfcf35fac714916b470178647c9e04ed3dc6ec",
+    "consumer_ready": true,
+    "integrated": false
+  },
+  "store_upload_test_batch": {
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "no_merge": true,
+    "no_force_push": true
+  }
+}
