@@ -30,12 +30,12 @@ SHA64 = re.compile(r"^[0-9a-f]{64}$")
 SLUG = re.compile(r"^[a-z][a-z0-9-]{3,39}$")
 REQUEST_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{2,120}$")
 BRANCH = re.compile(r"^codex/[A-Za-z0-9._/-]{1,120}$")
-VERSION = re.compile(r"^\\d{1,5}\\.\\d{1,5}\\.\\d{1,5}\\.\\d{1,5}$")
+VERSION = re.compile(r"^\d{1,5}\.\d{1,5}\.\d{1,5}\.\d{1,5}$")
 REGISTRATION_TYPES = {"MSIX_OR_PWA_APP": "APP"}
 FACTORY_REPOSITORY = "shihuiarenjinba-png/AI-App-Factory"
 MAX_PACKAGE_BYTES = 90 * 1024 * 1024
 MAX_METADATA_BYTES = 64 * 1024
-MAX_BUNDLE_BYTES = 100 * 1024 * 1024
+MAX_BUNDLE_BYTES = 99_000_000
 MAX_HTTP_BYTES = MAX_BUNDLE_BYTES + 1024 * 1024
 API_ROOT = "https://api.github.com"
 DESTINATION_ENV = "WINDOWS_E2E_PRIVATE_BACKLOG_REPOSITORY"
@@ -77,7 +77,7 @@ def _json_object(raw: bytes, code: str) -> dict:
 
 
 def _git_blob_sha1(raw: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
 
 
 def _repo_name(value: str) -> str:
@@ -211,7 +211,7 @@ def prepare_local_bundle(bundle_dir: Path, builder_receipt_path: Path,
             or handoff.get("factory_head_sha") != source_sha):
         raise ValueError("SOURCE_SHA_BINDING_INVALID")
     if (not isinstance(source_branch, str) or not BRANCH.fullmatch(source_branch)
-            or ".." in source_branch or "//" in source_branch or "\\\\" in source_branch):
+            or ".." in source_branch or "//" in source_branch or "\\" in source_branch):
         raise ValueError("SOURCE_BRANCH_INVALID")
     if not isinstance(request_id, str) or not REQUEST_ID.fullmatch(request_id):
         raise ValueError("REQUEST_ID_INVALID")
@@ -460,9 +460,7 @@ class GitHubPrivateRepoTransport:
 
     def _request(self, method: str, path: str, body: dict | None = None,
                  *, accept: str = "application/vnd.github+json") -> tuple[int, bytes]:
-        if not path.startswith("/repos/") or "?" in path and any(
-            char in path for char in ("\\r", "\\n")
-        ):
+        if not path.startswith("/repos/") or "\r" in path or "\n" in path:
             raise BacklogTransportError("GITHUB_API_PATH_INVALID")
         data = None if body is None else json.dumps(body, separators=(",", ":")).encode("utf-8")
         request = urllib.request.Request(
@@ -637,6 +635,13 @@ def main(argv=None) -> int:
             raise ValueError("LOCAL_WINDOWS_OPERATOR_REQUIRED")
         if args.apply and args.receipt is None:
             raise ValueError("LOCAL_RECEIPT_PATH_REQUIRED")
+            "LOCAL_RECEIPT_EXISTS_OR_LINKED",
+            "LOCAL_RECEIPT_PARENT_UNAVAILABLE",
+        if args.apply and args.receipt is not None:
+            if args.receipt.is_symlink() or args.receipt.exists():
+                raise ValueError("LOCAL_RECEIPT_EXISTS_OR_LINKED")
+            if args.receipt.parent.is_symlink() or not args.receipt.parent.is_dir():
+                raise ValueError("LOCAL_RECEIPT_PARENT_UNAVAILABLE")
         payload = prepare_local_bundle(args.bundle, args.builder_receipt, args.registration_type)
         token = _local_gh_token()
         transport = GitHubPrivateRepoTransport(token)
