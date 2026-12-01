@@ -175,6 +175,118 @@ def verify_bundle_archive(raw: bytes, expected_manifest: bytes, expected_handoff
         return False
 
 
+def extract_bundle_archive(raw: bytes) -> dict:
+    """Parse and independently verify a private backlog object after download."""
+    if not isinstance(raw, (bytes, bytearray)) or not 0 < len(raw) <= MAX_BUNDLE_BYTES:
+        raise ValueError("PRIVATE_BACKLOG_OBJECT_SIZE_INVALID")
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            infos = archive.infolist()
+            names = [item.filename for item in infos]
+            expected = {
+                "manifest.json", "handoff.json", "transport_receipt.json",
+                "package.msix", "approved-identity.json", "builder_receipt.json",
+            }
+            if (set(names) != expected or len(names) != len(expected)
+                    or any(item.is_dir() for item in infos)
+                    or archive.testzip() is not None):
+                raise ValueError("PRIVATE_BACKLOG_ARCHIVE_FILE_SET_INVALID")
+            for item in infos:
+                mode = (item.external_attr >> 16) & 0o170000
+                if mode == 0o120000 or item.filename.startswith("/") or ".." in item.filename.split("/"):
+                    raise ValueError("PRIVATE_BACKLOG_ARCHIVE_PATH_INVALID")
+            parts = {name: archive.read(name) for name in expected}
+    except (OSError, zipfile.BadZipFile, KeyError, RuntimeError):
+        raise ValueError("PRIVATE_BACKLOG_ARCHIVE_INVALID") from None
+
+    manifest_raw = parts["manifest.json"]
+    handoff_raw = parts["handoff.json"]
+    transport_raw = parts["transport_receipt.json"]
+    package_raw = parts["package.msix"]
+    identity_raw = parts["approved-identity.json"]
+    builder_raw = parts["builder_receipt.json"]
+    if any(len(parts[name]) > MAX_METADATA_BYTES for name in (
+        "manifest.json", "handoff.json", "transport_receipt.json",
+        "approved-identity.json", "builder_receipt.json"
+    )):
+        raise ValueError("PRIVATE_BACKLOG_METADATA_OVERSIZED")
+    manifest = _json_object(manifest_raw, "PRIVATE_BACKLOG_MANIFEST_INVALID")
+    handoff = _json_object(handoff_raw, "PRIVATE_BACKLOG_HANDOFF_INVALID")
+    transport = _json_object(transport_raw, "PRIVATE_BACKLOG_TRANSPORT_RECEIPT_INVALID")
+    identity = _json_object(identity_raw, "PRIVATE_BACKLOG_IDENTITY_INVALID")
+    builder = _json_object(builder_raw, "PRIVATE_BACKLOG_BUILDER_RECEIPT_INVALID")
+    package_sha = hashlib.sha256(package_raw).hexdigest()
+    if (manifest.get("schema_version") != 1
+            or manifest.get("record_type") != "LOCAL_REAL_MSIX_PRIVATE_BACKLOG"
+            or manifest.get("artifact_kind") != "REAL_MSIX"
+            or manifest.get("package_sha256") != package_sha
+            or manifest.get("package_bytes") != len(package_raw)
+            or manifest.get("handoff_sha256") != hashlib.sha256(handoff_raw).hexdigest()
+            or manifest.get("transport_receipt_sha256") != hashlib.sha256(transport_raw).hexdigest()
+            or manifest.get("approved_identity_sha256") != hashlib.sha256(identity_raw).hexdigest()
+            or manifest.get("builder_receipt_sha256") != hashlib.sha256(builder_raw).hexdigest()
+            or manifest.get("approved_identity_git_blob_sha") != _git_blob_sha1(identity_raw)):
+        raise ValueError("PRIVATE_BACKLOG_MANIFEST_DIGEST_MISMATCH")
+    source_repo = manifest.get("source_repository")
+    source_sha = manifest.get("source_sha")
+    source_branch = manifest.get("source_branch")
+    request_id = manifest.get("request_id")
+    version = manifest.get("package_version")
+    slug = manifest.get("product_slug")
+    identity_fields = {
+        "name": identity.get("name"),
+        "publisher": identity.get("publisher"),
+        "version": identity.get("version"),
+    }
+    if (source_repo != FACTORY_REPOSITORY or not isinstance(source_sha, str) or not SHA40.fullmatch(source_sha)
+            or not isinstance(source_branch, str) or not BRANCH.fullmatch(source_branch)
+            or not isinstance(request_id, str) or not REQUEST_ID.fullmatch(request_id)
+            or not isinstance(slug, str) or not SLUG.fullmatch(slug)
+            or not _version_valid(version)
+            or manifest.get("registration_type") != "MSIX_OR_PWA_APP"
+            or manifest.get("product_type") != "APP"
+            or manifest.get("identity") != identity_fields):
+        raise ValueError("PRIVATE_BACKLOG_SOURCE_REQUEST_VERSION_BINDING_INVALID")
+    if (handoff.get("source_sha") != source_sha or handoff.get("expected_head_sha") != source_sha
+            or handoff.get("factory_head_sha") != source_sha or handoff.get("slug") != slug
+            or handoff.get("request_id") != request_id or handoff.get("source_branch") != source_branch
+            or _repo_name(handoff.get("source_repository")) != source_repo
+            or handoff.get("package_sha256") != package_sha or handoff.get("package_bytes") != len(package_raw)
+            or handoff.get("identity") != identity_fields):
+        raise ValueError("PRIVATE_BACKLOG_HANDOFF_BINDING_MISMATCH")
+    if (identity.get("source_sha") != source_sha or identity.get("verified_source_sha") != source_sha
+            or identity.get("expected_head_sha") != source_sha or identity.get("request_id") != request_id
+            or identity.get("source_branch") != source_branch or identity.get("version") != version
+            or identity.get("source_repository") != source_repo or identity.get("reviewed") is not True
+            or identity.get("source") != "partner_center" or identity.get("operator_verified") is not True):
+        raise ValueError("PRIVATE_BACKLOG_APPROVED_IDENTITY_BINDING_MISMATCH")
+    if (transport.get("status") != "SOURCE_BOUND_VERSION_APPROVED"
+            or transport.get("source_sha") != source_sha or transport.get("expected_head_sha") != source_sha
+            or transport.get("factory_head_sha") != source_sha or transport.get("request_id") != request_id
+            or transport.get("source_branch") != source_branch or transport.get("package_version") != version
+            or transport.get("package_sha256") != package_sha or transport.get("package_bytes") != len(package_raw)
+            or transport.get("identity") != identity_fields
+            or transport.get("store_submission_allowed") is not False
+            or transport.get("certification_allowed") is not False
+            or transport.get("publish_allowed") is not False):
+        raise ValueError("PRIVATE_BACKLOG_TRANSPORT_BINDING_MISMATCH")
+    if (builder.get("status") != "PASS" or builder.get("source_sha") != source_sha
+            or builder.get("request_id") != request_id or builder.get("package_version") != version
+            or builder.get("msix_sha256") != package_sha or builder.get("makeappx_invoked") is not True
+            or builder.get("signature_status") != "UNSIGNED"
+            or builder.get("store_submission") is not False or builder.get("publish") is not False):
+        raise ValueError("PRIVATE_BACKLOG_BUILDER_RECEIPT_BINDING_MISMATCH")
+    return {
+        "manifest": manifest,
+        "manifest_bytes": manifest_raw,
+        "handoff_bytes": handoff_raw,
+        "transport_receipt_bytes": transport_raw,
+        "package_bytes": package_raw,
+        "approved_identity_bytes": identity_raw,
+        "builder_receipt_bytes": builder_raw,
+    }
+
+
 def prepare_local_bundle(bundle_dir: Path, builder_receipt_path: Path,
                          registration_type: str) -> dict:
     """Validate the existing local APP handoff and pinned MakeAppx receipt."""
