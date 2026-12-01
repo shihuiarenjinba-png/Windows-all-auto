@@ -68,10 +68,18 @@ def _load_local_custody_index(inbox: Path) -> dict:
                     or not isinstance(data.get("manifest_sha256"), str) or not SHA64.fullmatch(data["manifest_sha256"])
                     or not isinstance(data.get("bundle_sha256"), str) or not SHA64.fullmatch(data["bundle_sha256"])
                     or data.get("downloaded_bundle_sha256") != data.get("bundle_sha256")
-                    or not isinstance(data.get("source_repository"), str)
+                    or data.get("source_repository") != "shihuiarenjinba-png/AI-App-Factory"
                     or not isinstance(data.get("source_sha"), str) or not SHA40.fullmatch(data["source_sha"])
                     or not isinstance(data.get("request_id"), str)
                     or not isinstance(data.get("package_version"), str)
+                    or not re.fullmatch(r"\\d{1,5}\\.\\d{1,5}\\.\\d{1,5}\\.\\d{1,5}", data["package_version"])
+                    or not isinstance(data.get("product_slug"), str)
+                    or not isinstance(data.get("source_branch"), str)
+                    or not data["source_branch"].startswith("codex/")
+                    or data.get("registration_type") != "MSIX_OR_PWA_APP"
+                    or data.get("idempotency_key") != path.stem.removeprefix("backlog-")
+                    or data.get("branch") != ("backlog/" + data.get("product_slug", "") + "-" + data.get("source_sha", "")[:12] + "-" + data.get("idempotency_key", "")[:20])
+                    or data.get("manifest_path") != ("backlog/" + data.get("product_slug", "") + "/" + data.get("idempotency_key", "") + "/manifest.json")
                     or data.get("signature") != "NOT_VERIFIED"
                     or data.get("checker") != "NOT_VERIFIED"
                     or data.get("gui") != "NOT_VERIFIED"
@@ -115,6 +123,15 @@ def _load_local_custody_index(inbox: Path) -> dict:
             local_sha = package.get("local_sha256")
             package_bytes = package.get("package_bytes")
             if (product_type not in LANES
+                    or (private_backlog and (
+                        product_type != "APP"
+                        or request_id != data.get("request_id")
+                        or source_sha != data.get("source_sha")
+                        or slug != data.get("product_slug")
+                        or package_sha != data.get("package_sha256")
+                        or package_bytes != data.get("package_bytes")
+                        or data.get("object_path") != ("backlog/" + data.get("product_slug", "") + "/" + data.get("idempotency_key", "") + "/objects/" + str(package_sha) + ".zip")
+                    ))
                     or not isinstance(request_id, str) or not 4 <= len(request_id) <= 128
                     or not isinstance(source_sha, str) or not SHA40.fullmatch(source_sha)
                     or not isinstance(slug, str) or not slug
