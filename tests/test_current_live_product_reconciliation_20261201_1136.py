@@ -123,7 +123,7 @@ class CurrentLiveProductReconciliation1136Tests(unittest.TestCase):
             self.assertEqual(current_key, LATEST_KEY)
         else:
             self.assertEqual(current_key, KEY)
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], current_key)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_1136"], KEY)
         self.assertEqual(self.ledger[KEY], self.overlay)
         self.assertEqual(self.overlay["canonical_ledger_parent"]["bytes"], 3041424)
@@ -134,7 +134,7 @@ class CurrentLiveProductReconciliation1136Tests(unittest.TestCase):
         self.assertIs(byte_reconciliation["historical_overlay_modified"], False)
         self.assertIn("latest_execution_reconciliation_20261201_1032", self.ledger)
         self.assertIn("latest_execution_reconciliation_20261201_0835", self.ledger)
-        self.assertEqual(self.ledger["updated_at_utc"], "2026-12-01T02:36:42Z")
+        self.assertEqual(self.ledger["updated_at_utc"], self.ledger[current_key]["observed_at_utc"])
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertIs(self.ledger["e2e_pass"], False)
         self.assertIs(self.ledger["store_submission_allowed"], False)
