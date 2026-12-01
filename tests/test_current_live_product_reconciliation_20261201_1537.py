@@ -25,7 +25,7 @@ class CurrentLiveProductReconciliation1537Tests(unittest.TestCase):
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertIs(self.ledger["e2e_pass"], False)
 
-    def test_pr165_current_head_and_exact_head_ci_are_verified(self):
+    def test_pr165_code_integration_head_and_exact_head_ci_are_verified(self):
         pr = self.overlay["pr165"]
         head = "6370973646f49519e162af1fdbcb02313fdd3f54"
         self.assertEqual(pr["head_sha"], head)
@@ -36,7 +36,11 @@ class CurrentLiveProductReconciliation1537Tests(unittest.TestCase):
         self.assertEqual(pr["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
         self.assertEqual({x["run_id"] for x in pr["exact_head_ci"]}, {46593564466, 46593564486, 46593564395})
         self.assertTrue(all(x.get("conclusion") == "success" for x in pr["exact_head_ci"]))
-        self.assertTrue(all(x.get("exact_head_checkout") is True for x in pr["exact_head_ci"]))
+        for run in pr["exact_head_ci"]:
+            if "jobs" in run:
+                self.assertTrue(all(job.get("exact_head_checkout") is True for job in run["jobs"]))
+            else:
+                self.assertIs(run.get("exact_head_checkout"), True)
         self.assertIs(pr["product_source_paths_changed"], False)
         self.assertEqual(pr["product_e2e_status"], "HOLD")
         self.assertIs(pr["real_msix"], False)
@@ -44,8 +48,8 @@ class CurrentLiveProductReconciliation1537Tests(unittest.TestCase):
     def test_no_secret_intake_and_local_custody_are_not_misreported_as_e2e(self):
         t = self.overlay["transport_contract"]
         self.assertIs(t["no_secret_identity_intake_implemented"], True)
-        self.assertIs(t["no_secret_identity_intake_reads_github_secrets"], False)
-        self.assertIs(t["no_secret_identity_intake_uploads_to_github"], False)
+        self.assertIs(t["local_identity_intake_reads_github_secrets"], False)
+        self.assertIs(t["local_identity_intake_uploads_to_github"], False)
         self.assertEqual(t["local_identity_intake_result_contract"], "LOCAL_APP_HANDOFF_READY_PENDING_GITHUB_CUSTODY")
         self.assertIs(t["local_to_github_artifact_upload_implemented"], False)
         self.assertIs(t["github_artifact_archive_digest_verification_implemented"], True)
