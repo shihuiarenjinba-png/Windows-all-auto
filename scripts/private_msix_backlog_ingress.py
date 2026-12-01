@@ -121,12 +121,15 @@ def _version_valid(value) -> bool:
     return all(int(part) <= 65535 for part in value.split("."))
 
 
-def _build_bundle_archive(manifest_bytes: bytes, package_bytes: bytes,
+def _build_bundle_archive(manifest_bytes: bytes, handoff_bytes: bytes,
+                          transport_receipt_bytes: bytes, package_bytes: bytes,
                           identity_bytes: bytes, builder_receipt_bytes: bytes) -> bytes:
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as archive:
         for name, raw in (
             ("manifest.json", manifest_bytes),
+            ("handoff.json", handoff_bytes),
+            ("transport_receipt.json", transport_receipt_bytes),
             ("package.msix", package_bytes),
             ("approved-identity.json", identity_bytes),
             ("builder_receipt.json", builder_receipt_bytes),
@@ -141,16 +144,17 @@ def _build_bundle_archive(manifest_bytes: bytes, package_bytes: bytes,
     return raw
 
 
-def verify_bundle_archive(raw: bytes, expected_manifest: bytes,
-                          expected_package: bytes, expected_identity: bytes,
-                          expected_builder_receipt: bytes) -> bool:
+def verify_bundle_archive(raw: bytes, expected_manifest: bytes, expected_handoff: bytes,
+                          expected_transport_receipt: bytes, expected_package: bytes,
+                          expected_identity: bytes, expected_builder_receipt: bytes) -> bool:
     if not isinstance(raw, (bytes, bytearray)) or len(raw) > MAX_BUNDLE_BYTES:
         return False
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
             infos = archive.infolist()
             names = [item.filename for item in infos]
-            expected = {"manifest.json", "package.msix", "approved-identity.json", "builder_receipt.json"}
+            expected = {"manifest.json", "handoff.json", "transport_receipt.json",
+                        "package.msix", "approved-identity.json", "builder_receipt.json"}
             if (set(names) != expected or len(names) != len(expected)
                     or any(item.is_dir() for item in infos)
                     or archive.testzip() is not None):
@@ -161,6 +165,8 @@ def verify_bundle_archive(raw: bytes, expected_manifest: bytes,
                     return False
             return (
                 archive.read("manifest.json") == expected_manifest
+                and archive.read("handoff.json") == expected_handoff
+                and archive.read("transport_receipt.json") == expected_transport_receipt
                 and archive.read("package.msix") == expected_package
                 and archive.read("approved-identity.json") == expected_identity
                 and archive.read("builder_receipt.json") == expected_builder_receipt
@@ -283,6 +289,41 @@ def prepare_local_bundle(bundle_dir: Path, builder_receipt_path: Path,
             or details.get("name") != name or details.get("publisher") != publisher
             or details.get("version") != package_version):
         raise ValueError("MSIX_MANIFEST_IDENTITY_VERSION_OR_SHA_MISMATCH")
+    prebuilt_exe_sha = handoff.get("prebuilt_exe_sha256")
+    if not isinstance(prebuilt_exe_sha, str) or not SHA64.fullmatch(prebuilt_exe_sha):
+        raise ValueError("APP_BUILDER_EXECUTABLE_SHA_REQUIRED")
+    if details.get("executable_sha256") != prebuilt_exe_sha:
+        raise ValueError("MSIX_EXECUTABLE_BUILDER_RECEIPT_MISMATCH")
+
+    transport_receipt = {
+        "schema_version": 1,
+        "status": "SOURCE_BOUND_VERSION_APPROVED",
+        "source_sha": source_sha,
+        "expected_head_sha": source_sha,
+        "factory_head_sha": source_sha,
+        "source_repository": handoff.get("source_repository"),
+        "product_type": "APP",
+        "source_factory": "AI-App-Factory",
+        "package_sha256": package_sha,
+        "package_bytes": package_size,
+        "identity": handoff.get("identity"),
+        "approval_source": "partner_center",
+        "package_version_gate": "PASS",
+        "operator_verified": True,
+        "store_submission_allowed": False,
+        "certification_allowed": False,
+        "publish_allowed": False,
+        "approved_identity_file_sha": identity_git_blob_sha,
+        "package_version": package_version,
+        "verified_by": identity.get("verified_by"),
+        "evidence_url": identity.get("evidence_url"),
+        "request_id": request_id,
+        "source_branch": source_branch,
+        "store_id": store_id,
+        "display_name": display_name,
+        "prebuilt_exe_sha256": prebuilt_exe_sha,
+    }
+    transport_receipt_bytes = _canonical_json(transport_receipt)
 
     tuple_data = {
         "product_slug": slug,
@@ -299,6 +340,7 @@ def prepare_local_bundle(bundle_dir: Path, builder_receipt_path: Path,
         "record_type": "LOCAL_REAL_MSIX_PRIVATE_BACKLOG",
         **tuple_data,
         "product_type": product_type,
+        "source_repository_url": handoff.get("source_repository"),
         "store_id": store_id,
         "identity": {"name": name, "publisher": publisher, "version": package_version},
         "package_sha256": package_sha,
@@ -306,6 +348,8 @@ def prepare_local_bundle(bundle_dir: Path, builder_receipt_path: Path,
         "artifact_kind": "REAL_MSIX",
         "signature_status": "UNSIGNED",
         "builder_receipt_sha256": hashlib.sha256(builder_raw).hexdigest(),
+        "handoff_sha256": hashlib.sha256(handoff_raw).hexdigest(),
+        "transport_receipt_sha256": hashlib.sha256(transport_receipt_bytes).hexdigest(),
         "approved_identity_sha256": hashlib.sha256(identity_raw).hexdigest(),
         "approved_identity_git_blob_sha": identity_git_blob_sha,
         "idempotency_key": idempotency_key,
@@ -315,12 +359,16 @@ def prepare_local_bundle(bundle_dir: Path, builder_receipt_path: Path,
         "product_e2e_pass": False,
     }
     manifest_bytes = _canonical_json(manifest)
-    bundle_archive = _build_bundle_archive(manifest_bytes, package_bytes, identity_raw, builder_raw)
+    bundle_archive = _build_bundle_archive(
+        manifest_bytes, handoff_raw, transport_receipt_bytes, package_bytes, identity_raw, builder_raw
+    )
     object_sha = hashlib.sha256(bundle_archive).hexdigest()
     base_path = "backlog/" + slug + "/" + idempotency_key
     return {
         "manifest": manifest,
         "manifest_bytes": manifest_bytes,
+        "handoff_bytes": handoff_raw,
+        "transport_receipt_bytes": transport_receipt_bytes,
         "package_bytes_raw": package_bytes,
         "approved_identity_bytes": identity_raw,
         "builder_receipt_bytes": builder_raw,
@@ -407,7 +455,8 @@ def transfer_bundle(payload: dict, destination_repository: str, transport,
         if read_manifest != payload["manifest_bytes"]:
             return _hold("MANIFEST_READBACK_MISMATCH")
         if not verify_bundle_archive(
-            read_object or b"", payload["manifest_bytes"], payload["package_bytes_raw"],
+            read_object or b"", payload["manifest_bytes"], payload["handoff_bytes"],
+            payload["transport_receipt_bytes"], payload["package_bytes_raw"],
             payload["approved_identity_bytes"], payload["builder_receipt_bytes"]
         ):
             return _hold("OBJECT_READBACK_BYTES_MISMATCH")
@@ -502,6 +551,7 @@ class GitHubPrivateRepoTransport:
             "private": data.get("private") is True,
             "archived": data.get("archived") is True,
             "push": isinstance(permissions, dict) and permissions.get("push") is True,
+            "pull": isinstance(permissions, dict) and permissions.get("pull") is True,
             "default_branch": data.get("default_branch"),
         }
 
