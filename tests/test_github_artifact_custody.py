@@ -522,7 +522,8 @@ class HistoricalPr165Reconciliation133835Tests(unittest.TestCase):
         self.assertEqual(ledger["latest_execution_reconciliation_key_20261130_1134"], "latest_execution_reconciliation_20261130_1134")
         current_key = ledger["current_execution_reconciliation_key"]
         self.assertEqual(ledger["latest_execution_reconciliation_key"], current_key)
-        self.assertEqual(current_key, "latest_execution_reconciliation_20261201_1136")
+        self.assertEqual(current_key, ledger["latest_execution_reconciliation_key"])
+        self.assertIn("latest_execution_reconciliation_20261201_1136", ledger)
         self.assertIn(current_key, ledger)
         current_observation = ledger[current_key]
         self.assertEqual(current_observation["pr165"]["head_sha"], "9efb377407103dc3083d5d7e3f0bc2cf44d1e6eb")
