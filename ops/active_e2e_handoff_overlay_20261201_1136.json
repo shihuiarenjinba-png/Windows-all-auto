@@ -11,7 +11,7 @@
     "path": "ops/active_e2e_handoff.json",
     "blob_sha": "15a0120f1597c3c28ed4c1fa026faeab7a4b449f",
     "commit_sha": "9efb377407103dc3083d5d7e3f0bc2cf44d1e6eb",
-    "bytes": 3041540,
+    "bytes": 3041424,
     "update_mode": "APPEND_ONLY"
   },
   "pr165": {
