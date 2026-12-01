@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = "latest_execution_reconciliation_20261201_1136"
+LATEST_KEY = "latest_execution_reconciliation_20261201_1248"
 PR165_HEAD = "9efb377407103dc3083d5d7e3f0bc2cf44d1e6eb"
 PR165_RUNS = [46555439234, 46555439097, 46555439249]
 PARENT_LEDGER_BLOB = "15a0120f1597c3c28ed4c1fa026faeab7a4b449f"
@@ -28,6 +29,8 @@ class CurrentLiveProductReconciliation1136Tests(unittest.TestCase):
         cls.overlay = read_json("ops/active_e2e_handoff_overlay_20261201_1136.json")
         cls.queue = read_json("ops/completion_rush_queue_20261201_1136.json")
         cls.ledger = read_json("ops/active_e2e_handoff.json")
+        cls.latest_overlay = read_json("ops/active_e2e_handoff_overlay_20261201_1248.json")
+        cls.latest_queue = read_json("ops/completion_rush_queue_20261201_1248.json")
 
     def test_pr165_exact_head_ci_is_green_but_product_e2e_stays_hold(self):
         pr = self.overlay["pr165"]
@@ -112,7 +115,14 @@ class CurrentLiveProductReconciliation1136Tests(unittest.TestCase):
         self.assertIs(self.overlay["transport_contract"]["product_e2e_pass"], False)
 
     def test_append_only_canonical_ledger_pointer_and_historical_blobs(self):
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
+        current_key = self.ledger["current_execution_reconciliation_key"]
+        self.assertEqual(current_key, self.ledger["latest_execution_reconciliation_key"])
+        self.assertIn(KEY, self.ledger)
+        self.assertIn(current_key, self.ledger)
+        if LATEST_KEY in self.ledger:
+            self.assertEqual(current_key, LATEST_KEY)
+        else:
+            self.assertEqual(current_key, KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_1136"], KEY)
         self.assertEqual(self.ledger[KEY], self.overlay)
@@ -208,6 +218,31 @@ class CurrentLiveProductReconciliation1136Tests(unittest.TestCase):
             "prism_historical_identity_reused", "prism_cas_applied",
         ):
             self.assertIs(self.overlay["safety"][field], False)
+
+    def test_latest_1248_snapshot_reconciles_exact_head_ci_without_product_promotion(self):
+        if LATEST_KEY not in self.ledger:
+            self.skipTest("append-only 12:48 snapshot not yet added to canonical ledger")
+        latest = self.ledger[LATEST_KEY]
+        self.assertEqual(latest, self.latest_overlay)
+        self.assertEqual(latest["pr243"]["head_sha"], "da9afcbdd50e44c238d1487320348f1cec41f7c0")
+        self.assertEqual(latest["pr243"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual([x["run_id"] for x in latest["pr243"]["exact_head_ci"]], [46571051309, 46571051318, 46571051331])
+        self.assertEqual(latest["pr165"]["head_sha"], "9efb377407103dc3083d5d7e3f0bc2cf44d1e6eb")
+        self.assertEqual(latest["pr165"]["product_e2e_status"], "HOLD")
+        self.assertIs(latest["pr165"]["real_msix"], False)
+        self.assertEqual(latest["transport_contract"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertIs(latest["transport_contract"]["real_product_msix_received"], False)
+        self.assertEqual(latest["local_code_sync"]["receipt_status"], "NOT_OBSERVED__NO_USER_PC_RECEIPT")
+        self.assertEqual(latest["store_upload_test"]["eligible_fresh_unsold_products"], 0)
+        self.assertFalse(latest["store_upload_test"]["dry_run_started"])
+        self.assertFalse(latest["store_upload_test"]["live_started"])
+        self.assertFalse(latest["safety"]["store_submission_allowed"])
+        self.assertFalse(latest["safety"]["certification_allowed"])
+        self.assertFalse(latest["safety"]["publish_allowed"])
+        self.assertEqual(self.latest_queue["source_observation"]["restack_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(self.latest_queue["source_observation"]["restack_ci_head_sha"], latest["pr243"]["head_sha"])
+        self.assertEqual(self.latest_queue["source_observation"]["restack_ci_run_ids"], [46571051309, 46571051318, 46571051331])
+        self.assertEqual(self.latest_queue["status"], "HOLD")
 
 
 if __name__ == "__main__":
