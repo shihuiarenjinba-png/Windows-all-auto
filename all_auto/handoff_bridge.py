@@ -245,6 +245,12 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
         else:
             private = private_custody_receipt
             destination = private.get("destination_repository") if isinstance(private,dict) else None
+            key = private.get("idempotency_key")
+            expected_private_branch = (
+                "backlog/" + data.get("slug", "") + "-" + source[:12] + "-" + key[:20]
+                if isinstance(key, str) and SHA64.fullmatch(key) else ""
+            )
+            expected_private_base = "backlog/" + data.get("slug", "") + "/" + key if isinstance(key, str) else ""
             if (private.get("status")!="CUSTODY_VERIFIED_ONLY"
                     or private.get("e2e_pass") is not False
                     or private.get("custody_source")!="PRIVATE_GITHUB_BACKLOG"
@@ -258,9 +264,9 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
                     or private.get("package_version")!=identity_data.get("version")
                     or private.get("package_sha256")!=data.get("package_sha256")
                     or private.get("package_bytes")!=data.get("package_bytes")
-                    or not isinstance(private.get("branch"),str) or not private["branch"].startswith("backlog/")
-                    or not isinstance(private.get("manifest_path"),str) or not private["manifest_path"].startswith("backlog/")
-                    or not isinstance(private.get("object_path"),str) or not private["object_path"].startswith("backlog/")
+                    or private.get("branch")!=expected_private_branch
+                    or private.get("manifest_path")!=expected_private_base + "/manifest.json"
+                    or private.get("object_path")!=expected_private_base + "/objects/" + data.get("package_sha256", "") + ".zip"
                     or not isinstance(private.get("manifest_sha256"),str) or not SHA64.fullmatch(private["manifest_sha256"])
                     or not isinstance(private.get("bundle_sha256"),str) or not SHA64.fullmatch(private["bundle_sha256"])
                     or private.get("downloaded_bundle_sha256")!=private.get("bundle_sha256")
