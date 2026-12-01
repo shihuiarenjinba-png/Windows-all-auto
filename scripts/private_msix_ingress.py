@@ -188,7 +188,9 @@ def _validate_bundle(bundle: dict) -> tuple[dict, bytes, str, str, str]:
     _require(handoff.get("source_repository") == FACTORY_URL, "SOURCE_REPOSITORY_MISMATCH")
     _require(
         handoff.get("expected_head_sha") == source_sha and
-        handoff.get("factory_head_sha") == source_sha,
+        handoff.get("factory_head_sha") == source_sha and
+        handoff.get("source_branch") == source_branch and
+        handoff.get("package_version_gate") == identity.get("package_version_gate"),
         "HANDOFF_SOURCE_DRIFT",
     )
     _require(
@@ -352,12 +354,15 @@ def ingest_private_msix_bundle(
     try:
         metadata, package, reservation_key, object_path, digest = _validate_bundle(bundle)
         safe_destination = _validate_destination(destination)
+        metadata["destination_id"] = safe_destination["destination_id"]
         timestamp = observed_at_utc or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-        _require(
-            isinstance(timestamp, str) and timestamp.endswith("Z") and
-            "T" in timestamp and len(timestamp) <= 40,
-            "OBSERVATION_TIMESTAMP_INVALID",
-        )
+        _require(isinstance(timestamp, str) and timestamp.endswith("Z") and len(timestamp) <= 40,
+                 "OBSERVATION_TIMESTAMP_INVALID")
+        try:
+            parsed_timestamp = datetime.fromisoformat(timestamp[:-1] + "+00:00")
+        except ValueError:
+            raise ContractError("OBSERVATION_TIMESTAMP_INVALID") from None
+        _require(parsed_timestamp.tzinfo is not None, "OBSERVATION_TIMESTAMP_INVALID")
     except ContractError as exc:
         return _hold(str(exc))
 

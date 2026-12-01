@@ -36,8 +36,8 @@ def png_fixture(width, height):
 
 
 def make_msix(extra_member=None):
-    name = "OkinawaDesktopTools.FileIntegrityLedger"
-    publisher = "CN=46263F21-A700-41DB-8C9B-114C22FB82FC"
+    name = "ContractFixture.FileIntegrityLedger"
+    publisher = "CN=CONTRACT-TEST-ONLY"
     version = "1.2.3.4"
     stream = BytesIO()
     with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
@@ -65,8 +65,8 @@ def make_msix(extra_member=None):
 
 def make_bundle(package=None):
     package = package if package is not None else make_msix()
-    source_sha = "632d68e490cdc7ef4eaff90791c4411015c9d47d"
-    branch = "codex/integrity-pr115-consolidated-native-bom-20261130"
+    source_sha = "a" * 40
+    branch = "codex/test-private-msix-ingress-contract"
     slug = "file-integrity-ledger"
     request_id = "app-" + slug + "-" + source_sha[:12]
     identity = {
@@ -81,19 +81,19 @@ def make_bundle(package=None):
         "reviewed": True,
         "source": "partner_center",
         "operator_verified": True,
-        "store_id": "9PGZ445SR5GM",
-        "name": "OkinawaDesktopTools.FileIntegrityLedger",
-        "publisher": "CN=46263F21-A700-41DB-8C9B-114C22FB82FC",
-        "display_name": "File Integrity Ledger",
+        "store_id": "TEST00000000",
+        "name": "ContractFixture.FileIntegrityLedger",
+        "publisher": "CN=CONTRACT-TEST-ONLY",
+        "display_name": "Synthetic Contract Fixture",
         "version": "1.2.3.4",
         "package_version_gate": "PASS",
-        "evidence_url": "https://partner.microsoft.com/dashboard/products/9PGZ445SR5GM/identity",
+        "evidence_url": "https://partner.microsoft.com/dashboard/products/TEST00000000/identity",
     }
     identity_bytes = (json.dumps(identity, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
     digest = hashlib.sha256(package).hexdigest()
     handoff = {
         "schema_version": 1,
-        "source_repository": "https://github.com/shihuiarenjinba/AI-App-Factory",
+        "source_repository": "https://github.com/shihuiarenjinba-png/AI-App-Factory",
         "source_sha": source_sha,
         "expected_head_sha": source_sha,
         "factory_head_sha": source_sha,
