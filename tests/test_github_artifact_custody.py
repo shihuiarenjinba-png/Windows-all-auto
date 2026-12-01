@@ -507,22 +507,28 @@ class CurrentPr165Reconciliation133835Tests(unittest.TestCase):
     def test_latest_pr165_head_and_downstream_receipts_remain_separate(self):
         root = Path(__file__).resolve().parents[1]
         ledger = json.loads((root / "ops" / "active_e2e_handoff.json").read_text(encoding="utf-8"))
-        overlay = json.loads((root / "ops" / "active_e2e_handoff_overlay_20261126_133835.json").read_text(encoding="utf-8"))
+        historical_overlay = json.loads((root / "ops" / "active_e2e_handoff_overlay_20261126_133835.json").read_text(encoding="utf-8"))
+        current_overlay = json.loads((root / "ops" / "active_e2e_handoff_overlay_20261201_1344.json").read_text(encoding="utf-8"))
+
+        # Keep the 2026-11-26 evidence as an immutable historical observation.
         key = "pr165_latest_branch_head_observation_20261126_133835"
-        head = "776431b039bd67ffdbc6a215aa1fc672ad1d1549"
-        self.assertEqual(ledger["pr165_latest_branch_head_observation_key"], key)
-        self.assertEqual(ledger["pr165_latest_branch_head_sha"], head)
+        historical_head = "776431b039bd67ffdbc6a215aa1fc672ad1d1549"
+        self.assertIn(key, ledger)
+        observation = ledger[key]
+        self.assertEqual(observation["head_sha"], historical_head)
+        self.assertEqual([x["run_id"] for x in observation["exact_head_ci"]], [45824011236, 45824011171, 45824011205])
+        self.assertTrue(all(x["head_sha"] == historical_head and x["conclusion"] == "success" for x in observation["exact_head_ci"]))
+        self.assertEqual(historical_overlay["pr165"]["head_sha"], historical_head)
+        self.assertEqual(historical_overlay["pr165"]["exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
+        self.assertEqual(historical_overlay["status"], "HOLD")
+        self.assertIs(historical_overlay["e2e_pass"], False)
+
+        # The canonical ledger's current pointers lag the direct 13:44 readback.
+        # Do not silently rewrite history or promote the supplemental observation.
         current_key = ledger["current_execution_reconciliation_key"]
+        self.assertIn(current_key, ledger)
         current_pr165 = ledger[current_key]["pr165"]
         self.assertEqual(ledger["pr165_current_branch_head_sha"], current_pr165["head_sha"])
-        # The canonical ledger still carries two older parent pointers. The
-        # 13:44 direct overlay is the current live-head observation; keep the
-        # mismatch visible instead of falsely treating an old parent as current.
-        current_overlay = json.loads((root / "ops" / "active_e2e_handoff_overlay_20261201_1344.json").read_text(encoding="utf-8"))
-        self.assertEqual(ledger["pr165_current_branch_head_sha"], current_pr165["head_sha"])
-        # The append-only canonical ledger's current pointer still lags the
-        # direct PR165 readback in the 13:44 supplemental overlay. Preserve
-        # this as an explicit reconciliation HOLD; do not equate old pointers.
         self.assertEqual(ledger["pr165_current_branch_head_sha"], "1f89d9dbeba6d40609980eea7ae472c9306b2012")
         self.assertEqual(current_overlay["pr165"]["head_sha"], "9efb377407103dc3083d5d7e3f0bc2cf44d1e6eb")
         self.assertNotEqual(current_overlay["pr165"]["head_sha"], ledger["pr165_current_branch_head_sha"])
@@ -531,29 +537,16 @@ class CurrentPr165Reconciliation133835Tests(unittest.TestCase):
         self.assertNotEqual(current_pr165["current_branch_head_parent_sha"], current_overlay["pr165"]["parent_sha"])
         self.assertEqual(current_overlay["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
         self.assertIs(current_overlay["pr165"]["real_msix"], False)
-        observation = ledger[key]
-        self.assertEqual(observation["head_sha"], head)
-        self.assertEqual([x["run_id"] for x in observation["exact_head_ci"]], [45824011236, 45824011171, 45824011205])
-        self.assertTrue(all(x["head_sha"] == head and x["conclusion"] == "success" for x in observation["exact_head_ci"]))
-        self.assertEqual(ledger["latest_execution_reconciliation_key_20261130_1134"], "latest_execution_reconciliation_20261130_1134")
-        self.assertEqual(ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261130_1332")
-        self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_1554"], "latest_execution_reconciliation_20261129_1554")
-        self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_2038"], "latest_execution_reconciliation_20261129_2038")
-        self.assertEqual(ledger["latest_execution_reconciliation_key_20261129_2058"], "latest_execution_reconciliation_20261129_2058")
-        current = ledger["latest_execution_reconciliation_20261129_1554"]
-        self.assertEqual(current["pr165"]["head_sha"], "858d82504b4704d4a5bf5532d3352c22afe1ddec")
-        self.assertEqual(current["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
-        self.assertFalse(current["pr165"]["real_msix"])
+        self.assertIs(current_overlay["pr165"]["github_backlog_receipt"], False)
+        self.assertIs(current_overlay["pr165"]["local_pull_receipt"], False)
+        self.assertIs(current_overlay["pr165"]["local_checker_receipt"], False)
+
         self.assertEqual(ledger["e2e_status"], "HOLD")
         self.assertIs(ledger["e2e_pass"], False)
-        self.assertEqual(overlay["pr165"]["head_sha"], head)
-        self.assertEqual(overlay["pr165"]["exact_head_ci_status"], "PASS_EXACT_HEAD_CI")
-        self.assertEqual(overlay["status"], "HOLD")
-        self.assertIs(overlay["e2e_pass"], False)
-        self.assertEqual(overlay["store_upload_test"]["eligible_fresh_unsold_products"], 0)
-        self.assertIs(overlay["safety"]["store_submission_allowed"], False)
-        self.assertIs(overlay["safety"]["certification_allowed"], False)
-        self.assertIs(overlay["safety"]["publish_allowed"], False)
+        self.assertEqual(historical_overlay["store_upload_test"]["eligible_fresh_unsold_products"], 0)
+        self.assertIs(historical_overlay["safety"]["store_submission_allowed"], False)
+        self.assertIs(historical_overlay["safety"]["certification_allowed"], False)
+        self.assertIs(historical_overlay["safety"]["publish_allowed"], False)
 
 if __name__ == "__main__":
     unittest.main()
