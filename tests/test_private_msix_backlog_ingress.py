@@ -18,7 +18,7 @@ PACKAGE_NAME = "OkinawaDesktopTools.FocusSessionDesk"
 PUBLISHER = "CN=TEST_PUBLISHER"
 VERSION = "1.0.0.0"
 STORE_ID = "9PTESTING"
-EXE_BYTES = b"MZ\\x90\\x00synthetic-builder-fixture-not-a-runnable-product"
+EXE_BYTES = bytes.fromhex("4D5A9000") + b"synthetic-builder-fixture-not-a-runnable-product"
 SLUG = "focus-session-desk"
 REQUEST_ID = "app-" + SLUG + "-" + SOURCE_SHA[:12]
 REGISTRATION_TYPE = "MSIX_OR_PWA_APP"
