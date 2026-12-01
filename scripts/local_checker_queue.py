@@ -72,7 +72,7 @@ def _load_local_custody_index(inbox: Path) -> dict:
                     or not isinstance(data.get("source_sha"), str) or not SHA40.fullmatch(data["source_sha"])
                     or not isinstance(data.get("request_id"), str)
                     or not isinstance(data.get("package_version"), str)
-                    or not re.fullmatch(r"\\d{1,5}\\.\\d{1,5}\\.\\d{1,5}\\.\\d{1,5}", data["package_version"])
+                    or not re.fullmatch(r"\d{1,5}\.\d{1,5}\.\d{1,5}\.\d{1,5}", data["package_version"])
                     or not isinstance(data.get("product_slug"), str)
                     or not isinstance(data.get("source_branch"), str)
                     or not data["source_branch"].startswith("codex/")
