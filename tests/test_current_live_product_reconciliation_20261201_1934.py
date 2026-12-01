@@ -74,6 +74,7 @@ class CurrentLiveProductReconciliation1934Tests(unittest.TestCase):
         self.assertFalse(pr["unique_behavior_to_port"])
         self.assertIn("NO_PORT", pr["decision"])
         self.assertEqual([x["conclusion"] for x in pr["exact_head_ci"]], ["success", "success", "success"])
+        self.assertTrue(all(x["head_sha"] == pr["head_sha"] for x in pr["exact_head_ci"]))
         self.assertTrue(all(x["artifact_count"] == 0 for x in pr["exact_head_ci"]))
         custody = (ROOT / ".github" / "workflows" / "e2e-artifact-custody.yml").read_text(encoding="utf-8")
         self.assertIn("active_e2e_handoff_overlay_20261201_1934.json", custody)
@@ -175,6 +176,26 @@ class CurrentLiveProductReconciliation1934Tests(unittest.TestCase):
         self.assertEqual(store["unknown"], 0)
         self.assertEqual(store["error"], 0)
         self.assertIs(store["live_attempt_started"], False)
+
+    def test_post_append_commit_exact_head_ci_resolution_is_green(self):
+        resolution = self.ledger["post_append_commit_ci_resolution_20261201_1934"]
+        self.assertEqual(resolution["head_sha"], "ac5201476ca769046f2ae1bed140f9f473458169")
+        self.assertEqual(resolution["status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(resolution["run_ids"], [46630209097, 46630208754, 46630208738])
+        self.assertEqual(len(resolution["runs"]), 3)
+        for run in resolution["runs"]:
+            self.assertEqual(run["head_sha"], resolution["head_sha"])
+            self.assertIs(run["exact_head_checkout"], True)
+            self.assertEqual(run["conclusion"], "success")
+            self.assertEqual(run["artifact_count"], 0)
+        offline = resolution["runs"][2]
+        self.assertEqual(offline["jobs"][0]["test_count"], 927)
+        self.assertEqual(offline["jobs"][1]["test_count"], 927)
+        self.assertEqual(offline["jobs"][0]["skipped"], 3)
+        self.assertEqual(offline["jobs"][1]["skipped"], 0)
+        self.assertEqual(self.ledger["post_append_commit_ci_status_20261201_1934"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(self.ledger["post_append_commit_ci_head_sha_20261201_1934"], resolution["head_sha"])
+        self.assertEqual(self.overlay["post_append_commit_ci_status"], "PENDING_AFTER_APPEND_COMMIT")
 
     def test_completion_queue_and_safety_flags_remain_fail_closed(self):
         products = [x["product"] for x in self.queue["priority"]]

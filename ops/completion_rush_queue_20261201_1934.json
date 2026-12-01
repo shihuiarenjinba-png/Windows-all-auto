@@ -49,7 +49,9 @@
     "pr246_ahead_by": 6,
     "pr246_behind_by": 10,
     "pr246_superseded": true,
-    "pr246_unique_behavior_to_port": false
+    "pr246_unique_behavior_to_port": false,
+    "post_append_commit_ci_head_sha": null,
+    "post_append_commit_ci_run_ids": []
   },
   "new_product_generation_allowed": false,
   "rules": {
@@ -335,5 +337,6 @@
     "live_started": false
   },
   "current_execution_reconciliation_key": "latest_execution_reconciliation_20261201_1934",
-  "status": "HOLD"
+  "status": "HOLD",
+  "post_append_commit_ci_resolution_recorded_in_canonical_ledger": true
 }

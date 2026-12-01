@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T10:34:27Z",
+  "updated_at_utc": "2026-12-01T10:49:08Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -73509,7 +73509,7 @@
     "post_append_commit_ci_run_ids": [],
     "snapshot_scope": "APPROVED_INFRASTRUCTURE_AND_OPERATIONS_ONLY__NO_PRODUCT_SOURCE_OR_STORE_ASSET_BYTES_CHANGED__NO_PARTNER_CENTER_OR_STORE_WRITE__NO_MERGE_MAIN_RELEASE_FORCE_PUSH_OR_12_24_REPO_TOUCH",
     "current_e2e_status": "HOLD",
-    "observation_summary": "PR165 current HEAD dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4 was directly read and all three exact-head workflows passed: custody 46621065796, transport 46621065941, Offline QA 46621065829 (916 tests on each OS; 3 Windows skips; zero artifacts). This is infrastructure CI only, not product E2E. PR246 is 6 ahead/10 behind the current head and its 1758 overlay/test/workflow additions are superseded; no unique behavior was ported and it remains Draft. Focus PR163 is pre-Identity EXE/GUI only with identity file and export marker 404, Version null. File Integrity PR164 supplies exact-head QA-only GUI/request evidence on candidate c9b0705, but remains test/workflow-only; 00 owns the final source/request freeze. No authoritative four-part Version, real product MSIX, private backlog ingress, local pull/checker/GUI install or user-PC receipt exists. PR242 is 5/97 diverged; its manifest covers only Offline Notes Canary. PR245 is 18/36 diverged, with five reviewed transport blobs reverified identical. Product E2E and Store remain HOLD.",
+    "observation_summary": "PR165 current HEAD dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4 was directly read and all three exact-head workflows passed: custody 46621065796, transport 46621065941, Offline QA 46621065829 (916 tests on each OS; 3 Windows skips; zero artifacts). This is infrastructure CI only, not product E2E. PR246 is 6 ahead/10 behind the current head and its 1758 overlay/test/workflow additions are superseded; no unique behavior was ported and it remains Draft. Focus PR163 is pre-Identity EXE/GUI only with identity file and export marker 404, Version null. File Integrity PR164 supplies exact-head QA-only GUI/request evidence on candidate c9b0705, but remains test/workflow-only; 00 owns the final source/request freeze. No authoritative four-part Version, real product MSIX, private backlog ingress, local pull/checker/GUI install or user-PC receipt exists. PR242 is 5/97 diverged; its manifest covers only Offline Notes Canary. PR245 is 18/36 diverged, with five reviewed transport blobs reverified identical. Product E2E and Store remain HOLD. The append commit ac5201476ca769046f2ae1bed140f9f473458169 then passed all three exact-head workflows (46630209097, 46630208754, 46630208738); Offline QA ran 927 tests on both OSes with 3 Windows skips and 0 Ubuntu skips. The canonical E2E state remains HOLD.",
     "store_upload_test_eligibility": {
       "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
       "eligible_fresh_unsold_products": 0,
@@ -73642,7 +73642,7 @@
         },
         {
           "run_id": 46613515773,
-          "head_sha": "70e6c69292ee9c13e9c8e6748d501f438fb67",
+          "head_sha": "70e6c69292ee9c13ae25703e6748d501f438fb67",
           "conclusion": "success",
           "artifact_count": 0
         }
@@ -74656,7 +74656,7 @@
     "post_append_commit_ci_run_ids": [],
     "snapshot_scope": "APPROVED_INFRASTRUCTURE_AND_OPERATIONS_ONLY__NO_PRODUCT_SOURCE_OR_STORE_ASSET_BYTES_CHANGED__NO_PARTNER_CENTER_OR_STORE_WRITE__NO_MERGE_MAIN_RELEASE_FORCE_PUSH_OR_12_24_REPO_TOUCH",
     "current_e2e_status": "HOLD",
-    "observation_summary": "PR165 current HEAD dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4 was directly read and all three exact-head workflows passed: custody 46621065796, transport 46621065941, Offline QA 46621065829 (916 tests on each OS; 3 Windows skips; zero artifacts). This is infrastructure CI only, not product E2E. PR246 is 6 ahead/10 behind the current head and its 1758 overlay/test/workflow additions are superseded; no unique behavior was ported and it remains Draft. Focus PR163 is pre-Identity EXE/GUI only with identity file and export marker 404, Version null. File Integrity PR164 supplies exact-head QA-only GUI/request evidence on candidate c9b0705, but remains test/workflow-only; 00 owns the final source/request freeze. No authoritative four-part Version, real product MSIX, private backlog ingress, local pull/checker/GUI install or user-PC receipt exists. PR242 is 5/97 diverged; its manifest covers only Offline Notes Canary. PR245 is 18/36 diverged, with five reviewed transport blobs reverified identical. Product E2E and Store remain HOLD.",
+    "observation_summary": "PR165 current HEAD dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4 was directly read and all three exact-head workflows passed: custody 46621065796, transport 46621065941, Offline QA 46621065829 (916 tests on each OS; 3 Windows skips; zero artifacts). This is infrastructure CI only, not product E2E. PR246 is 6 ahead/10 behind the current head and its 1758 overlay/test/workflow additions are superseded; no unique behavior was ported and it remains Draft. Focus PR163 is pre-Identity EXE/GUI only with identity file and export marker 404, Version null. File Integrity PR164 supplies exact-head QA-only GUI/request evidence on candidate c9b0705, but remains test/workflow-only; 00 owns the final source/request freeze. No authoritative four-part Version, real product MSIX, private backlog ingress, local pull/checker/GUI install or user-PC receipt exists. PR242 is 5/97 diverged; its manifest covers only Offline Notes Canary. PR245 is 18/36 diverged, with five reviewed transport blobs reverified identical. Product E2E and Store remain HOLD. The append commit ac5201476ca769046f2ae1bed140f9f473458169 then passed all three exact-head workflows (46630209097, 46630208754, 46630208738); Offline QA ran 927 tests on both OSes with 3 Windows skips and 0 Ubuntu skips. The canonical E2E state remains HOLD.",
     "store_upload_test_eligibility": {
       "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
       "eligible_fresh_unsold_products": 0,
@@ -74789,7 +74789,7 @@
         },
         {
           "run_id": 46613515773,
-          "head_sha": "70e6c69292ee9c13e9c8e6748d501f438fb67",
+          "head_sha": "70e6c69292ee9c13ae25703e6748d501f438fb67",
           "conclusion": "success",
           "artifact_count": 0
         }
@@ -74815,9 +74815,13 @@
     "certification_allowed": false,
     "publish_allowed": false
   },
-  "post_append_commit_ci_status_20261201_1934": "PENDING_AFTER_APPEND_COMMIT",
-  "post_append_commit_ci_run_ids_20261201_1934": [],
-  "post_append_commit_ci_head_sha_20261201_1934": null,
+  "post_append_commit_ci_status_20261201_1934": "PASS_ALL_THREE_RUNS",
+  "post_append_commit_ci_run_ids_20261201_1934": [
+    46630209097,
+    46630208754,
+    46630208738
+  ],
+  "post_append_commit_ci_head_sha_20261201_1934": "ac5201476ca769046f2ae1bed140f9f473458169",
   "pr165_current_branch_head_sha_20261201_1934": "dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4",
   "pr165_current_branch_head_parent_sha_20261201_1934": "c6f2248b1188ba1025f376f2e29afdd45ef94da8",
   "pr165_current_branch_head_ci_status_20261201_1934": "PASS_ALL_THREE_RUNS",
@@ -74826,5 +74830,73 @@
     46621065941,
     46621065829
   ],
-  "pr165_current_branch_head_observed_at_utc_20261201_1934": "2026-12-01T10:34:27Z"
+  "pr165_current_branch_head_observed_at_utc_20261201_1934": "2026-12-01T10:34:27Z",
+  "post_append_commit_ci_observed_at_utc_20261201_1934": "2026-12-01T10:49:08Z",
+  "post_append_commit_ci_resolution_20261201_1934": {
+    "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+    "status": "PASS_ALL_THREE_RUNS",
+    "observed_at_utc": "2026-12-01T10:49:08Z",
+    "run_ids": [
+      46630209097,
+      46630208754,
+      46630208738
+    ],
+    "runs": [
+      {
+        "run_id": 46630209097,
+        "job_id": 142582429521,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46630208754,
+        "job_id": 142582428177,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46630208738,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "artifact_count": 0,
+        "jobs": [
+          {
+            "job_id": 142582427826,
+            "os": "windows-latest",
+            "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+            "exact_head_checkout": true,
+            "conclusion": "success",
+            "test_count": 927,
+            "skipped": 3
+          },
+          {
+            "job_id": 142582428528,
+            "os": "ubuntu-latest",
+            "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+            "exact_head_checkout": true,
+            "conclusion": "success",
+            "test_count": 927,
+            "skipped": 0
+          }
+        ],
+        "test_count": 927,
+        "skipped": 3
+      }
+    ],
+    "product_e2e_status": "HOLD",
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "product_e2e_pass": false
+  }
 }
