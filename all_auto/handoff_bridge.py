@@ -123,11 +123,13 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
     custody_exists=custody_path.exists()
     private_custody_exists=private_custody_path.exists()
     approved_identity_exists=approved_identity_path.exists()
+    if receipt_exists and (custody_exists or private_custody_exists) and not approved_identity_exists:
+        fail("approved-identity.json is required for source-bound transport receipts")
     if (receipt_exists != approved_identity_exists
             or (custody_exists and private_custody_exists)
             or (receipt_exists and not (custody_exists or private_custody_exists))
             or (not receipt_exists and (custody_exists or private_custody_exists))):
-        fail("source-bound Identity and exactly one independent custody receipt are required")
+        fail("central identity and custody receipts must be paired")
     if receipt_exists:
         custody_file = custody_path if custody_exists else private_custody_path
         custody_limit = 16*1024 if custody_exists else 32*1024
