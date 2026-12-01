@@ -635,8 +635,6 @@ def main(argv=None) -> int:
             raise ValueError("LOCAL_WINDOWS_OPERATOR_REQUIRED")
         if args.apply and args.receipt is None:
             raise ValueError("LOCAL_RECEIPT_PATH_REQUIRED")
-            "LOCAL_RECEIPT_EXISTS_OR_LINKED",
-            "LOCAL_RECEIPT_PARENT_UNAVAILABLE",
         if args.apply and args.receipt is not None:
             if args.receipt.is_symlink() or args.receipt.exists():
                 raise ValueError("LOCAL_RECEIPT_EXISTS_OR_LINKED")
@@ -667,6 +665,8 @@ def main(argv=None) -> int:
             "PRIVATE_BACKLOG_DESTINATION_NOT_CONFIGURED",
             "LOCAL_WINDOWS_OPERATOR_REQUIRED",
             "LOCAL_RECEIPT_PATH_REQUIRED",
+            "LOCAL_RECEIPT_EXISTS_OR_LINKED",
+            "LOCAL_RECEIPT_PARENT_UNAVAILABLE",
             "LOCAL_GH_CLI_AUTH_REQUIRED",
             "LOCAL_HANDOFF_BUNDLE_UNAVAILABLE",
             "LOCAL_HANDOFF_BUNDLE_CONTENT_INVALID",
