@@ -70,6 +70,35 @@ python -m scripts.private_msix_backlog_ingress `
 
 The `--apply` path refuses non-Windows execution. The local receipt is create-only. If the remote write succeeds but local receipt creation fails, the command returns HOLD and a later run must read back the same remote reservation/object before it can be considered verified.
 
+## Private backlog → local custody → checker
+
+The paired read path is `scripts.private_msix_backlog_pull`. It checks the same existing repository is private and readable, derives the expected manifest/object paths from the immutable tuple, fetches the manifest and content-addressed object, independently reads the object again, hashes the downloaded bundle, verifies the embedded manifest/Identity/transport/MakeAppx receipts, and stages the exact MSIX through the existing `all_auto.handoff_bridge.stage_bundle` path.
+
+Read-only dry-run:
+
+```powershell
+python -m scripts.private_msix_backlog_pull `
+  --destination-repository "owner/existing-private-repo" `
+  --branch "<backlog-branch>" `
+  --manifest-path "backlog/<slug>/<idempotency-key>/manifest.json"
+```
+
+Local staging on Windows:
+
+```powershell
+python -m scripts.private_msix_backlog_pull `
+  --destination-repository "owner/existing-private-repo" `
+  --branch "<backlog-branch>" `
+  --manifest-path "backlog/<slug>/<idempotency-key>/manifest.json" `
+  --object-path "backlog/<slug>/<idempotency-key>/objects/<package-sha256>.zip" `
+  --inbox "<local-qa-inbox>" `
+  --apply
+```
+
+A successful local pull creates both the package-level `private-backlog-custody.json` and a create-only `.artifact-custody/backlog-<idempotency-key>.json` receipt. The existing `scripts.local_checker_queue` now accepts either the established GitHub Actions artifact receipt or this independently verified private-backlog receipt. It records the backlog reference in the checker receipt; it does not invent a run ID or artifact ID.
+
+The checker remains a preflight only. Its result is still `HOLD` until the separate Windows GUI/install evidence is completed. The pull does not execute the package, sign it, submit it, or change Store state.
+
 ## Status boundaries
 
 `DRY_RUN_READY`, `APPLIED`, and `EXISTING_VERIFIED` prove only this private backlog transport edge. They do **not** prove GitHub Actions artifact custody, local pull, Windows-checker, GUI installation, signing, product E2E, Partner Center draft save, certification, or publishing.
