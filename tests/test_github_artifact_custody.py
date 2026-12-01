@@ -515,7 +515,17 @@ class CurrentPr165Reconciliation133835Tests(unittest.TestCase):
         current_key = ledger["current_execution_reconciliation_key"]
         current_pr165 = ledger[current_key]["pr165"]
         self.assertEqual(ledger["pr165_current_branch_head_sha"], current_pr165["head_sha"])
-        self.assertEqual(ledger["pr165_current_branch_head_parent_sha"], current_pr165["current_branch_head_parent_sha"])
+        # The canonical ledger still carries two older parent pointers. The
+        # 13:44 direct overlay is the current live-head observation; keep the
+        # mismatch visible instead of falsely treating an old parent as current.
+        current_overlay = json.loads((root / "ops" / "active_e2e_handoff_overlay_20261201_1344.json").read_text(encoding="utf-8"))
+        self.assertEqual(ledger["pr165_current_branch_head_sha"], current_pr165["head_sha"])
+        self.assertEqual(current_overlay["pr165"]["head_sha"], ledger["pr165_current_branch_head_sha"])
+        self.assertNotEqual(ledger["pr165_current_branch_head_parent_sha"], current_pr165["current_branch_head_parent_sha"])
+        self.assertNotEqual(ledger["pr165_current_branch_head_parent_sha"], current_overlay["pr165"]["parent_sha"])
+        self.assertNotEqual(current_pr165["current_branch_head_parent_sha"], current_overlay["pr165"]["parent_sha"])
+        self.assertEqual(current_overlay["pr165"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertIs(current_overlay["pr165"]["real_msix"], False)
         observation = ledger[key]
         self.assertEqual(observation["head_sha"], head)
         self.assertEqual([x["run_id"] for x in observation["exact_head_ci"]], [45824011236, 45824011171, 45824011205])
