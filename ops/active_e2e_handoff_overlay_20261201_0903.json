@@ -596,7 +596,11 @@
         "package_version": null,
         "github_return_status": "NOT_APPLIED",
         "approved_identity_readback": "404_NOT_FOUND",
-        "next_stage": "LOCAL_WINDOWS_BUILD_NOT_IMPLEMENTED"
+        "next_stage": "LOCAL_WINDOWS_BUILD_NOT_IMPLEMENTED",
+        "exe_artifact_id": 15377190763,
+        "exe_artifact_sha256": "76cdd2ac6d36059e0d2d3caefc32a30d1975b958ea132fa14a7f21cd05112928",
+        "gui_artifact_id": 15375919553,
+        "gui_artifact_sha256": "2099cb51828a72caffe8516bb053c01e02e4e90242111c832bcc92ec484bb0f5"
       },
       "source_preflight": {
         "pr": 162,
@@ -1695,9 +1699,9 @@
       "candidate_official_identity_status": "UNVERIFIED",
       "candidate_package_version": null,
       "candidate_exe_artifact_id": 15377190763,
-      "candidate_exe_artifact_sha256": "76cddc8cbb4e18bd02c89c06f7a33d1d20f8e15c3a0d7b6b7b2f0a4f1a3e6eab",
+      "candidate_exe_artifact_sha256": "76cdd2ac6d36059e0d2d3caefc32a30d1975b958ea132fa14a7f21cd05112928",
       "candidate_gui_artifact_id": 15375919553,
-      "candidate_gui_artifact_sha256": "2099c4b2b9f5b70a2e6b0d2b9f0f6f7a9f8a8b7c6d5e4f3a2b1c0d9e8f7a6b5c",
+      "candidate_gui_artifact_sha256": "2099cb51828a72caffe8516bb053c01e02e4e90242111c832bcc92ec484bb0f5",
       "pr95_pr115_divergence": {
         "status": "DIVERGED",
         "pr95_head_sha": "73807c8d9c3bf5e9fc4bf6355910512435f3bc20",
@@ -1716,7 +1720,16 @@
       "preflight_artifact_sha256": "9665b7413d26bda6b0177bba5d47d01c8ddcacb9df9320a699e5593c7859fb37",
       "preflight_qa_fixture_class": "QA_FIXTURE_ONLY_NOT_PRODUCT",
       "preflight_product_makeappx_invoked": false,
-      "preflight_product_msix_created": false
+      "preflight_product_msix_created": false,
+      "candidate_exe_artifact_name": "factory-preidentity-exe-file-integrity-ledger-632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_exe_artifact_size_bytes": 11242447,
+      "candidate_exe_workflow_run_id": 46415816419,
+      "candidate_exe_workflow_head_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_gui_artifact_name": "integrity-native-gui-46415907322",
+      "candidate_gui_artifact_size_bytes": 11418954,
+      "candidate_gui_workflow_run_id": 46415907322,
+      "candidate_gui_workflow_head_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "these_are_msix": false
     }
   },
   "factory_product_lane_reconciliation_20261201_0903": {
@@ -1791,9 +1804,9 @@
       "candidate_official_identity_status": "UNVERIFIED",
       "candidate_package_version": null,
       "candidate_exe_artifact_id": 15377190763,
-      "candidate_exe_artifact_sha256": "76cddc8cbb4e18bd02c89c06f7a33d1d20f8e15c3a0d7b6b7b2f0a4f1a3e6eab",
+      "candidate_exe_artifact_sha256": "76cdd2ac6d36059e0d2d3caefc32a30d1975b958ea132fa14a7f21cd05112928",
       "candidate_gui_artifact_id": 15375919553,
-      "candidate_gui_artifact_sha256": "2099c4b2b9f5b70a2e6b0d2b9f0f6f7a9f8a8b7c6d5e4f3a2b1c0d9e8f7a6b5c",
+      "candidate_gui_artifact_sha256": "2099cb51828a72caffe8516bb053c01e02e4e90242111c832bcc92ec484bb0f5",
       "pr95_pr115_divergence": {
         "status": "DIVERGED",
         "pr95_head_sha": "73807c8d9c3bf5e9fc4bf6355910512435f3bc20",
@@ -1812,7 +1825,16 @@
       "preflight_artifact_sha256": "9665b7413d26bda6b0177bba5d47d01c8ddcacb9df9320a699e5593c7859fb37",
       "preflight_qa_fixture_class": "QA_FIXTURE_ONLY_NOT_PRODUCT",
       "preflight_product_makeappx_invoked": false,
-      "preflight_product_msix_created": false
+      "preflight_product_msix_created": false,
+      "candidate_exe_artifact_name": "factory-preidentity-exe-file-integrity-ledger-632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_exe_artifact_size_bytes": 11242447,
+      "candidate_exe_workflow_run_id": 46415816419,
+      "candidate_exe_workflow_head_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_gui_artifact_name": "integrity-native-gui-46415907322",
+      "candidate_gui_artifact_size_bytes": 11418954,
+      "candidate_gui_workflow_run_id": 46415907322,
+      "candidate_gui_workflow_head_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "these_are_msix": false
     }
   },
   "asset_dimension_contract_reconciliation_20261201_0903": {
