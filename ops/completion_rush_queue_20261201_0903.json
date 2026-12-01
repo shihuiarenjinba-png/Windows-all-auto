@@ -150,7 +150,13 @@
         "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_UNAVAILABLE",
         "REAL_PRODUCT_MSIX_NOT_BUILT"
       ],
-      "next_action": "Review and resolve PR95/PR115 divergence, preserve PR160 as candidate, then obtain current-source official Identity and authoritative four-part Version. Do not treat PR162 fixture or PR160 dry-run as product MSIX."
+      "next_action": "Review and resolve PR95/PR115 divergence, preserve PR160 as candidate, then obtain current-source official Identity and authoritative four-part Version. Do not treat PR162 fixture or PR160 dry-run as product MSIX.",
+      "candidate_exe_artifact_id": 15377190763,
+      "candidate_exe_artifact_sha256": "76cdd2ac6d36059e0d2d3caefc32a30d1975b958ea132fa14a7f21cd05112928",
+      "candidate_gui_artifact_id": 15375919553,
+      "candidate_gui_artifact_sha256": "2099cb51828a72caffe8516bb053c01e02e4e90242111c832bcc92ec484bb0f5",
+      "candidate_exe_artifact_is_msix": false,
+      "candidate_gui_artifact_is_msix": false
     },
     {
       "rank": 3,
