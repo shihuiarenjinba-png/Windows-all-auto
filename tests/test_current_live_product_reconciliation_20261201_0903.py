@@ -60,6 +60,11 @@ class CurrentLiveProductReconciliation202612010903Tests(unittest.TestCase):
         self.assertEqual(int(git_text("cat-file", "-s", LEDGER_BLOB_SHA)), LEDGER_BYTES)
         self.assertEqual(self.overlay["canonical_ledger_commit_sha"],
                          "c74b00d426632121770a18f5a7a9d3b61861e303")
+        # Materialize the immutable snapshot commit before checking ancestry.
+        subprocess.run(
+            ["git", "fetch", "--no-tags", "origin", OBSERVED_HEAD],
+            cwd=ROOT, check=True, capture_output=True,
+        )
         subprocess.run(
             ["git", "merge-base", "--is-ancestor", OBSERVED_HEAD, "HEAD"],
             cwd=ROOT, check=True, capture_output=True,
