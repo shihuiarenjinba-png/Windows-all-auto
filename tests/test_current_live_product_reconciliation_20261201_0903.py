@@ -128,6 +128,12 @@ class CurrentLiveProductReconciliation202612010903Tests(unittest.TestCase):
         self.assertEqual(candidate["head_sha"], FILE_CANDIDATE_SOURCE_SHA)
         self.assertEqual(candidate["request_id"], "app-file-integrity-ledger-632d68e490cd")
         self.assertEqual(candidate["request_artifact_id"], 15375744468)
+        direct = self.overlay["direct_source_readback_20261201_0903"]["file_integrity_ledger"]
+        self.assertEqual(direct["candidate_exe_artifact_id"], 15377190763)
+        self.assertEqual(direct["candidate_exe_artifact_sha256"], "76cdd2ac6d36059e0d2d3caefc32a30d1975b958ea132fa14a7f21cd05112928")
+        self.assertEqual(direct["candidate_gui_artifact_id"], 15375919553)
+        self.assertEqual(direct["candidate_gui_artifact_sha256"], "2099cb51828a72caffe8516bb053c01e02e4e90242111c832bcc92ec484bb0f5")
+        self.assertIs(direct["these_are_msix"], False)
         self.assertEqual(candidate["status"], "DRY_RUN")
         self.assertEqual(candidate["package_status"], "NOT_BUILT")
         self.assertEqual(candidate["official_identity_status"], "UNVERIFIED")
