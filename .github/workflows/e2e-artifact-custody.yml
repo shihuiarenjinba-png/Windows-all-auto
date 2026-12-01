@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/github_artifact_custody.py'
       - 'scripts/local_handoff_pull.py'
+      - 'scripts/private_msix_backlog_ingress.py'
+      - 'tests/test_private_msix_backlog_ingress.py'
+      - 'docs/PRIVATE_MSIX_BACKLOG_INGRESS.md'
       - 'scripts/local_checker_queue.py'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
@@ -162,6 +165,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_local_handoff_pull.py' -v
       - name: Local checker handoff contract regression
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
+      - name: Private local MSIX backlog ingress regression
+        run: python -m unittest discover -s tests -p 'test_private_msix_backlog_ingress.py' -v
       - name: Current ledger reconciliation regression 0248
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
       - name: Current ledger reconciliation regression 0440
