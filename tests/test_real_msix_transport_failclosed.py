@@ -64,7 +64,8 @@ def authorize_transport(identity, approval, package_path, receipt, custody=None)
                 return hold("PACKAGE_STRUCTURE_INVALID")
             if z.getinfo("AppxManifest.xml").file_size > 1024 * 1024:
                 return hold("MANIFEST_OVERSIZED")
-            required_assets = {"StoreLogo.png": (50, 50), "Square150.png": (150, 150), "Square44.png": (44, 44)}
+            # Focus and File Integrity source bytes are 300x300 / 150x150 / 44x44; preserve source bytes.
+            required_assets = {"StoreLogo.png": (300, 300), "Square150.png": (150, 150), "Square44.png": (44, 44)}
             for asset, expected_size in required_assets.items():
                 matches = [n for n in members if n.rsplit("/", 1)[-1] == asset]
                 if len(matches) != 1:
@@ -89,6 +90,13 @@ def authorize_transport(identity, approval, package_path, receipt, custody=None)
             "checker": "NOT_VERIFIED", "gui": "NOT_VERIFIED", "e2e_pass": False}
 
 class TransportRegression(unittest.TestCase):
+    @staticmethod
+    def _png_fixture(size):
+        ihdr = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)
+        chunk = b"IHDR" + ihdr
+        return (b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + chunk
+                + struct.pack(">I", zlib.crc32(chunk)) + b"synthetic-fixture-not-production")
+
     def setUp(self):
         self.tmp = TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -103,11 +111,8 @@ class TransportRegression(unittest.TestCase):
         self.approval = {k:self.identity[k] for k in ("request_id","source_sha","name","publisher","store_id")}
         self.approval.update(package_version="1.2.3.4", approved=True)
         with zipfile.ZipFile(self.path, "w") as z:
-            for asset, size in (("StoreLogo.png", 50), ("Square150.png", 150), ("Square44.png", 44)):
-                ihdr = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)
-                chunk = b"IHDR" + ihdr
-                png = b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + chunk + struct.pack(">I", zlib.crc32(chunk))
-                z.writestr("Assets/" + asset, png + b"synthetic-fixture-not-production")
+            for asset, size in (("StoreLogo.png", 300), ("Square150.png", 150), ("Square44.png", 44)):
+                z.writestr("Assets/" + asset, self._png_fixture(size))
             z.writestr("[Content_Types].xml", "<Types/>")
             z.writestr("AppxManifest.xml", '<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"><Identity Name="OkinawaDesktopTools.FileIntegrityLedger" Publisher="CN=46263F21-A700-41DB-8C9B-114C22FB82FC" Version="1.2.3.4"/></Package>')
         digest = hashlib.sha256(self.path.read_bytes()).hexdigest()
@@ -120,9 +125,22 @@ class TransportRegression(unittest.TestCase):
             msix_sha256=digest, run_id=12345, artifact_id=67890)
     def check(self):
         return authorize_transport(self.identity, self.approval, self.path, self.receipt, self.custody)
-    def test_mock_only_preflight_never_e2e(self):
+    def test_300px_source_store_logo_preflight_never_e2e(self):
         self.assertEqual(self.check()["status"], "TRANSPORT_PREFLIGHT_PASS_ONLY")
         self.assertFalse(self.check()["e2e_pass"])
+    def test_50px_store_logo_mismatch_is_rejected(self):
+        with zipfile.ZipFile(self.path, "r") as z:
+            entries = [(i.filename, z.read(i.filename)) for i in z.infolist()]
+        with zipfile.ZipFile(self.path, "w") as z:
+            for name, data in entries:
+                if name.rsplit("/", 1)[-1] == "StoreLogo.png":
+                    data = self._png_fixture(50)
+                z.writestr(name, data)
+        digest = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        self.approval["msix_sha256"] = digest
+        self.receipt["msix_sha256"] = self.receipt["local_sha256"] = digest
+        self.custody["msix_sha256"] = digest
+        self.assertEqual(self.check()["reason"], "STORE_ASSET_DIMENSIONS_MISMATCH")
     def test_missing_store_asset_fails_closed(self):
         with zipfile.ZipFile(self.path, "r") as z:
             entries = [(i.filename, z.read(i.filename)) for i in z.infolist() if not i.filename.endswith("Square44.png")]
