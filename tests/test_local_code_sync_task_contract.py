@@ -81,19 +81,18 @@ class LocalCodeSyncTaskContractTests(unittest.TestCase):
         ):
             self.assertIn(field, self.script)
 
-    def test_cloud_workflow_executes_two_windows_scheduler_runs_and_uploads_only_receipts(self):
-        self.assertIn("runs-on: windows-latest", self.workflow)
-        self.assertIn("push:", self.workflow)
-        self.assertIn("codex/**", self.workflow)
-        self.assertNotIn("codex/36-pr165-restack-identity-intake-local-sync-20261201-0631", self.workflow)
-        self.assertIn("EXACT_HEAD_CHECKOUT=", self.workflow)
-        self.assertIn("run_local_code_sync_task.ps1", self.workflow)
-        self.assertIn("-UseS4U -CloudRunner", self.workflow)
-        self.assertIn("-ExpectedIdempotentReuse", self.workflow)
-        self.assertIn("task_trigger_type = \"SCHEDULED_ONCE\"", self.script)
-        self.assertIn(".local-code-sync/scheduler-runs/*.json", self.workflow)
-        self.assertIn("actions/upload-artifact@v4", self.workflow)
-        self.assertNotIn("actions: write", self.workflow)
+    def test_cloud_regression_workflow_does_not_fabricate_local_scheduler_receipts(self):
+        # The transport workflow is hosted CI, not the user's Windows workstation.
+        # It must not claim to execute the one-shot local Task Scheduler proof.
+        self.assertIn("runs-on: ubuntu-latest", self.workflow)
+        self.assertNotIn("runs-on: windows-latest", self.workflow)
+        self.assertNotIn("-UseS4U -CloudRunner", self.workflow)
+        self.assertNotIn(".local-code-sync/scheduler-runs/*.json", self.workflow)
+        self.assertNotIn("actions/upload-artifact@v4", self.workflow)
+        self.assertIn('$isCloud = $CloudRunner.IsPresent -or ($env:GITHUB_ACTIONS -eq "true")', self.script)
+        self.assertIn('$localPass = (-not $isCloud)', self.script)
+        self.assertIn("local_code_sync_pass = [bool]$localPass", self.script)
+        self.assertIn('task_trigger_type = "SCHEDULED_ONCE"', self.script)
 
 
 if __name__ == "__main__":
