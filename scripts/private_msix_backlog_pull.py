@@ -134,8 +134,13 @@ def pull_private_backlog(destination_repository: str, branch: str, manifest_path
         object_raw = transport.read_file(destination, branch, object_path)
         if not isinstance(object_raw, (bytes, bytearray)):
             return _hold("BACKLOG_OBJECT_NOT_FOUND")
+        object_readback = transport.read_file(destination, branch, object_path)
+        if object_readback != object_raw:
+            return _hold("BACKLOG_OBJECT_READBACK_CHANGED")
         bundle_sha = hashlib.sha256(object_raw).hexdigest()
-        parts = extract_bundle_archive(bytes(object_raw))
+        if hashlib.sha256(object_readback).hexdigest() != bundle_sha:
+            return _hold("BACKLOG_OBJECT_READBACK_SHA_MISMATCH")
+        parts = extract_bundle_archive(bytes(object_readback))
         if parts["manifest_bytes"] != bytes(manifest_raw):
             return _hold("BACKLOG_MANIFEST_OBJECT_MISMATCH")
         manifest_readback = transport.read_file(destination, branch, manifest_path)
@@ -167,6 +172,7 @@ def pull_private_backlog(destination_repository: str, branch: str, manifest_path
             "request_id": request_id,
             "registration_type": registration_type,
             "package_version": package_version,
+            "idempotency_key": idempotency_key,
             "package_sha256": package_sha,
             "package_bytes": package_size,
             "store_submission_allowed": False,
