@@ -22,8 +22,19 @@ class CurrentLiveProductReconciliation1731Tests(unittest.TestCase):
             cls.old = json.loads(cls.old)
 
     def test_append_only_pointer_preserves_prior_snapshot_and_holds_e2e(self):
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
+        # Historical 17:31 snapshot must remain addressable after later
+        # append-only observations advance the global current pointer.
+        latest_key = self.ledger["latest_execution_reconciliation_key"]
+        self.assertEqual(self.ledger["current_execution_reconciliation_key"], latest_key)
+        self.assertTrue(latest_key.startswith("latest_execution_reconciliation_"))
+        latest_suffix = latest_key.removeprefix("latest_execution_reconciliation_")
+        latest_snapshot = self.ledger["latest_execution_reconciliation_" + latest_suffix]
+        current_snapshot = self.ledger["current_execution_reconciliation_" + latest_suffix]
+        if isinstance(latest_snapshot, str):
+            latest_snapshot = json.loads(latest_snapshot)
+        if isinstance(current_snapshot, str):
+            current_snapshot = json.loads(current_snapshot)
+        self.assertEqual(latest_snapshot, current_snapshot)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_1731"], KEY)
         self.assertEqual(self.ledger["current_execution_reconciliation_key_20261201_1731"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_20261201_1731"], self.overlay)
