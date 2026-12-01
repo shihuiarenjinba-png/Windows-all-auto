@@ -25,7 +25,12 @@ class CurrentLiveProductReconciliation0934(unittest.TestCase):
             self.assertEqual(run["head_sha"], head)
             self.assertTrue(run["exact_head"])
             self.assertEqual(run["conclusion"], "success")
-            self.assertEqual(run["exact_head_checkout_log"], "EXACT_HEAD_CHECKOUT=" + head)
+            if "exact_head_checkout_log" in run:
+                self.assertEqual(run["exact_head_checkout_log"], "EXACT_HEAD_CHECKOUT=" + head)
+            else:
+                self.assertTrue(run["jobs"])
+                for job in run["jobs"]:
+                    self.assertEqual(job["exact_head_checkout_log"], "EXACT_HEAD_CHECKOUT=" + head)
         self.assertEqual(p["product_e2e_status"], "HOLD")
         self.assertFalse(p["real_msix"])
         self.assertFalse(p["github_backlog_receipt"])
