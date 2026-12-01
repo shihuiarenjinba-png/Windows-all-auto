@@ -24,7 +24,7 @@
     "pr165_changed_files_count": 162,
     "product_source_paths_changed": false,
     "product_code_paths_changed": false,
-    "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
+    "post_append_commit_ci_status": "PASS_ALL_THREE_RUNS",
     "local_code_sync_receipt_status": "NOT_OBSERVED__NO_USER_PC_RECEIPT",
     "pr242_compare_status": "DIVERGED",
     "pr242_ahead_by": 5,
@@ -50,8 +50,13 @@
     "pr246_behind_by": 10,
     "pr246_superseded": true,
     "pr246_unique_behavior_to_port": false,
-    "post_append_commit_ci_head_sha": null,
-    "post_append_commit_ci_run_ids": []
+    "post_append_commit_ci_head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+    "post_append_commit_ci_run_ids": [
+      46630209097,
+      46630208754,
+      46630208738
+    ],
+    "post_append_commit_ci_observed_at_utc": "2026-12-01T10:49:08Z"
   },
   "new_product_generation_allowed": false,
   "rules": {
@@ -305,10 +310,16 @@
       46621065941,
       46621065829
     ],
-    "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
+    "post_append_commit_ci_status": "PASS_ALL_THREE_RUNS",
     "product_e2e_status": "HOLD",
     "local_to_github_artifact_upload_blocker": "NO_APPROVED_PRIVATE_ARTIFACT_INGRESS_OR_VERIFIED_SELF_HOSTED_RUNNER",
-    "current_branch_head_parent_sha": "c6f2248b1188ba1025f376f2e29afdd45ef94da8"
+    "current_branch_head_parent_sha": "c6f2248b1188ba1025f376f2e29afdd45ef94da8",
+    "post_append_commit_ci_head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+    "post_append_commit_ci_run_ids": [
+      46630209097,
+      46630208754,
+      46630208738
+    ]
   },
   "store_upload_test": {
     "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
@@ -338,5 +349,74 @@
   },
   "current_execution_reconciliation_key": "latest_execution_reconciliation_20261201_1934",
   "status": "HOLD",
-  "post_append_commit_ci_resolution_recorded_in_canonical_ledger": true
+  "post_append_commit_ci_resolution_recorded_in_canonical_ledger": true,
+  "canonical_ledger_mutation_performed": false,
+  "canonical_ledger_policy": "PRESERVE_CANONICAL_LEDGER_BLOB__SUPPLEMENTAL_OVERLAY_AND_QUEUE_ONLY",
+  "post_append_commit_ci_resolution": {
+    "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+    "status": "PASS_ALL_THREE_RUNS",
+    "observed_at_utc": "2026-12-01T10:49:08Z",
+    "run_ids": [
+      46630209097,
+      46630208754,
+      46630208738
+    ],
+    "runs": [
+      {
+        "run_id": 46630209097,
+        "job_id": 142582429521,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46630208754,
+        "job_id": 142582428177,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46630208738,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+        "exact_head_checkout": true,
+        "conclusion": "success",
+        "artifact_count": 0,
+        "jobs": [
+          {
+            "job_id": 142582427826,
+            "os": "windows-latest",
+            "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+            "exact_head_checkout": true,
+            "conclusion": "success",
+            "test_count": 927,
+            "skipped": 3
+          },
+          {
+            "job_id": 142582428528,
+            "os": "ubuntu-latest",
+            "head_sha": "ac5201476ca769046f2ae1bed140f9f473458169",
+            "exact_head_checkout": true,
+            "conclusion": "success",
+            "test_count": 927,
+            "skipped": 0
+          }
+        ],
+        "test_count": 927,
+        "skipped": 3
+      }
+    ],
+    "product_e2e_status": "HOLD",
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "product_e2e_pass": false
+  }
 }

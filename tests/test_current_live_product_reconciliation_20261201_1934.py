@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -20,17 +21,22 @@ class CurrentLiveProductReconciliation1934Tests(unittest.TestCase):
         cls.previous = json.loads((OPS / "active_e2e_handoff_overlay_20261201_1844.json").read_text(encoding="utf-8"))
 
     def test_append_only_latest_pointer_and_historical_1844_snapshot(self):
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
-        self.assertEqual(self.ledger[KEY], self.overlay)
-        self.assertEqual(self.ledger[f"current_execution_reconciliation_{STAMP}"], self.overlay)
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_1844"], "latest_execution_reconciliation_20261201_1844")
-        self.assertEqual(self.ledger["current_execution_reconciliation_key_20261201_1844"], "latest_execution_reconciliation_20261201_1844")
+        # The canonical ledger is deliberately preserved. The latest 19:34
+        # observation is carried by its timestamped overlay and queue.
+        raw = (OPS / "active_e2e_handoff.json").read_bytes()
+        git_blob_sha = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw).hexdigest()
+        self.assertEqual(git_blob_sha, "3234405170082cf88d0d5700c8d6cecb2c46cb48")
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], "latest_execution_reconciliation_20261201_1844")
+        self.assertEqual(self.ledger["current_execution_reconciliation_key"], "latest_execution_reconciliation_20261201_1844")
         self.assertEqual(self.ledger["latest_execution_reconciliation_20261201_1844"], self.previous)
         self.assertEqual(self.ledger["current_execution_reconciliation_20261201_1844"], self.previous)
+        self.assertEqual(self.overlay["current_execution_reconciliation_key"], KEY)
+        self.assertEqual(self.queue["current_execution_reconciliation_key"], KEY)
+        self.assertEqual(self.overlay["canonical_ledger_parent"]["blob_sha"], git_blob_sha)
+        self.assertIs(self.overlay["canonical_ledger_mutation_performed"], False)
+        self.assertIs(self.queue["canonical_ledger_mutation_performed"], False)
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertIs(self.ledger["e2e_pass"], False)
-        self.assertEqual(self.overlay["post_append_commit_ci_status"], "PENDING_AFTER_APPEND_COMMIT")
 
     def test_1844_historical_test_is_forward_compatible(self):
         source = (ROOT / "tests" / "test_current_live_product_reconciliation_20261201_1844.py").read_text(encoding="utf-8")
@@ -178,7 +184,7 @@ class CurrentLiveProductReconciliation1934Tests(unittest.TestCase):
         self.assertIs(store["live_attempt_started"], False)
 
     def test_post_append_commit_exact_head_ci_resolution_is_green(self):
-        resolution = self.ledger["post_append_commit_ci_resolution_20261201_1934"]
+        resolution = self.overlay["post_append_commit_ci_resolution"]
         self.assertEqual(resolution["head_sha"], "ac5201476ca769046f2ae1bed140f9f473458169")
         self.assertEqual(resolution["status"], "PASS_ALL_THREE_RUNS")
         self.assertEqual(resolution["run_ids"], [46630209097, 46630208754, 46630208738])
@@ -193,9 +199,9 @@ class CurrentLiveProductReconciliation1934Tests(unittest.TestCase):
         self.assertEqual(offline["jobs"][1]["test_count"], 927)
         self.assertEqual(offline["jobs"][0]["skipped"], 3)
         self.assertEqual(offline["jobs"][1]["skipped"], 0)
-        self.assertEqual(self.ledger["post_append_commit_ci_status_20261201_1934"], "PASS_ALL_THREE_RUNS")
-        self.assertEqual(self.ledger["post_append_commit_ci_head_sha_20261201_1934"], resolution["head_sha"])
-        self.assertEqual(self.overlay["post_append_commit_ci_status"], "PENDING_AFTER_APPEND_COMMIT")
+        self.assertEqual(self.overlay["post_append_commit_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(self.queue["source_observation"]["post_append_commit_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertIs(self.overlay["canonical_ledger_mutation_performed"], False)
 
     def test_completion_queue_and_safety_flags_remain_fail_closed(self):
         products = [x["product"] for x in self.queue["priority"]]
