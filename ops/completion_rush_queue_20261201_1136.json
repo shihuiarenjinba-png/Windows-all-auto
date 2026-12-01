@@ -118,6 +118,7 @@
       "preflight_version_status": "UNAVAILABLE",
       "product_makeappx_invoked": false,
       "product_msix_created": false,
+      "real_msix": false,
       "store_assets_owner": "00",
       "store_asset_msix_embedding": "NOT_VERIFIED",
       "store_asset_bytes_modified_by_36": false,
