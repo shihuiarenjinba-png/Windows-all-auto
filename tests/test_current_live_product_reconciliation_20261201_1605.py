@@ -20,6 +20,8 @@ class CurrentLiveProductReconciliation1605Tests(unittest.TestCase):
 
     def test_append_only_ledger_pointer_and_global_hold(self):
         self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
+        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
+        self.assertEqual(self.ledger["current_execution_reconciliation_key_20261201_1605"], KEY)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_1605"], KEY)
         self.assertEqual(json.loads(self.ledger[KEY]), self.overlay)
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
