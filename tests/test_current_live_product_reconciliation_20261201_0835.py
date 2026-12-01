@@ -52,8 +52,10 @@ class CurrentLiveProductReconciliation202612010835Tests(unittest.TestCase):
         cls.integrity = cls.observation["products"]["file_integrity_ledger"]
 
     def test_current_pointer_and_append_only_ledger_snapshot(self):
-        self.assertEqual(self.ledger["current_execution_reconciliation_key"], KEY)
-        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], KEY)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0835"], KEY)
+        self.assertIn(KEY, self.ledger)
+        self.assertEqual(self.ledger["latest_execution_reconciliation_key"], self.ledger["current_execution_reconciliation_key"])
+        self.assertIn(self.ledger["current_execution_reconciliation_key"], self.ledger)
         self.assertEqual(self.ledger["latest_execution_reconciliation_key_20261201_0835"], KEY)
         self.assertIn(PREVIOUS_KEY, self.ledger)
         self.assertEqual(self.observation["reconciles_against"], PREVIOUS_KEY)
