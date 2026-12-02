@@ -66,3 +66,33 @@ Windows-all-autoが自動取得・検証し、ローカルPCが引き取り、�
 「初めて実MSIXをFactoryから転送し中央のArtifactへ保存PASS」→
 「ローカル実機MSIX動作/画像取得PASS」→「Partner Center下書き保存PASS」→
 「審査提出PASS」を別々に報告する。下流を推測でPASSへ昇格させない。
+
+
+## Private MSIX ingress contract — 2026-12-02
+
+scripts/private_msix_ingress.py now defines the **contract only** for the missing local MSIX → private backlog edge.
+
+- The input binds product slug, Factory repository/branch/source SHA, deterministic request ID, MSIX_OR_PWA_APP registration type, approved four-part Version, package SHA-256 and the MakeAppx builder receipt.
+- The destination must be explicitly approved, private and create-only. The reservation key binds product + request + source; the object path additionally contains the package SHA-256.
+- An identical replay returns EXISTING_VERIFIED without another write. Different bytes or tuple values under the same reservation return CONFLICT. A separate download/readback must match the uploaded bytes exactly.
+- Dry-run performs zero writes and zero reads. Authentication/transport errors fail closed without echoing exception text or credential material.
+- Tests use an in-memory fake transport only. No production GitHub Actions artifact adapter, private destination, credential, self-hosted runner, or live upload is configured. Do not substitute a public repository or Release, and do not create a GitHub Secret to bypass this gap.
+
+This contract does not build a product MSIX and does not advance the Focus/File gates. Their current-source approved Identity and authoritative four-part Package Version are still missing. A future production adapter requires an approved private destination and explicit authorization for create-only upload plus independent download/readback.
+
+## Operational readback — 2026-12-02 00:32 JST
+
+The existing Factory-origin transport is already implemented by `.github/workflows/factory-msix-intake.yml`, `all_auto/bridge_poll.py`, `all_auto/handoff_bridge.py`, `scripts/local_handoff_pull.py`, and `scripts/local_checker_queue.py`. The separate `scripts/private_msix_ingress.py` fake-transport contract is an optional alternative for locally-originated packages; it is not a prerequisite for the Factory Actions Artifact route.
+
+A live scheduled intake run confirms the current operational blocker:
+- Run 46570735438, job 142380954976, 2026-12-01 12:44:39 JST.
+- The job log shows `FACTORY_READ_TOKEN` empty and prints `HOLD: configure secret FACTORY_READ_TOKEN (actions:read on Factory repositories)`.
+- The Factory transfer, local-QA artifact republish, and artifact-ledger checkpoint steps were all skipped.
+- The current `ops/factory_handoff_ledger.json` contains an empty `processed_artifacts` list.
+- The prior run 46423368001 shows the same empty-secret HOLD.
+
+The product-side gate is earlier still. Focus PR163 exact source `dd052a8bf91cb468a885f0d3109bdf86c08715b2` has no approved Identity file and no authoritative four-part Version. Its observed export probe (run 46604163688, on earlier branch commit `c3a8fbf4d36e986ea26a48704df5a1b0444cfc06`) returned `MSIX_SELECTION_HOLD: approved Identity absent`; this is branch evidence, not an exact-current-source run. File Integrity PR160 exact source `632d68e490cdc7ef4eaff90791c4411015c9d47d` has the same missing Identity/Version state; exact-source export run 46415816443 returned the same HOLD and skipped product MakeAppx.
+
+There is one further producer/consumer dependency after official Identity and Version are available. The current Factory `tools/msix_handoff.py` blob `0973f2b411287e6c82ca9dcc5a48c0673d0ebdeb` emits only `handoff.json` and `package.msix`. Windows-all-auto's current APP consumer requires those plus the exact `approved-identity.json` bytes and `approved_identity_file_sha`. Factory producer PR144 contains that bundle contract but remains a separate Draft and is not integrated into the current Focus PR163 or File PR160 branches. This is an owner-00 dependency; lane 36 must not duplicate or take over Factory producer work.
+
+Therefore the actual sequence is: official source-bound Identity + Version → owner-00 producer bundle integration → real product MSIX → configure `FACTORY_READ_TOKEN` (actions:read on Factory repositories and contents:read on AI-App-Factory) → existing Factory artifact intake → local pull → Windows-checker → GUI and independent evidence. No token value belongs in chat or source control.

@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "observed_at_jst": "2026-12-02T00:32:04+09:00",
+  "observed_at_utc": "2026-12-01T15:32:04Z",
+  "purpose": "Append-only reconciliation of current PR heads, official product Identity/Version gates, existing Factory artifact transport, and exact observed missing transport credential.",
+  "canonical_ledger": {
+    "repository": "shihuiarenjinba-png/Windows-all-auto",
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "byte_length": 3522680,
+    "parent_commit": "dea6f5b5610c6988f68cd6bb2fedfdafe58cdad4",
+    "status": "PRESERVED",
+    "e2e_status": "HOLD",
+    "e2e_pass": false,
+    "note": "Large canonical ledger bytes were not rewritten. This overlay is additive and retains the canonical HOLD."
+  },
+  "pr161": {
+    "number": 161,
+    "branch": "codex/e2e-id-state-classification-20261105",
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "branch_head_matches": true,
+    "exact_head_ci": [
+      {
+        "run_id": 42712757936,
+        "event": "pull_request",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 43403424936,
+        "event": "push",
+        "conclusion": "success"
+      }
+    ],
+    "status": "CI_ONLY_NOT_PRODUCT_E2E"
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "aef2efa646e121d17344dd5c2ad57025204c36a6",
+    "branch_head_matches": true,
+    "compare": {
+      "ahead": 584,
+      "behind": 0,
+      "changed_files": 183
+    },
+    "exact_head_ci": [
+      {
+        "run_id": 46660256737,
+        "name": "Windows E2E transport fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46660256791,
+        "name": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46660256792,
+        "name": "Windows-all-auto Offline QA",
+        "conclusion": "success"
+      }
+    ],
+    "e2e_status": "HOLD",
+    "real_product_msix": false,
+    "local_pull_receipt": false,
+    "windows_checker_receipt": false,
+    "gui_receipt": false
+  },
+  "pr248": {
+    "number": 248,
+    "branch": "codex/private-msix-ingress-contract-20261202",
+    "parent_sha": "8d56c9ee7fd9f2cf0271f71bd57eb037a7dd352e",
+    "head_sha": "8d56c9ee7fd9f2cf0271f71bd57eb037a7dd352e",
+    "state": "OPEN_DRAFT",
+    "exact_head_ci": [
+      {
+        "run_id": 46676792080,
+        "name": "Windows E2E transport fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46676792224,
+        "name": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46676792180,
+        "name": "Windows-all-auto Offline QA",
+        "conclusion": "success"
+      }
+    ],
+    "note": "The current private-ingress contract remains fake-transport contract coverage; it is not evidence of a production upload."
+  },
+  "products": {
+    "focus_session_desk": {
+      "source_pr": 163,
+      "source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY",
+      "approved_identity_status": "NOT_COLLECTED",
+      "approved_identity_file_at_exact_source": "404_NOT_FOUND",
+      "authoritative_package_version": "UNAVAILABLE",
+      "store_assets": "THREE_PNG_PRESENT_BYTES_NOT_REBUILT_OR_REGENERATED",
+      "product_exe_gui_qa": "PASS",
+      "product_msix": "NOT_BUILT",
+      "msix_export_probe": {
+        "run_id": 46604163688,
+        "run_head_sha": "c3a8fbf4d36e986ea26a48704df5a1b0444cfc06",
+        "exact_current_source": false,
+        "selection_result": "MSIX_SELECTION_HOLD: approved Identity absent",
+        "product_build_steps": "SKIPPED"
+      },
+      "package_preflight": "PR126 Focus pin is historical b6b69464a9c7450489338bc7542fd22cf190ed42; it is not the current PR163 source/request tuple.",
+      "delivery_state": "DELIVERY_HOLD"
+    },
+    "file_integrity_ledger": {
+      "source_pr": 160,
+      "source_branch": "codex/integrity-pr115-consolidated-native-bom-20261130",
+      "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "request_id": "app-file-integrity-ledger-632d68e490cd",
+      "source_frozen_by_owner": "00",
+      "approved_identity_status": "NOT_COLLECTED",
+      "approved_identity_file_at_exact_source": "404_NOT_FOUND",
+      "authoritative_package_version": "UNAVAILABLE",
+      "store_assets": "THREE_PNG_PRESENT_VALIDATED_IN_PR162",
+      "native_windows_exe_gui_qa": "PASS",
+      "product_msix": "NOT_BUILT",
+      "msix_export_probe": {
+        "run_id": 46415816443,
+        "run_head_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+        "exact_current_source": true,
+        "selection_result": "MSIX_SELECTION_HOLD: approved Identity absent",
+        "product_build_steps": "SKIPPED"
+      },
+      "package_preflight": {
+        "pr": 162,
+        "head_sha": "f937e1308635c3481db12788fec34241cf8b48f6",
+        "exact_source_request_binding": "PASS",
+        "identity": "MISSING",
+        "version": "UNAVAILABLE",
+        "status": "DELIVERY_HOLD",
+        "product_makeappx_invoked": false,
+        "product_msix_created": false,
+        "exact_head_ci": [
+          46532680404,
+          46532680412
+        ]
+      },
+      "delivery_state": "DELIVERY_HOLD"
+    }
+  },
+  "existing_factory_artifact_transport": {
+    "workflow": ".github/workflows/factory-msix-intake.yml",
+    "implementation_status": "EXISTS",
+    "components": [
+      "all_auto/bridge_poll.py",
+      "all_auto/handoff_bridge.py",
+      "ops/factory_handoff_ledger.json",
+      "scripts/local_handoff_pull.py",
+      "scripts/local_checker_queue.py"
+    ],
+    "latest_observed_run": {
+      "run_id": 46570735438,
+      "created_at_utc": "2026-12-01T03:44:39Z",
+      "created_at_jst": "2026-12-01T12:44:39+09:00",
+      "job_id": 142380954976,
+      "secret": "FACTORY_READ_TOKEN",
+      "secret_value_status": "EMPTY_CONFIRMED_FROM_RUN_LOG",
+      "log_evidence": "FACTORY_READ_TOKEN: [empty]; HOLD: configure secret FACTORY_READ_TOKEN (actions:read on Factory repositories)",
+      "transfer_step": "SKIPPED",
+      "republish_local_qa_artifact_step": "SKIPPED",
+      "checkpoint_step": "SKIPPED"
+    },
+    "prior_run": {
+      "run_id": 46423368001,
+      "job_id": 141863959774,
+      "secret_value_status": "EMPTY_CONFIRMED_FROM_RUN_LOG",
+      "transfer_step": "SKIPPED",
+      "republish_local_qa_artifact_step": "SKIPPED"
+    },
+    "artifact_ledger": {
+      "path": "ops/factory_handoff_ledger.json",
+      "blob_sha": "c4eb580a8c07054f840e7464c2eef3febe443b0c",
+      "content": {
+        "schema_version": 1,
+        "processed_artifacts": []
+      }
+    },
+    "required_secret_permissions": {
+      "factory_repositories": "actions:read",
+      "ai_app_factory_additional": "contents:read"
+    },
+    "next_operational_action": "Repository owner must configure the fine-grained FACTORY_READ_TOKEN secret in Windows-all-auto Actions secrets; never paste token bytes into chat or repository files."
+  },
+  "producer_consumer_contract": {
+    "current_factory_msix_handoff_blob_sha": "0973f2b411287e6c82ca9dcc5a48c0673d0ebdeb",
+    "current_factory_msix_handoff_outputs": [
+      "handoff.json",
+      "package.msix"
+    ],
+    "current_factory_msix_handoff_includes_approved_identity": false,
+    "producer_contract_pr": {
+      "number": 144,
+      "head_sha": "bbbfcf35fac714916b470178647c9e04ed3dc6ec",
+      "state": "OPEN_DRAFT",
+      "provides": [
+        "approved-identity.json exact bytes",
+        "approved_identity_file_sha Git blob SHA"
+      ],
+      "integrated_into_focus_pr163_branch": false,
+      "integrated_into_file_pr160_branch": false,
+      "owner": "00",
+      "action_for_lane_36": "Do not modify Factory producer/product source; coordinate consumer contract only after owner 00 integrates producer bundle."
+    },
+    "windows_all_auto_consumer": {
+      "bridge_poll_blob_sha": "08d8f3111208537ee1468ea80c2f855389f31e26",
+      "requires_exact_artifact_members": [
+        "handoff.json",
+        "package.msix",
+        "approved-identity.json"
+      ],
+      "requires_approved_identity_file_sha": true,
+      "mismatch_result": "APP_HANDOFF_ARTIFACT_FILE_SET_INVALID_OR_APPROVED_IDENTITY_BLOB_SHA_MISMATCH"
+    }
+  },
+  "private_msix_ingress_contract": {
+    "implementation": "FAKE_TRANSPORT_ONLY",
+    "production_adapter": false,
+    "role": "Optional alternative for a locally-originated package; not a prerequisite for the existing Factory Actions Artifact route.",
+    "correction": "The existing Factory-origin artifact route is already implemented. Its operational blocker is the empty FACTORY_READ_TOKEN, while product MSIX generation remains blocked earlier by missing approved Identity and Version."
+  },
+  "local_windows": {
+    "local_pull": "NOT_RUN",
+    "local_artifact_custody_receipt": false,
+    "windows_checker": "NOT_RUN",
+    "gui_install_or_launch": "NOT_RUN",
+    "independent_ack": false,
+    "e2e_pass": false
+  },
+  "store_upload_test": {
+    "products_total": 2,
+    "eligible_ready": 0,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "next_action_order": [
+    "00: obtain or return authoritative Partner Center approved Identity and four-part Package Version for the exact current Focus PR163 and File PR160 source/request tuples; do not infer values.",
+    "00: integrate the existing PR144 producer-side approved-Identity artifact bundle into the current Factory source/preflight lineage; lane 36 must not duplicate or take ownership of this work.",
+    "Repository owner: configure FACTORY_READ_TOKEN with actions:read on Factory repositories and contents:read on AI-App-Factory.",
+    "After all pre-build gates pass: produce real product MSIX, then use the existing Factory Actions artifact intake, local pull, Windows-checker, GUI and independent evidence path."
+  ],
+  "safety": {
+    "canonical_ledger_rewritten": false,
+    "product_source_modified": false,
+    "product_png_modified": false,
+    "version_inferred": false,
+    "real_product_msix_created": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "main_or_release_modified": false,
+    "merge_or_force_push": false,
+    "protected_12_24_repositories_touched": false
+  }
+}
