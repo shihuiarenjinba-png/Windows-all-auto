@@ -114,7 +114,59 @@
     "local_gui_install_receipt_observed": false,
     "local_windows_execution_receipt_observed": false,
     "signature_verified": false,
-    "note": "All three CI runs checked out the exact current head. They validate repository contracts and tests only; they do not create a real product MSIX or establish local Windows Product E2E."
+    "note": "All three CI runs checked out the exact current head. They validate repository contracts and tests only; they do not create a real product MSIX or establish local Windows Product E2E.",
+    "post_append_commit_sha": "e3b56b402fdddaaef40e9ae12633cf6127c5062d",
+    "post_append_commit_ci_status": "PASS_ALL_THREE_RUNS",
+    "post_append_commit_ci_run_ids": [
+      46865738948,
+      46865739035,
+      46865738989
+    ],
+    "post_append_commit_ci": [
+      {
+        "run_id": 46865739035,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "e3b56b402fdddaaef40e9ae12633cf6127c5062d",
+        "conclusion": "success",
+        "job_id": 143406504170,
+        "new_reconciliation_tests": 12,
+        "artifact_count": 0,
+        "html_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46865739035"
+      },
+      {
+        "run_id": 46865738989,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "e3b56b402fdddaaef40e9ae12633cf6127c5062d",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "os": "ubuntu-latest",
+            "job_id": 143406504291,
+            "conclusion": "success",
+            "tests": 1055
+          },
+          {
+            "os": "windows-latest",
+            "job_id": 143406504794,
+            "conclusion": "success",
+            "tests": 1055,
+            "skipped": 3
+          }
+        ],
+        "artifact_count": 0,
+        "html_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46865738989"
+      },
+      {
+        "run_id": 46865738948,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "e3b56b402fdddaaef40e9ae12633cf6127c5062d",
+        "conclusion": "success",
+        "job_id": 143406504250,
+        "new_reconciliation_tests": 12,
+        "artifact_count": 0,
+        "html_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46865738948"
+      }
+    ]
   },
   "pr161": {
     "number": 161,
@@ -587,8 +639,12 @@
   },
   "snapshot_scope": "OPS_ONLY_APPEND_ONLY_RECONCILIATION_AND_CI_WORKFLOW_WIRING__NO_PRODUCT_CODE_OR_ASSET_WRITES",
   "next_action": "Keep E2E HOLD. Focus: lane 00 must provide a newly approved Identity bound to exact PR163 source/request; lane 36 must obtain authoritative four-part Version through authenticated read-only Partner Center readback when the originating browser context is available. File Integrity: lane 00 must freeze one source/request tuple across PR115/PR160/PR164; PR164 product main.py, manifest and three PNG blobs are identical to PR160, but 36 will not select or repin the source. PR167 is already the completed external-Identity handoff/preflight contract; do not repeat it. After reconciliation, 36 should create a Draft successor from current PR165 head and selectively port PR249 private backlog ingress production code, manually reconciling shared files; no blind merge/cherry-pick. No approved private destination or verified self-hosted runner exists. No real MSIX, local receipt, Store dry-run, submission, certification or publish.",
-  "snapshot_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
-  "snapshot_commit_ci_run_ids": [],
+  "snapshot_commit_ci_status": "PASS_ALL_THREE_RUNS_ON_PRE_STATUS_RECORD_HEAD",
+  "snapshot_commit_ci_run_ids": [
+    46865738948,
+    46865739035,
+    46865738989
+  ],
   "pr167": {
     "number": 167,
     "repository": "shihuiarenjinba-png/AI-App-Factory",
@@ -675,5 +731,20 @@
       "source_branch": "codex/signal-sprint-frozen-source-ref-20261124"
     },
     "note": "The top-level active_product is explicitly historical-only, not a current request. The current Signal Sprint nested projection remains source 1a349faa.../request game-signal-sprint-1a349faa.... The canonical current_priority_products Focus/File source pins predate the live PR163/PR160/PR164 readback; this overlay records the refreshed operational state without mutating the canonical ledger."
-  }
+  },
+  "intermediate_test_failures": [
+    {
+      "head_sha": "93f8ceb64dbeea09d920db7fdf9b954c24145857",
+      "run_ids": [
+        46865570280,
+        46865570352,
+        46865570443
+      ],
+      "cause": "The first 1937 test run found that queue.current_execution_reconciliation_key still carried the 1640 key.",
+      "resolution_commit_sha": "e3b56b402fdddaaef40e9ae12633cf6127c5062d",
+      "resolution": "Set the queue top-level and source_observation reconciliation keys to latest_execution_reconciliation_20261202_1937, then reran custody, transport and Windows/Ubuntu Offline QA on the exact corrected head.",
+      "product_code_or_asset_impact": false
+    }
+  ],
+  "status_record_commit_ci_status": "PENDING_AFTER_STATUS_RECEIPT_UPDATE"
 }
