@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261203_0358.json",
+  "observed_at_utc": "2026-12-02T18:58:29Z",
+  "record_type": "CURRENT_EXECUTION_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261203_0358",
+  "reconciles_against": "latest_execution_reconciliation_20261202_2138",
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "mutation_performed": false,
+    "current_active_product": null,
+    "active_product_is_historical_only": true,
+    "historical_active_product": {
+      "slug": "signal-sprint",
+      "source_sha": "c058cbf7fe38e02d929c67d047d717ff74bd522e",
+      "request_id": "game-signal-sprint-c058cbf7fe38e02d929c67d047d717ff74bd522e",
+      "status": "HOLD"
+    },
+    "current_signal_sprint_projection": {
+      "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "source_branch": "codex/signal-sprint-frozen-source-ref-20261124"
+    },
+    "focus_file_projection_status": "RECONCILED_IN_APPEND_ONLY_OVERLAY_20261203_0358",
+    "note": "The canonical central ledger remains unchanged and HOLD. Its top-level Signal Sprint pointer is historical only. Focus and File are reconciled against live product PR/source/request/Identity readbacks in this append-only overlay; do not promote E2E."
+  },
+  "previous_overlay": "ops/active_e2e_handoff_overlay_20261203_0232.json",
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "branch_ref_compare": "IDENTICAL",
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46866388108,
+        "workflow": "artifact custody",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46866388409,
+        "workflow": "transport regression",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46866388146,
+        "workflow": "offline QA",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "artifact_count": 0,
+        "windows_tests": 1055,
+        "windows_skipped": 3,
+        "ubuntu_tests": 1055
+      }
+    ],
+    "product_e2e_pass": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "signature_verified": false
+  },
+  "pr161": {
+    "number": 161,
+    "branch": "codex/e2e-id-state-classification-20261105",
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "branch_ref_compare": "IDENTICAL",
+    "state": "OPEN_DRAFT",
+    "available_commit_workflow_run": {
+      "run_id": 42712757936,
+      "conclusion": "success",
+      "scope": "Offline QA only",
+      "artifact_count": 0
+    },
+    "product_e2e_pass": false
+  },
+  "pr171": {
+    "number": 171,
+    "branch": "codex/ollama-local-qa-supervisor-20261116",
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "branch_ref_compare": "IDENTICAL",
+    "state": "OPEN_DRAFT",
+    "available_commit_workflow_run": {
+      "run_id": 44437197470,
+      "conclusion": "success",
+      "scope": "Offline QA only",
+      "artifact_count": 0
+    },
+    "additional_push_run": {
+      "run_id": 44437190317,
+      "conclusion": "success",
+      "scope": "Offline QA only",
+      "artifact_count": 0
+    },
+    "fresh_unsold_store_test_eligible_products": 0,
+    "store_batch": {
+      "total": 2,
+      "dry_run_done": 0,
+      "draft_saved": 0,
+      "hold": 2,
+      "unknown": 0,
+      "error": 0
+    },
+    "live_started": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "pr255": {
+    "number": 255,
+    "branch": "codex/private-msix-backlog-current-pr165-20261202-2031",
+    "head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
+    "base_pr": 165,
+    "base_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "branch_ref_compare": "IDENTICAL",
+    "ahead_of_parent": 9,
+    "behind_parent": 0,
+    "draft": true,
+    "exact_head_ci_status": "PUSH_OFFLINE_QA_PASS__PULL_REQUEST_EVENT_RUNS_NOT_OBSERVED",
+    "exact_head_ci": [
+      {
+        "run_id": 46934112274,
+        "run_number": 5148,
+        "event": "push",
+        "workflow": "Windows-all-auto Offline QA",
+        "head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
+        "conclusion": "success",
+        "artifact_count": 0,
+        "windows_job": {
+          "job_id": 143650903738,
+          "conclusion": "success",
+          "tests": 1099,
+          "skipped": 3,
+          "exact_head_checkout": "679aca08254227e08f1e063abfc83826d5e519cb"
+        },
+        "ubuntu_job": {
+          "job_id": 143650903854,
+          "conclusion": "success",
+          "tests": 1099,
+          "exact_head_checkout": "679aca08254227e08f1e063abfc83826d5e519cb"
+        }
+      }
+    ],
+    "pull_request_event_runs_observed": [],
+    "combined_statuses_observed": [],
+    "previous_head_ci": {
+      "head_sha": "8753a5e5406c23c9bcf0ef3ff7d6784e4c571b60",
+      "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+      "runs": [
+        {
+          "run_id": 46884513757,
+          "workflow": "artifact custody",
+          "conclusion": "success",
+          "artifact_count": 0
+        },
+        {
+          "run_id": 46884513770,
+          "workflow": "transport regression",
+          "conclusion": "success",
+          "artifact_count": 0
+        },
+        {
+          "run_id": 46884514130,
+          "workflow": "offline QA",
+          "conclusion": "success",
+          "artifact_count": 0
+        }
+      ],
+      "additional_push_qa": {
+        "run_id": 46894280196,
+        "workflow": "offline QA",
+        "conclusion": "success",
+        "artifact_count": 0
+      }
+    },
+    "specialized_workflows": [
+      {
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "status": "NOT_OBSERVED_FOR_CURRENT_HEAD"
+      },
+      {
+        "workflow": "Windows E2E transport fail-closed regression",
+        "status": "NOT_OBSERVED_FOR_CURRENT_HEAD"
+      }
+    ],
+    "implementation_scope": "PRIVATE_BACKLOG_INGRESS_PULL_AND_CUSTODY_CHECKER_CONTRACT_ONLY",
+    "product_e2e_pass": false,
+    "real_product_msix_received": false
+  },
+  "pr249": {
+    "head_sha": "6e4b01ef8e036fc9d4ce3f92f0e7d97707c55f51",
+    "compare_to_current_pr165": {
+      "status": "diverged",
+      "ahead_by": 22,
+      "behind_by": 16,
+      "merge_base": "96aa1c5bc2604ed919a30315d67e4c305c1325e3"
+    },
+    "blind_merge_allowed": false
+  },
+  "products": {
+    "focus_session_desk": {
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "rank": 1,
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_pr": 163,
+      "current_source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+      "current_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity_readback": "404_NOT_FOUND",
+      "authoritative_package_version": null,
+      "manifest_package_version_field_present": false,
+      "real_msix": false,
+      "preidentity_exe_gui_evidence": {
+        "status": "PASS",
+        "run_id": 46604896538,
+        "artifact_id": 15465671604,
+        "artifact_zip_sha256": "dadafceabd06ae4d5b551e2e9a398f4da0428f8d6a26498c2b84870a37cccee7",
+        "executable": "focus-session-desk.exe",
+        "exe_sha256": "fb489e572b246d98848c9f5be2a3fd79ba8d0a24041799c1420ccd7f0114806c",
+        "request_id": "app-focus-session-desk-dd052a8bf91c",
+        "request_sha256": "df927aead9400c80011ff9d4720e916fc568aef88ba1c10f5824ee83f0bbdbb7",
+        "request_scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY",
+        "status_in_receipt": "EXE_QA_UNSIGNED",
+        "official_identity_status": "NOT_COLLECTED",
+        "package_version": null,
+        "msix_status": "NOT_BUILT"
+      },
+      "historical_identity": {
+        "source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+        "request_id": "app-focus-session-desk-8b00bc4e9082",
+        "blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+        "reusable_for_current_source": false
+      },
+      "store_assets": {
+        "status": "PRESENT_AND_BLOB_VERIFIED",
+        "validation": "PASS",
+        "owner": "00",
+        "blobs": {
+          "StoreLogo_png": "8017427aabf0e30168a88353588dc2ffdc2cba6d",
+          "Square150_png": "c6060306f202b662831039b95b1352689da023c7",
+          "Square44_png": "466a795ea01e34a28ac1db9aa7dcf3308464dbd0"
+        },
+        "modified_by_36": false
+      },
+      "official_identity_status": "NOT_COLLECTED",
+      "partner_center_readback": "NOT_PERFORMED_ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE",
+      "current_source_approved_identity_path": "products/focus-session-desk/store/approved-identity.json",
+      "current_source_manifest_blob_sha": "841a4b3757e7769a8fe3a9753b1442632f49ac31"
+    },
+    "file_integrity_ledger": {
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "rank": 2,
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "formal_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_request_id": "app-file-integrity-ledger-632d68e490cd",
+      "qa_successor_pr": 164,
+      "qa_successor_sha": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+      "qa_successor_request_id": "app-file-integrity-ledger-c9b0705b44ec",
+      "qa_successor_is_source_freeze": false,
+      "approved_identity_readbacks": {
+        "pr115": "404_NOT_FOUND",
+        "pr160": "404_NOT_FOUND",
+        "pr164": "404_NOT_FOUND"
+      },
+      "authoritative_package_version": null,
+      "manifest_package_version_field_present": false,
+      "owner_00_source_freeze_confirmed": true,
+      "real_msix": false,
+      "native_exe_gui_evidence": {
+        "status": "PASS",
+        "source_pr": 160,
+        "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+        "run_id": 46415907322,
+        "artifact_id": 15375919553,
+        "artifact_zip_sha256": "2099cb51828a72caffe8516bb053c01e02e4e90242111c832bcc92ec484bb0f5",
+        "exe_sha256": "3c4a70f5b84c286a298abb476a261240c5e309531b00e4fb7f39536f654d4a25",
+        "msix_status": "NOT_BUILT",
+        "visual_review_required": true
+      },
+      "store_assets": {
+        "status": "PRESENT_AND_BLOB_VERIFIED",
+        "validation": "PASS",
+        "owner": "00",
+        "blobs": {
+          "StoreLogo_png": "e3c9a9426a1971f21175b9b045d4d5fef83f97d5",
+          "Square150_png": "df892bd2fcf7b56f9facd94054b2b1385313b030",
+          "Square44_png": "d57e7a25d2a9eaa2b54d00c610f3a1ad7d4a4d49"
+        },
+        "modified_by_36": false
+      },
+      "current_frozen_source_pr": 160,
+      "current_frozen_source_branch": "codex/integrity-pr115-consolidated-native-bom-20261130",
+      "current_frozen_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "current_frozen_request_id": "app-file-integrity-ledger-632d68e490cd",
+      "source_freeze_status": "CONFIRMED_BY_OWNER_00",
+      "owner_00_source_freeze_comment_id": 7315501240,
+      "owner_00_source_freeze_comment_url": "https://github.com/shihuiarenjinba-png/AI-App-Factory/pull/164#issuecomment-7315501240",
+      "manifest_blob_sha": "57432d9277b99fe7a5ea8ccbc4eaedd4c0ab6aa3",
+      "source_request_artifact": {
+        "artifact_id": 15375744468,
+        "artifact_zip_sha256": "f384caccf3411d43a66904211656e316d53b2edf076d3b7f8bbb82bbc8ae98cd",
+        "package_request_sha256": "85ae876840dca916f4dd26319de2f4db36acc93adbb07b2c24bc0ef6ada65e56",
+        "provisioner_dry_run_receipt_sha256": "7fcd4824bc150d8dd5139d0642814c5e6bd30c49c4bb2099645b692c6720799",
+        "request_id": "app-file-integrity-ledger-632d68e490cd",
+        "source_branch": "codex/integrity-pr115-consolidated-native-bom-20261130",
+        "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+        "registration_route": "MSIX_OR_PWA_APP",
+        "route_status": "ROUTE_METADATA_ONLY",
+        "dry_run": true,
+        "package_status": "NOT_BUILT",
+        "package_sha256": null,
+        "official_identity_status": "UNVERIFIED",
+        "official_store_id": null,
+        "official_name": null,
+        "official_publisher": null,
+        "official_version": null,
+        "github_return_status": "NOT_APPLIED"
+      },
+      "supplementary_qa_evidence": {
+        "qa_only_pr": 164,
+        "qa_only_sha": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+        "run_id": 46612565728,
+        "artifact_id": 15468922965,
+        "artifact_zip_sha256": "84a2f12d8c268c53b6966402e8aa672f8f773350e46a3755a53fa875ff03f689",
+        "qa_only_request_id": "app-file-integrity-ledger-c9b0705b44ec",
+        "product_source_promotion": false
+      }
+    },
+    "prism_route_3d": {
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "current_source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+      "request_id": "3d-prism-route-3d-b03ce7b16c3f",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "physical_qa_sessions": "0/6",
+      "package_version": null,
+      "real_msix": false,
+      "old_source_identity_reuse_allowed": false,
+      "repository_touched_this_run": false
+    },
+    "signal_sprint": {
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "current_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "real_windows_uia_pass": false,
+      "package_version": null,
+      "real_msixvc": false,
+      "repository_touched_this_run": false
+    }
+  },
+  "factory_preflight": {
+    "repository": "shihuiarenjinba-png/AI-App-Factory",
+    "pr": 169,
+    "head_sha": "ee148084ade70fdd69d4ca005b3f976ad46b48ee",
+    "run_id": 46878210243,
+    "conclusion": "success",
+    "artifact_id": 15600268400,
+    "artifact_sha256": "1b9c48a74cf9c4b82cdf8d41a524eadb5d29f9d74dc8b452be6e79ade2f2dadb",
+    "focus_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+    "focus_request_id": "app-focus-session-desk-dd052a8bf91c",
+    "file_source_sha": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+    "file_request_id": "app-file-integrity-ledger-c9b0705b44ec",
+    "focus_and_file_png_validation": "PASS",
+    "focus_and_file_request_binding": "PASS",
+    "focus_and_file_approved_identity": "MISSING",
+    "focus_and_file_version": "UNAVAILABLE",
+    "msix_in_artifact": "QA_FIXTURE_ONLY_NOT_PRODUCT",
+    "real_product_msix": false
+  },
+  "authoritative_version_discovery": {
+    "status": "NO_AUTHORITATIVE_FOUR_PART_VERSION_FOUND_IN_REVIEWED_GITHUB_EVIDENCE",
+    "focus_current_source_identity_readback": "404_NOT_FOUND",
+    "focus_current_manifest_package_version_field_present": false,
+    "file_current_source_identity_readbacks": {
+      "pr115": "404_NOT_FOUND",
+      "pr160": "404_NOT_FOUND",
+      "pr164": "404_NOT_FOUND"
+    },
+    "file_current_manifest_package_version_field_present": false,
+    "file_pr160_request_artifact_version": null,
+    "partner_center_readback": "NOT_PERFORMED_ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE",
+    "browser_context_probe": "FAILED_ORIGINATING_BROWSER_CONTEXT_REQUIRED",
+    "local_cdp_diagnose": "NOT_RUN_LOCAL_WINDOWS_SHELL_UNAVAILABLE",
+    "version_inferred": false,
+    "version_guessed": false
+  },
+  "private_backlog": {
+    "implementation_pr": 255,
+    "implementation_head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
+    "branch_ref_compare": "IDENTICAL",
+    "base_pr": 165,
+    "base_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "ahead_of_parent": 9,
+    "behind_parent": 0,
+    "exact_head_ci_status": "PUSH_OFFLINE_QA_PASS__PULL_REQUEST_EVENT_RUNS_NOT_OBSERVED",
+    "exact_head_push_qa_run_id": 46934112274,
+    "ingress_and_pull_contract": "PRESENT_IN_DRAFT",
+    "destination_environment_configured": false,
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "remote_write_performed": false,
+    "real_product_msix_received": false,
+    "private_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "dry_run_default": true,
+    "apply_requires_local_windows_operator": true,
+    "public_release_upload_allowed": false,
+    "offline_tests_observed": [
+      "test_dry_run_performs_zero_remote_writes",
+      "test_missing_authoritative_version_is_rejected",
+      "test_public_or_archived_target_is_rejected_before_writes",
+      "test_readback_byte_mutation_fails_closed",
+      "test_private_backlog_readback_stages_exact_msix_and_checker_accepts_custody"
+    ],
+    "note": "The adapter and checker path are implemented and offline-fixture tested. No real product MSIX, approved private destination, verified self-hosted runner, remote write, private receipt, local pull, checker or GUI install exists."
+  },
+  "local_code_sync": {
+    "status": "HOLD_STALE_SUCCESSOR_NO_FOCUS_FILE_TARGET_OR_USER_PC_RECEIPT",
+    "implementation_pr": 242,
+    "implementation_head_sha": "4599ac4d8b47291e342a5e24fa42b3fce43d246e",
+    "base_sha": "b993aa574db061f88fb8da83ba48f2a22b727ab9",
+    "compare_to_current_pr165": {
+      "status": "diverged",
+      "ahead_by": 5,
+      "behind_by": 142,
+      "merge_base": "b993aa574db061f88fb8da83ba48f2a22b727ab9"
+    },
+    "manifest_path": "ops/local_code_sync_manifest_20261130.json",
+    "manifest_blob_sha": "86fa68801283251fc26fdea5c65ddb484326319d",
+    "manifest_targets": [
+      "offline-notes-canary"
+    ],
+    "focus_file_targets_present": false,
+    "user_pc_receipt": false,
+    "local_workstation_execution_verified": false,
+    "note": "PR242 remains 142 commits behind and diverged from current PR165. Its manifest contains only Offline Notes Canary; it is not a Focus/File local code-sync receipt."
+  },
+  "asset_ownership": {
+    "png_owner": "00",
+    "png_generation_or_modification_by_36": false,
+    "current_blob_readback_performed": true
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "live_started": false
+  },
+  "safety": {
+    "live_partner_center_write_allowed": false,
+    "partner_center_write_performed": false,
+    "identity_write_allowed": false,
+    "version_inference_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_write_performed": false,
+    "release_write_performed": false,
+    "force_push_performed": false,
+    "twelve_repo_touched": false,
+    "twentyfour_repo_touched": false,
+    "prism_repo_touched": false,
+    "game_gdk_repo_touched": false,
+    "godot_repo_touched": false,
+    "png_generation_or_modification": false,
+    "product_code_changed": false,
+    "private_backlog_remote_write_performed": false,
+    "secrets_read": false,
+    "partner_center_readback_performed": false
+  },
+  "next_action": "Focus Session Desk remains rank 1: current source PR163 has no approved Identity file and no authoritative Package Version; run local partner_center_cdp diagnose, then verify official Identity/Publisher/PFN/four-part Version read-only before any MSIX. File Integrity Ledger is rank 2: owner 00 has now explicitly frozen PR160 SHA 632d68e... and request app-file-integrity-ledger-632d68e490cd; do not wait for another source-freeze decision, but current-source approved Identity and authoritative Version are still missing. PR255's private backlog ingress/pull/checker contract is present, but no destination, real MSIX, remote transfer or local receipt exists. Keep HOLD; no Store submission, certification, publish, merge, force push, or protected 12/24 repository access.",
+  "partner_center_readonly_diagnostic": {
+    "requested_local_command": "partner_center_cdp diagnose",
+    "execution_status": "NOT_RUN_NO_LOCAL_WINDOWS_SHELL_OR_CDP_SESSION",
+    "connected_browser_probe": "FAILED_ORIGINATING_BROWSER_CONTEXT_REQUIRED",
+    "diagnostic_detail": "The connected Browser list_tabs call failed because the originating browser context was unavailable. This run has no local Windows shell or Edge/CDP session; no Partner Center tab was read.",
+    "partner_center_tab_readback_performed": false,
+    "official_store_id_verified": false,
+    "package_identity_name_verified": false,
+    "publisher_verified": false,
+    "publisher_display_name_verified": false,
+    "package_family_name_verified": false,
+    "authoritative_four_part_version_verified": false,
+    "microsoft_login_page_observed": false,
+    "login_prompt_issued": false,
+    "credentials_requested": false,
+    "next": "Run partner_center_cdp diagnose on the local Windows operator machine. If the existing authenticated Edge/CDP context is available, perform read-only verification of the existing Focus product; do not create a duplicate product or reuse the historical Identity."
+  }
+}
