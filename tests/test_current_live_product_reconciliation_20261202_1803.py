@@ -68,7 +68,7 @@ class CurrentLiveProductReconciliation1803Tests(unittest.TestCase):
         self.assertEqual(p171["exact_head_ci"]["pull_request_run_id"], 44437197470)
         self.assertEqual(p171["exact_head_ci"]["push_head_sha"], p171["head_sha"])
         self.assertEqual(p171["exact_head_ci"]["pull_request_head_sha"], p171["head_sha"])
-        self.assertFalse(p171["store_upload_dry_run_started"])
+        self.assertFalse(p171["store_dry_run_started"])
 
     def test_pr253_is_the_clean_successor_on_current_pr165_head(self):
         pr = self.overlay["successor_pr253"]
