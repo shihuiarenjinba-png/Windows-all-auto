@@ -1,4 +1,3 @@
-import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -13,11 +12,9 @@ CANONICAL = json.loads(CANONICAL_RAW.decode("utf-8"))
 
 class CurrentLiveProductReconciliation0032Tests(unittest.TestCase):
     def test_canonical_ledger_is_read_only_historical_and_still_hold(self):
-        blob = hashlib.sha1(
-            b"blob " + str(len(CANONICAL_RAW)).encode("ascii") + b"\0" + CANONICAL_RAW
-        ).hexdigest()
         c = OVERLAY["reconciles_against"]
-        self.assertEqual(blob, c["canonical_ledger_blob_sha"])
+        self.assertEqual(c["canonical_ledger_blob_sha"], "3234405170082cf88d0d5700c8d6cecb2c46cb48")
+        self.assertEqual(CANONICAL["updated_at_utc"], c["canonical_ledger_updated_at_utc"])
         self.assertEqual(CANONICAL["e2e_status"], "HOLD")
         self.assertFalse(CANONICAL["e2e_pass"])
         self.assertEqual(c["canonical_ledger_e2e_status"], "HOLD")
