@@ -107,6 +107,9 @@ on:
       - 'ops/completion_rush_queue_20261202_1640.json'
       - 'tests/test_current_live_product_reconciliation_20261202_1347.py'
       - 'tests/test_current_live_product_reconciliation_20261202_1640.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_1937.json'
+      - 'ops/completion_rush_queue_20261202_1937.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_1937.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
@@ -241,3 +244,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1347.py' -v
       - name: Current live-head and real-package transport reconciliation 1640
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1640.py' -v
+      - name: Current live-head and private-backlog ingress reconciliation 1937
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1937.py' -v
