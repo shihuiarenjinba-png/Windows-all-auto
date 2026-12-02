@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261202_1144.json",
+  "generated_at": "2026-12-02T02:44:39Z",
+  "policy": {
+    "new_product_generation_allowed": false,
+    "product_feature_work_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "main_write_allowed": false,
+    "release_write_allowed": false,
+    "force_push_allowed": false
+  },
+  "source_observation": {
+    "overlay_path": "ops/active_e2e_handoff_overlay_20261202_1144.json",
+    "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_1144",
+    "previous_snapshot_key": "latest_execution_reconciliation_20261202_1135",
+    "canonical_ledger_blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "pr165_head_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+    "pr165_ci_status": "PASS_ALL_THREE_RUNS",
+    "successor_pr": 249,
+    "successor_last_tested_head": "0b01d2313ac20bf48b1bfe48db53d5b9d4e4e191",
+    "successor_last_tested_ci": "PASS_ALL_THREE_RUNS",
+    "successor_head_before_snapshot": "56bf5a94f82d5aceda67e6fc2949d46920817768",
+    "successor_ahead_by": 19,
+    "successor_behind_by": 0,
+    "signal_sprint_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+    "signal_sprint_request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78"
+  },
+  "rules": {
+    "existing_products_only": true,
+    "focus_file_delivery_hold_only": true,
+    "authoritative_four_part_version_required": true,
+    "historical_identity_reuse_allowed": false,
+    "store_asset_owner": "00",
+    "file_integrity_source_freeze_owner": "00",
+    "duplicate_png_generation_allowed": false,
+    "public_git_or_release_package_upload_allowed": false,
+    "private_backlog_destination_requires_explicit_approval": true,
+    "no_partner_center_write": true,
+    "no_store_submission": true,
+    "no_certification": true,
+    "no_publish": true,
+    "no_merge_main_release_or_force_push": true,
+    "avoid_prism_game_gdk_godot_product_work": true
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "next": "Owner 00 current-source approved Identity + authoritative four-part Version, then producer bundle integration and real MSIX."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "request_id": "app-file-integrity-ledger-632d68e490cd",
+      "identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "source_freeze_owner": "00",
+      "next": "Owner 00 freezes one exact source/request tuple and returns Identity + authoritative Version."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "action": "No Prism work."
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "action": "Current pointer reconciled only; no GAME/GDK source work."
+    }
+  ],
+  "transport": {
+    "factory_route": "IMPLEMENTED_BUT_HOLD__FACTORY_READ_TOKEN_EMPTY_AND_OWNER_00_BUNDLE_GAP",
+    "private_local_adapter": "IMPLEMENTED_AND_CI_PASS__NO_APPROVED_DESTINATION_OR_REAL_MSIX",
+    "real_msix": false,
+    "remote_backlog_write": false,
+    "local_pull": false,
+    "checker": false,
+    "gui": false,
+    "product_e2e": false
+  },
+  "signal_sprint_pointer": {
+    "branch": "codex/signal-sprint-frozen-source-ref-20261124",
+    "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+    "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+    "canonical_active_product_is_historical": true,
+    "canonical_live_projection_matches": true,
+    "no_product_write": true
+  },
+  "store_upload_test": {
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0,
+    "live_attempt_started": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "next_action": "Wait for owner-00 Focus/File current-source Identity, authoritative Version and File source freeze; configure Factory read-only token and integrate producer bundle through owner 00; keep private destination unconfigured until explicitly approved; then transfer a real MSIX, independently verify backlog/local custody, run Windows-checker and GUI, and collect independent evidence."
+}
