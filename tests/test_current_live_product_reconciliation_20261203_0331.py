@@ -69,8 +69,13 @@ class CurrentLiveProductReconciliation0331Tests(unittest.TestCase):
         self.assertEqual(p["head_sha"], "679aca08254227e08f1e063abfc83826d5e519cb")
         self.assertEqual(p["branch_ref_compare"], "IDENTICAL")
         self.assertEqual(p["compare_to_pr165"], {"status": "ahead", "ahead_by": 9, "behind_by": 0})
-        self.assertEqual(p["current_head_ci_status"], "NOT_OBSERVED_FOR_CURRENT_HEAD")
-        self.assertEqual(p["current_head_workflow_runs"], [])
+        self.assertEqual(p["current_head_ci_status"], "PUSH_OFFLINE_QA_SUCCESS__PR_CUSTODY_AND_TRANSPORT_NOT_OBSERVED")
+        self.assertEqual(len(p["current_head_workflow_runs"]), 1)
+        self.assertEqual(p["current_head_workflow_runs"][0]["run_id"], 46934112274)
+        self.assertEqual(p["current_head_workflow_runs"][0]["event"], "push")
+        self.assertEqual(p["current_head_workflow_runs"][0]["conclusion"], "success")
+        self.assertEqual(p["current_head_workflow_runs"][0]["artifact_count"], 0)
+        self.assertEqual(p["current_head_pull_request_workflow_runs"], [])
         self.assertEqual(p["current_head_combined_status"], [])
         old = p["historical_0232_snapshot"]
         self.assertEqual(old["head_sha"], "8753a5e5406c23c9bcf0ef3ff7d6784e4c571b60")
@@ -81,6 +86,23 @@ class CurrentLiveProductReconciliation0331Tests(unittest.TestCase):
         self.assertTrue(self.overlay["private_backlog"]["implementation_code_present_on_pr258_base"])
         for path in self.overlay["private_backlog"]["code_paths_present"]:
             self.assertTrue((ROOT / path).is_file(), path)
+
+    def test_factory_intake_did_not_transfer_a_product_package(self):
+        p = self.overlay["factory_msix_intake_scheduled_run"]
+        self.assertEqual(p["run_id"], 46934290498)
+        self.assertEqual(p["head_sha"], "6820408da4e15f2c2b0956734f7ea5d7f5699aa7")
+        self.assertEqual(p["branch_ref_compare"], "IDENTICAL")
+        self.assertEqual(p["conclusion"], "success")
+        self.assertEqual(p["offline_tests"], 151)
+        self.assertFalse(p["cross_repository_access_ready"])
+        self.assertEqual(p["required_secret_name"], "FACTORY_READ_TOKEN")
+        self.assertFalse(p["required_secret_present"])
+        self.assertFalse(p["secret_value_read"])
+        self.assertEqual(p["transfer_verified_factory_msix_step"], "SKIPPED")
+        self.assertEqual(p["local_windows_republish_step"], "SKIPPED")
+        self.assertEqual(p["artifact_id_checkpoint_step"], "SKIPPED")
+        self.assertEqual(p["artifact_count"], 0)
+        self.assertFalse(p["real_product_msix_transferred"])
 
     def test_pr258_and_pr259_successor_refs_have_exact_ci_but_no_product_e2e(self):
         for key, sha in (

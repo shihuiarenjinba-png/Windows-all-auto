@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "path": "ops/active_e2e_handoff_overlay_20261203_0331.json",
-  "observed_at_utc": "2026-12-02T18:31:09Z",
+  "observed_at_utc": "2026-12-02T18:46:17Z",
   "record_type": "APPEND_ONLY_CURRENT_LIVE_REF_RECONCILIATION",
   "status": "HOLD",
   "e2e_pass": false,
@@ -120,8 +120,29 @@
       "behind_by": 0
     },
     "state": "OPEN_DRAFT",
-    "current_head_ci_status": "NOT_OBSERVED_FOR_CURRENT_HEAD",
-    "current_head_workflow_runs": [],
+    "current_head_ci_status": "PUSH_OFFLINE_QA_SUCCESS__PR_CUSTODY_AND_TRANSPORT_NOT_OBSERVED",
+    "current_head_workflow_runs": [
+      {
+        "run_id": 46934112274,
+        "event": "push",
+        "workflow": "Windows-all-auto Offline QA",
+        "head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
+        "conclusion": "success",
+        "artifact_count": 0,
+        "jobs": [
+          {
+            "name": "Offline preflight tests (windows-latest)",
+            "conclusion": "success",
+            "tests": 1099,
+            "skipped": 3
+          },
+          {
+            "name": "Offline preflight tests (ubuntu-latest)",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
     "current_head_combined_status": [],
     "historical_0232_snapshot": {
       "head_sha": "8753a5e5406c23c9bcf0ef3ff7d6784e4c571b60",
@@ -160,7 +181,8 @@
       },
       "product_e2e_pass": false
     },
-    "product_e2e_pass": false
+    "product_e2e_pass": false,
+    "current_head_pull_request_workflow_runs": []
   },
   "pr258": {
     "number": 258,
@@ -393,14 +415,14 @@
     "status": "BLOCKED_BEFORE_REAL_PRODUCT_MSIX__CURRENT_SOURCE_IDENTITY_VERSION_AND_LOCAL_OPERATOR_INPUTS_MISSING",
     "primary_gap": "Focus PR163 exact source dd052a8bf91cb468a885f0d3109bdf86c08715b2/request app-focus-session-desk-dd052a8bf91c has no current-source approved-identity.json (404). PR167's no-secret external Identity intake contract exists, but no operator-verified Identity file was supplied and no authoritative four-part Version is present.",
     "secondary_gap": "File Integrity source selection remains with owner 00. PR164 is only a candidate until the exact source/request/registration tuple receives an explicit source-freeze attestation; approved Identity readback is 404 on PR115/160/164 and Version is null.",
-    "post_msix_gap": "PR255 private ingress/pull/checker code is already present on PR258's base lineage, but no approved private destination or verified self-hosted runner exists.",
+    "post_msix_gap": "PR255 ingress/pull/checker code is present on the PR258 base lineage, but no approved private destination or verified self-hosted runner exists. The scheduled Factory intake run 46934290498 passed its 151 offline tests but could not read Factory repositories because FACTORY_READ_TOKEN was absent; package transfer, local republish and artifact checkpoint were skipped.",
     "downstream_status": "No real product MSIX, package SHA custody receipt, private backlog receipt, local pull, Windows-checker, GUI/install, local code-sync receipt, signature verification, or product E2E PASS exists.",
     "false_pass_prohibited": true
   },
   "private_backlog": {
     "implementation_pr": 255,
     "current_head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
-    "current_head_ci_status": "NOT_OBSERVED_FOR_CURRENT_HEAD",
+    "current_head_ci_status": "PUSH_OFFLINE_QA_SUCCESS__PR_CUSTODY_AND_TRANSPORT_NOT_OBSERVED",
     "historical_verified_code_ancestor_sha": "8753a5e5406c23c9bcf0ef3ff7d6784e4c571b60",
     "implementation_code_present_on_pr258_base": true,
     "code_paths_present": [
@@ -424,7 +446,13 @@
     "local_gui_install_receipt": false,
     "dry_run_default": true,
     "apply_requires_local_windows_operator": true,
-    "apply_attempted": false
+    "apply_attempted": false,
+    "current_head_push_qa_run": {
+      "run_id": 46934112274,
+      "conclusion": "success",
+      "artifact_count": 0,
+      "scope": "Offline QA only"
+    }
   },
   "local_code_sync": {
     "status": "HOLD_STALE_SUCCESSOR_NO_FOCUS_FILE_TARGET_OR_USER_PC_RECEIPT",
@@ -488,10 +516,35 @@
   "next_action": {
     "primary": "Focus Session Desk remains rank 1 DELIVERY_HOLD. Obtain a newly approved Identity bound to exact PR163 source dd052a8bf91cb468a885f0d3109bdf86c08715b2/request app-focus-session-desk-dd052a8bf91c and the authoritative four-part Package Version through an already-authenticated local Partner Center context. This run had no originating browser context or local Windows shell; do not reuse historical Identity or infer Version.",
     "secondary": "File Integrity remains rank 2 DELIVERY_HOLD. Owner 00 must explicitly attest PR164 branch codex/integrity-pr160-native-missing-button-csv-20261201, source c9b0705b44ecd7fde02e52ea0e225f3a8fd41865, request app-file-integrity-ledger-c9b0705b44ec, registration MSIX or PWA app. Until that attestation, do not treat PR164 as canonical.",
-    "transport": "After a genuine product MSIX and approved private destination plus verified runner exist, use the already-present PR255 create-only ingress/pull/checker contract. Do not run --apply before both prerequisites; current PR255 head 679aca has no observed CI, while its 02:32 snapshot head 8753a5e is historical PASS only.",
+    "transport": "Use the already-present private ingress/pull/checker contract only after a genuine product MSIX, approved private destination and verified runner exist. PR255 current head 679aca has one push Offline QA success (46934112274, zero artifacts) but no PR custody/transport run; its 02:32 8753a5e three-workflow pass is historical. The scheduled Factory intake run 46934290498 has no FACTORY_READ_TOKEN, so transfer and local republish were skipped. Do not configure or expose secrets in this run and do not run --apply.",
     "local_sync": "PR242 remains stale/diverged and its manifest covers only Offline Notes Canary; no Focus/File or user-PC receipt. Do not run --apply or claim cloud Windows CI as local sync.",
     "store": "No fresh unsold APP/GAME product is eligible; keep Store dry-run and live write stopped. Submission, certification and publish remain disabled.",
-    "hold": "Keep Product E2E HOLD. CI success is repository-contract evidence only; no real MSIX or downstream receipt exists."
+    "hold": "Keep Product E2E HOLD. CI success is repository-contract evidence only; the scheduled intake produced no transferred package, and no real MSIX or downstream receipt exists."
   },
-  "snapshot_commit_ci_status": "PENDING_ON_SUCCESSOR_HEAD"
+  "snapshot_commit_ci_status": "PENDING_ON_SUCCESSOR_HEAD",
+  "factory_msix_intake_scheduled_run": {
+    "run_id": 46934290498,
+    "name": "Factory MSIX intake and local QA handoff",
+    "event": "schedule",
+    "branch": "codex/windows-all-auto-integration-20261026",
+    "head_sha": "6820408da4e15f2c2b0956734f7ea5d7f5699aa7",
+    "branch_ref_compare": "IDENTICAL",
+    "conclusion": "success",
+    "artifact_count": 0,
+    "job_id": 143651537488,
+    "offline_tests": 151,
+    "offline_tests_conclusion": "success",
+    "cross_repository_read_access_step_conclusion": "success",
+    "cross_repository_access_ready": false,
+    "required_secret_name": "FACTORY_READ_TOKEN",
+    "required_secret_present": false,
+    "secret_value_read": false,
+    "transfer_verified_factory_msix_step": "SKIPPED",
+    "empty_intake_guard_step": "SKIPPED",
+    "local_windows_republish_step": "SKIPPED",
+    "artifact_id_checkpoint_step": "SKIPPED",
+    "real_product_msix_transferred": false,
+    "local_windows_qa_artifact_created": false,
+    "status": "HOLD_CROSS_REPOSITORY_READ_TOKEN_MISSING"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "path": "ops/completion_rush_queue_20261203_0331.json",
-  "generated_at": "2026-12-03T03:31:09+09:00",
+  "generated_at": "2026-12-03T03:46:17+09:00",
   "policy": {
     "new_product_generation_allowed": false,
     "store_submission_allowed": false,
@@ -20,7 +20,7 @@
     "pr161_head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
     "pr171_head_sha": "764721021f13be96364529650b44fb439770bac9",
     "pr255_current_head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
-    "pr255_current_head_ci_status": "NOT_OBSERVED_FOR_CURRENT_HEAD",
+    "pr255_current_head_ci_status": "PUSH_OFFLINE_QA_SUCCESS__PR_CUSTODY_AND_TRANSPORT_NOT_OBSERVED",
     "pr258_head_sha": "7d41240c96eb6d182ad5ccbee7788eabc1a7cb3a",
     "pr259_head_sha": "07f8303d96dbc51c93cd3110f2524d90bbe80b3a",
     "pr258_exact_head_ci_run_ids": [
@@ -37,7 +37,10 @@
       "ahead_by": 9,
       "behind_by": 0
     },
-    "observed_at_utc": "2026-12-02T18:31:09Z"
+    "observed_at_utc": "2026-12-02T18:46:17Z",
+    "pr255_current_push_offline_qa_run_id": 46934112274,
+    "factory_msix_intake_run_id": 46934290498,
+    "factory_msix_intake_status": "HOLD_CROSS_REPOSITORY_READ_TOKEN_MISSING"
   },
   "rules": {
     "existing_products_only": true,
@@ -140,7 +143,12 @@
     "local_pull_receipt": false,
     "local_checker_receipt": false,
     "local_gui_install_receipt": false,
-    "apply_attempted": false
+    "apply_attempted": false,
+    "factory_msix_intake_run_id": 46934290498,
+    "factory_msix_intake_status": "HOLD_CROSS_REPOSITORY_READ_TOKEN_MISSING",
+    "factory_read_token_present": false,
+    "factory_msix_transfer_step": "SKIPPED",
+    "local_windows_republish_step": "SKIPPED"
   },
   "local_code_sync": {
     "status": "HOLD_NO_FOCUS_FILE_USER_PC_RECEIPT",
@@ -187,9 +195,9 @@
   "next_action": {
     "primary": "Focus Session Desk remains rank 1 DELIVERY_HOLD. Obtain a newly approved Identity bound to exact PR163 source dd052a8bf91cb468a885f0d3109bdf86c08715b2/request app-focus-session-desk-dd052a8bf91c and the authoritative four-part Package Version through an already-authenticated local Partner Center context. This run had no originating browser context or local Windows shell; do not reuse historical Identity or infer Version.",
     "secondary": "File Integrity remains rank 2 DELIVERY_HOLD. Owner 00 must explicitly attest PR164 branch codex/integrity-pr160-native-missing-button-csv-20261201, source c9b0705b44ecd7fde02e52ea0e225f3a8fd41865, request app-file-integrity-ledger-c9b0705b44ec, registration MSIX or PWA app. Until that attestation, do not treat PR164 as canonical.",
-    "transport": "After a genuine product MSIX and approved private destination plus verified runner exist, use the already-present PR255 create-only ingress/pull/checker contract. Do not run --apply before both prerequisites; current PR255 head 679aca has no observed CI, while its 02:32 snapshot head 8753a5e is historical PASS only.",
+    "transport": "Use the already-present private ingress/pull/checker contract only after a genuine product MSIX, approved private destination and verified runner exist. PR255 current head 679aca has one push Offline QA success (46934112274, zero artifacts) but no PR custody/transport run; its 02:32 8753a5e three-workflow pass is historical. The scheduled Factory intake run 46934290498 has no FACTORY_READ_TOKEN, so transfer and local republish were skipped. Do not configure or expose secrets in this run and do not run --apply.",
     "local_sync": "PR242 remains stale/diverged and its manifest covers only Offline Notes Canary; no Focus/File or user-PC receipt. Do not run --apply or claim cloud Windows CI as local sync.",
     "store": "No fresh unsold APP/GAME product is eligible; keep Store dry-run and live write stopped. Submission, certification and publish remain disabled.",
-    "hold": "Keep Product E2E HOLD. CI success is repository-contract evidence only; no real MSIX or downstream receipt exists."
+    "hold": "Keep Product E2E HOLD. CI success is repository-contract evidence only; the scheduled intake produced no transferred package, and no real MSIX or downstream receipt exists."
   }
 }
