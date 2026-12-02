@@ -18,7 +18,7 @@ def load_json(path: Path) -> dict:
 
 
 def git_blob_sha(path: Path) -> str:
-    raw = path.read_bytes()
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
     return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
 
 
