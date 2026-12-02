@@ -236,3 +236,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2256.py' -v
       - name: Current live-head and approved-identity blocker reconciliation 1347
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1347.py' -v
+      - name: Private local MSIX backlog ingress regression
+        run: python -m unittest discover -s tests -p 'test_private_msix_backlog_ingress.py' -v
+      - name: Private backlog readback to local custody and checker regression
+        run: python -m unittest discover -s tests -p 'test_private_msix_backlog_pull.py' -v
