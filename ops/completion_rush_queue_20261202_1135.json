@@ -31,7 +31,11 @@
     "successor_behind_by": 0,
     "signal_sprint_current_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
     "signal_sprint_current_request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
-    "observed_at_utc": "2026-12-02T02:35:56Z"
+    "observed_at_utc": "2026-12-02T02:35:56Z",
+    "successor_pr_number": 249,
+    "successor_pr_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/pull/249",
+    "successor_head_sha": "7f56f90a930267168b6f899c2a8c655dc3b730fa",
+    "successor_draft": true
   },
   "rules": {
     "existing_products_only": true,
