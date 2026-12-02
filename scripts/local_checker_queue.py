@@ -28,6 +28,12 @@ SHA40 = re.compile(r"^[0-9a-f]{40}$")
 SHA64 = re.compile(r"^[0-9a-f]{64}$")
 
 
+def _valid_four_part_version(value) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"\d{1,5}\.\d{1,5}\.\d{1,5}\.\d{1,5}", value):
+        return False
+    return all(int(part) <= 65535 for part in value.split("."))
+
+
 def _load_local_custody_index(inbox: Path) -> dict:
     """Load create-only receipts emitted by local_handoff_pull.
 
@@ -46,32 +52,71 @@ def _load_local_custody_index(inbox: Path) -> dict:
     request_records = {}
     for path in paths:
         if (path.is_symlink() or not path.is_file() or path.suffix != ".json"
-                or not path.stem.isdecimal() or int(path.stem) <= 0
                 or path.stat().st_size > 256 * 1024):
             raise ValueError("LOCAL_QA_HOLD: invalid local artifact custody receipt file")
         data = json.loads(path.read_text(encoding="utf-8"))
-        artifact_id = data.get("artifact_id") if isinstance(data, dict) else None
-        run_id = data.get("run_id") if isinstance(data, dict) else None
-        if (not isinstance(data, dict)
-                or data.get("status") != "CUSTODY_VERIFIED_ONLY"
-                or data.get("e2e_pass") is not False
-                or data.get("repository") != CENTRAL_REPOSITORY
-                or type(artifact_id) is not int or artifact_id <= 0
-                or str(artifact_id) != path.stem
-                or type(run_id) is not int or run_id <= 0
-                or not isinstance(data.get("artifact_name"), str)
-                or not data["artifact_name"].startswith(ARTIFACT_PREFIX)
-                or not isinstance(data.get("run_head_sha"), str)
-                or not SHA40.fullmatch(data["run_head_sha"])
-                or not isinstance(data.get("archive_sha256"), str)
-                or not SHA64.fullmatch(data["archive_sha256"])
-                or not isinstance(data.get("queue_sha256"), str)
-                or not SHA64.fullmatch(data["queue_sha256"])
-                or data.get("signature") != "NOT_VERIFIED"
-                or data.get("checker") != "NOT_VERIFIED"
-                or data.get("gui") != "NOT_VERIFIED"
-                or data.get("local_pull_status") != "VERIFIED"):
+        if not isinstance(data, dict) or data.get("status") != "CUSTODY_VERIFIED_ONLY" or data.get("e2e_pass") is not False:
             raise ValueError("LOCAL_QA_HOLD: invalid local artifact custody receipt")
+        private_backlog = data.get("custody_source") == "PRIVATE_GITHUB_BACKLOG"
+        artifact_id = data.get("artifact_id")
+        run_id = data.get("run_id")
+        backlog_ref = None
+        if private_backlog:
+            if (not re.fullmatch(r"backlog-[0-9a-f]{64}", path.stem)
+                    or data.get("repository_private") is not True
+                    or data.get("private_target_verified") is not True
+                    or data.get("readback_status") != "VERIFIED"
+                    or not isinstance(data.get("destination_repository"), str)
+                    or not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}", data["destination_repository"])
+                    or not isinstance(data.get("branch"), str) or not data["branch"].startswith("backlog/")
+                    or not isinstance(data.get("manifest_path"), str) or not data["manifest_path"].startswith("backlog/")
+                    or not isinstance(data.get("object_path"), str) or not data["object_path"].startswith("backlog/")
+                    or not isinstance(data.get("manifest_sha256"), str) or not SHA64.fullmatch(data["manifest_sha256"])
+                    or not isinstance(data.get("bundle_sha256"), str) or not SHA64.fullmatch(data["bundle_sha256"])
+                    or data.get("downloaded_bundle_sha256") != data.get("bundle_sha256")
+                    or data.get("source_repository") != "shihuiarenjinba-png/AI-App-Factory"
+                    or not isinstance(data.get("source_sha"), str) or not SHA40.fullmatch(data["source_sha"])
+                    or not isinstance(data.get("request_id"), str)
+                    or not _valid_four_part_version(data.get("package_version"))
+                    or not isinstance(data.get("product_slug"), str)
+                    or not re.fullmatch(r"[a-z][a-z0-9-]{3,39}", data["product_slug"])
+                    or data.get("request_id") != ("app-" + data["product_slug"] + "-" + data["source_sha"][:12])
+                    or not isinstance(data.get("source_branch"), str)
+                    or not re.fullmatch(r"codex/[A-Za-z0-9._/-]{1,120}", data["source_branch"])
+                    or ".." in data["source_branch"] or "//" in data["source_branch"] or "\\" in data["source_branch"]
+                    or data.get("registration_type") != "MSIX_OR_PWA_APP"
+                    or data.get("idempotency_key") != path.stem.removeprefix("backlog-")
+                    or data.get("branch") != ("backlog/" + data.get("product_slug", "") + "-" + data.get("source_sha", "")[:12] + "-" + data.get("idempotency_key", "")[:20])
+                    or data.get("manifest_path") != ("backlog/" + data.get("product_slug", "") + "/" + data.get("idempotency_key", "") + "/manifest.json")
+                    or data.get("signature") != "NOT_VERIFIED"
+                    or data.get("checker") != "NOT_VERIFIED"
+                    or data.get("gui") != "NOT_VERIFIED"
+                    or data.get("product_e2e_pass") is not False
+                    or data.get("store_submission_allowed") is not False
+                    or data.get("certification_allowed") is not False
+                    or data.get("publish_allowed") is not False
+                    or data.get("local_pull_status") != "VERIFIED"):
+                raise ValueError("LOCAL_QA_HOLD: invalid private backlog custody receipt")
+            backlog_ref = data["destination_repository"] + "#" + data["branch"] + ":" + data["object_path"]
+        else:
+            if (not path.stem.isdecimal() or int(path.stem) <= 0
+                    or type(artifact_id) is not int or artifact_id <= 0
+                    or str(artifact_id) != path.stem
+                    or type(run_id) is not int or run_id <= 0
+                    or data.get("repository") != CENTRAL_REPOSITORY
+                    or not isinstance(data.get("artifact_name"), str)
+                    or not data["artifact_name"].startswith(ARTIFACT_PREFIX)
+                    or not isinstance(data.get("run_head_sha"), str)
+                    or not SHA40.fullmatch(data["run_head_sha"])
+                    or not isinstance(data.get("archive_sha256"), str)
+                    or not SHA64.fullmatch(data["archive_sha256"])
+                    or not isinstance(data.get("queue_sha256"), str)
+                    or not SHA64.fullmatch(data["queue_sha256"])
+                    or data.get("signature") != "NOT_VERIFIED"
+                    or data.get("checker") != "NOT_VERIFIED"
+                    or data.get("gui") != "NOT_VERIFIED"
+                    or data.get("local_pull_status") != "VERIFIED"):
+                raise ValueError("LOCAL_QA_HOLD: invalid local artifact custody receipt")
 
         packages = data.get("packages")
         if not isinstance(packages, list) or not 1 <= len(packages) <= 20:
@@ -87,6 +132,15 @@ def _load_local_custody_index(inbox: Path) -> dict:
             local_sha = package.get("local_sha256")
             package_bytes = package.get("package_bytes")
             if (product_type not in LANES
+                    or (private_backlog and (
+                        product_type != "APP"
+                        or request_id != data.get("request_id")
+                        or source_sha != data.get("source_sha")
+                        or slug != data.get("product_slug")
+                        or package_sha != data.get("package_sha256")
+                        or package_bytes != data.get("package_bytes")
+                        or data.get("object_path") != ("backlog/" + data.get("product_slug", "") + "/" + data.get("idempotency_key", "") + "/objects/" + str(package_sha) + ".zip")
+                    ))
                     or not isinstance(request_id, str) or not 4 <= len(request_id) <= 128
                     or not isinstance(source_sha, str) or not SHA40.fullmatch(source_sha)
                     or not isinstance(slug, str) or not slug
@@ -108,9 +162,12 @@ def _load_local_custody_index(inbox: Path) -> dict:
             if prior is not None and prior["package_bytes"] != package_bytes:
                 raise ValueError("LOCAL_QA_CONFLICT: local custody package size changed")
             if prior is None:
-                prior = {"package_bytes": package_bytes, "artifact_ids": set()}
+                prior = {"package_bytes": package_bytes, "artifact_ids": set(), "backlog_refs": set()}
                 index[key] = prior
-            prior["artifact_ids"].add(artifact_id)
+            if artifact_id is not None:
+                prior["artifact_ids"].add(artifact_id)
+            if backlog_ref is not None:
+                prior["backlog_refs"].add(backlog_ref)
     return index
 
 
@@ -172,11 +229,12 @@ def check_local_queue(inbox: Path, checker: Path, reports: Path) -> dict:
         custody = custody_index.get(key)
         if custody is None or custody["package_bytes"] != info["package_bytes"]:
             raise ValueError("LOCAL_QA_HOLD: package lacks matching verified local artifact custody receipt")
-        verified.append((lane, kind, folder, info, sorted(custody["artifact_ids"])))
+        verified.append((lane, kind, folder, info, sorted(custody["artifact_ids"]),
+                         sorted(custody.get("backlog_refs", set()))))
 
     reports.mkdir(parents=True, exist_ok=True)
     results = []
-    for lane, kind, folder, info, artifact_ids in verified:
+    for lane, kind, folder, info, artifact_ids, backlog_refs in verified:
         name = lane + "-" + info["slug"] + "-" + info["package_sha256"][:12]
         destination = reports / (name + ".checker.json")
         with tempfile.TemporaryDirectory(prefix="checker-qa-") as tmp:
@@ -207,6 +265,7 @@ def check_local_queue(inbox: Path, checker: Path, reports: Path) -> dict:
                 "identity": info["identity"],
                 "local_artifact_custody": "VERIFIED",
                 "local_artifact_ids": artifact_ids,
+                "local_private_backlog_refs": backlog_refs,
                 "local_gui_qa": "NOT_RUN",
                 "official_identity_provenance": "NOT_INDEPENDENTLY_VERIFIED",
                 "e2e_pass": False, "submitted_to_store": False,
