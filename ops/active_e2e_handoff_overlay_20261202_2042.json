@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261202_2042.json",
+  "observed_at_utc": "2026-12-02T11:42:30Z",
+  "record_type": "CURRENT_EXECUTION_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_2042",
+  "reconciles_against": "latest_execution_reconciliation_20261202_1937",
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "mutation_performed": false,
+    "current_active_product": null,
+    "active_product_is_historical_only": true,
+    "historical_active_product": {
+      "slug": "signal-sprint",
+      "source_sha": "c058cbf7fe38e02d929c67d047d717ff74bd522e",
+      "request_id": "game-signal-sprint-c058cbf7fe38e02d929c67d047d717ff74bd522e",
+      "status": "HOLD"
+    },
+    "current_signal_sprint_projection": {
+      "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "source_branch": "codex/signal-sprint-frozen-source-ref-20261124"
+    },
+    "focus_file_projection_status": "STALE_RELATIVE_TO_LIVE_PR163_PR160_PR164_READBACKS",
+    "note": "Canonical ledger remains unchanged. The top-level c058 Signal Sprint record is historical only; current Signal Sprint is the nested 1a349 projection."
+  },
+  "previous_overlay": {
+    "path": "ops/active_e2e_handoff_overlay_20261202_1937.json",
+    "blob_sha": "dc9511deb0c9d79db72feb70d49f0b4209f96699",
+    "embedded_pr165_head_sha": "0a3f664123bc468ca35f059d1caf4021cf154599",
+    "embedded_status_record_ci": "PENDING_AFTER_STATUS_RECEIPT_UPDATE",
+    "correction": "The 19:37 PR comment and direct live PR/ref readback supersede the stale embedded PR165 object in the 1937 overlay."
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "branch_ref_compare": "IDENTICAL",
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46866388108,
+        "workflow": "artifact custody",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46866388409,
+        "workflow": "transport regression",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46866388146,
+        "workflow": "offline QA",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "artifact_count": 0,
+        "windows_tests": 1055,
+        "windows_skipped": 3,
+        "ubuntu_tests": 1055
+      }
+    ],
+    "product_e2e_pass": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "signature_verified": false
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "state": "OPEN_DRAFT",
+    "available_commit_workflow_run": {
+      "run_id": 42712757936,
+      "conclusion": "success",
+      "scope": "Offline QA only"
+    },
+    "product_e2e_pass": false
+  },
+  "pr171": {
+    "number": 171,
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "state": "OPEN_DRAFT",
+    "fresh_unsold_store_test_eligible_products": 0,
+    "store_batch": {
+      "total": 2,
+      "dry_run_done": 0,
+      "draft_saved": 0,
+      "hold": 2,
+      "unknown": 0,
+      "error": 0
+    },
+    "live_started": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "pr255": {
+    "number": 255,
+    "branch": "codex/private-msix-backlog-current-pr165-20261202-2031",
+    "initial_head_sha": "34beb8081683feb1341e571ca1854b38205ba905",
+    "base_pr": 165,
+    "base_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "draft": true,
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46873655494,
+        "workflow": "transport regression",
+        "head_sha": "34beb8081683feb1341e571ca1854b38205ba905",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46873655479,
+        "workflow": "artifact custody",
+        "head_sha": "34beb8081683feb1341e571ca1854b38205ba905",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46873655298,
+        "workflow": "offline QA",
+        "head_sha": "34beb8081683feb1341e571ca1854b38205ba905",
+        "conclusion": "success",
+        "artifact_count": 0,
+        "ubuntu_conclusion": "success",
+        "windows_conclusion": "success"
+      }
+    ],
+    "implementation_scope": "PRIVATE_BACKLOG_INGRESS_PULL_AND_CUSTODY_CHECKER_CONTRACT_ONLY",
+    "product_e2e_pass": false
+  },
+  "products": {
+    "focus_session_desk": {
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "rank": 1,
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_pr": 163,
+      "current_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity_readback": "404_NOT_FOUND",
+      "authoritative_package_version": null,
+      "manifest_package_version_field_present": false,
+      "real_msix": false,
+      "historical_identity": {
+        "source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+        "request_id": "app-focus-session-desk-8b00bc4e9082",
+        "blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+        "reusable_for_current_source": false,
+        "package_version_gate": "HOLD"
+      },
+      "asset_owner": "00",
+      "asset_bytes_modified_by_36": false,
+      "asset_bytes_revalidated_this_run": false
+    },
+    "file_integrity_ledger": {
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "rank": 2,
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "formal_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_request_id": "app-file-integrity-ledger-632d68e490cd",
+      "qa_successor_pr": 164,
+      "qa_successor_sha": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+      "qa_successor_is_source_freeze": false,
+      "approved_identity_readbacks": {
+        "pr115": "404_NOT_FOUND",
+        "pr160": "404_NOT_FOUND",
+        "pr164": "404_NOT_FOUND"
+      },
+      "authoritative_package_version": null,
+      "manifest_package_version_field_present": false,
+      "owner_00_source_freeze_confirmed": false,
+      "real_msix": false,
+      "asset_owner": "00",
+      "asset_bytes_modified_by_36": false,
+      "store_asset_blob_shas": {
+        "StoreLogo_png": "e3c9a9426a1971f21175b9b045d4d5fef83f97d5",
+        "Square150_png": "df892bd2fcf7b56f9facd94054b2b1385313b030",
+        "Square44_png": "d57e7a25d2a9eaa2b54d00c610f3a1ad7d4a4d49"
+      }
+    },
+    "prism_route_3d": {
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "current_source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+      "request_id": "3d-prism-route-3d-b03ce7b16c3f",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "physical_qa_sessions": "0/6",
+      "package_version": null,
+      "real_msix": false,
+      "old_source_identity_reuse_allowed": false,
+      "repository_touched_this_run": false
+    },
+    "signal_sprint": {
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "current_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "real_windows_uia_pass": false,
+      "package_version": null,
+      "real_msixvc": false,
+      "repository_touched_this_run": false
+    }
+  },
+  "authoritative_version_discovery": {
+    "status": "NO_AUTHORITATIVE_FOUR_PART_VERSION_FOUND_IN_REVIEWED_GITHUB_EVIDENCE",
+    "focus_current_identity_readback": "404_NOT_FOUND",
+    "file_current_identity_readbacks": "404_NOT_FOUND",
+    "partner_center_readback": "NOT_PERFORMED__ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE",
+    "browser_context_probe": "FAILED_ORIGINATING_BROWSER_CONTEXT_REQUIRED",
+    "version_inferred": false,
+    "version_guessed": false
+  },
+  "private_backlog": {
+    "pr249_head_sha": "6e4b01ef8e036fc9d4ce3f92f0e7d97707c55f51",
+    "compare_to_current_pr165": {
+      "status": "diverged",
+      "ahead_by": 22,
+      "behind_by": 16,
+      "merge_base": "96aa1c5bc2604ed919a30315d67e4c305c1325e3"
+    },
+    "pr249_blind_merge_allowed": false,
+    "successor_pr255_created_from_exact_pr165_head": true,
+    "destination_environment_configured": false,
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "remote_write_performed": false,
+    "real_product_msix_received": false,
+    "private_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "factory_handoff_ledger_processed_artifacts": [],
+    "public_release_upload_allowed": false
+  },
+  "local_code_sync": {
+    "status": "HOLD__NO_FOCUS_FILE_USER_PC_RECEIPT",
+    "manifest_commit_sha": "4599ac4d8b47291e342a5e24fa42b3fce43d246e",
+    "manifest_targets": [
+      "offline-notes-canary"
+    ],
+    "focus_file_targets_present": false,
+    "user_pc_receipt": false
+  },
+  "asset_ownership": {
+    "png_owner": "00",
+    "png_generation_or_modification_by_36": false
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "live_started": false
+  },
+  "safety": {
+    "live_partner_center_write_allowed": false,
+    "partner_center_write_performed": false,
+    "identity_write_allowed": false,
+    "version_inference_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_write_performed": false,
+    "release_write_performed": false,
+    "force_push_performed": false,
+    "twelve_repo_touched": false,
+    "twentyfour_repo_touched": false,
+    "prism_repo_touched": false,
+    "game_gdk_repo_touched": false,
+    "godot_repo_touched": false,
+    "png_generation_or_modification": false,
+    "product_code_changed": false,
+    "private_backlog_remote_write_performed": false,
+    "secrets_read": false
+  },
+  "next_action": "Keep Product E2E HOLD. Focus needs a new current-source approved Identity and authoritative four-part Version. File Integrity needs owner 00's source/request freeze before current-source Identity/Version. PR255 now supplies a fail-closed optional private backlog path; no destination is approved, so do not run --apply. When a genuine real MSIX and approved private destination exist, perform local Windows ingress/readback, pull, checker, GUI/install, and product-scoped Windows evidence in sequence. No Prism legacy CAS, Store write, merge, main/release, force-push, or protected 12/24 repo."
+}
