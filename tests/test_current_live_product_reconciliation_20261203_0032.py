@@ -14,7 +14,7 @@ CANONICAL = json.loads(CANONICAL_RAW.decode("utf-8"))
 class CurrentLiveProductReconciliation0032Tests(unittest.TestCase):
     def test_canonical_ledger_is_read_only_historical_and_still_hold(self):
         blob = hashlib.sha1(
-            b"blob " + str(len(CANONICAL_RAW)).encode("ascii") + b"\\0" + CANONICAL_RAW
+            b"blob " + str(len(CANONICAL_RAW)).encode("ascii") + b"\0" + CANONICAL_RAW
         ).hexdigest()
         c = OVERLAY["reconciles_against"]
         self.assertEqual(blob, c["canonical_ledger_blob_sha"])
