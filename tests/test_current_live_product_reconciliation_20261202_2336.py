@@ -118,5 +118,19 @@ class CurrentLiveProductReconciliation2336Tests(unittest.TestCase):
             self.assertIs(QUEUE["safety"][key], False)
 
 
+    def test_0032_successor_is_append_only_and_keeps_all_delivery_gates_held(self):
+        overlay = json.loads((ROOT / "ops/active_e2e_handoff_overlay_20261203_0032.json").read_text(encoding="utf-8"))
+        queue = json.loads((ROOT / "ops/completion_rush_queue_20261203_0032.json").read_text(encoding="utf-8"))
+        self.assertEqual(overlay["current_execution_reconciliation_key"], "latest_execution_reconciliation_20261203_0032")
+        self.assertEqual(overlay["previous_overlay"]["head_sha"], "e34591a2ac31a995fa70ff37ec46276cb1fddffa")
+        self.assertEqual(overlay["pr257"]["exact_head_ci_status"], "PASS_ALL_THREE_RUNS")
+        self.assertEqual(overlay["status"], "HOLD")
+        self.assertFalse(overlay["e2e_pass"])
+        self.assertFalse(queue["e2e_pass"])
+        self.assertFalse(queue["safety"]["store_submission_allowed"])
+        self.assertFalse(queue["safety"]["certification_allowed"])
+        self.assertFalse(queue["safety"]["publish_allowed"])
+
+
 if __name__ == "__main__":
     unittest.main()
