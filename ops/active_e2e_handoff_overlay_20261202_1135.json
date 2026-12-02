@@ -163,9 +163,12 @@
       ".github/workflows/e2e-artifact-custody.yml",
       ".github/workflows/windows-e2e-transport-regression.yml"
     ],
-    "current_head_ci_status": "PENDING_AFTER_SNAPSHOT_APPEND",
+    "current_head_ci_status": "PENDING_AFTER_SNAPSHOT_AND_PR_APPEND",
     "merge_performed": false,
-    "draft_pr_created": false
+    "draft_pr_created": true,
+    "draft_pr_number": 249,
+    "draft_pr_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/pull/249",
+    "draft_pr_head_sha": "7f56f90a930267168b6f899c2a8c655dc3b730fa"
   },
   "private_backlog_transport": {
     "adapter_implemented": true,
@@ -340,6 +343,6 @@
     "credentials_created": false
   },
   "snapshot_commit_parent_sha": "c4d28a55e6d7cac6b864de108b47bc1dc42b81fa",
-  "snapshot_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
+  "snapshot_commit_ci_status": "PENDING_AFTER_PR_METADATA_APPEND",
   "snapshot_commit_ci_run_ids": []
 }
