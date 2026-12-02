@@ -10,6 +10,10 @@ on:
       - 'tests/test_private_msix_backlog_ingress.py'
       - 'tests/test_private_msix_backlog_pull.py'
       - 'docs/PRIVATE_MSIX_BACKLOG_INGRESS.md'
+      - 'ops/active_e2e_handoff_overlay_202612021759.json'
+      - 'ops/completion_rush_queue_202612021759.json'
+      - 'tests/test_current_live_product_reconciliation_202612021759.py'
+
       - 'ops/active_e2e_handoff_overlay_202612021752.json'
       - 'ops/completion_rush_queue_202612021752.json'
       - 'tests/test_current_live_product_reconciliation_202612021752.py'
@@ -255,3 +259,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_private_msix_backlog_pull.py' -v
       - name: Current live-head, adapter integration and product HOLD reconciliation 1752
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_202612021752.py' -v
+      - name: Current live-head, adapter integration and product HOLD reconciliation 1759
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_202612021759.py' -v
