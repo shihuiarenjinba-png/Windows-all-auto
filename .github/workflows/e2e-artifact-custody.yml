@@ -103,6 +103,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261202_1347.json'
       - 'ops/completion_rush_queue_20261202_1347.json'
       - 'tests/test_current_live_product_reconciliation_20261202_1347.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_1602.json'
+      - 'ops/completion_rush_queue_20261202_1602.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_1602.py'
       - 'tests/test_real_msix_transport_failclosed.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
@@ -236,6 +239,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2256.py' -v
       - name: Current live-head and approved-identity blocker reconciliation 1347
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1347.py' -v
+      - name: Current live-head, private backlog transport and product HOLD reconciliation 1602
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1602.py' -v
       - name: Private local MSIX backlog ingress regression
         run: python -m unittest discover -s tests -p 'test_private_msix_backlog_ingress.py' -v
       - name: Private backlog readback to local custody and checker regression
