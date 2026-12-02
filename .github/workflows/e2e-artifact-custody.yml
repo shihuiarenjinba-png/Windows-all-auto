@@ -16,6 +16,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261202_2138.json'
       - 'ops/completion_rush_queue_20261202_2138.json'
       - 'tests/test_current_live_product_reconciliation_20261202_2138.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_2237.json'
+      - 'ops/completion_rush_queue_20261202_2237.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_2237.py'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
       - 'all_auto/local_app_identity_intake.py'
@@ -187,6 +190,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_2042.py' -v
       - name: Current live-head and approved Identity/assets/transport reconciliation 2138
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_2138.py' -v
+      - name: Current live-head, Partner Center diagnostic and delivery-hold reconciliation 2237
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_2237.py' -v
       - name: Current ledger reconciliation regression 0248
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
       - name: Current ledger reconciliation regression 0440
