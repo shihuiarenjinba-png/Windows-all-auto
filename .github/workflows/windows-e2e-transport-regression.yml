@@ -5,6 +5,11 @@ on:
       - 'scripts/github_artifact_custody.py'
       - 'scripts/local_handoff_pull.py'
       - 'scripts/local_checker_queue.py'
+      - 'scripts/private_msix_backlog_ingress.py'
+      - 'scripts/private_msix_backlog_pull.py'
+      - 'tests/test_private_msix_backlog_ingress.py'
+      - 'tests/test_private_msix_backlog_pull.py'
+      - 'docs/PRIVATE_MSIX_BACKLOG_INGRESS.md'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
       - 'all_auto/local_app_identity_intake.py'
@@ -241,3 +246,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1347.py' -v
       - name: Current live-head and real-package transport reconciliation 1640
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1640.py' -v
+      - name: Private local MSIX backlog ingress regression
+        run: python -m unittest discover -s tests -p 'test_private_msix_backlog_ingress.py' -v
+      - name: Private backlog readback to local custody and checker regression
+        run: python -m unittest discover -s tests -p 'test_private_msix_backlog_pull.py' -v
