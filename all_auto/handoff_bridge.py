@@ -23,7 +23,7 @@ REPOSITORY_KINDS={
 }
 MAX_BYTES=300*1024*1024
 REQUIRED={"handoff.json","package.msix"}
-OPTIONAL={"transport_receipt.json","github-custody.json","approved-identity.json"}
+OPTIONAL={"transport_receipt.json","github-custody.json","private-backlog-custody.json","approved-identity.json"}
 
 def fail(message):
     raise ValueError("HANDOFF_HOLD: "+message)
@@ -112,26 +112,46 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
     if not isinstance(data,dict) or data.get("schema_version")!=1:
         fail("wrong schema")
     repo=data.get("source_repository")
+    if not isinstance(repo,str) or repo not in REPOSITORY_KINDS:
+        fail("untrusted source repository")
     kind=data.get("type")
+    slug=data.get("slug")
+    if not isinstance(slug,str) or not SLUG.fullmatch(slug):
+        fail("invalid slug")
+    sha=data.get("source_sha")
+    if not isinstance(sha,str) or not SHA40.fullmatch(sha):
+        fail("invalid source commit")
     transport_receipt=None
     custody_receipt=None
     receipt_path=directory/"transport_receipt.json"
     custody_path=directory/"github-custody.json"
+    private_custody_path=directory/"private-backlog-custody.json"
     approved_identity_path=directory/"approved-identity.json"
     receipt_exists=receipt_path.exists()
     custody_exists=custody_path.exists()
+    private_custody_exists=private_custody_path.exists()
     approved_identity_exists=approved_identity_path.exists()
-    if not (receipt_exists == custody_exists == approved_identity_exists):
-        fail("central identity and custody receipts must be paired with approved-identity.json")
+    if receipt_exists and (custody_exists or private_custody_exists) and not approved_identity_exists:
+        fail("approved-identity.json is required for source-bound transport receipts")
+    if (receipt_exists != approved_identity_exists
+            or (custody_exists and private_custody_exists)
+            or (receipt_exists and not (custody_exists or private_custody_exists))
+            or (not receipt_exists and (custody_exists or private_custody_exists))):
+        fail("central identity and custody receipts must be paired")
     if receipt_exists:
+        custody_file = custody_path if custody_exists else private_custody_path
+        custody_limit = 16*1024 if custody_exists else 32*1024
         if (kind!="app" or receipt_path.stat().st_size>32*1024
-                or custody_path.stat().st_size>16*1024
+                or custody_file.stat().st_size>custody_limit
                 or approved_identity_path.stat().st_size>32*1024):
             fail("invalid or oversized APP transport receipts")
         transport_receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
-        custody_receipt=json.loads(custody_path.read_text(encoding="utf-8"))
+        custody_receipt=json.loads(custody_path.read_text(encoding="utf-8")) if custody_exists else None
+        private_custody_receipt=json.loads(private_custody_path.read_text(encoding="utf-8")) if private_custody_exists else None
         approved_identity=json.loads(approved_identity_path.read_text(encoding="utf-8"))
-        if (not isinstance(transport_receipt,dict) or not isinstance(custody_receipt,dict)
+        if (not isinstance(transport_receipt,dict)
+                or (custody_exists and not isinstance(custody_receipt,dict))
+                or (private_custody_exists and not isinstance(private_custody_receipt,dict))
                 or not isinstance(approved_identity,dict)):
             fail("transport, custody and approved Identity receipts must be JSON objects")
         approved_identity_bytes=approved_identity_path.read_bytes()
@@ -221,27 +241,60 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
         }
         if any(approved_identity.get(key)!=value for key,value in approved_identity_expected.items()):
             fail("approved Identity file does not bind current source/request/identity/version")
-        if (custody_receipt.get("status")!="CUSTODY_VERIFIED_ONLY"
-                or custody_receipt.get("e2e_pass") is not False
-                or custody_receipt.get("source_sha")!=source
-                or custody_receipt.get("msix_sha256")!=data.get("package_sha256")
-                or type(custody_receipt.get("run_id")) is not int or custody_receipt["run_id"]<=0
-                or type(custody_receipt.get("artifact_id")) is not int or custody_receipt["artifact_id"]<=0
-                or custody_receipt.get("repository")!=repo.removeprefix("https://github.com/")
-                or not isinstance(custody_receipt.get("archive_sha256"),str)
-                or not SHA64.fullmatch(custody_receipt["archive_sha256"])):
-            fail("independent GitHub artifact custody receipt invalid")
-    if not isinstance(repo,str) or repo not in REPOSITORY_KINDS:
-        fail("untrusted source repository")
+        if custody_exists:
+            if (custody_receipt.get("status")!="CUSTODY_VERIFIED_ONLY"
+                    or custody_receipt.get("e2e_pass") is not False
+                    or custody_receipt.get("source_sha")!=source
+                    or custody_receipt.get("msix_sha256")!=data.get("package_sha256")
+                    or type(custody_receipt.get("run_id")) is not int or custody_receipt["run_id"]<=0
+                    or type(custody_receipt.get("artifact_id")) is not int or custody_receipt["artifact_id"]<=0
+                    or custody_receipt.get("repository")!=repo.removeprefix("https://github.com/")
+                    or not isinstance(custody_receipt.get("archive_sha256"),str)
+                    or not SHA64.fullmatch(custody_receipt["archive_sha256"])):
+                fail("independent GitHub artifact custody receipt invalid")
+        else:
+            private = private_custody_receipt
+            destination = private.get("destination_repository") if isinstance(private,dict) else None
+            key = private.get("idempotency_key")
+            expected_private_branch = (
+                "backlog/" + data.get("slug", "") + "-" + source[:12] + "-" + key[:20]
+                if isinstance(key, str) and SHA64.fullmatch(key) else ""
+            )
+            expected_private_base = "backlog/" + data.get("slug", "") + "/" + key if isinstance(key, str) else ""
+            if (private.get("status")!="CUSTODY_VERIFIED_ONLY"
+                    or private.get("e2e_pass") is not False
+                    or private.get("custody_source")!="PRIVATE_GITHUB_BACKLOG"
+                    or private.get("repository_private") is not True
+                    or private.get("private_target_verified") is not True
+                    or private.get("readback_status")!="VERIFIED"
+                    or not isinstance(destination,str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}",destination)
+                    or private.get("source_repository")!=repo.removeprefix("https://github.com/")
+                    or private.get("source_sha")!=source
+                    or private.get("source_branch")!=data.get("source_branch")
+                    or private.get("product_slug")!=data.get("slug")
+                    or private.get("registration_type")!="MSIX_OR_PWA_APP"
+                    or private.get("request_id")!=data.get("request_id")
+                    or private.get("package_version")!=identity_data.get("version")
+                    or private.get("package_sha256")!=data.get("package_sha256")
+                    or private.get("package_bytes")!=data.get("package_bytes")
+                    or private.get("branch")!=expected_private_branch
+                    or private.get("manifest_path")!=expected_private_base + "/manifest.json"
+                    or private.get("object_path")!=expected_private_base + "/objects/" + data.get("package_sha256", "") + ".zip"
+                    or not isinstance(private.get("manifest_sha256"),str) or not SHA64.fullmatch(private["manifest_sha256"])
+                    or not isinstance(private.get("bundle_sha256"),str) or not SHA64.fullmatch(private["bundle_sha256"])
+                    or private.get("downloaded_bundle_sha256")!=private.get("bundle_sha256")
+                    or private.get("store_submission_allowed") is not False
+                    or private.get("certification_allowed") is not False
+                    or private.get("publish_allowed") is not False
+                    or private.get("signature")!="NOT_VERIFIED"
+                    or private.get("checker")!="NOT_VERIFIED"
+                    or private.get("gui")!="NOT_VERIFIED"
+                    or private.get("product_e2e_pass") is not False):
+                fail("independent private GitHub backlog custody receipt invalid")
+            custody_receipt = private
     # The 3D lane is distinct from the ordinary game lane all the way to QA.
     expected_kind=REPOSITORY_KINDS[repo]
     if kind!=expected_kind: fail("source factory / product type mismatch")
-    slug=data.get("slug")
-    if not isinstance(slug,str) or not SLUG.fullmatch(slug):
-        fail("invalid slug")
-    sha=data.get("source_sha")
-    if not isinstance(sha,str) or not SHA40.fullmatch(sha):
-        fail("invalid source commit")
     factory_head=data.get("factory_head_sha")
     if factory_head is not None:
         if kind not in ("app","game") or not isinstance(factory_head,str) or not SHA40.fullmatch(factory_head):
@@ -313,7 +366,10 @@ def validate_bundle(directory:Path,expected_run_sha:str|None=None)->dict:
         result["transport_receipt_sha256"]=sha256(receipt_path.read_bytes()).hexdigest()
         result["approved_identity_file_sha"]=approved_identity_git_blob_sha
         result["transport_receipt"]=transport_receipt
-        result["github_artifact_custody"]=custody_receipt
+        if custody_exists:
+            result["github_artifact_custody"]=custody_receipt
+        else:
+            result["private_backlog_custody"]=custody_receipt
     return result
 
 def stage_bundle(source:Path,target:Path,expected_run_sha:str|None=None)->dict:
@@ -337,7 +393,7 @@ def stage_bundle(source:Path,target:Path,expected_run_sha:str|None=None)->dict:
             "product_type", "source_factory", "source_branch", "display_name",
             "prebuilt_exe_sha256", "claimed_store_id",
             "transport_receipt_sha256", "approved_identity_file_sha",
-            "transport_receipt", "github_artifact_custody",
+            "transport_receipt", "github_artifact_custody", "private_backlog_custody",
         )
         if any(other.get(key)!=info.get(key) for key in provenance_fields):
             fail("existing target package or provenance changed")
@@ -348,7 +404,7 @@ def stage_bundle(source:Path,target:Path,expected_run_sha:str|None=None)->dict:
     try:
         shutil.copyfile(source/"handoff.json",dest/"handoff.json")
         shutil.copyfile(source/"package.msix",dest/"package.msix")
-        for receipt_name in ("transport_receipt.json","github-custody.json","approved-identity.json"):
+        for receipt_name in ("transport_receipt.json","github-custody.json","private-backlog-custody.json","approved-identity.json"):
             receipt_source=source/receipt_name
             if receipt_source.exists():
                 shutil.copyfile(receipt_source,dest/receipt_name)

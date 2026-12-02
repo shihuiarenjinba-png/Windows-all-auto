@@ -57,6 +57,57 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compile
+        id: compile
         run: python -m compileall -q all_auto tests
       - name: Test (no Partner Center, no credentials)
+        id: tests
         run: python -m unittest discover -s tests -v
+      - name: Write non-product QA evidence
+        if: always()
+        shell: bash
+        env:
+          EXACT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          JOB_ID: ${{ github.job }}
+          RUNNER_OS: ${{ runner.os }}
+          COMPILE_OUTCOME: ${{ steps.compile.outcome }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          compile_outcome = os.environ.get("COMPILE_OUTCOME", "unknown")
+          test_outcome = os.environ.get("TEST_OUTCOME", "unknown")
+          record = {
+              "record_type": "CI_TEST_EVIDENCE_NOT_PRODUCT_MSIX",
+              "evidence_scope": "COMPILE_AND_UNIT_TESTS_ONLY_NOT_PRODUCT_E2E",
+              "head_sha": os.environ.get("EXACT_HEAD_SHA"),
+              "event": os.environ.get("EVENT_NAME"),
+              "run_id": os.environ.get("RUN_ID"),
+              "run_attempt": os.environ.get("RUN_ATTEMPT"),
+              "job_id": os.environ.get("JOB_ID"),
+              "runner_os": os.environ.get("RUNNER_OS"),
+              "compile_outcome": compile_outcome,
+              "test_outcome": test_outcome,
+              "result": "PASS" if compile_outcome == "success" and test_outcome == "success" else "HOLD",
+              "real_product_msix": False,
+              "product_e2e_pass": False,
+              "store_submission_allowed": False,
+              "certification_allowed": False,
+              "publish_allowed": False,
+          }
+          with open("ci-test-evidence.json", "w", encoding="utf-8") as handle:
+              json.dump(record, handle, ensure_ascii=False, sort_keys=True, indent=2)
+              handle.write("\n")
+          PY
+      - name: Upload non-product QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-all-auto-ci-test-evidence-${{ github.run_id }}-${{ runner.os }}
+          path: ci-test-evidence.json
+          if-no-files-found: error
+          retention-days: 7
