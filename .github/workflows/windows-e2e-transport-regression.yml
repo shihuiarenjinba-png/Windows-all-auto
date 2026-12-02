@@ -16,6 +16,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261202_1135.json'
       - 'ops/completion_rush_queue_20261202_1135.json'
       - 'tests/test_current_live_product_reconciliation_20261202_1135.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_1144.json'
+      - 'ops/completion_rush_queue_20261202_1144.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_1144.py'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
       - 'all_auto/local_app_identity_intake.py'
@@ -250,3 +253,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1037.py' -v
       - name: Current live-head and transport/Sprint pointer reconciliation 1135
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1135.py' -v
+      - name: Current exact-head CI and transport reconciliation 1144
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1144.py' -v
