@@ -196,6 +196,19 @@ class CurrentLiveProductReconciliation0032Tests(unittest.TestCase):
             self.assertIs(QUEUE["safety"][key], False)
         self.assertEqual(QUEUE["current_execution_reconciliation_key"], OVERLAY["current_execution_reconciliation_key"])
 
+    def test_0140_successor_snapshot_regressions_are_exercised_by_existing_path_filter(self):
+        from test_current_live_product_reconciliation_20261203_0140 import (
+            CurrentLiveProductReconciliation0140Tests,
+        )
+        suite = unittest.defaultTestLoader.loadTestsFromTestCase(
+            CurrentLiveProductReconciliation0140Tests
+        )
+        result = unittest.TestResult()
+        suite.run(result)
+        self.assertEqual(result.errors, [])
+        self.assertEqual(result.failures, [])
+        self.assertEqual(result.testsRun, 9)
+
 
 if __name__ == "__main__":
     unittest.main()
