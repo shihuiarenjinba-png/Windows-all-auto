@@ -237,6 +237,7 @@ class LocalCheckerQueueTests(unittest.TestCase):
 
     def write_private_backlog_custody_receipt(self, folder, **overrides):
         # Synthetic offline fixture only: no remote repository or write is used.
+        # It proves custody admission only; it never upgrades Store readiness or product E2E.
         meta = json.loads((folder / "handoff.json").read_text(encoding="utf-8"))
         key = "b" * 64
         package_sha = meta["package_sha256"]
