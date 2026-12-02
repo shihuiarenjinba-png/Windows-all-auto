@@ -196,12 +196,27 @@ class CurrentLiveProductReconciliation1937Tests(unittest.TestCase):
                       "product_code_changed","store_write_performed","private_backlog_remote_write_performed"):
             self.assertIs(safety[field],False)
 
-    def test_new_snapshot_requires_post_append_exact_head_ci(self):
-        self.assertEqual(self.overlay["snapshot_commit_ci_status"],"PENDING_AFTER_APPEND_COMMIT")
-        self.assertEqual(self.overlay["snapshot_commit_ci_run_ids"],[])
-        self.assertEqual(self.queue["post_append_commit_ci_status"],"PENDING_AFTER_APPEND_COMMIT")
-        self.assertEqual(self.queue["post_append_commit_ci_run_ids"],[])
+    def test_new_snapshot_records_post_append_ci_without_promoting_product_e2e(self):
+        expected_runs = [46865738948,46865739035,46865738989]
+        overlay_status = self.overlay["snapshot_commit_ci_status"]
+        if overlay_status == "PENDING_AFTER_APPEND_COMMIT":
+            self.assertEqual(self.overlay["snapshot_commit_ci_run_ids"],[])
+        else:
+            self.assertEqual(overlay_status,"PASS_ALL_THREE_RUNS_ON_PRE_STATUS_RECORD_HEAD")
+            self.assertEqual(self.overlay["snapshot_commit_ci_run_ids"],expected_runs)
+            self.assertEqual(self.overlay["pr165"]["post_append_commit_sha"],"e3b56b402fdddaaef40e9ae12633cf6127c5062d")
+            self.assertTrue(all(x["head_sha"] == "e3b56b402fdddaaef40e9ae12633cf6127c5062d" and x["conclusion"] == "success"
+                                for x in self.overlay["pr165"]["post_append_commit_ci"]))
+        queue_status = self.queue["post_append_commit_ci_status"]
+        if queue_status == "PENDING_AFTER_APPEND_COMMIT":
+            self.assertEqual(self.queue["post_append_commit_ci_run_ids"],[])
+        else:
+            self.assertEqual(queue_status,"PASS_ALL_THREE_RUNS_ON_PRE_STATUS_RECORD_HEAD")
+            self.assertEqual(self.queue["post_append_commit_ci_run_ids"],expected_runs)
+            self.assertEqual(self.queue["post_append_commit_ci_head_sha"],"e3b56b402fdddaaef40e9ae12633cf6127c5062d")
         self.assertIs(self.queue["current_head_ci_confirmation"]["product_e2e_pass"],False)
+        self.assertEqual(self.overlay["status_record_commit_ci_status"],"PENDING_AFTER_STATUS_RECEIPT_UPDATE")
+        self.assertEqual(self.queue["status_record_commit_ci_status"],"PENDING_AFTER_STATUS_RECEIPT_UPDATE")
 
 
 if __name__ == "__main__":
