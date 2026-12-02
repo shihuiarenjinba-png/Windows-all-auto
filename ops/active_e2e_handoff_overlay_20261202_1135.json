@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261202_1135.json",
+  "observed_at_utc": "2026-12-02T02:35:56Z",
+  "observed_at_jst": "2026-12-02T11:35:56+09:00",
+  "record_type": "SUPPLEMENTAL_LIVE_E2E_TRANSPORT_AND_LANE_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "reconciles_against": "latest_execution_reconciliation_20261202_1037",
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_1135",
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "mutation_performed": false,
+    "policy": "Preserve the 3.5 MB canonical ledger; append an independently tested overlay."
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+    "parent_sha": "aec839cb9ecd1696208161509eac7bd2392f34f3",
+    "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 587,
+      "behind_by": 0,
+      "total_commits": 587
+    },
+    "changed_files_count": 189,
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci_run_ids": [
+      46789420218,
+      46789420238,
+      46789420534
+    ],
+    "exact_head_ci": [
+      {
+        "run_id": 46789420218,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+        "conclusion": "success",
+        "artifacts": 0
+      },
+      {
+        "run_id": 46789420238,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+        "conclusion": "success",
+        "artifacts": 0
+      },
+      {
+        "run_id": 46789420534,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "os": "windows-latest",
+            "conclusion": "success"
+          },
+          {
+            "os": "ubuntu-latest",
+            "conclusion": "success"
+          }
+        ],
+        "artifacts": 0
+      }
+    ],
+    "product_e2e_status": "HOLD",
+    "product_e2e_pass": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt_observed": false,
+    "local_checker_receipt_observed": false,
+    "local_gui_install_receipt_observed": false,
+    "signature_verified": false
+  },
+  "pr161": {
+    "number": 161,
+    "branch": "codex/e2e-real-msix-failclosed-20261113",
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "exact_head_ci_status": "SUCCESS_EXACT_COMMIT_SHA",
+    "run_id": 42712757936,
+    "jobs": [
+      {
+        "os": "windows-latest",
+        "conclusion": "success"
+      },
+      {
+        "os": "ubuntu-latest",
+        "conclusion": "success"
+      }
+    ],
+    "scope": "Offline identity-state and fail-closed preflight tests only; not a real package or product E2E."
+  },
+  "pr171": {
+    "number": 171,
+    "branch": "codex/ollama-local-qa-supervisor-20261116",
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "exact_head_ci_status": "SUCCESS_EXACT_COMMIT_SHA",
+    "run_id": 44437197470,
+    "jobs": [
+      {
+        "os": "windows-latest",
+        "conclusion": "success"
+      },
+      {
+        "os": "ubuntu-latest",
+        "conclusion": "success"
+      }
+    ],
+    "store_upload_bridge_files_present": true,
+    "bridge_run_scope": "Offline QA only; not a Store upload dry-run.",
+    "store_upload_dry_run_started": false
+  },
+  "source_pr247": {
+    "number": 247,
+    "branch": "codex/private-msix-backlog-ingress-20261201",
+    "base_sha": "aef2efa646e121d17344dd5c2ad57025204c36a6",
+    "head_sha": "2d9794a7849f4776ffaec9034a76cf4d95a1936a",
+    "exact_head_ci_status": "SUCCESS_ALL_THREE_RUNS",
+    "run_ids": [
+      46673426721,
+      46673426691,
+      46673426713
+    ],
+    "scope": "Production local private backlog ingress, readback, custody and checker adapter plus tests/docs; no live package upload."
+  },
+  "source_pr248": {
+    "number": 248,
+    "branch": "codex/private-msix-ingress-contract-20261202",
+    "base_sha": "aef2efa646e121d17344dd5c2ad57025204c36a6",
+    "head_sha": "48a2ff54be6ba8f15ecef6a28ddf39f73ff878af",
+    "exact_head_ci_status": "SUCCESS_ALL_THREE_RUNS",
+    "run_ids": [
+      46681920026,
+      46681920569,
+      46681920330
+    ],
+    "integration_decision": "Do not copy the separate fake scripts/private_msix_ingress.py transport. Carry the operational Factory-route correction into the production adapter documentation only."
+  },
+  "successor": {
+    "branch": "codex/private-msix-backlog-current-head-20261202",
+    "base_branch": "codex/e2e-artifact-custody-20261114",
+    "base_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+    "code_head_before_snapshot": "c4d28a55e6d7cac6b864de108b47bc1dc42b81fa",
+    "compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 9,
+      "behind_by": 0,
+      "total_commits": 9
+    },
+    "changed_paths": [
+      "all_auto/handoff_bridge.py",
+      "scripts/local_checker_queue.py",
+      "scripts/private_msix_backlog_ingress.py",
+      "scripts/private_msix_backlog_pull.py",
+      "tests/test_private_msix_backlog_ingress.py",
+      "tests/test_private_msix_backlog_pull.py",
+      "docs/PRIVATE_MSIX_BACKLOG_INGRESS.md",
+      ".github/workflows/e2e-artifact-custody.yml",
+      ".github/workflows/windows-e2e-transport-regression.yml"
+    ],
+    "current_head_ci_status": "PENDING_AFTER_SNAPSHOT_AND_PR_APPEND",
+    "merge_performed": false,
+    "draft_pr_created": true,
+    "draft_pr_number": 249,
+    "draft_pr_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/pull/249",
+    "draft_pr_head_sha": "7f56f90a930267168b6f899c2a8c655dc3b730fa"
+  },
+  "private_backlog_transport": {
+    "adapter_implemented": true,
+    "adapter_scope": "Local real MSIX → explicitly selected existing private GitHub backlog; create-only branch/manifest/object writes and independent readback.",
+    "readback_adapter_implemented": true,
+    "private_custody_consumed_by_handoff_bridge": true,
+    "private_custody_consumed_by_local_checker": true,
+    "local_auth_source": "Existing local gh auth token session only; no GitHub Actions secret or token value read by this run.",
+    "required_destination_environment_variable": "WINDOWS_E2E_PRIVATE_BACKLOG_REPOSITORY",
+    "approved_private_destination_identified": false,
+    "destination_configured_or_verified": false,
+    "real_local_msix_received": false,
+    "remote_write_performed": false,
+    "private_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "dry_run_default": true,
+    "apply_windows_only": true,
+    "result": "CODE_AND_CONTRACT_READY_FOR_EXACT_HEAD_CI__NOT_A_LIVE_PACKAGE_TRANSFER"
+  },
+  "factory_origin_route": {
+    "existing_route_implemented": true,
+    "workflow": ".github/workflows/factory-msix-intake.yml",
+    "intake_run_id": 46570735438,
+    "intake_job_id": 142380954976,
+    "intake_job_conclusion": "success",
+    "transfer_step": "skipped",
+    "republish_step": "skipped",
+    "ledger_checkpoint_step": "skipped",
+    "blocker": "FACTORY_READ_TOKEN_EMPTY",
+    "log_evidence": "The run explicitly printed HOLD: configure secret FACTORY_READ_TOKEN (actions:read on Factory repositories); environment value was empty.",
+    "factory_handoff_ledger_blob_sha": "c4eb580a8c07054f840e7464c2eef3febe443b0c",
+    "processed_artifacts": [],
+    "no_secret_read_or_created": true,
+    "producer_bundle_gap": {
+      "current_producer_blob_sha": "0973f2b411287e6c82ca9dcc5a48c0673d0ebdeb",
+      "current_emitted_files": [
+        "handoff.json",
+        "package.msix"
+      ],
+      "missing_approved_identity_bytes_and_blob_sha": true,
+      "owner_00_producer_contract_pr": 144,
+      "producer_pr_head_sha": "bbbfcf35fac714916b470178647c9e04ed3dc6ec",
+      "producer_pr_state": "DRAFT_NOT_INTEGRATED"
+    },
+    "operational_conclusion": "Factory-origin intake remains the existing preferred route when the read-only token and owner-00 bundle integration are ready. The local private backlog adapter is an optional alternative, not a replacement."
+  },
+  "products": {
+    "focus_session_desk": {
+      "lane": "APP",
+      "rank": 1,
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "request_scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY",
+      "approved_identity_readback": "404_NOT_FOUND",
+      "authoritative_four_part_version": null,
+      "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "local_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "store_assets_owner": "00",
+      "store_asset_bytes_modified_by_36": false,
+      "next_action": "Owner 00 must return an approved Identity bound to this exact source/request and an authoritative four-part Version; then integrate the producer bundle and build the real MSIX."
+    },
+    "file_integrity_ledger": {
+      "lane": "APP",
+      "rank": 2,
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_request_id": "app-file-integrity-ledger-632d68e490cd",
+      "qa_successor_pr": 164,
+      "qa_successor_source_sha": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+      "current_source_approved_identity_readback": "404_NOT_FOUND",
+      "authoritative_four_part_version": null,
+      "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "local_checker_receipt": false,
+      "local_gui_install_receipt": false,
+      "source_freeze_owner": "00",
+      "store_assets_owner": "00",
+      "store_asset_bytes_modified_by_36": false,
+      "next_action": "Owner 00 freezes one exact source/request tuple, then returns approved Identity and authoritative Version; do not package PR95/PR115/PR160/PR164 by guessing."
+    }
+  },
+  "signal_sprint_current": {
+    "source_repository": "shihuiarenjinba-png/AI-Game-Factory",
+    "source_branch": "codex/signal-sprint-frozen-source-ref-20261124",
+    "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+    "source_branch_head_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+    "source_branch_head_matches_pinned_source": true,
+    "source_commit_message": "fix(signal-sprint): fail closed on incomplete native UIA names and status",
+    "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+    "registration_type": "GDK_GAME",
+    "identity_reference_received": true,
+    "identity_return_applied": false,
+    "user_identity_validated": false,
+    "physical_windows_uia_pass": false,
+    "gdk_sdk_status": "HOLD_GDK_SDK_ROOT_NOT_FOUND",
+    "required_revision_sha": "9ccd7ff4389b3ca0e45c8407d7369a00f4302cf2",
+    "required_revision_in_frozen_source": false,
+    "package_version": null,
+    "real_msixvc": false,
+    "ordinary_msix_allowed": false,
+    "product_acceptance": false,
+    "cas_status": "NOT_APPLIED",
+    "current_canonical_projection_keys": [
+      "current_signal_sprint_live_20261125",
+      "current_signal_sprint_live_20261126"
+    ],
+    "canonical_projection_matches_fixed_lane_tuple": true
+  },
+  "canonical_pointer_reconciliation": {
+    "active_product_pointer_status": "HISTORICAL_RECORD_ONLY__NO_ACTIVE_REQUEST_POINTER__USE_PRIORITY_QUEUE",
+    "current_active_product": null,
+    "historical_active_product_source_sha": "c058cbf7fe38e02d929c67d047d717ff74bd522e",
+    "historical_active_product_request_id": "game-signal-sprint-c058cbf7fe38e02d929c67d047d717ff74bd522e",
+    "historical_active_product_preserved": true,
+    "interpretation": "The c058 tuple is explicitly marked historical and not the current request pointer. The canonical live Signal Sprint projections already match the fixed branch/source/request tuple above. Preserve the historical record rather than rewriting old artifact provenance."
+  },
+  "local_code_sync": {
+    "status": "HOLD__NO_LOCAL_WINDOWS_EXECUTION_RECEIPT",
+    "user_pc_receipt": false,
+    "scheduler_receipt": false,
+    "per_run_receipt": false,
+    "idempotent_reuse_receipt": false
+  },
+  "store_upload_test": {
+    "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0,
+    "live_attempt_started": false,
+    "windows_automator_pin_sha": "d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+    "pin_revalidated": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "safety": {
+    "new_product_generation_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "partner_center_write_performed": false,
+    "store_write_performed": false,
+    "merge_performed": false,
+    "main_write_performed": false,
+    "release_write_performed": false,
+    "force_push_performed": false,
+    "app_product_code_changed": false,
+    "game_product_code_changed": false,
+    "gdk_repo_write_performed": false,
+    "godot_repo_write_performed": false,
+    "store_png_bytes_modified_by_36": false,
+    "secrets_read": false,
+    "credentials_created": false
+  },
+  "snapshot_commit_parent_sha": "c4d28a55e6d7cac6b864de108b47bc1dc42b81fa",
+  "snapshot_commit_ci_status": "PENDING_AFTER_PR_METADATA_APPEND",
+  "snapshot_commit_ci_run_ids": []
+}
