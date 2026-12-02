@@ -133,7 +133,7 @@
     "private_ingress_code_present_on_base": true,
     "implementation_pr": 255,
     "implementation_current_head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
-    "implementation_current_head_ci_status": "NOT_OBSERVED_FOR_CURRENT_HEAD",
+    "implementation_current_head_ci_status": "PUSH_OFFLINE_QA_SUCCESS__PR_CUSTODY_AND_TRANSPORT_NOT_OBSERVED",
     "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
     "destination_configured": false,
     "approved_private_destination": false,
@@ -148,7 +148,8 @@
     "factory_msix_intake_status": "HOLD_CROSS_REPOSITORY_READ_TOKEN_MISSING",
     "factory_read_token_present": false,
     "factory_msix_transfer_step": "SKIPPED",
-    "local_windows_republish_step": "SKIPPED"
+    "local_windows_republish_step": "SKIPPED",
+    "current_head_push_qa_run_id": 46934112274
   },
   "local_code_sync": {
     "status": "HOLD_NO_FOCUS_FILE_USER_PC_RECEIPT",

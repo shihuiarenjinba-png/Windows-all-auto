@@ -164,6 +164,8 @@ class CurrentLiveProductReconciliation0331Tests(unittest.TestCase):
 
     def test_transport_is_present_as_contract_only_and_fails_closed(self):
         p = self.overlay["private_backlog"]
+        self.assertEqual(self.queue["transport"]["implementation_current_head_ci_status"], "PUSH_OFFLINE_QA_SUCCESS__PR_CUSTODY_AND_TRANSPORT_NOT_OBSERVED")
+        self.assertEqual(self.queue["transport"]["current_head_push_qa_run_id"], 46934112274)
         self.assertFalse(p["destination_environment_configured"])
         self.assertFalse(p["approved_private_destination"])
         self.assertFalse(p["verified_self_hosted_runner"])
