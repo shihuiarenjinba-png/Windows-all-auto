@@ -13,6 +13,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_202612021759.json'
       - 'ops/completion_rush_queue_202612021759.json'
       - 'tests/test_current_live_product_reconciliation_202612021759.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_1803.json'
+      - 'ops/completion_rush_queue_20261202_1803.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_1803.py'
 
       - 'ops/active_e2e_handoff_overlay_202612021752.json'
       - 'ops/completion_rush_queue_202612021752.json'
@@ -261,3 +264,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_202612021752.py' -v
       - name: Current live-head, adapter integration and product HOLD reconciliation 1759
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_202612021759.py' -v
+      - name: Current live-head and private MSIX adapter reconciliation 1803
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1803.py' -v
