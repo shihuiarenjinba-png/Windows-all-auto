@@ -35,18 +35,6 @@
       "total_commits": 590
     },
     "changed_files_count": 195,
-    "current_head_commit_message": "test: correct current reconciliation assertions",
-    "current_head_commit_scope": "APPEND_ONLY_OPS_AND_TEST_RECONCILIATION_ONLY__NO_PRODUCT_SOURCE_OR_STORE_ASSET_BYTES",
-    "current_head_commit_changed_paths": [
-      ".github/workflows/e2e-artifact-custody.yml",
-      ".github/workflows/windows-e2e-transport-regression.yml",
-      "ops/active_e2e_handoff_overlay_20261202_1236.json",
-      "ops/active_e2e_handoff_overlay_20261202_1347.json",
-      "ops/completion_rush_queue_20261202_1236.json",
-      "ops/completion_rush_queue_20261202_1347.json",
-      "tests/test_current_live_product_reconciliation_20261202_1236.py",
-      "tests/test_current_live_product_reconciliation_20261202_1347.py"
-    ],
     "current_head_commit_product_code_changed": false,
     "current_head_commit_store_asset_bytes_changed": false,
     "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
@@ -96,7 +84,23 @@
     "local_checker_receipt_observed": false,
     "local_gui_install_receipt_observed": false,
     "local_windows_execution_receipt_observed": false,
-    "signature_verified": false
+    "signature_verified": false,
+    "previous_observed_head_delta": {
+      "status": "ahead",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "changed_paths": [
+        ".github/workflows/e2e-artifact-custody.yml",
+        ".github/workflows/windows-e2e-transport-regression.yml",
+        "ops/active_e2e_handoff_overlay_20261202_1347.json",
+        "ops/completion_rush_queue_20261202_1347.json",
+        "tests/test_current_live_product_reconciliation_20261202_1347.py"
+      ],
+      "product_code_changed": false,
+      "store_asset_bytes_changed": false
+    },
+    "current_head_delta_scope": "APPEND_ONLY_1347_RECONCILIATION_SNAPSHOT_AND_WORKFLOW_REGRESSION__NO_PRODUCT_CODE",
+    "latest_commit_message": "test: correct current reconciliation assertions"
   },
   "pr161": {
     "number": 161,
