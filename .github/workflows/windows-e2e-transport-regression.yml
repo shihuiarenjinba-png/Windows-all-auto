@@ -1,5 +1,7 @@
 name: Windows E2E transport fail-closed regression
 on:
+  push:
+    branches: ['codex/e2e-reconcile-20261203-0140']
   pull_request:
     paths:
       - 'scripts/github_artifact_custody.py'
