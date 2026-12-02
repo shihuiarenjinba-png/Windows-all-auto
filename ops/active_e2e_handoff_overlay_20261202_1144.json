@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261202_1144.json",
+  "observed_at_utc": "2026-12-02T02:44:39Z",
+  "observed_at_jst": "2026-12-02T11:44:39+09:00",
+  "record_type": "SUPPLEMENTAL_EXACT_HEAD_CI_AND_TRANSPORT_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "reconciles_against": "latest_execution_reconciliation_20261202_1135",
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_1144",
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "mutation_performed": false,
+    "policy": "Append-only overlays; canonical 3.5 MB ledger remains unchanged."
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+    "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 587,
+      "behind_by": 0
+    },
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci_run_ids": [
+      46789420218,
+      46789420238,
+      46789420534
+    ],
+    "product_e2e_status": "HOLD",
+    "product_e2e_pass": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "run_id": 42712757936,
+    "exact_head_ci_status": "SUCCESS_EXACT_COMMIT_SHA",
+    "jobs": {
+      "windows": "success",
+      "ubuntu": "success"
+    },
+    "scope": "Offline preflight only; not product E2E."
+  },
+  "pr171": {
+    "number": 171,
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "run_id": 44437197470,
+    "exact_head_ci_status": "SUCCESS_EXACT_COMMIT_SHA",
+    "jobs": {
+      "windows": "success",
+      "ubuntu": "success"
+    },
+    "store_upload_dry_run_started": false,
+    "scope": "Offline QA only; not Store upload dry-run."
+  },
+  "pr247_source": {
+    "head_sha": "2d9794a7849f4776ffaec9034a76cf4d95a1936a",
+    "runs": [
+      46673426721,
+      46673426691,
+      46673426713
+    ],
+    "status": "SUCCESS_ALL_THREE_RUNS"
+  },
+  "pr248_source": {
+    "head_sha": "48a2ff54be6ba8f15ecef6a28ddf39f73ff878af",
+    "runs": [
+      46681920026,
+      46681920569,
+      46681920330
+    ],
+    "status": "SUCCESS_ALL_THREE_RUNS",
+    "fake_transport_not_copied": true
+  },
+  "pr249": {
+    "number": 249,
+    "url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/pull/249",
+    "base_branch": "codex/e2e-artifact-custody-20261114",
+    "base_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+    "branch": "codex/private-msix-backlog-current-head-20261202",
+    "head_tested_sha": "0b01d2313ac20bf48b1bfe48db53d5b9d4e4e191",
+    "tested_head_compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 17,
+      "behind_by": 0
+    },
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46797189066,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "0b01d2313ac20bf48b1bfe48db53d5b9d4e4e191",
+        "conclusion": "success",
+        "steps": [
+          "Private local MSIX backlog ingress regression",
+          "Private backlog readback to local custody and checker regression",
+          "Current live-head and product HOLD reconciliation 1037",
+          "Current live-head and transport/Sprint pointer reconciliation 1135"
+        ]
+      },
+      {
+        "run_id": 46797189122,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "0b01d2313ac20bf48b1bfe48db53d5b9d4e4e191",
+        "conclusion": "success",
+        "steps": [
+          "Private local MSIX backlog ingress regression",
+          "Private backlog readback to local custody and checker regression",
+          "Current live-head and product HOLD reconciliation 1037",
+          "Current live-head and transport/Sprint pointer reconciliation 1135"
+        ]
+      },
+      {
+        "run_id": 46797189092,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "0b01d2313ac20bf48b1bfe48db53d5b9d4e4e191",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "os": "windows-latest",
+            "conclusion": "success"
+          },
+          {
+            "os": "ubuntu-latest",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "product_e2e_pass": false,
+    "real_msix_transfer_performed": false,
+    "remote_write_performed": false,
+    "draft": true,
+    "merged": false
+  },
+  "successor": {
+    "branch": "codex/private-msix-backlog-current-head-20261202",
+    "base_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+    "head_before_snapshot": "56bf5a94f82d5aceda67e6fc2949d46920817768",
+    "compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 19,
+      "behind_by": 0
+    },
+    "last_tested_head_sha": "0b01d2313ac20bf48b1bfe48db53d5b9d4e4e191",
+    "last_tested_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "current_head_ci_status": "PENDING_AFTER_1144_SNAPSHOT_APPEND",
+    "paths_changed": 12,
+    "files_scope": "7 PR247 production paths + 2 reconciled workflows + 3 append-only evidence files"
+  },
+  "private_backlog_transport": {
+    "adapter_implemented": true,
+    "readback_adapter_implemented": true,
+    "local_checker_support": true,
+    "destination_env": "WINDOWS_E2E_PRIVATE_BACKLOG_REPOSITORY",
+    "approved_private_destination_identified": false,
+    "destination_configured_or_verified": false,
+    "real_local_msix_received": false,
+    "remote_write_performed": false,
+    "private_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "tests_passed_on_head": "0b01d2313ac20bf48b1bfe48db53d5b9d4e4e191",
+    "tests_passed_runs": [
+      46797189066,
+      46797189122,
+      46797189092
+    ],
+    "dry_run_default": true,
+    "apply_windows_only": true,
+    "status": "CODE_AND_CONTRACT_CI_PASS__NO_REAL_PACKAGE_TRANSFER"
+  },
+  "factory_origin_route": {
+    "implemented": true,
+    "intake_run_id": 46570735438,
+    "intake_job_id": 142380954976,
+    "blocker": "FACTORY_READ_TOKEN_EMPTY",
+    "transfer_skipped": true,
+    "republish_skipped": true,
+    "ledger_checkpoint_skipped": true,
+    "factory_handoff_ledger_blob_sha": "c4eb580a8c07054f840e7464c2eef3febe443b0c",
+    "processed_artifacts": [],
+    "producer_bundle_pr144_head": "bbbfcf35fac714916b470178647c9e04ed3dc6ec",
+    "producer_bundle_state": "DRAFT_NOT_INTEGRATED",
+    "secrets_read_or_created": false
+  },
+  "products": {
+    "focus": {
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "real_msix": false,
+      "hold_class": "DELIVERY_HOLD",
+      "owner": "00"
+    },
+    "file_integrity": {
+      "source_pr": 160,
+      "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "request_id": "app-file-integrity-ledger-632d68e490cd",
+      "approved_identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "real_msix": false,
+      "hold_class": "DELIVERY_HOLD",
+      "source_freeze_owner": "00"
+    }
+  },
+  "signal_sprint_current": {
+    "repository": "shihuiarenjinba-png/AI-Game-Factory",
+    "branch": "codex/signal-sprint-frozen-source-ref-20261124",
+    "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+    "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+    "branch_head_matches_source": true,
+    "registration_type": "GDK_GAME",
+    "identity_return_applied": false,
+    "user_identity_validated": false,
+    "physical_windows_uia_pass": false,
+    "gdk_sdk_status": "HOLD_GDK_SDK_ROOT_NOT_FOUND",
+    "package_version": null,
+    "real_msixvc": false,
+    "product_acceptance": false,
+    "cas_status": "NOT_APPLIED"
+  },
+  "canonical_pointer_reconciliation": {
+    "active_product_pointer_status": "HISTORICAL_RECORD_ONLY__NO_ACTIVE_REQUEST_POINTER__USE_PRIORITY_QUEUE",
+    "current_active_product": null,
+    "historical_active_product_source_sha": "c058cbf7fe38e02d929c67d047d717ff74bd522e",
+    "historical_active_product_request_id": "game-signal-sprint-c058cbf7fe38e02d929c67d047d717ff74bd522e",
+    "historical_record_preserved": true,
+    "canonical_live_signal_projections_match_current_source": true
+  },
+  "local_code_sync": {
+    "status": "HOLD__NO_LOCAL_WINDOWS_EXECUTION_RECEIPT",
+    "user_pc_receipt": false,
+    "scheduler_receipt": false,
+    "per_run_receipt": false
+  },
+  "store_upload_test": {
+    "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0,
+    "live_attempt_started": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "partner_center_write_performed": false,
+    "store_write_performed": false,
+    "merge_performed": false,
+    "main_write_performed": false,
+    "release_write_performed": false,
+    "force_push_performed": false,
+    "product_code_changed": false,
+    "store_png_bytes_modified": false,
+    "secrets_read": false,
+    "credentials_created": false
+  },
+  "snapshot_commit_parent_sha": "56bf5a94f82d5aceda67e6fc2949d46920817768",
+  "snapshot_commit_ci_status": "PENDING_AFTER_APPEND",
+  "snapshot_commit_ci_run_ids": []
+}
