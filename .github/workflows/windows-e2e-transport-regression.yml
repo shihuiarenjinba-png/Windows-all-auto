@@ -199,6 +199,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_2138.py' -v
       - name: Current live-head, Partner Center diagnostic and delivery-hold reconciliation 2237
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_2237.py' -v
+      - name: Current live-head and delivery-hold reconciliation 2336
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_2336.py' -v
       - name: Fail-closed transport regression
         run: python -m unittest discover -s tests -p 'test_real_msix_transport_failclosed.py' -v
