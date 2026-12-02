@@ -31,7 +31,7 @@ class CurrentLiveProductAndTransportReconciliation1135Tests(unittest.TestCase):
         cls.ledger = json.loads(cls.ledger_bytes.decode("utf-8-sig"))
 
     def test_canonical_ledger_is_unchanged_and_historical_pointer_is_preserved(self):
-        normalized = self.ledger_bytes.replace(b"\r\n", b"\\n")
+        normalized = self.ledger_bytes.replace(b"\r\n", b"\n")
         self.assertEqual(git_blob_sha(normalized), CANONICAL_BLOB_SHA)
         self.assertEqual(self.overlay["canonical_ledger_parent"]["blob_sha"], CANONICAL_BLOB_SHA)
         self.assertFalse(self.overlay["canonical_ledger_parent"]["mutation_performed"])
