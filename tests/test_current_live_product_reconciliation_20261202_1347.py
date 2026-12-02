@@ -106,6 +106,7 @@ class CurrentLiveProductReconciliation1347Tests(unittest.TestCase):
         ingress = self.overlay["private_ingress_discovery"]
         self.assertEqual(ingress["windows_checker_repo"], "shihuiarenjinba-png/Windows-checker")
         self.assertEqual(ingress["visibility"], "private")
+        self.assertEqual(ingress["status"], "NOT_ACCEPTED_AS_INGRESS__NO_VERIFIED_UPLOAD_OR_BACKLOG_CONTRACT")
         self.assertIs(ingress["approved_ingress"], False)
         self.assertIs(ingress["verified_self_hosted_runner"], False)
         transport = self.overlay["transport_contract"]

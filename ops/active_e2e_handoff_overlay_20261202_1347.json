@@ -375,7 +375,8 @@
     "artifact_backlog_code_search_hits": 0,
     "status": "NOT_ACCEPTED_AS_INGRESS__NO_VERIFIED_UPLOAD_OR_BACKLOG_CONTRACT",
     "verified_self_hosted_runner": false,
-    "decision": "No approved private artifact ingress or verified self-hosted runner identified; do not upload to public GitHub or Releases."
+    "decision": "No approved private artifact ingress or verified self-hosted runner identified; do not upload to public GitHub or Releases.",
+    "approved_ingress": false
   },
   "local_code_sync": {
     "status": "HOLD__NO_LOCAL_WINDOWS_EXECUTION_RECEIPT",

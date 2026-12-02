@@ -189,5 +189,6 @@
     "product_code_changed": false,
     "png_bytes_modified_by_36": false
   },
-  "next_action": "Keep E2E HOLD. Focus requires a new approved Identity for exact PR163 source/request plus authenticated read-only Partner Center Version readback. File Integrity requires owner 00 source/request freeze before Identity/Version acquisition. After a real MSIX, an approved private ingress or verified self-hosted runner is still required."
+  "next_action": "Keep E2E HOLD. Focus requires a new approved Identity for exact PR163 source/request plus authenticated read-only Partner Center Version readback. File Integrity requires owner 00 source/request freeze before Identity/Version acquisition. After a real MSIX, an approved private ingress or verified self-hosted runner is still required.",
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_1347"
 }
