@@ -253,3 +253,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_private_msix_backlog_ingress.py' -v
       - name: Private backlog readback to local custody and checker regression
         run: python -m unittest discover -s tests -p 'test_private_msix_backlog_pull.py' -v
+      - name: Current live-head, adapter integration and product HOLD reconciliation 1752
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_202612021752.py' -v
