@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261203_0331.json",
+  "generated_at": "2026-12-03T03:31:09+09:00",
+  "policy": {
+    "new_product_generation_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false
+  },
+  "source_observation": {
+    "overlay_path": "ops/active_e2e_handoff_overlay_20261203_0331.json",
+    "current_execution_reconciliation_key": "latest_execution_reconciliation_20261203_0331",
+    "previous_snapshot_path": "ops/active_e2e_handoff_overlay_20261203_0232.json",
+    "previous_overlay_blob_sha": "064a6a2fe502076cfe51c04a316ba17e2da3abda",
+    "canonical_ledger_blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "pr165_head_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "pr161_head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "pr171_head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "pr255_current_head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
+    "pr255_current_head_ci_status": "NOT_OBSERVED_FOR_CURRENT_HEAD",
+    "pr258_head_sha": "7d41240c96eb6d182ad5ccbee7788eabc1a7cb3a",
+    "pr259_head_sha": "07f8303d96dbc51c93cd3110f2524d90bbe80b3a",
+    "pr258_exact_head_ci_run_ids": [
+      46919931430,
+      46919931349,
+      46919931295
+    ],
+    "pr259_exact_head_ci_run_ids": [
+      46933262581,
+      46933262579,
+      46933262580
+    ],
+    "pr255_to_pr165_compare": {
+      "ahead_by": 9,
+      "behind_by": 0
+    },
+    "observed_at_utc": "2026-12-02T18:31:09Z"
+  },
+  "rules": {
+    "existing_products_only": true,
+    "focus_file_delivery_hold_only": true,
+    "product_feature_work_allowed": false,
+    "authoritative_four_part_version_required": true,
+    "historical_identity_reuse_allowed": false,
+    "store_asset_owner": "00",
+    "file_integrity_source_freeze_owner": "00",
+    "duplicate_png_generation_allowed": false,
+    "no_partner_center_write": true,
+    "no_store_submission": true,
+    "no_certification": true,
+    "no_publish": true,
+    "no_merge_main_release_or_force_push": true,
+    "avoid_prism_game_gdk_godot": true
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity": "404_NOT_FOUND",
+      "package_version": null,
+      "store_assets_present_and_validation_passed": true,
+      "asset_owner": "00",
+      "real_msix": false,
+      "market_fit_score": 47,
+      "sale_threshold": 80,
+      "sale_ready": false
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "qa_successor_pr": 164,
+      "selected_source_candidate_sha": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+      "selected_source_candidate_request_id": "app-file-integrity-ledger-c9b0705b44ec",
+      "source_freeze_owner": "00",
+      "source_freeze_confirmed": false,
+      "approved_identity_readbacks": {
+        "PR115": "404_NOT_FOUND",
+        "PR160": "404_NOT_FOUND",
+        "PR164": "404_NOT_FOUND"
+      },
+      "package_version": null,
+      "store_assets_present_and_validation_passed": true,
+      "asset_owner": "00",
+      "real_msix": false
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "current_source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+      "request_id": "3d-prism-route-3d-b03ce7b16c3f",
+      "physical_qa_sessions": "0/6",
+      "package_version": null,
+      "real_msix": false,
+      "old_source_identity_reuse_allowed": false
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "current_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "real_windows_uia_pass": false,
+      "package_version": null,
+      "real_msixvc": false
+    }
+  ],
+  "transport": {
+    "status": "HOLD__NO_REAL_PRODUCT_MSIX__PRIVATE_DESTINATION_AND_VERIFIED_RUNNER_UNAVAILABLE",
+    "private_ingress_code_present_on_base": true,
+    "implementation_pr": 255,
+    "implementation_current_head_sha": "679aca08254227e08f1e063abfc83826d5e519cb",
+    "implementation_current_head_ci_status": "NOT_OBSERVED_FOR_CURRENT_HEAD",
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "destination_configured": false,
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "apply_attempted": false
+  },
+  "local_code_sync": {
+    "status": "HOLD_NO_FOCUS_FILE_USER_PC_RECEIPT",
+    "implementation_pr": 242,
+    "head_sha": "4599ac4d8b47291e342a5e24fa42b3fce43d246e",
+    "manifest_targets": [
+      "offline-notes-canary"
+    ],
+    "focus_file_targets_present": false,
+    "user_pc_receipt": false,
+    "local_workstation_execution_verified": false,
+    "manifest_reconciliation_pending": true
+  },
+  "store_upload_test": {
+    "status": "HOLD_NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false
+  },
+  "status": "HOLD",
+  "e2e_pass": false,
+  "canonical_ledger_mutation_performed": false,
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_write_performed": false,
+    "release_write_performed": false,
+    "force_push_performed": false,
+    "product_code_changed": false,
+    "png_bytes_modified_by_36": false,
+    "partner_center_write_performed": false,
+    "private_backlog_remote_write_performed": false,
+    "version_inference_performed": false,
+    "identity_write_performed": false
+  },
+  "next_action": {
+    "primary": "Focus Session Desk remains rank 1 DELIVERY_HOLD. Obtain a newly approved Identity bound to exact PR163 source dd052a8bf91cb468a885f0d3109bdf86c08715b2/request app-focus-session-desk-dd052a8bf91c and the authoritative four-part Package Version through an already-authenticated local Partner Center context. This run had no originating browser context or local Windows shell; do not reuse historical Identity or infer Version.",
+    "secondary": "File Integrity remains rank 2 DELIVERY_HOLD. Owner 00 must explicitly attest PR164 branch codex/integrity-pr160-native-missing-button-csv-20261201, source c9b0705b44ecd7fde02e52ea0e225f3a8fd41865, request app-file-integrity-ledger-c9b0705b44ec, registration MSIX or PWA app. Until that attestation, do not treat PR164 as canonical.",
+    "transport": "After a genuine product MSIX and approved private destination plus verified runner exist, use the already-present PR255 create-only ingress/pull/checker contract. Do not run --apply before both prerequisites; current PR255 head 679aca has no observed CI, while its 02:32 snapshot head 8753a5e is historical PASS only.",
+    "local_sync": "PR242 remains stale/diverged and its manifest covers only Offline Notes Canary; no Focus/File or user-PC receipt. Do not run --apply or claim cloud Windows CI as local sync.",
+    "store": "No fresh unsold APP/GAME product is eligible; keep Store dry-run and live write stopped. Submission, certification and publish remain disabled.",
+    "hold": "Keep Product E2E HOLD. CI success is repository-contract evidence only; no real MSIX or downstream receipt exists."
+  }
+}
