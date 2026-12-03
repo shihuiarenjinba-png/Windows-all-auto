@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261204_0332.json",
+  "observed_at_utc": "2026-12-03T18:32:56Z",
+  "record_type": "CURRENT_EXECUTION_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "policy": "APPEND_ONLY_SUPPLEMENTAL_OVERLAY; canonical ops/active_e2e_handoff.json unchanged",
+  "pr165": {
+    "number": 165,
+    "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "branch_ref": "codex/e2e-artifact-custody-20261114",
+    "exact_head_ci": "PASS_ALL_THREE_RUNS",
+    "runs": [
+      46866388108,
+      46866388409,
+      46866388146
+    ],
+    "real_product_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_install_receipt": false,
+    "product_e2e_pass": false
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "branch_ref": "codex/e2e-id-state-classification-20261105",
+    "exact_head_ci_run": 42712757936,
+    "exact_head_ci": "SUCCESS",
+    "scope": "Windows-all-auto Offline QA only",
+    "product_e2e_pass": false
+  },
+  "pr171": {
+    "number": 171,
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "branch_ref": "codex/ollama-local-qa-supervisor-20261116",
+    "exact_head_ci_run": 44437197470,
+    "exact_head_ci": "SUCCESS",
+    "scope": "Windows-all-auto Offline QA only",
+    "fresh_unsold_store_test_eligible_products": 0,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "pr255": {
+    "number": 255,
+    "head_sha": "b7b4acc232b875fa70a616be08809ad2a4e72837",
+    "branch_ref": "codex/private-msix-backlog-current-pr165-20261202-2031",
+    "base_pr": 165,
+    "base_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "compare": {
+      "status": "ahead",
+      "ahead_by": 12,
+      "behind_by": 0
+    },
+    "draft": true,
+    "merged": false,
+    "exact_head_ci": "PASS_ALL_THREE_RUNS",
+    "runs": [
+      {
+        "id": 46956235433,
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "id": 46956235509,
+        "workflow": "Windows E2E transport fail-closed regression",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "id": 46956235481,
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "windows_job": "success",
+        "ubuntu_job": "success",
+        "artifact_count": 0
+      }
+    ],
+    "private_ingress_pull_checker_contract": "PASS_SYNTHETIC_REGRESSIONS_ONLY",
+    "real_product_msix_received": false,
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "remote_write": false,
+    "backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "gui_install_receipt": false,
+    "product_e2e_pass": false
+  },
+  "products_last_reviewed": "2026-12-03T04:40:00+09:00; product repositories and Partner Center were not accessible for fresh readback in this run",
+  "focus_session_desk": {
+    "source_pr": 163,
+    "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+    "request_id": "app-focus-session-desk-dd052a8bf91c",
+    "approved_identity_last_readback": "404_NOT_FOUND",
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "assets": "PRESENT_BLOB_VERIFIED_OWNER_00; not modified"
+  },
+  "file_integrity_ledger": {
+    "frozen_source_pr": 160,
+    "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+    "request_id": "app-file-integrity-ledger-632d68e490cd",
+    "source_freeze": "OWNER_00_CONFIRMED",
+    "approved_identity_last_readbacks": "404_NOT_FOUND_ON_PR115_160_164",
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "assets": "PRESENT_BLOB_VERIFIED_OWNER_00; not modified"
+  },
+  "first_unconnected_real_world_segment": "No approved current-source Identity/four-part Version and no real product MSIX. After those gates, private destination/runner approval and actual remote/local receipts remain absent.",
+  "local_windows_cdp": "NOT_AVAILABLE_IN_THIS_RUN; Partner Center readback not performed; no login or credential request",
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "last_reviewed": "2026-12-03T04:40:00+09:00",
+    "live_started": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "safety": {
+    "canonical_ledger_modified": false,
+    "partner_center_write": false,
+    "store_write": false,
+    "merge": false,
+    "main_release_write": false,
+    "force_push": false,
+    "product_source_or_png_modified": false,
+    "prism_old_identity_reuse": false,
+    "protected_repositories_12_24_touched": false
+  },
+  "next_action": "Keep E2E HOLD. Run local Windows operator read-only Partner Center/CDP identity and Version readback for Focus PR163 and frozen File PR160; do not guess Version or reuse historical Identity. Once real MSIX exists and an approved private destination is explicitly configured, use PR255 dry-run ingress/pull/checker path with receipts. No --apply from this cloud-only run."
+}
