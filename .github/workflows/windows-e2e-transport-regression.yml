@@ -22,6 +22,12 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261203_0032.json'
       - 'ops/completion_rush_queue_20261203_0032.json'
       - 'tests/test_current_live_product_reconciliation_20261203_0032.py'
+      - 'ops/active_e2e_handoff_overlay_20261203_0232.json'
+      - 'ops/completion_rush_queue_20261203_0232.json'
+      - 'tests/test_current_live_product_reconciliation_20261203_0232.py'
+      - 'ops/active_e2e_handoff_overlay_20261203_0331.json'
+      - 'ops/completion_rush_queue_20261203_0331.json'
+      - 'tests/test_current_live_product_reconciliation_20261203_0331.py'
       - 'tests/test_current_live_product_reconciliation_20261202_2336.py'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
@@ -276,5 +282,9 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1347.py' -v
       - name: Current live-head and real-package transport reconciliation 1640
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1640.py' -v
+      - name: Current live-head and local CDP access reconciliation 0232
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261203_0232.py' -v
+      - name: Current live refs and source Identity reconciliation 0331
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261203_0331.py' -v
       - name: Current live-head and private-backlog ingress reconciliation 1937
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1937.py' -v
