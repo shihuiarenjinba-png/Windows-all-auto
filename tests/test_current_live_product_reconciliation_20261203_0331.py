@@ -187,13 +187,21 @@ class CurrentLiveProductReconciliation0331Tests(unittest.TestCase):
         self.assertFalse(local["user_pc_receipt"])
         store = self.overlay["store_upload_test"]
         self.assertEqual(store["eligible_fresh_unsold_products"], 0)
-        self.assertFalse(store["dry_run_started"])
+        self.assertEqual(store["total"], 2)
+        self.assertEqual(store["dry_run_done"], 0)
+        self.assertEqual(store["draft_saved"], 0)
+        self.assertEqual(store["hold"], 2)
+        self.assertEqual(store["unknown"], 0)
+        self.assertEqual(store["error"], 0)
         self.assertFalse(store["live_started"])
 
     def test_queue_order_and_all_authority_guards_remain_closed(self):
         self.assertEqual([x["product"] for x in self.queue["priority"]], ["Focus Session Desk", "File Integrity Ledger", "Prism Route 3D", "Signal Sprint"])
         self.assertEqual([x["rank"] for x in self.queue["priority"]], [1, 2, 3, 4])
-        self.assertTrue(all(x["product_frozen_for_package"] for x in self.queue["priority"]))
+        # Only the two APP lanes are frozen for package delivery; Prism and Signal
+        # remain carry-forward/functional-QA holds and intentionally omit this key.
+        self.assertTrue(all(x["product_frozen_for_package"] for x in self.queue["priority"][:2]))
+        self.assertEqual([x["state"] for x in self.queue["priority"][2:]], ["CARRY_FORWARD_NOT_REVALIDATED", "CARRY_FORWARD_NOT_REVALIDATED"])
         self.assertIs(self.queue["policy"]["new_product_generation_allowed"], False)
         self.assertIs(self.queue["policy"]["store_submission_allowed"], False)
         self.assertIs(self.queue["policy"]["certification_allowed"], False)
