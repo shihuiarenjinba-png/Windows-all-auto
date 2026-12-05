@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261203_0440.json",
+  "updated_at_utc": "2026-12-02T19:40:39Z",
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261203_0440",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "new_product_allowed": false,
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity": "404_NOT_FOUND",
+      "package_version": null,
+      "store_assets_present_and_validation_passed": true,
+      "asset_owner": "00",
+      "real_msix": false,
+      "next": "Current-source approved Identity plus authoritative four-part Version; historical PR94 Identity is not reusable."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "frozen_source_pr": 160,
+      "frozen_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "request_id": "app-file-integrity-ledger-632d68e490cd",
+      "source_freeze_status": "CONFIRMED_BY_OWNER_00",
+      "source_freeze_comment_id": 7315501240,
+      "approved_identity": "404_NOT_FOUND",
+      "package_version": null,
+      "store_assets_present_and_validation_passed": true,
+      "asset_owner": "00",
+      "real_msix": false,
+      "next": "Use only frozen PR160 source/request; obtain its exact-source approved Identity and authoritative four-part Version. PR164 remains QA-only."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+      "request_id": "3d-prism-route-3d-b03ce7b16c3f",
+      "physical_qa_sessions": "0/6",
+      "old_source_identity_reuse_allowed": false
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "real_windows_uia_pass": false
+    }
+  ],
+  "transport_next": {
+    "successor_pr": 255,
+    "successor_branch": "codex/private-msix-backlog-current-pr165-20261202-2031",
+    "successor_head_sha": "49427d2f231d8d671cf864a345adb69fa9be223c",
+    "base_pr": 165,
+    "base_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "branch_ref_compare": "IDENTICAL",
+    "ahead_of_parent": 11,
+    "behind_parent": 0,
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci_run_ids": [
+      46949842673,
+      46949842478,
+      46949842607
+    ],
+    "exact_head_artifacts": 0,
+    "private_destination_configured": false,
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "real_msix_received": false,
+    "remote_write_performed": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "product_e2e_pass": false
+  },
+  "authoritative_version_discovery": {
+    "status": "NO_AUTHORITATIVE_FOUR_PART_VERSION_FOUND",
+    "partner_center_readback": "NOT_PERFORMED_ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE",
+    "version_inferred": false,
+    "version_guessed": false
+  },
+  "local_code_sync": {
+    "status": "HOLD_STALE_SUCCESSOR_NO_FOCUS_FILE_TARGET_OR_USER_PC_RECEIPT",
+    "implementation_pr": 242,
+    "implementation_head_sha": "4599ac4d8b47291e342a5e24fa42b3fce43d246e",
+    "compare_to_current_pr165": "DIVERGED_5_AHEAD_142_BEHIND",
+    "manifest_targets": [
+      "offline-notes-canary"
+    ],
+    "focus_file_targets_present": false,
+    "user_pc_receipt": false
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "total": 0,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 0,
+    "unknown": 0,
+    "error": 0,
+    "live_started": false
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "partner_center_write_allowed": false,
+    "identity_write_allowed": false,
+    "version_inference_allowed": false,
+    "private_backlog_remote_write_allowed": false,
+    "protected_repo_12_24_write_allowed": false,
+    "png_generation_or_modification_by_36": false
+  },
+  "next_action": "Focus PR163-bound Identity and official four-part Version remain the first blockers; File Integrity PR160 source freeze is confirmed but its exact-source Identity and Version remain absent. When real MSIX and an explicitly approved private destination exist, use PR255's tested ingress/pull/checker path; no local apply is possible without the Windows operator."
+}

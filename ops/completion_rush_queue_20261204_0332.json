@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261204_0332.json",
+  "updated_at_utc": "2026-12-03T18:32:56Z",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "new_product_allowed": false,
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity_last_readback": "404_NOT_FOUND",
+      "authoritative_version": null,
+      "real_msix": false,
+      "asset_owner": "00",
+      "next": "Local authenticated read-only Partner Center check of exact current source identity and official four-part Version."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "source_pr": 160,
+      "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "request_id": "app-file-integrity-ledger-632d68e490cd",
+      "source_freeze": "OWNER_00_CONFIRMED",
+      "approved_identity_last_readback": "404_NOT_FOUND",
+      "authoritative_version": null,
+      "real_msix": false,
+      "asset_owner": "00",
+      "next": "Exact frozen PR160 source/request only; obtain official Identity and Version via read-only Partner Center."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+      "old_source_identity_reuse_allowed": false
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "real_windows_uia_pass": false
+    }
+  ],
+  "transport": {
+    "pr": 255,
+    "head_sha": "b7b4acc232b875fa70a616be08809ad2a4e72837",
+    "exact_head_ci": "PASS_ALL_THREE_RUNS",
+    "artifact_count": 0,
+    "contract_regressions": "PASS_SYNTHETIC_ONLY",
+    "real_msix": false,
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "receipts": false
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "batch": {
+      "total": 0,
+      "dry_run_done": 0,
+      "draft_saved": 0,
+      "hold": 0,
+      "unknown": 0,
+      "error": 0
+    },
+    "live_started": false
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "identity_or_version_inference_allowed": false,
+    "product_png_modification_by_36": false
+  }
+}

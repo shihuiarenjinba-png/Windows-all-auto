@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261202_2042.json",
+  "updated_at_utc": "2026-12-02T11:42:30Z",
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_2042",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "new_product_allowed": false,
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity": "404_NOT_FOUND",
+      "package_version": null,
+      "real_msix": false,
+      "asset_owner": "00",
+      "next": "Obtain current-source approved Identity and authoritative four-part Version; then build real MSIX."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "formal_pr": 115,
+      "candidate_pr": 160,
+      "qa_successor_pr": 164,
+      "owner_00_source_freeze_required": true,
+      "approved_identity": "404_NOT_FOUND",
+      "package_version": null,
+      "real_msix": false,
+      "asset_owner": "00",
+      "next": "Wait for owner 00 source/request freeze; PR164 is QA-only, not source freeze."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_sha": "b03ce7b16c3f75c04fe20fdda224c45849eeba0d",
+      "request_id": "3d-prism-route-3d-b03ce7b16c3f",
+      "physical_qa_sessions": "0/6",
+      "package_version": null,
+      "real_msix": false,
+      "old_source_identity_reuse_allowed": false
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "hold_class": "FUNCTIONAL_QA_THEN_DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "real_windows_uia_pass": false,
+      "package_version": null,
+      "real_msixvc": false
+    }
+  ],
+  "transport_next": {
+    "successor_pr": 255,
+    "successor_head_sha": "34beb8081683feb1341e571ca1854b38205ba905",
+    "exact_head_ci": "PASS_ALL_THREE_RUNS",
+    "private_destination_configured": false,
+    "real_msix_received": false,
+    "remote_write_performed": false,
+    "dry_run_default": true,
+    "local_apply_requires_windows_operator": true
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "main_release_write_allowed": false
+  }
+}

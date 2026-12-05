@@ -5,6 +5,26 @@ on:
       - 'scripts/github_artifact_custody.py'
       - 'scripts/local_handoff_pull.py'
       - 'scripts/local_checker_queue.py'
+      - 'scripts/private_msix_backlog_ingress.py'
+      - 'tests/test_private_msix_backlog_ingress.py'
+      - 'scripts/private_msix_backlog_pull.py'
+      - 'tests/test_private_msix_backlog_pull.py'
+      - 'docs/PRIVATE_MSIX_BACKLOG_INGRESS.md'
+      - 'ops/active_e2e_handoff_overlay_20261202_2042.json'
+      - 'ops/completion_rush_queue_20261202_2042.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_2042.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_2138.json'
+      - 'ops/completion_rush_queue_20261202_2138.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_2138.py'
+      - 'ops/active_e2e_handoff_overlay_20261203_0232.json'
+      - 'ops/completion_rush_queue_20261203_0232.json'
+      - 'tests/test_current_live_product_reconciliation_20261203_0232.py'
+      - 'ops/active_e2e_handoff_overlay_20261203_0358.json'
+      - 'ops/completion_rush_queue_20261203_0358.json'
+      - 'tests/test_current_live_product_reconciliation_20261203_0358.py'
+      - 'ops/active_e2e_handoff_overlay_20261203_0440.json'
+      - 'ops/completion_rush_queue_20261203_0440.json'
+      - 'tests/test_current_live_product_reconciliation_20261203_0440.py'
       - 'all_auto/bridge_poll.py'
       - 'all_auto/handoff_bridge.py'
       - 'all_auto/local_app_identity_intake.py'
@@ -101,6 +121,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261202_1937.json'
       - 'ops/completion_rush_queue_20261202_1937.json'
       - 'tests/test_current_live_product_reconciliation_20261202_1937.py'
+      - 'ops/active_e2e_handoff_overlay_20261204_0332.json'
+      - 'ops/completion_rush_queue_20261204_0332.json'
+      - 'tests/test_current_live_product_reconciliation_20261204_0332.py'
       - 'tests/test_real_msix_transport_failclosed.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
       - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
@@ -168,6 +191,20 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_local_handoff_pull.py' -v
       - name: Local checker handoff contract regression
         run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
+      - name: Private local MSIX backlog ingress regression
+        run: python -m unittest discover -s tests -p 'test_private_msix_backlog_ingress.py' -v
+      - name: Private backlog readback to local custody and checker regression
+        run: python -m unittest discover -s tests -p 'test_private_msix_backlog_pull.py' -v
+      - name: Current live-head and private backlog transport reconciliation 2042
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_2042.py' -v
+      - name: Current live-head and approved Identity/assets/transport reconciliation 2138
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_2138.py' -v
+      - name: Current live-head and local CDP access reconciliation 0232
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261203_0232.py' -v
+      - name: Current live-head and source-freeze reconciliation 0358
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261203_0358.py' -v
+      - name: Current live-head and exact transport/identity reconciliation 0440
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261203_0440.py' -v
       - name: Current ledger reconciliation regression 0248
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
       - name: Current ledger reconciliation regression 0440
@@ -236,3 +273,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1347.py' -v
       - name: Current live-head and private-backlog ingress reconciliation 1937
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1937.py' -v
+      - name: Current live-head exact-head CI and product HOLD reconciliation 0332
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261204_0332.py' -v
