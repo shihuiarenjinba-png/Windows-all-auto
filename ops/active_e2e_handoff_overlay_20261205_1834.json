@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261205_1834.json",
+  "observed_at_utc": "2026-12-05T09:34:39Z",
+  "record_type": "APPEND_ONLY_LIVE_HEAD_AND_PRODUCT_GATE_REOBSERVATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "reconciles_against": "latest_execution_reconciliation_20261202_1937",
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261205_1834",
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "mutation_performed": false,
+    "updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "note": "Canonical ledger retained unchanged; its active_product remains historical-only."
+  },
+  "previous_overlay": {
+    "path": "ops/active_e2e_handoff_overlay_20261202_1937.json",
+    "blob_sha": "dc9511deb0c9d79db72feb70d49f0b4209f96699"
+  },
+  "previous_queue": {
+    "path": "ops/completion_rush_queue_20261202_1937.json",
+    "blob_sha": "c96a0bf68ff7b145f977350c7f4411d9fd701b7c"
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "parent_sha": "NOT_EXPOSED_BY_COMMIT_READBACK",
+    "previous_observed_head_sha": "0a3f664123bc468ca35f059d1caf4021cf154599",
+    "previous_observed_head_compare": {
+      "status": "ahead",
+      "ahead_by": 9,
+      "behind_by": 0,
+      "total_commits": 9
+    },
+    "branch_ref_compare": {
+      "status": "identical",
+      "basis": "PR metadata head SHA plus direct branch-name resolution"
+    },
+    "compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 603,
+      "behind_by": 0,
+      "total_commits": 603
+    },
+    "changed_files_count": 201,
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 46866388108,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46866388409,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 46866388146,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "d8623bbf6264036857e949c24adb547331419398",
+        "conclusion": "success",
+        "jobs": [
+          "Windows",
+          "Ubuntu"
+        ],
+        "artifact_count": 0
+      }
+    ],
+    "product_e2e_status": "HOLD",
+    "product_e2e_pass": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_windows_execution_receipt": false,
+    "signature_verified": false,
+    "note": "Exact-head CI validates repository tests/contracts only. No product MSIX artifact was emitted; CI is not product E2E."
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "run_id": 42712757936,
+    "conclusion": "success",
+    "run_head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "scope": "Identity-state classification/offline QA only; not product E2E."
+  },
+  "pr171": {
+    "number": 171,
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "run_id": 44437197470,
+    "conclusion": "success",
+    "run_head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "store_upload_bridge_present": true,
+    "store_upload_dry_run_started": false,
+    "eligible_fresh_unsold_products": 0
+  },
+  "products": {
+    "focus_session_desk": {
+      "state": "DELIVERY_HOLD",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "identity": "NOT_COLLECTED__CURRENT_SOURCE_HAS_NO_APPROVED_IDENTITY_FILE",
+      "package_version": null,
+      "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+      "real_msix": false,
+      "assets_owner": "00",
+      "assets_present": true,
+      "msix_embedding_verified": false,
+      "evidence_updated_at_utc": "2026-12-03T17:52:57Z",
+      "source": "AI-App-Factory PR163 current description; exact-source successor removes historical approved-identity.json and explicitly leaves Identity/Version/MSIX HOLD"
+    },
+    "file_integrity_ledger": {
+      "state": "DELIVERY_HOLD",
+      "source_freeze_owner": "00",
+      "source_freeze_status": "PENDING_OWNER_00_LINEAGE_MATRIX_AND_SINGLE_SOURCE_REQUEST_TUPLE",
+      "last_observed_identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "package_version_status": "AUTHORITATIVE_VALUE_REQUIRED",
+      "real_msix": false,
+      "assets_owner": "00",
+      "assets_present": true,
+      "msix_embedding_verified": false,
+      "evidence_updated_at_utc": "2026-12-02T19:37:48+09:00",
+      "evidence_freshness": "CARRIED_FORWARD_NOT_REVALIDATED_THIS_RUN"
+    }
+  },
+  "authoritative_version_discovery": {
+    "status": "NO_AUTHORITATIVE_FOUR_PART_VERSION_FOUND",
+    "focus": null,
+    "file_integrity": null,
+    "version_inferred": false,
+    "version_guessed": false,
+    "partner_center_readback": "NOT_PERFORMED__ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE"
+  },
+  "transport": {
+    "status": "FAIL_CLOSED__NO_REAL_PRODUCT_MSIX__PRIVATE_BACKLOG_DESTINATION_UNCONFIGURED",
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "blocker": "NO_APPROVED_PRIVATE_DESTINATION_OR_AUTHORIZED_LOCAL_APPLY",
+    "private_destination_configured": false,
+    "verified_self_hosted_runner": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false
+  },
+  "store_upload_test": {
+    "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0,
+    "store_dry_run_started": false,
+    "live_partner_center_write_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "windows_automator_pin_sha": "d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+    "pin_revalidated": false
+  },
+  "safety": {
+    "canonical_ledger_mutation_performed": false,
+    "product_code_changed": false,
+    "png_bytes_modified": false,
+    "partner_center_write_performed": false,
+    "private_backlog_remote_write_performed": false,
+    "store_write_performed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_release_write_performed": false,
+    "force_push_performed": false,
+    "prism_repo_touched": false,
+    "game_gdk_repo_touched": false,
+    "godot_repo_touched": false,
+    "twelve_repo_touched": false,
+    "twentyfour_repo_touched": false
+  },
+  "snapshot_scope": "OPS_ONLY_APPEND_ONLY_LIVE_HEAD_AND_GATE_REOBSERVATION",
+  "next_action": "Keep E2E HOLD. Focus: obtain new approved Identity bound to exact PR163 source/request and authoritative four-part Package Version; then build real MSIX. File Integrity: owner 00 must freeze one source/request tuple and provide exact-source approved Identity; then authoritative Version. After real MSIX, resolve approved private backlog destination/runner and local apply authorization before transport. No Partner Center writes, Store upload, submission, certification, publish, merge, main/release or force push."
+}

@@ -2,8 +2,119 @@ name: Windows E2E transport fail-closed regression
 on:
   pull_request:
     paths:
+      - 'scripts/github_artifact_custody.py'
+      - 'scripts/local_handoff_pull.py'
+      - 'scripts/local_checker_queue.py'
+      - 'all_auto/bridge_poll.py'
+      - 'all_auto/handoff_bridge.py'
+      - 'all_auto/local_app_identity_intake.py'
+      - 'tests/test_bridge_poll.py'
+      - 'tests/test_handoff_bridge.py'
+      - 'tests/test_local_app_identity_intake.py'
+      - 'tests/test_local_handoff_pull.py'
+      - 'tests/test_github_artifact_redirect_security.py'
+      - 'tests/test_local_checker_queue.py'
       - 'tests/test_real_msix_transport_failclosed.py'
+      - 'ops/active_e2e_handoff.json'
+      - 'ops/active_e2e_handoff_overlay_20261129_0248.json'
+      - 'ops/completion_rush_queue_20261129_0248.json'
+      - 'tests/test_current_live_product_reconciliation_20261129_0248.py'
+      - 'ops/active_e2e_handoff_overlay_20261129_0440.json'
+      - 'ops/completion_rush_queue_20261129_0440.json'
+      - 'tests/test_current_live_product_reconciliation_20261129_0440.py'
+      - 'ops/active_e2e_handoff_overlay_20261129_1336.json'
+      - 'ops/completion_rush_queue_20261129_1336.json'
+      - 'tests/test_current_live_product_reconciliation_20261129_1336.py'
+      - 'ops/active_e2e_handoff_overlay_20261129_1349.json'
+      - 'ops/completion_rush_queue_20261129_1349.json'
+      - 'tests/test_current_live_product_reconciliation_20261129_1349.py'
+      - 'tests/test_current_live_product_reconciliation_20261129_1554.py'
+      - 'ops/active_e2e_handoff_overlay_20261130_1332.json'
+      - 'ops/completion_rush_queue_20261130_1332.json'
+      - 'tests/test_current_live_product_reconciliation_20261130_1332.py'
+      - 'ops/active_e2e_handoff_overlay_20261130_2140.json'
+      - 'ops/completion_rush_queue_20261130_2140.json'
+      - 'tests/test_current_live_product_reconciliation_20261130_2140.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0023.json'
+      - 'ops/completion_rush_queue_20261201_0023.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0023.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0602.json'
+      - 'ops/completion_rush_queue_20261201_0602.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0602.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0631.json'
+      - 'ops/completion_rush_queue_20261201_0631.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0631.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0657.json'
+      - 'ops/active_e2e_handoff_overlay_20261201_0740.json'
+      - 'ops/completion_rush_queue_20261201_0657.json'
+      - 'ops/completion_rush_queue_20261201_0740.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0657.py'
+      - 'tests/test_current_live_product_reconciliation_20261201_0740.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0820.json'
+      - 'ops/completion_rush_queue_20261201_0820.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0820.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0835.json'
+      - 'ops/completion_rush_queue_20261201_0835.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0835.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0903.json'
+      - 'ops/completion_rush_queue_20261201_0903.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0903.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0934.json'
+      - 'ops/completion_rush_queue_20261201_0934.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0934.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_0945.json'
+      - 'ops/completion_rush_queue_20261201_0945.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_0945.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_1032.json'
+      - 'ops/active_e2e_handoff_overlay_20261201_1537.json'
+      - 'ops/completion_rush_queue_20261201_1032.json'
+      - 'ops/completion_rush_queue_20261201_1537.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_1032.py'
+      - 'tests/test_current_live_product_reconciliation_20261201_1537.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_1605.json'
+      - 'ops/completion_rush_queue_20261201_1605.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_1605.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_1731.json'
+      - 'ops/active_e2e_handoff_overlay_20261201_1844.json'
+      - 'ops/active_e2e_handoff_overlay_20261201_1934.json'
+      - 'ops/completion_rush_queue_20261201_1731.json'
+      - 'ops/completion_rush_queue_20261201_1844.json'
+      - 'ops/completion_rush_queue_20261201_1934.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_1731.py'
+      - 'tests/test_current_live_product_reconciliation_20261201_1844.py'
+      - 'tests/test_current_live_product_reconciliation_20261201_1934.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_2002.json'
+      - 'ops/completion_rush_queue_20261201_2002.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_2002.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_2036.json'
+      - 'ops/completion_rush_queue_20261201_2036.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_2036.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_2050.json'
+      - 'ops/completion_rush_queue_20261201_2050.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_2050.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_2133.json'
+      - 'ops/completion_rush_queue_20261201_2133.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_2133.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_2145.json'
+      - 'ops/completion_rush_queue_20261201_2145.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_2145.py'
+      - 'ops/active_e2e_handoff_overlay_20261201_2240.json'
+      - 'ops/completion_rush_queue_20261201_2240.json'
+      - 'tests/test_current_live_product_reconciliation_20261201_2240.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_1347.json'
+      - 'ops/active_e2e_handoff_overlay_20261202_1640.json'
+      - 'ops/completion_rush_queue_20261202_1347.json'
+      - 'ops/completion_rush_queue_20261202_1640.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_1347.py'
+      - 'tests/test_current_live_product_reconciliation_20261202_1640.py'
+      - 'ops/active_e2e_handoff_overlay_20261202_1937.json'
+      - 'ops/completion_rush_queue_20261202_1937.json'
+      - 'tests/test_current_live_product_reconciliation_20261202_1937.py'
+      - 'tests/test_current_live_product_reconciliation_20261128_2137.py'
+      - 'tests/test_current_live_product_reconciliation_20261128_2238.py'
+      - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
       - '.github/workflows/windows-e2e-transport-regression.yml'
+      - '.github/workflows/e2e-artifact-custody.yml'
   workflow_dispatch:
 jobs:
   transport-regression:
@@ -13,9 +124,125 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+          fetch-depth: 0
           persist-credentials: false
+      - name: Pin exact PR head for evidence checks
+        shell: bash
+        run: |
+          target="${{ github.event.pull_request.head.sha || github.sha }}"
+          target_ref="${{ github.event.pull_request.head.ref || github.ref_name }}"
+          # actions/checkout uses fetch-depth: 0; refresh the exact branch without making the repository shallow.
+          git fetch --no-tags origin "+refs/heads/${target_ref}:refs/remotes/origin/${target_ref}"
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            echo "SHALLOW_HISTORY_UNRESOLVED"
+            exit 1
+          fi
+          git cat-file -e "${target}^{commit}"
+          git checkout --detach "$target"
+          for pinned in e389f6c0f2d24df3d5bb595b2551673e071d3ad9 bd4346387352718f092027ba8dbf1136b64bb64b c49f406cc6d837045432d9c8eeeaf9e6ffb92c29 e3115a7d4f90335e4dfb6ee93738d7570757d241 234354c095894648e6c3e1cc96c94115e8ee2baa 42ae1163e6ed74c3f899a8505a46797d164b149f 2afb9793e344cfe02e8121e96210a0108b1e9ca8; do
+            git cat-file -e "${pinned}^{commit}"
+            if ! git merge-base --is-ancestor "$pinned" "$target"; then
+              echo "HISTORICAL_ANCESTRY_MISMATCH=$pinned"
+              exit 1
+            fi
+            echo "HISTORICAL_ANCESTRY_VERIFIED=$pinned"
+          done
+          count="$(git rev-list --count "$target")"
+          parents="$(git show -s --format=%P "$target")"
+          echo "HISTORY_COMMIT_COUNT=$count"
+          echo "EXACT_HEAD_PARENTS=$parents"
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$target" ]; then
+            echo "EXACT_HEAD_MISMATCH expected=$target actual=$actual"
+            exit 1
+          fi
+          echo "EXACT_HEAD_CHECKOUT=$actual"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Factory APP identity artifact intake regression
+        run: python -m unittest discover -s tests -p 'test_bridge_poll.py' -v
+      - name: Strict handoff receipt regression
+        run: python -m unittest discover -s tests -p 'test_handoff_bridge.py' -v
+      - name: No-secret APP identity intake regression
+        run: python -m unittest discover -s tests -p 'test_local_app_identity_intake.py' -v
+      - name: Cross-origin artifact redirect security regression
+        run: python -m unittest discover -s tests -p 'test_github_artifact_redirect_security.py' -v
+      - name: Local artifact pull and custody receipt regression
+        run: python -m unittest discover -s tests -p 'test_local_handoff_pull.py' -v
+      - name: Local checker handoff contract regression
+        run: python -m unittest discover -s tests -p 'test_local_checker_queue.py' -v
       - name: Fail-closed transport regression
         run: python -m unittest discover -s tests -p 'test_real_msix_transport_failclosed.py' -v
+      - name: Current ledger reconciliation regression 0248
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0248.py' -v
+      - name: Current ledger reconciliation regression 0440
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_0440.py' -v
+      - name: Current ledger reconciliation regression 1336
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1336.py' -v
+      - name: Current ledger reconciliation regression 1349
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1349.py' -v
+      - name: Current ledger reconciliation regression 1554
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261129_1554.py' -v
+      - name: Current ledger reconciliation regression 2140
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261130_2140.py' -v
+      - name: Current ledger reconciliation regression 0023
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0023.py' -v
+      - name: Current ledger reconciliation regression 0602
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0602.py' -v
+      - name: Current ledger reconciliation regression 0631
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0631.py' -v
+      - name: Current ledger reconciliation regression 0657
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0657.py' -v
+      - name: Current ledger reconciliation regression 0740
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0740.py' -v
+      - name: Current ledger reconciliation regression 0820
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0820.py' -v
+      - name: Current ledger reconciliation regression 0835
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0835.py' -v
+      - name: Current live-head supplemental reconciliation 0903
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0903.py' -v
+      - name: Current live-head supplemental reconciliation 0934
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0934.py' -v
+      - name: Current live-head supplemental reconciliation 0945
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_0945.py' -v
+      - name: Current live-head supplemental reconciliation 1032
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1032.py' -v
+      - name: Current live-head supplemental reconciliation 1537
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1537.py' -v
+      - name: Current live-head supplemental reconciliation 1605
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1605.py' -v
+      - name: Current live-head and Focus source-successor reconciliation 1731
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1731.py' -v
+      - name: Current live-head and Focus/File identity reconciliation 1844
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1844.py' -v
+      - name: Current live-head and Focus/File candidate reconciliation 1934
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1934.py' -v
+      - name: Current live-head and Focus/File exact-head reconciliation 2002
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2002.py' -v
+      - name: Current live-head and Focus/File reconciliation 2036
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2036.py' -v
+      - name: Current live-head and Store asset blob reconciliation 2050
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2050.py' -v
+      - name: Current live-head and StoreLogo dimension contract reconciliation 2133
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2133.py' -v
+      - name: Current live-head and fixture correction reconciliation 2145
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2145.py' -v
+      - name: Current live-head exact-head CI and product HOLD reconciliation 2240
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_2240.py' -v
+      - name: Current live-head supplemental reconciliation 1640
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261201_1640.py' -v
+      - name: Historical snapshot pointer compatibility 2137
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2137.py' -v
+      - name: Historical snapshot pointer compatibility 2238
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2238.py' -v
+      - name: Historical snapshot pointer compatibility 2256
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261128_2256.py' -v
+      - name: Current live-head and approved-identity blocker reconciliation 1347
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1347.py' -v
+      - name: Current live-head and real-package transport reconciliation 1640
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1640.py' -v
+      - name: Current live-head and private-backlog ingress reconciliation 1937
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1937.py' -v
