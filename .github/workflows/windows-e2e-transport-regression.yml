@@ -251,3 +251,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261202_1937.py' -v
       - name: Current live-head and product HOLD reconciliation 0840
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261207_0840.py' -v
+      - name: Current live-head and product HOLD reconciliation 1936
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261207_1936.py' -v
