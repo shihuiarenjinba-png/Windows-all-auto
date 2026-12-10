@@ -1,6 +1,6 @@
 """Append-only reconciliation for the 2026-12-10 exact-head recovery."""
-import hashlib
 import json
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -17,10 +17,15 @@ class CurrentLiveProductReconciliation(unittest.TestCase):
         cls.overlay = json.loads(OVERLAY.read_text(encoding="utf-8"))
 
     def test_canonical_ledger_remains_immutable_and_historical(self):
-        blob = hashlib.sha1(
-            b"blob " + str(len(self.ledger_bytes)).encode("ascii")
-            + b"\0" + self.ledger_bytes
-        ).hexdigest()
+        # Compare the committed Git blob, not checkout bytes: Windows may
+        # materialize LF as CRLF, which changes a locally recomputed blob SHA.
+        blob = subprocess.run(
+            ["git", "rev-parse", "HEAD:ops/active_e2e_handoff.json"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
         self.assertEqual(blob, "3234405170082cf88d0d5700c8d6cecb2c46cb48")
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertFalse(self.ledger["e2e_pass"])
