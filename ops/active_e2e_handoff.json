@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T09:48:38.966Z",
+  "updated_at_utc": "2026-12-10T01:33:52Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -72518,5 +72518,98 @@
     46620575144,
     46620575365
   ],
-  "pr165_current_branch_head_after_1844_append_observed_at_utc": "2026-12-01T09:53:13.831Z"
+  "pr165_current_branch_head_after_1844_append_observed_at_utc": "2026-12-01T09:53:13.831Z",
+  "current_priority_products_live_20261210_1033": {
+    "observed_at_utc": "2026-12-10T01:33:52Z",
+    "evidence_scope": "READ_ONLY_RECONCILIATION__NO_PRODUCT_BUILD_OR_STORE_ACTION",
+    "windows_all_auto": {
+      "pr161": {
+        "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+        "state": "OPEN_DRAFT",
+        "exact_head_ci_run": 42712757936,
+        "exact_head_ci": "SUCCESS"
+      },
+      "pr165": {
+        "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+        "state": "OPEN_DRAFT",
+        "exact_head_ci_runs": [
+          48303763476,
+          48303763451,
+          48303763383
+        ],
+        "exact_head_ci": "ALL_SUCCESS",
+        "latest_commit_scope": "ops/active_e2e_handoff.json only",
+        "ledger_e2e_status": "HOLD",
+        "ledger_e2e_pass": false
+      },
+      "pr171": {
+        "head_sha": "764721021f13be96364529650b44fb439770bac9",
+        "state": "OPEN_DRAFT",
+        "store_upload_bridge_or_live_write": "NOT_AUTHORIZED__NO_ACTION"
+      }
+    },
+    "focus_session_desk": {
+      "formal_source_pr": 94,
+      "formal_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+      "formal_source_identity": "STALE_HISTORICAL_BINDING__NOT_REUSABLE",
+      "historical_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+      "candidate_source_pr": 163,
+      "candidate_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "candidate_request_id": "app-focus-session-desk-dd052a8bf91c",
+      "candidate_scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY",
+      "candidate_identity": "NOT_COLLECTED",
+      "authoritative_package_version": null,
+      "candidate_exe_artifact_id": 15465671604,
+      "candidate_exe_artifact_sha256": "dadafceabd06ae4d5b551e2e9a398f4da0428f8d6a26498c2b84870a37cccee7",
+      "candidate_exe_sha256": "fb489e572b246d98848c9f5be2a3fd79ba8d0a24041799c1420ccd7f0114806c",
+      "candidate_native_gui_receipt_sha256": "8a84d3549add63203219970e63b7886e3a1c90e21ec56acfe9710a57b40a5de0",
+      "real_msix": false,
+      "github_msix_backlog_receipt": false,
+      "local_pull_checker_gui_receipt": false,
+      "next_blockers": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_NOT_COLLECTED",
+        "AUTHORITATIVE_FOUR_PART_VERSION_UNAVAILABLE",
+        "NO_REAL_MSIX",
+        "LOCAL_TO_GITHUB_PRIVATE_ARTIFACT_INGRESS_NOT_IMPLEMENTED"
+      ],
+      "store_assets_owner": "00__NO_ASSET_BYTES_CHANGED"
+    },
+    "file_integrity_ledger": {
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_request_id": "app-file-integrity-ledger-632d68e490cd",
+      "candidate_identity": "NOT_COLLECTED__CURRENT_AND_CANDIDATE_READBACK_404",
+      "authoritative_package_version": null,
+      "source_lineage": "PR95_PR115_DIVERGED__2_AHEAD_2_BEHIND__NO_FINAL_SOURCE_FREEZE",
+      "candidate_exe_artifact_id": 15375919553,
+      "candidate_exe_artifact_sha256": "2099cb51828a72caffe8516bb053c01e02e4e90242111c832bcc92ec484bb0f5",
+      "candidate_exe_sha256": "3c4a70f5b84c286a298abb476a261240c5e309531b00e4fb7f39536f654d4a25",
+      "candidate_native_gui_receipt_sha256": "ca3bd76b0be34335de6bad89905f0f16e1a29ddb8bf2749ac4305f7ed8004bd9",
+      "real_msix": false,
+      "github_msix_backlog_receipt": false,
+      "local_pull_checker_gui_receipt": false,
+      "next_blockers": [
+        "FINAL_SOURCE_LINEAGE_REVIEW_REQUIRED",
+        "CURRENT_SOURCE_APPROVED_IDENTITY_NOT_COLLECTED",
+        "AUTHORITATIVE_FOUR_PART_VERSION_UNAVAILABLE",
+        "NO_REAL_MSIX",
+        "LOCAL_TO_GITHUB_ARTIFACT_UPLOAD_NOT_IMPLEMENTED"
+      ],
+      "store_assets_owner": "00__NO_ASSET_BYTES_CHANGED"
+    },
+    "reconciliation": {
+      "package_gate_mock_ci": "PASSING_TESTS_DO_NOT_ESTABLISH_REAL_MSIX_TRANSPORT",
+      "approved_identity_source_request_version": "NOT_VERIFIED_FOR_EITHER_CURRENT_DELIVERY_TUPLE",
+      "version_inference": "PROHIBITED",
+      "product_code_edits": "NONE",
+      "makeappx_invoked": "NO",
+      "store_submission_allowed": false,
+      "certification_allowed": false,
+      "publish_allowed": false,
+      "e2e_status": "HOLD",
+      "e2e_pass": false
+    }
+  }
 }
