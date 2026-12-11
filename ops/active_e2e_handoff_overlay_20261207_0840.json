@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261207_0840.json",
+  "observed_at_utc": "2026-12-06T23:40:01Z",
+  "record_type": "APPEND_ONLY_LIVE_HEAD_AND_PRODUCT_GATE_REOBSERVATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261207_0840",
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "mutation_performed": false,
+    "note": "Historical canonical snapshot; not rewritten."
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "8d601ac0665021bf85fa3fb0b4eaa7da951c1da8",
+    "state": "OPEN_DRAFT",
+    "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "exact_head_ci": [
+      {
+        "run_id": 47572159054,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "8d601ac0665021bf85fa3fb0b4eaa7da951c1da8",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 47572159029,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "8d601ac0665021bf85fa3fb0b4eaa7da951c1da8",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 47572159015,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "8d601ac0665021bf85fa3fb0b4eaa7da951c1da8",
+        "conclusion": "success",
+        "artifact_count": 0
+      }
+    ],
+    "product_e2e_status": "HOLD",
+    "product_e2e_pass": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_windows_execution_receipt": false,
+    "signature_verified": false,
+    "note": "Three current-head workflows succeeded, but each independently returned zero artifacts; repository regression only, not product E2E."
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "state": "OPEN",
+    "exact_head_run_id": 42712757936,
+    "conclusion": "success",
+    "scope": "Identity-state classification/offline QA only; not product E2E."
+  },
+  "pr171": {
+    "number": 171,
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "state": "OPEN",
+    "store_upload_bridge_present": true,
+    "eligible_fresh_unsold_products": 0,
+    "store_upload_dry_run_started": false,
+    "scope": "Bridge contract only; no eligible fresh unsold product."
+  },
+  "pr255_transport_candidate": {
+    "number": 255,
+    "head_sha": "31aad57d1a63383e2cef5844a901480eb36a6675",
+    "base_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "state": "OPEN_DRAFT",
+    "compare_to_current_pr165": {
+      "status": "diverged",
+      "ahead_by": 17,
+      "behind_by": 6,
+      "merge_base": "d8623bbf6264036857e949c24adb547331419398"
+    },
+    "disposition": "DO_NOT_MERGE_OR_WHOLESALE_PORT; selective file-level restack only after review and exact-head CI."
+  },
+  "products": {
+    "focus_session_desk": {
+      "state": "DELIVERY_HOLD",
+      "evidence_freshness": "CARRIED_FORWARD_FROM_20261206_0634_NOT_REVALIDATED_THIS_RUN",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "current_source_approved_identity": "NOT_COLLECTED__APPROVED_IDENTITY_FILE_ABSENT",
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "listing_assets_present": true,
+      "assets_owner": "00",
+      "next_action": "Lane 00 must provide current-source approved Identity; lane 36 then performs authenticated read-only authoritative Version readback when originating Partner Center browser context is available."
+    },
+    "file_integrity_ledger": {
+      "state": "DELIVERY_HOLD",
+      "evidence_freshness": "CARRIED_FORWARD_FROM_20261206_0634_NOT_REVALIDATED_THIS_RUN",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_prs": [
+        160,
+        164
+      ],
+      "source_request_freeze_owner": "00",
+      "source_request_freeze_status": "PENDING_OWNER_00_LINEAGE_MATRIX_AND_SINGLE_SOURCE_REQUEST_TUPLE",
+      "current_source_approved_identity": "404_NOT_FOUND_ON_REVIEWED_CANDIDATE",
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "listing_assets_present": true,
+      "assets_owner": "00",
+      "next_action": "Owner 00 freezes one source/request tuple and obtains exact-source approved Identity; lane 36 then performs authoritative read-only Version readback."
+    }
+  },
+  "authoritative_version_discovery": {
+    "status": "NO_AUTHORITATIVE_FOUR_PART_VERSION_FOUND_IN_LAST_OBSERVATION",
+    "version_inferred": false,
+    "version_guessed": false,
+    "partner_center_readback": "NOT_PERFORMED_ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE_ON_20261206_OBSERVATION"
+  },
+  "transport": {
+    "status": "FAIL_CLOSED_NO_REAL_PRODUCT_MSIX_PRIVATE_BACKLOG_DESTINATION_UNCONFIGURED",
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "local_apply_authorized": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false
+  },
+  "store_upload_test": {
+    "status": "HOLD_NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0,
+    "store_dry_run_started": false,
+    "live_partner_center_write_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "windows_automator_pin_sha": "d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+    "pin_revalidated": false
+  },
+  "safety": {
+    "canonical_ledger_mutation_performed": false,
+    "product_code_changed": false,
+    "png_bytes_modified": false,
+    "partner_center_write_performed": false,
+    "private_backlog_remote_write_performed": false,
+    "store_write_performed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_release_write_performed": false,
+    "force_push_performed": false,
+    "prism_repo_touched": false,
+    "game_gdk_repo_touched": false,
+    "godot_repo_touched": false,
+    "twelve_repo_touched": false,
+    "twentyfour_repo_touched": false
+  },
+  "next_action": "Keep E2E HOLD. No source/Identity/Version/PNG/Partner Center/Store changes. First unblock Focus current-source Identity; File owner-00 lineage freeze and Identity. After a real MSIX, private backlog destination and authorized transport runner/local apply are the first unconnected segment. PR255 must be selectively reviewed before any restack onto current PR165."
+}
