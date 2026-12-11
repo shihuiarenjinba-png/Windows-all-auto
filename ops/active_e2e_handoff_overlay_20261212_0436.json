@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261212_0436.json",
+  "observed_at": "2026-12-12T04:36:00+09:00",
+  "record_type": "APPEND_ONLY_EXACT_HEAD_CI_AND_CURRENT_APP_LANE_READBACK",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "mutation_policy": "preserve canonical historical ledger; append current observations only"
+  },
+  "windows_all_auto": {
+    "pr165": {
+      "number": 165,
+      "branch": "codex/e2e-artifact-custody-20261114",
+      "head_sha": "fb598afcfc1d44b55886a6790746ba37772f5ec4",
+      "updated_at": "2026-12-11T15:46:23Z",
+      "exact_head_runs": [
+        48583210030,
+        48583209888,
+        48583209725
+      ],
+      "exact_head_run_conclusions": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "scopes": [
+        "GitHub artifact custody fail-closed regression",
+        "Windows E2E transport fail-closed regression",
+        "offline QA"
+      ],
+      "artifact_custody_run_artifacts": [],
+      "product_msix_observed": false,
+      "product_e2e": "HOLD"
+    },
+    "pr161": {
+      "number": 161,
+      "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+      "exact_head_run_id": 42712757936,
+      "exact_head_ci": "SUCCESS",
+      "scope": "identity classification/offline QA; not product E2E"
+    },
+    "pr171": {
+      "number": 171,
+      "head_sha": "764721021f13be96364529650b44fb439770bac9",
+      "exact_head_run_id": 44437197470,
+      "exact_head_ci": "SUCCESS",
+      "scope": "Store bridge contract; no eligible product or dry-run"
+    }
+  },
+  "focus_session_desk": {
+    "state": "DELIVERY_HOLD",
+    "formal_source_pr": 94,
+    "formal_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+    "candidate_source_pr": 163,
+    "candidate_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+    "candidate_request_id": "app-focus-session-desk-dd052a8bf91c",
+    "candidate_identity_readback": "404_NOT_FOUND",
+    "historical_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+    "historical_identity_reusable": false,
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "preidentity_artifact_kind": "EXE_QA_NOT_MSIX",
+    "asset_owner": "00",
+    "asset_bytes_modified": false,
+    "blockers": [
+      "CURRENT_SOURCE_APPROVED_IDENTITY_NOT_COLLECTED",
+      "AUTHORITATIVE_FOUR_PART_VERSION_UNAVAILABLE",
+      "NO_REAL_MSIX"
+    ]
+  },
+  "file_integrity_ledger": {
+    "state": "DELIVERY_HOLD",
+    "formal_source_pr": 115,
+    "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+    "candidate_source_pr": 160,
+    "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+    "candidate_request_id": "app-file-integrity-ledger-632d68e490cd",
+    "candidate_identity_readback": "404_NOT_FOUND",
+    "formal_source_identity_readback": "404_NOT_FOUND",
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "asset_owner": "00",
+    "asset_bytes_modified": false,
+    "lineage": "PR160 explicitly stacked on exact PR115 base; PR164 adds QA only, no Identity/Version/MSIX",
+    "blockers": [
+      "CURRENT_SOURCE_APPROVED_IDENTITY_NOT_COLLECTED",
+      "AUTHORITATIVE_FOUR_PART_VERSION_UNAVAILABLE",
+      "NO_REAL_MSIX"
+    ]
+  },
+  "transport": {
+    "status": "FAIL_CLOSED",
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_partner_center_write_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "windows_automator_pin_sha": "d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+    "pin_revalidated": false
+  },
+  "safety": {
+    "partner_center_write_performed": false,
+    "private_backlog_remote_write_performed": false,
+    "store_write_performed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_release_write_performed": false,
+    "force_push_performed": false,
+    "product_code_changed": false,
+    "png_bytes_modified": false,
+    "prism_repo_touched": false,
+    "game_gdk_repo_touched": false,
+    "godot_repo_touched": false,
+    "twelve_repo_touched": false,
+    "twentyfour_repo_touched": false
+  },
+  "next_action": "Keep E2E HOLD. PR165 exact-head regression CI is green but produced no product artifact. Focus current-source Identity readback is 404 and the existing artifact is an EXE, not MSIX; historical Identity is not reusable. File Integrity PR160 remains a QA successor on formal PR115 lineage, but current/formal approved-identity file readbacks are 404. Both authoritative four-part Versions remain null. Do not build MSIX or CAS until current-source Identity and authoritative Version are independently established. Preserve PNG ownership with 00. After real MSIX exists, private backlog destination/runner approval is still required before local pull/checker/GUI."
+}
