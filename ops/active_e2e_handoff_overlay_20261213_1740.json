@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "record_type": "APPEND_ONLY_LIVE_RECONCILIATION_20261213_1740",
+  "observed_at": "2026-12-13T17:40:29+09:00",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "canonical_ledger": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "status": "HOLD",
+    "note": "Canonical ledger is stale relative to current PR165 branch head; this append-only overlay records today's direct observations without rewriting the canonical ledger."
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "exact_head_sha": "c3488b69e006839c8c094b3ee222748abd209894",
+    "exact_head_ci": [
+      {
+        "id": 49062766064,
+        "name": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "id": 49062766032,
+        "name": "Windows E2E transport fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "id": 49062766037,
+        "name": "Windows-all-auto Offline QA",
+        "conclusion": "success"
+      }
+    ],
+    "scope": "Repository regression/transport and synthetic custody checks only; not product E2E."
+  },
+  "pr161": {
+    "number": 161,
+    "branch": "codex/e2e-id-state-classification-20261105",
+    "exact_head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "exact_head_ci": {
+      "id": 42712757936,
+      "name": "Windows-all-auto Offline QA",
+      "conclusion": "success"
+    },
+    "scope": "Repository Offline QA only; no package or physical E2E."
+  },
+  "products": {
+    "focus_session_desk": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "source_pr": 163,
+      "source_branch": "codex/app-preidentity-focus-source-successor",
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity_path_readback": "404_NOT_FOUND",
+      "package_manifest_path_readback": "404_NOT_FOUND",
+      "authoritative_four_part_package_version": "NOT_VERIFIED",
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "checker_receipt": false,
+      "gui_install_receipt": false,
+      "state": "DELIVERY_HOLD",
+      "next_gate": "Owner-provided current-source official approved Identity and authoritative four-part Version; no historical Identity reuse."
+    },
+    "file_integrity_ledger": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_request_id": "app-file-integrity-ledger-632d68e490cd",
+      "candidate_approved_identity_path_readback": "404_NOT_FOUND",
+      "candidate_manifest_path_readback": "404_NOT_FOUND",
+      "lineage": "PR95/PR115 remains divergent; no final source freeze",
+      "authoritative_four_part_package_version": "NOT_VERIFIED",
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "checker_receipt": false,
+      "gui_install_receipt": false,
+      "state": "DELIVERY_HOLD",
+      "next_gate": "Resolve PR95/PR115 lineage, freeze exact source/request, then obtain current-source official approved Identity and authoritative Version."
+    }
+  },
+  "store_upload_test_bridge": {
+    "claimed_prior_pin": "Windows-Automator commit d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+    "expected_pr171_role": "Store upload bridge",
+    "live_pr171_head": "4cbd008e2a9a6cf5fa4329a7ba9ebe0d765368d0",
+    "live_pr171_title": "Add bounded Ollama local Windows QA supervisor",
+    "live_pr171_exact_head_ci": {
+      "id": 43833780897,
+      "conclusion": "success"
+    },
+    "discrepancy": "Current PR171 is the Ollama QA supervisor, not the described Store upload bridge. Do not assume it implements the bridge or duplicate it; locate the actual bridge PR/pin before any dry-run.",
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0
+  },
+  "first_unconnected_interval": {
+    "status": "BLOCKED_BEFORE_REAL_PRODUCT_MSIX",
+    "primary": "No exact current-source official approved Identity + authoritative four-part Package Version for Focus candidate or File candidate.",
+    "downstream": "After real MSIX, private GitHub backlog ingress and verified self-hosted runner are still unverified; no local pull/checker/GUI receipt."
+  },
+  "safety": {
+    "e2e_status": "HOLD",
+    "e2e_pass": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "partner_center_write": false,
+    "store_write": false,
+    "merge": false,
+    "main_release_write": false,
+    "force_push": false,
+    "product_code_modified": false,
+    "png_bytes_modified": false,
+    "prism_repo_touched": false,
+    "repo12_touched": false,
+    "repo24_touched": false
+  },
+  "next_action": "Keep Focus/File DELIVERY_HOLD and product-frozen. Obtain current-source official Identity and authoritative Version through the authorized owner/browser process; then build and hash a real MSIX. Separately identify the actual Store upload bridge and approved private ingress/runner. Never promote repository CI to product E2E."
+}
