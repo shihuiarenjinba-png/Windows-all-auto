@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "record_type": "APPEND_ONLY_CORRECTION_CURRENT_HEAD_20261213_1240",
+  "observed_at": "2026-12-13T12:40:32+09:00",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "supersedes": "ops/active_e2e_handoff_overlay_20261213_1139.json",
+  "reason": "The 11:39 overlay was committed as 8cd37dd but incorrectly recorded observed_head_sha=5bc8c515. This correction records the actual commit and exact-head workflow results.",
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "exact_head_sha": "8cd37dd86232d4224f0b16e9eb39b5008d1b1ddd",
+    "pull_request_event_runs": [
+      {
+        "id": 49057609470,
+        "name": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success",
+        "artifacts": 0
+      },
+      {
+        "id": 49057609585,
+        "name": "Windows E2E transport fail-closed regression",
+        "conclusion": "success",
+        "artifacts": 0
+      },
+      {
+        "id": 49057609578,
+        "name": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "artifacts": 0
+      }
+    ],
+    "push_event_run": {
+      "id": 49057605033,
+      "name": "Windows-all-auto Offline QA",
+      "conclusion": "success",
+      "artifacts": 0
+    },
+    "repo_regression_ci": "PASS_ALL_FOUR_OBSERVED_RUNS",
+    "product_e2e": "HOLD",
+    "real_product_msix": false
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "exact_head_run": {
+      "id": 42712757936,
+      "name": "Windows-all-auto Offline QA",
+      "conclusion": "success",
+      "artifacts": 0
+    },
+    "scope": "Repository Offline QA only; no product package or physical E2E"
+  },
+  "product_readbacks": {
+    "focus_candidate": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "approved_identity_file": "404_NOT_FOUND",
+      "manifest_path": "products/focus-session-desk/Package.appxmanifest",
+      "manifest_readback": "404_NOT_FOUND"
+    },
+    "file_candidate": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "request_id": "app-file-integrity-ledger-632d68e490cd",
+      "approved_identity_file": "404_NOT_FOUND"
+    }
+  },
+  "decision": {
+    "focus": "DELIVERY_HOLD",
+    "file_integrity": "DELIVERY_HOLD",
+    "authoritative_four_part_version": "NOT_VERIFIED; do not infer",
+    "real_msix": false,
+    "private_backlog_receipt": false,
+    "local_pull_checker_gui_receipts": false,
+    "next_gate": "current-source official approved Identity and authoritative Version; after real MSIX, approved private destination and verified runner"
+  },
+  "safety": {
+    "canonical_ledger_modified": false,
+    "product_code_modified": false,
+    "png_bytes_modified": false,
+    "partner_center_write": false,
+    "private_backlog_write": false,
+    "store_write": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge": false,
+    "main_release_write": false,
+    "force_push": false,
+    "prism_repo_touched": false,
+    "game_gdk_repo_touched": false,
+    "godot_repo_touched": false,
+    "repo12_touched": false,
+    "repo24_touched": false
+  },
+  "next_action": "Use this correction as the current PR165 observation. Do not call repository CI a product E2E pass. Obtain exact current-source Identity/request/version and asset owner handoff; then real MSIX; then approved private ingress and runner."
+}
