@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "record_type": "APPEND_ONLY_CURRENT_HEAD_E2E_RECONCILIATION",
+  "observed_at": "2026-12-15T17:32:52+09:00",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "exact_head": "07167196cc9d4a087cd0edafb7c5c63f106a0fa3",
+    "base": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "exact_head_ci": [
+      {
+        "run_id": 49489314911,
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success",
+        "artifacts": 0
+      },
+      {
+        "run_id": 49489314951,
+        "workflow": "Windows E2E transport fail-closed regression",
+        "conclusion": "success",
+        "artifacts": 0
+      },
+      {
+        "run_id": 49489314914,
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "success",
+        "artifacts": 0
+      }
+    ],
+    "interpretation": "Exact-head regression and Offline QA pass. The three corresponding workflow-run artifact endpoints each return total_count=0. This is not real product package transport or E2E.",
+    "prior_overlay_integrity_note": "The 16:34 overlay file is present at this PR head (blob be2d4787ae29df25530e18e52dc205c38ed7322c), but its current_reconciliation_commit field says 17b92423946a88741d799cdb8853ce1986a09b27 while the actual PR head is 07167196cc9d4a087cd0edafb7c5c63f106a0fa3. Treat the JSON field as stale; this record binds observations to the actual API-read PR head.",
+    "canonical_ledger": {
+      "path": "ops/active_e2e_handoff.json",
+      "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+      "status": "HOLD",
+      "e2e_pass": false,
+      "modified": false
+    }
+  },
+  "pr161": {
+    "number": 161,
+    "head": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "run_id": 42712757936,
+    "conclusion": "success",
+    "scope": "Offline QA / identity-state classification only; not product E2E."
+  },
+  "products": {
+    "focus_session_desk": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "pr": 217,
+      "source_sha": "7809b1f4eaf2b6c2806c11f03a30a86af227eb71",
+      "request_id": "app-focus-session-desk-7809b1f4",
+      "official_approved_identity": "NOT_RECEIVED_OR_VERIFIED",
+      "authoritative_four_part_version": "NOT_VERIFIED",
+      "real_msix": false,
+      "owner_blocker": "APP owner must repair exact-source/external-Identity test fixtures without weakening gates; then obtain official current-source readback."
+    },
+    "file_integrity_ledger": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "source_request_freeze": "NOT_FINAL__PR95_PR115_LINEAGE_DIVERGENCE",
+      "current_source_identity": "NOT_VERIFIED",
+      "authoritative_four_part_version": "NOT_VERIFIED",
+      "real_msix": false
+    }
+  },
+  "transport": {
+    "first_unconnected_segment": "Exact current-source approved Identity plus authoritative four-part Version to real MSIX",
+    "after_msix": "Local MSIX to approved private GitHub backlog",
+    "approved_private_backlog_destination": false,
+    "verified_self_hosted_runner": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_install_receipt": false,
+    "local_to_github_artifact_upload_blocker": "NO_APPROVED_PRIVATE_ARTIFACT_INGRESS_OR_VERIFIED_SELF_HOSTED_RUNNER"
+  },
+  "safety": {
+    "product_e2e": "HOLD",
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "partner_center_write": false,
+    "merge": false,
+    "main_release_write": false,
+    "force_push": false,
+    "product_code_modified": false,
+    "png_bytes_modified": false,
+    "prism_touched": false,
+    "game_gdk_touched": false,
+    "godot_touched": false,
+    "repo12_touched": false,
+    "repo24_touched": false
+  },
+  "next_action": "Keep product E2E HOLD. Focus APP owner repairs PR217 fixtures, then exact-source approved Identity and authoritative Version must be verified. File Integrity waits for one frozen source/request tuple. After real MSIX, provision approved private backlog ingress or a verified self-hosted runner before local pull/checker/GUI."
+}
