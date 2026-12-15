@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261210_0036.json",
+  "observed_at": "2026-12-10T00:36:46+09:00",
+  "record_type": "APPEND_ONLY_CURRENT_EXACT_HEAD_CI_AND_PRODUCT_HOLD_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "mutation_performed": false,
+    "note": "Preserved byte-for-byte; this overlay supersedes stale exact-head observations only."
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+    "base_sha": "145cd1f44bdec9e584eb0f045dd139ef330c6321",
+    "state": "OPEN_DRAFT",
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS_ZERO_ARTIFACTS",
+    "runs": [
+      {
+        "run_id": 48303763451,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 48303763476,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 48303763383,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+        "conclusion": "success",
+        "artifact_count": 0
+      }
+    ],
+    "product_e2e_status": "HOLD",
+    "product_e2e_pass": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_windows_execution_receipt": false,
+    "signature_verified": false,
+    "note": "Exact-head CI verified live; all three artifact listings are empty. CI is repository contract/offline QA only."
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "state": "OPEN_DRAFT",
+    "exact_head_run_id": 42712757936,
+    "conclusion": "success",
+    "scope": "Identity-state classification/offline QA only; not product E2E."
+  },
+  "products": {
+    "focus_session_desk": {
+      "state": "DELIVERY_HOLD",
+      "source_repository": "shihuiarenjinba-png/AI-App-Factory",
+      "source_pr": 163,
+      "source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "request_scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY",
+      "request_is_identity_request": false,
+      "current_source_approved_identity": "ABSENT__HISTORICAL_IDENTITY_REMOVED",
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "listing_assets_present": true,
+      "assets_owner": "00",
+      "exact_head_evidence": "PR163 body reports exact-head Windows/Ubuntu and native GUI PASS; artifact is unsigned QA EXE, not MSIX.",
+      "next_action": "Owner 00 must provide an approved Identity bound to exact source/request. Lane 36 may then perform authenticated read-only Partner Center Version readback only when originating browser context is available."
+    },
+    "file_integrity_ledger": {
+      "state": "DELIVERY_HOLD",
+      "source_repository": "shihuiarenjinba-png/AI-App-Factory",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "request_id": "app-file-integrity-ledger-33d612be2774",
+      "request_status": "DRY_RUN",
+      "current_source_approved_identity": "UNVERIFIED__NOT_COLLECTED",
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "listing_assets_present": true,
+      "assets_owner": "00",
+      "native_gui_visual_review": "HUMAN_REVIEW_REQUIRED",
+      "msix_export": "SKIPPED_NO_ARTIFACT",
+      "next_action": "Owner 00 must freeze one source/request tuple and provide exact-source approved Identity; lane 36 then performs authenticated read-only Version readback."
+    }
+  },
+  "authoritative_version_discovery": {
+    "status": "NOT_PERFORMED__ORIGINATING_PARTNER_CENTER_BROWSER_CONTEXT_UNAVAILABLE",
+    "version_inferred": false,
+    "version_guessed": false,
+    "partner_center_readback": "NOT_PERFORMED"
+  },
+  "transport": {
+    "status": "FAIL_CLOSED_NO_REAL_PRODUCT_MSIX",
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "pr253_private_adapter": {
+      "status": "DRAFT_IMPLEMENTATION_CONTRACT_ONLY",
+      "head_sha": "81b303f9b125859350bfe6eff4eae1ea7656486a",
+      "base_pr165_sha": "0a3f664123bc468ca35f059d1caf4021cf154599",
+      "current_pr165_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+      "stale_base": true,
+      "adapter_in_current_pr165_head": false,
+      "approved_private_destination": false,
+      "verified_self_hosted_runner": false,
+      "local_apply_authorized": false
+    },
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false
+  },
+  "store_upload_test": {
+    "status": "HOLD_NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "eligible_fresh_unsold_products": 0,
+    "store_dry_run_started": false,
+    "live_partner_center_write_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "windows_automator_pin_sha": "d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+    "pin_revalidated": false
+  },
+  "safety": {
+    "canonical_ledger_mutation_performed": false,
+    "product_code_changed": false,
+    "png_bytes_modified": false,
+    "partner_center_write_performed": false,
+    "private_backlog_remote_write_performed": false,
+    "store_write_performed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_release_write_performed": false,
+    "force_push_performed": false,
+    "prism_repo_touched": false,
+    "game_gdk_repo_touched": false,
+    "godot_repo_touched": false,
+    "twelve_repo_touched": false,
+    "twentyfour_repo_touched": false
+  },
+  "next_action": "Keep E2E HOLD. PR165 exact head e3538031 has three successful exact-head CI workflows but zero artifacts. PR161 is directly re-read at 71d9c212 and its offline QA run succeeds only. Focus PR163 is pre-Identity EXE QA; File PR115 is DRY_RUN with Identity unverified; neither has an approved current-source Identity or authoritative four-part Version. PR253's private-backlog adapter is based on an older PR165 head and is not present in current PR165; do not merge/transplant blindly. No package, destination, local pull/checker/GUI receipt or Store dry-run exists. Owner 00 remains responsible for source/request/Identity freeze and assets. No guessed Version, stale Identity reuse, Partner Center/Store write, merge, force push or protected repo access."
+}

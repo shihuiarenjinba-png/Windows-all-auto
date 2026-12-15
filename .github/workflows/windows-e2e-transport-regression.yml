@@ -120,6 +120,9 @@ on:
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
       - '.github/workflows/windows-e2e-transport-regression.yml'
       - '.github/workflows/e2e-artifact-custody.yml'
+      - 'ops/active_e2e_handoff_overlay_20261210_0036.json'
+      - 'ops/completion_rush_queue_20261210_0036.json'
+      - 'tests/test_current_live_product_reconciliation_20261210_0036.py'
   workflow_dispatch:
 jobs:
   transport-regression:
@@ -255,3 +258,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261207_0840.py' -v
       - name: Current live-head exact-head CI and product HOLD reconciliation 0533
         run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261208_0533.py' -v
+      - name: Current live-head and product HOLD reconciliation 0036
+        run: python -m unittest discover -s tests -p 'test_current_live_product_reconciliation_20261210_0036.py' -v
