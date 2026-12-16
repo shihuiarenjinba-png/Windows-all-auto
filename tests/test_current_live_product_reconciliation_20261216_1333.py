@@ -34,8 +34,10 @@ class CurrentLiveProductReconciliation20261216_1333Tests(unittest.TestCase):
         self.assertEqual(p["exact_head_ci"]["custody"]["run_id"], 49712350883)
         self.assertEqual(p["exact_head_ci"]["offline_qa"]["run_id"], 49712350904)
         self.assertEqual(p["exact_head_ci"]["push_offline_qa"]["run_id"], 49712345643)
-        self.assertTrue(all(x["conclusion"] == "SUCCESS" for x in p["exact_head_ci"].values()))
-        self.assertIn("no product package", p["exact_head_ci"]["interpretation"])
+        ci = p["exact_head_ci"]
+        for key in ("pull_request", "custody", "offline_qa", "push_offline_qa"):
+            self.assertEqual(ci[key]["conclusion"], "SUCCESS", key)
+        self.assertIn("no product package", ci["interpretation"])
 
     def test_pr161_exact_head_is_directly_reconciled(self):
         p = self.overlay["windows_all_auto"]["pr161"]
