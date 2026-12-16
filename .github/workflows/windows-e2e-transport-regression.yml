@@ -123,6 +123,9 @@ on:
       - 'ops/active_e2e_handoff_overlay_20261216_1333.json'
       - 'ops/completion_rush_queue_20261216_1333.json'
       - 'tests/test_current_live_product_reconciliation_20261216_1333.py'
+      - 'ops/active_e2e_handoff_overlay_20261217_0337.json'
+      - 'ops/completion_rush_queue_20261217_0337.json'
+      - 'tests/test_current_live_product_reconciliation_20261217_0337.py'
   workflow_dispatch:
 jobs:
   transport-regression:
