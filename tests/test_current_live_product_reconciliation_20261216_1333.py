@@ -37,7 +37,7 @@ class CurrentLiveProductReconciliation20261216_1333Tests(unittest.TestCase):
         ci = p["exact_head_ci"]
         for key in ("pull_request", "custody", "offline_qa", "push_offline_qa"):
             self.assertEqual(ci[key]["conclusion"], "SUCCESS", key)
-        self.assertIn("no product package", ci["interpretation"])
+        self.assertIn("no product package", p["interpretation"])
 
     def test_pr161_exact_head_is_directly_reconciled(self):
         p = self.overlay["windows_all_auto"]["pr161"]
