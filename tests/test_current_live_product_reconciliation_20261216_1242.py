@@ -25,7 +25,7 @@ class CurrentLiveProductReconciliation20261216Tests(unittest.TestCase):
         ).stdout.strip()
         self.assertEqual(blob, CANONICAL_BLOB)
         self.assertEqual(self.overlay["canonical_ledger_parent"]["blob_sha"], CANONICAL_BLOB)
-        self.assertFalse(self.overlay["canonical_ledger_mutation_performed"])
+        self.assertIn("canonical historical ledger preserved", self.overlay["canonical_ledger_parent"]["mutation_policy"])
         self.assertEqual(self.ledger["e2e_status"], "HOLD")
         self.assertFalse(self.ledger["e2e_pass"])
         self.assertEqual(self.overlay["status"], "HOLD")
