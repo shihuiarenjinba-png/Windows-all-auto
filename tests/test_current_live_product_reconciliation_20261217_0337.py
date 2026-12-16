@@ -6,8 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OPS = ROOT / "ops"
-OVERLAY = OPS / "ops/active_e2e_handoff_overlay_20261217_0337.json"
-QUEUE = OPS / "ops/completion_rush_queue_20261217_0337.json"
+OVERLAY = OPS / "active_e2e_handoff_overlay_20261217_0337.json"
+QUEUE = OPS / "completion_rush_queue_20261217_0337.json"
 CANONICAL_BLOB = "3234405170082cf88d0d5700c8d6cecb2c46cb48"
 OBSERVED_HEAD = "6eeb1eff3ac06e030aad477f86f71979b05a9c37"
 RUNS = {"transport": 49836008019, "custody": 49836008042, "offline_qa": 49836008013}
