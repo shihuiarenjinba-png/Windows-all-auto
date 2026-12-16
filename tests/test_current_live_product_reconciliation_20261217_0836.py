@@ -55,7 +55,7 @@ class CurrentLiveProductReconciliation202612170836Tests(unittest.TestCase):
         f = self.overlay["focus_session_desk"]
         self.assertEqual(f["source_sha"], "dd052a8bf91cb468a885f0d3109bdf86c08715b2")
         self.assertEqual(f["request_id"], "app-focus-session-desk-dd052a8bf91c")
-        self.assertEqual(f["identity_status"], "NOT_COLLECTED_FOR_CURRENT_SOURCE")
+        self.assertEqual(f["current_source_approved_identity"], "NOT_COLLECTED_FOR_CURRENT_SOURCE")
         self.assertIsNone(f["authoritative_four_part_version"])
         self.assertFalse(f["historical_identity_reusable"])
         self.assertFalse(f["real_msix"])
