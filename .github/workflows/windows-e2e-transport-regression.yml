@@ -120,6 +120,9 @@ on:
       - 'tests/test_current_live_product_reconciliation_20261128_2256.py'
       - '.github/workflows/windows-e2e-transport-regression.yml'
       - '.github/workflows/e2e-artifact-custody.yml'
+      - 'ops/active_e2e_handoff_overlay_20261216_1333.json'
+      - 'ops/completion_rush_queue_20261216_1333.json'
+      - 'tests/test_current_live_product_reconciliation_20261216_1333.py'
   workflow_dispatch:
 jobs:
   transport-regression:
