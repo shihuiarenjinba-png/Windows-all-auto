@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261216_1242.json",
+  "observed_at": "2026-12-16T03:42:00Z",
+  "record_type": "APPEND_ONLY_FOCUS_EXTERNAL_IDENTITY_BUILDER_INTEGRATION_AND_E2E_STATUS",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "mutation_policy": "canonical historical ledger preserved; all new observations belong in append-only overlays"
+  },
+  "windows_all_auto": {
+    "pr161": {
+      "number": 161,
+      "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+      "state": "OPEN_DRAFT",
+      "exact_head_run_id": 42712757936,
+      "exact_head_ci": "SUCCESS",
+      "scope": "offline QA only; not physical Windows E2E or product package proof"
+    },
+    "pr165": {
+      "number": 165,
+      "branch": "codex/e2e-artifact-custody-20261114",
+      "observed_head_before_overlay_append": "7da9763250f8ca923209436e8c7992dcd36f999e",
+      "state": "OPEN_DRAFT",
+      "canonical_ledger_blob_restored": true,
+      "exact_head_runs": {
+        "artifact_custody": {
+          "run_id": 49712146854,
+          "status": "IN_PROGRESS"
+        },
+        "e2e_transport": {
+          "run_id": 49712146930,
+          "status": "SUCCESS"
+        },
+        "offline_qa": {
+          "run_id": 49712146859,
+          "status": "IN_PROGRESS"
+        },
+        "offline_qa_push": {
+          "run_id": 49712139375,
+          "status": "IN_PROGRESS"
+        }
+      },
+      "product_e2e": "HOLD"
+    }
+  },
+  "focus_pr217": {
+    "repository": "shihuiarenjinba-png/AI-App-Factory",
+    "number": 217,
+    "state": "OPEN_DRAFT",
+    "head_sha": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
+    "request_id": "app-focus-session-desk-7809b1f4",
+    "changed_files": 7,
+    "exact_head_ci": {
+      "push_run": {
+        "run_id": 49711886614,
+        "conclusion": "SUCCESS",
+        "ubuntu": "SUCCESS",
+        "windows_contracts": "SUCCESS"
+      },
+      "pull_request_run": {
+        "run_id": 49711890282,
+        "conclusion": "SUCCESS",
+        "ubuntu": "SUCCESS",
+        "windows_contracts": "SUCCESS"
+      },
+      "factory_core_run": {
+        "run_id": 49711890311,
+        "conclusion": "SUCCESS",
+        "test": "SUCCESS",
+        "windows_contracts": "SUCCESS",
+        "windows_exe_smoke": "SKIPPED"
+      }
+    },
+    "integration_change": "prebuilt-EXE MSIX builder now requires an explicit external approved-Identity file path and passes it to verify_inputs; three-value validator result is handled",
+    "tests": "synthetic external Identity outside temporary worktree, exact source/branch/request binding; required committed tests/test_smoke.py fixture",
+    "production_fail_closed_validation": "PRESERVED",
+    "qa_only_artifact": {
+      "run_id": 49711886614,
+      "artifact_id": 16960356226,
+      "name": "focus-identity-contract-qa-pe-49711886614",
+      "zip_sha256": "6a786182fdd44c15c3f2b91d4bca81fdf76f1d0f063f850df9438c5b601a0324",
+      "size_bytes": 11062059,
+      "expires_at": "2026-12-23T03:41:15Z",
+      "contents": [
+        "qa-smoke-tool.exe",
+        "exe-receipt.json"
+      ],
+      "receipt_stage": "PRE_IDENTITY_WINDOWS_EXE",
+      "receipt_status": "EXE_QA_UNSIGNED",
+      "receipt_slug": "qa-smoke-tool",
+      "receipt_source_sha": "2ce71f9513815e6a816d23ec4eb0274844b04a67",
+      "receipt_request_id": null,
+      "official_identity_status": "NOT_COLLECTED",
+      "msix_status": "NOT_BUILT",
+      "classification": "GENERIC_QA_SMOKE_TOOL_NOT_FOCUS_PRODUCT_EVIDENCE"
+    },
+    "real_focus_identity": "NOT_COLLECTED_FOR_CURRENT_CANDIDATE",
+    "authoritative_package_version": "NOT_CONFIRMED",
+    "real_focus_msix": "NOT_BUILT",
+    "focus_product_gui_e2e": "NOT_PROVEN",
+    "store_action": "NOT_PERFORMED"
+  },
+  "focus_session_desk": {
+    "state": "DELIVERY_HOLD",
+    "formal_source_pr": 94,
+    "formal_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+    "candidate_source_pr": 163,
+    "candidate_source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+    "candidate_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+    "candidate_request_id": "app-focus-session-desk-dd052a8bf91c",
+    "candidate_identity_readback": "404_NOT_FOUND",
+    "historical_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+    "historical_identity_reusable": false,
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "github_msix_backlog_receipt": false,
+    "local_pull_checker_gui_receipt": false,
+    "blockers": [
+      "CURRENT_CANDIDATE_APPROVED_IDENTITY_NOT_COLLECTED",
+      "AUTHORITATIVE_FOUR_PART_VERSION_REQUIRED",
+      "REAL_PRODUCT_MSIX_NOT_BUILT",
+      "PRIVATE_GITHUB_BACKLOG_INGRESS_NOT_CONNECTED"
+    ],
+    "asset_owner": "00",
+    "asset_bytes_modified_by_36": false
+  },
+  "file_integrity_ledger": {
+    "state": "DELIVERY_HOLD",
+    "formal_source_pr": 115,
+    "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+    "candidate_source_pr": 160,
+    "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+    "source_lineage": "PR95_PR115_DIVERGED__2_AHEAD_2_BEHIND__NO_FINAL_SOURCE_FREEZE",
+    "current_identity_readback": "404_NOT_FOUND",
+    "candidate_identity_readback": "404_NOT_FOUND",
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "github_msix_backlog_receipt": false,
+    "local_pull_checker_gui_receipt": false,
+    "source_freeze_owner": "00",
+    "asset_bytes_modified_by_36": false,
+    "note": "Carry-forward from 2026-12-01 product-lane evidence; not independently re-read this run."
+  },
+  "prism_route_3d": {
+    "state": "HOLD_NOT_REVALIDATED_THIS_RUN",
+    "current_source_prefix_from_supervisor": "4c22875c",
+    "old_source_identity_reuse_allowed": false,
+    "current_source_identity_rebind_required": true,
+    "authoritative_package_version": null,
+    "real_msix": false,
+    "next_gate": "exact current-source export and independent QA, then current-source Identity/Version binding"
+  },
+  "signal_sprint": {
+    "state": "FUNCTIONAL_HOLD",
+    "exact_windows_uia_proof": "NOT_CONFIRMED",
+    "gdk_version_sdk_assets": "NOT_CONFIRMED",
+    "msixvc": "NOT_BUILT"
+  },
+  "version_discovery": {
+    "focus": null,
+    "file_integrity": null,
+    "status": "NO_AUTHORITATIVE_FOUR_PART_VERSION_IN_REVIEWED_GITHUB_EVIDENCE_AS_OF_2026-12-01",
+    "partner_center_readback": "NOT_PERFORMED_THIS_RUN",
+    "version_inferred": false,
+    "version_guessed": false
+  },
+  "transport": {
+    "status": "FAIL_CLOSED",
+    "real_product_msix_received": false,
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG_INGRESS",
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_partner_center_write_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "safety": {
+    "partner_center_write_performed": false,
+    "private_backlog_remote_write_performed": false,
+    "store_write_performed": false,
+    "merge_performed": false,
+    "force_push_performed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "protected_12_24_repositories_modified": false
+  },
+  "next_action": "Keep Focus PR217 Draft; its exact-head CI and generic QA-only PE build are successful, but that artifact is qa-smoke-tool, not Focus. Obtain current-candidate approved Identity and authoritative four-part Version for PR163 source/request; then build real product MSIX. Keep private backlog/local checker/GUI and Store gates HOLD until exact receipts exist."
+}
