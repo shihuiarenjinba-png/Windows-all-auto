@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "path": "ops/active_e2e_handoff_overlay_20261209_2340.json",
+  "observed_at": "2026-12-09T23:40:40+09:00",
+  "record_type": "APPEND_ONLY_CURRENT_EXACT_HEAD_CI_AND_PRODUCT_HOLD_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "mutation_performed": false,
+    "note": "Historical canonical snapshot retained unchanged; newer evidence is append-only."
+  },
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+    "state": "OPEN_DRAFT",
+    "exact_head_ci_status": "PASS_ALL_THREE_RUNS_ZERO_ARTIFACTS",
+    "runs": [
+      {
+        "run_id": 48303763451,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 48303763476,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+        "conclusion": "success",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 48303763383,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "e3538031b37c445b99403c7b6759e0f88276c467",
+        "conclusion": "success",
+        "artifact_count": 0
+      }
+    ],
+    "product_e2e_status": "HOLD",
+    "product_e2e_pass": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "local_windows_execution_receipt": false,
+    "signature_verified": false,
+    "note": "All three runs were independently read at this exact SHA; all succeeded and each returned zero artifacts. Repository contract/Offline QA only, not real package transport or Product E2E."
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "state": "OPEN_DRAFT",
+    "exact_head_run_id": 42712757936,
+    "conclusion": "success",
+    "scope": "Identity-state classification/offline QA only; not Product E2E."
+  },
+  "products": {
+    "focus_session_desk": {
+      "state": "DELIVERY_HOLD",
+      "evidence_freshness": "CARRIED_FORWARD_FROM_20261209_1733_NOT_REVALIDATED_AT_2340",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "current_source_approved_identity": "NOT_COLLECTED__CURRENT_SOURCE_BINDING_UNVERIFIED",
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "listing_assets_present": true,
+      "assets_owner": "00",
+      "next_action": "Owner 00 supplies approved Identity bound to exact current source/request; lane 36 performs authenticated read-only Partner Center Version readback only when originating browser context is available."
+    },
+    "file_integrity_ledger": {
+      "state": "DELIVERY_HOLD",
+      "evidence_freshness": "CARRIED_FORWARD_FROM_20261209_1733_NOT_REVALIDATED_AT_2340",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_prs": [
+        160,
+        164
+      ],
+      "source_request_freeze_owner": "00",
+      "source_request_freeze_status": "PENDING_OWNER_00_LINEAGE_MATRIX_AND_SINGLE_SOURCE_REQUEST_TUPLE",
+      "current_source_approved_identity": "NOT_VERIFIED",
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "listing_assets_present": true,
+      "assets_owner": "00",
+      "next_action": "Owner 00 freezes one source/request tuple and supplies exact-source approved Identity; lane 36 then performs authenticated read-only Version readback."
+    }
+  },
+  "authoritative_version_discovery": {
+    "status": "NOT_REVALIDATED__ORIGINATING_PARTNER_CENTER_BROWSER_CONTEXT_UNAVAILABLE",
+    "version_inferred": false,
+    "version_guessed": false,
+    "partner_center_readback": "NOT_PERFORMED"
+  },
+  "transport": {
+    "status": "FAIL_CLOSED_NO_REAL_PRODUCT_MSIX_PRIVATE_BACKLOG_DESTINATION_UNCONFIGURED",
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "local_apply_authorized": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "private_ingress_candidate_pr": 255,
+    "private_ingress_candidate_head_sha": "31aad57d1a63383e2cef5844a901480eb36a6675",
+    "private_ingress_candidate_relation_to_pr165": "DIVERGED_17_AHEAD_19_BEHIND__DO_NOT_WHOLESALE_PORT"
+  },
+  "store_upload_test": {
+    "status": "HOLD_NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "eligible_fresh_unsold_products": 0,
+    "store_dry_run_started": false,
+    "live_partner_center_write_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "windows_automator_pin_sha": "d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+    "pin_revalidated": false
+  },
+  "safety": {
+    "canonical_ledger_mutation_performed": false,
+    "product_code_changed": false,
+    "png_bytes_modified": false,
+    "partner_center_write_performed": false,
+    "private_backlog_remote_write_performed": false,
+    "store_write_performed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_release_write_performed": false,
+    "force_push_performed": false,
+    "prism_repo_touched": false,
+    "game_gdk_repo_touched": false,
+    "godot_repo_touched": false,
+    "twelve_repo_touched": false,
+    "twentyfour_repo_touched": false
+  },
+  "next_action": "Keep Product E2E HOLD. Focus first requires current-source approved Identity; File requires owner-00 source/request freeze plus exact-source Identity. No authoritative Version or real product MSIX was evidenced. Once a real MSIX exists, explicitly approved private destination and verified transport runner are still required before local pull/checker/GUI. Do not infer Version, reuse stale Identity, or start Store writes."
+}
