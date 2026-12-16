@@ -72569,21 +72569,7 @@
     "real_msix": "NOT_BUILT",
     "local_checker": "NOT_RUN",
     "gui_e2e": "NOT_RUN",
-    "next_action": "Wait for exact-head Ubuntu and Windows contract results; if green inspect Windows QA-only PE artifact and provenance separately, then obtain new source/request-bound native GUI evidence. Keep package and Store gates HOLD.",
-    "latest_builder_integration": {
-      "head": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
-      "changes": [
-        "tools/build_windows_msix_from_exe.py",
-        "tests/test_msix_from_prebuilt_exe.py",
-        ".github/workflows/focus-identity-producer-contract.yml"
-      ],
-      "external_identity_cli_input": "REQUIRED",
-      "validator_return_shape": "THREE_VALUES_HANDLED",
-      "exact_head_ci": "NOT_YET_RETURNED",
-      "prior_3848_run_id": 49711705638,
-      "prior_3848_result": "FAIL__validator_return_shape_mismatch_in_test_patch",
-      "production_fail_closed_validation": "PRESERVED"
-    }
+    "next_action": "Wait for exact-head Ubuntu and Windows contract results; if green inspect Windows QA-only PE artifact and provenance separately, then obtain new source/request-bound native GUI evidence. Keep package and Store gates HOLD."
   },
   "pr165_exact_head_reconciliation_20261216": {
     "repository": "shihuiarenjinba-png/Windows-all-auto",
@@ -72611,5 +72597,22 @@
     "conclusion": "SUCCESS",
     "scope": "offline QA only; no physical Windows E2E or product package proof",
     "state": "OPEN_DRAFT_UNMERGED"
+  },
+  "focus_pr217_latest_builder_integration_20261216": {
+    "head": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
+    "changed_paths": [
+      "tools/build_windows_msix_from_exe.py",
+      "tests/test_msix_from_prebuilt_exe.py",
+      ".github/workflows/focus-identity-producer-contract.yml"
+    ],
+    "external_identity_cli_input": "REQUIRED",
+    "validator_return_shape": "THREE_VALUES_HANDLED",
+    "exact_head_ci": "NOT_YET_RETURNED",
+    "prior_3848_run_id": 49711705638,
+    "prior_3848_result": "FAIL__validator_return_shape_mismatch_in_test_patch",
+    "production_fail_closed_validation": "PRESERVED",
+    "real_identity": "NOT_USED",
+    "authoritative_package_version": "NOT_CONFIRMED",
+    "real_msix": "NOT_BUILT"
   }
 }
