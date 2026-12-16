@@ -37,7 +37,7 @@ class CurrentLiveProductReconciliation202612170337Tests(unittest.TestCase):
         self.assertTrue(all(v["conclusion"] == "SUCCESS" for v in p["exact_head_ci"].values()))
         self.assertEqual(p["artifact_readback"]["run_ids"], list(RUNS.values()))
         self.assertTrue(p["artifact_readback"]["all_artifacts_empty"])
-        self.assertIn("no product MSIX", p["interpretation"])
+        self.assertIn("does not establish real product MSIX", p["interpretation"])
 
     def test_pr161_and_pr171_remain_offline_only(self):
         p161 = self.overlay["windows_all_auto"]["pr161"]
