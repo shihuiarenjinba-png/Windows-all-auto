@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-16T03:40:23Z",
+  "updated_at_utc": "2026-12-01T09:48:38.966Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -24926,8 +24926,8 @@
       "package_version_gate_status": "HOLD_NOT_INFERRED",
       "current_source_request_status": "GENERATED__DRY_RUN_ARTIFACT_VERIFIED__IDENTITY_READBACK_PENDING"
     },
-    "last_reconciled_at_utc": "2026-12-16T03:40:23Z",
-    "last_reconciled_basis": "Scoped live reconciliation: PR217 latest builder integration HEAD c63f2576; exact-head CI not yet returned. PR165 transport/custody/Offline QA pass and PR161 Offline QA pass remain non-product evidence; global E2E stays HOLD.",
+    "last_reconciled_at_utc": "2026-11-25T19:35:52Z",
+    "last_reconciled_basis": "PR165 live branch codex/e2e-artifact-custody-20261114 is exact HEAD addefcb0303897c3ce25c0b54f5d43b9336232f9 (parent dfe03df83a75cd696f6bdb10d482db4ada9c0d35). Exact-head transport 45680373334, artifact custody 45680373323 and Windows/Ubuntu Offline QA 45680373386 all SUCCESS. Parent dfe03df exact-head CI 45669620650/45669620537/45669620784 and push Offline QA 45669610986 also SUCCESS. PR161 branch compare is identical to 71d9c2125b6aed44a86ca1872d48ad19963f3e63; its Offline QA 42712757936 SUCCESS. PR171 head 764721021f13be96364529650b44fb439770bac9 remains Offline-QA-only; Store dry-run not started and eligible fresh unsold products 0. Focus PR94 source branch remains exact fb6293839bc7b0bbff0a6d1d3c04e2f8f5942e79; current-source request branch codex/focus-source-request-fb6293839bc7 is exact 45560fb36eee3f2672ba1a1591f89edc6526865a. Request app-focus-session-desk-fb6293839bc7 (run 45671921196, artifact 15049692591, 2,687 bytes, SHA-256 c8b15058243982d90699dfb2a885a71b064a0a02b01dcb3c7492dec83ec3afae) was independently downloaded, ZIP CRC and digest verified, embedded request SHA a950b9bcf0bf59b45cc724651ed9a736181ff69388c04f8aefcdd7d9975b7a94 matched; dry_run=true and no submit/Partner Center write/Identity write/MSIX build. Focus approved Identity remains historical-source-only for 8b00bc4e; current-source identity revalidation and authoritative Version remain pending. File Integrity PR115 source branch remains exact 33d612be; current request artifact 14934034365 was independently re-downloaded and rehashed to 697528b3b0769e3962eebfa0efcdcb026618cd378d97fc60c4f234017882527e, ZIP CRC passes, but it is DRY_RUN, official Identity UNVERIFIED/NOT_COLLECTED, package NOT_BUILT, owner visual sign-off required and Version null. No real MSIX, backlog, local pull/checker/GUI install or user-PC receipt. Local code sync remains NOT_OBSERVED__CLOUD_PASS_ONLY. Repository CI is not product E2E; keep E2E HOLD, Store/certification/publish disabled.",
     "current_signal_sprint_cross_lane_status": "CURRENT_SOURCE_1A349FAA__GDK_ONLY__DRY_RUN_UNSUBMITTED__CAS_NOT_APPLIED",
     "pr165_additional_push_ci": [],
     "pr165_last_verified_head_sha": "addefcb0303897c3ce25c0b54f5d43b9336232f9",
@@ -72518,101 +72518,5 @@
     46620575144,
     46620575365
   ],
-  "pr165_current_branch_head_after_1844_append_observed_at_utc": "2026-12-01T09:53:13.831Z",
-  "current_reconciliation_20261216_1238": {
-    "observed_at_utc": "2026-12-16T03:38:36Z",
-    "scope": "Focus PR217 test-fixture repair; Windows-all-auto PR165/PR161 exact-head readback",
-    "e2e_status": "HOLD",
-    "e2e_pass": false,
-    "new_product_allowed": false,
-    "windows_all_auto_pr165_head": "35d352ec895f74871310f7713ca18ca8d693c2a4",
-    "windows_all_auto_pr161_head": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
-    "store_submission_allowed": false,
-    "certification_allowed": false,
-    "publish_allowed": false
-  },
-  "focus_pr217_test_fixture_repair_20261216": {
-    "repository": "shihuiarenjinba-png/AI-App-Factory",
-    "pr": 217,
-    "branch": "codex/focus-identity-producer-contract-20261210",
-    "base_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
-    "previous_failed_head": "7809b1f4eaf2b6c2806c11f03a30a86af227eb71",
-    "intermediate_test_only_head": "006c87a4d3351d73ca580990d1437892a2da834f",
-    "intermediate_workflow_head": "e11225e8c81b2d8b85c4211bace0e6767e4f0f28",
-    "current_head": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
-    "request_id": "app-focus-session-desk-7809b1f4",
-    "changed_files": 6,
-    "scope": "test fixture plus exact-head workflow allowlist only; production validation unchanged",
-    "fix": "external synthetic approved Identity outside worktree, bound to committed source SHA/branch/request; required committed smoke fixture restored; exact diff allowlist expanded",
-    "current_exact_head_ci": {
-      "run_id": 49711705638,
-      "event": "push",
-      "status": "IN_PROGRESS"
-    },
-    "previous_attempts": {
-      "006c87a4d3351d73ca580990d1437892a2da834f": {
-        "push_run_id": 49711542601,
-        "result": "FAIL",
-        "reason": "workflow changed-file allowlist omitted prebuilt-EXE test file"
-      },
-      "e11225e8c81b2d8b85c4211bace0e6767e4f0f28": {
-        "push_run_id": 49711609461,
-        "pull_request_run_id": 49711613868,
-        "core_run_id": 49711613871,
-        "result": "FAIL",
-        "reason": "synthetic fixture omitted required committed products/<slug>/tests/test_smoke.py"
-      }
-    },
-    "windows_exe_smoke": "NOT_YET_CONFIRMED",
-    "real_identity": "NOT_USED",
-    "authoritative_package_version": "NOT_CONFIRMED",
-    "real_msix": "NOT_BUILT",
-    "local_checker": "NOT_RUN",
-    "gui_e2e": "NOT_RUN",
-    "next_action": "Wait for exact-head Ubuntu and Windows contract results; if green inspect Windows QA-only PE artifact and provenance separately, then obtain new source/request-bound native GUI evidence. Keep package and Store gates HOLD."
-  },
-  "pr165_exact_head_reconciliation_20261216": {
-    "repository": "shihuiarenjinba-png/Windows-all-auto",
-    "pr": 165,
-    "head": "35d352ec895f74871310f7713ca18ca8d693c2a4",
-    "exact_head_runs": {
-      "artifact_custody": 49498520878,
-      "e2e_transport": 49498520900,
-      "offline_qa": 49498521029
-    },
-    "conclusions": "ALL_SUCCESS",
-    "ledger_blob_before_update": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
-    "ledger_snapshot_updated_at_utc": "2026-12-01T09:48:38.966Z",
-    "global_e2e_status": "HOLD",
-    "real_msix": "NOT_PROVEN",
-    "private_backlog_ingress": "NOT_PROVEN",
-    "local_windows_receipt": "NOT_PROVEN",
-    "checker_gui_e2e": "NOT_PROVEN"
-  },
-  "pr161_exact_head_reconciliation_20261216": {
-    "repository": "shihuiarenjinba-png/Windows-all-auto",
-    "pr": 161,
-    "head": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
-    "exact_head_offline_qa_run": 42712757936,
-    "conclusion": "SUCCESS",
-    "scope": "offline QA only; no physical Windows E2E or product package proof",
-    "state": "OPEN_DRAFT_UNMERGED"
-  },
-  "focus_pr217_latest_builder_integration_20261216": {
-    "head": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
-    "changed_paths": [
-      "tools/build_windows_msix_from_exe.py",
-      "tests/test_msix_from_prebuilt_exe.py",
-      ".github/workflows/focus-identity-producer-contract.yml"
-    ],
-    "external_identity_cli_input": "REQUIRED",
-    "validator_return_shape": "THREE_VALUES_HANDLED",
-    "exact_head_ci": "NOT_YET_RETURNED",
-    "prior_3848_run_id": 49711705638,
-    "prior_3848_result": "FAIL__validator_return_shape_mismatch_in_test_patch",
-    "production_fail_closed_validation": "PRESERVED",
-    "real_identity": "NOT_USED",
-    "authoritative_package_version": "NOT_CONFIRMED",
-    "real_msix": "NOT_BUILT"
-  }
+  "pr165_current_branch_head_after_1844_append_observed_at_utc": "2026-12-01T09:53:13.831Z"
 }
