@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-16T03:38:36Z",
+  "updated_at_utc": "2026-12-16T03:40:23Z",
   "e2e_status": "HOLD",
   "e2e_pass": false,
   "new_product_allowed": false,
@@ -24926,8 +24926,8 @@
       "package_version_gate_status": "HOLD_NOT_INFERRED",
       "current_source_request_status": "GENERATED__DRY_RUN_ARTIFACT_VERIFIED__IDENTITY_READBACK_PENDING"
     },
-    "last_reconciled_at_utc": "2026-12-16T03:38:36Z",
-    "last_reconciled_basis": "Scoped live reconciliation of exact PR165, PR161, and Focus PR217 evidence. E2E remains HOLD; no product package or local GUI evidence is promoted.",
+    "last_reconciled_at_utc": "2026-12-16T03:40:23Z",
+    "last_reconciled_basis": "Scoped live reconciliation: PR217 latest builder integration HEAD c63f2576; exact-head CI not yet returned. PR165 transport/custody/Offline QA pass and PR161 Offline QA pass remain non-product evidence; global E2E stays HOLD.",
     "current_signal_sprint_cross_lane_status": "CURRENT_SOURCE_1A349FAA__GDK_ONLY__DRY_RUN_UNSUBMITTED__CAS_NOT_APPLIED",
     "pr165_additional_push_ci": [],
     "pr165_last_verified_head_sha": "addefcb0303897c3ce25c0b54f5d43b9336232f9",
@@ -72539,7 +72539,7 @@
     "previous_failed_head": "7809b1f4eaf2b6c2806c11f03a30a86af227eb71",
     "intermediate_test_only_head": "006c87a4d3351d73ca580990d1437892a2da834f",
     "intermediate_workflow_head": "e11225e8c81b2d8b85c4211bace0e6767e4f0f28",
-    "current_head": "3848bf4defeee41918e8252f8175c887dc8442ac",
+    "current_head": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
     "request_id": "app-focus-session-desk-7809b1f4",
     "changed_files": 6,
     "scope": "test fixture plus exact-head workflow allowlist only; production validation unchanged",
@@ -72569,7 +72569,21 @@
     "real_msix": "NOT_BUILT",
     "local_checker": "NOT_RUN",
     "gui_e2e": "NOT_RUN",
-    "next_action": "Wait for exact-head Ubuntu and Windows contract results; if green inspect Windows QA-only PE artifact and provenance separately, then obtain new source/request-bound native GUI evidence. Keep package and Store gates HOLD."
+    "next_action": "Wait for exact-head Ubuntu and Windows contract results; if green inspect Windows QA-only PE artifact and provenance separately, then obtain new source/request-bound native GUI evidence. Keep package and Store gates HOLD.",
+    "latest_builder_integration": {
+      "head": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
+      "changes": [
+        "tools/build_windows_msix_from_exe.py",
+        "tests/test_msix_from_prebuilt_exe.py",
+        ".github/workflows/focus-identity-producer-contract.yml"
+      ],
+      "external_identity_cli_input": "REQUIRED",
+      "validator_return_shape": "THREE_VALUES_HANDLED",
+      "exact_head_ci": "NOT_YET_RETURNED",
+      "prior_3848_run_id": 49711705638,
+      "prior_3848_result": "FAIL__validator_return_shape_mismatch_in_test_patch",
+      "production_fail_closed_validation": "PRESERVED"
+    }
   },
   "pr165_exact_head_reconciliation_20261216": {
     "repository": "shihuiarenjinba-png/Windows-all-auto",
