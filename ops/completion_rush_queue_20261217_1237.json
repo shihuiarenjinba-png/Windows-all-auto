@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "path": "ops/completion_rush_queue_20261217_1237.json",
+  "generated_at": "2026-12-17T03:37:00Z",
+  "policy": "EXISTING_PRODUCTS_ONLY_FAIL_CLOSED",
+  "source_observation": {
+    "overlay": "ops/active_e2e_handoff_overlay_20261217_1237.json",
+    "canonical_ledger_blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "canonical_ledger_mutated": false,
+    "pr165_observed_code_head": "f0bf9c26038a100d7712bb38c3a5dfa16724a775",
+    "pr165_exact_head_ci": "SUCCESS_ZERO_ARTIFACTS",
+    "global_e2e_status": "HOLD",
+    "new_product_generation_allowed": false
+  },
+  "rules": {
+    "delivery_hold": "No feature work; resolve exact current-source Identity, authoritative Version, real package, custody, backlog, local pull, checker and GUI.",
+    "never_guess": [
+      "Identity",
+      "Publisher",
+      "PFN",
+      "SID",
+      "Package Version"
+    ],
+    "png_owner": "00"
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "identity": "NOT_COLLECTED_FOR_CURRENT_SOURCE",
+      "version": null,
+      "real_msix": false,
+      "next_action": "Obtain approved Identity bound to exact current source/request and authoritative four-part Version; only then build real MSIX.",
+      "source_repository": "shihuiarenjinba-png/AI-App-Factory",
+      "source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+      "current_source_scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY"
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "hold_class": "DELIVERY_HOLD",
+      "product_frozen_for_package": true,
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_pr": 160,
+      "candidate_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "source_freeze": "OWNER_00_REQUIRED",
+      "identity": "NOT_COLLECTED_OR_VERIFIED",
+      "version": null,
+      "real_msix": false,
+      "next_action": "Wait for owner 00 final source/request freeze, then verify current-source Identity and authoritative Version."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "product_frozen_for_package": true,
+      "current_source_prefix": "4c22875c",
+      "old_identity_reuse_allowed": false,
+      "identity_rebind_required": true,
+      "version": null,
+      "real_msix": false,
+      "next_action": "Exact current-source export and independent QA, then current-source Identity rebind."
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "hold_class": "FUNCTIONAL_HOLD",
+      "product_frozen_for_package": false,
+      "exact_windows_uia_proof": "NOT_CONFIRMED",
+      "gdk_version_sdk_assets": "NOT_CONFIRMED",
+      "msixvc": false,
+      "next_action": "Complete exact Windows UIA proof before GDK package preparation."
+    }
+  ],
+  "batch_store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "draft_saved": 0,
+    "unknown": 0,
+    "error": 0,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  }
+}
