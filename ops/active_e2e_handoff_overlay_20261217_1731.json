@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "path": "ops/active_e2e_handoff_overlay_20261217_1731.json",
+  "observed_at": "2026-12-17T08:31:00Z",
+  "record_type": "APPEND_ONLY_FRESH_PR165_HEAD_CI_ARTIFACT_AND_PRODUCT_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "mutation_policy": "immutable canonical history; append-only observations"
+  },
+  "windows_all_auto": {
+    "pr165": {
+      "number": 165,
+      "branch": "codex/e2e-artifact-custody-20261114",
+      "head_sha": "1b6ab4392f939744402a3264223804074fff44e3",
+      "state": "OPEN_DRAFT",
+      "exact_head_ci": [
+        {
+          "run_id": 49976773244,
+          "workflow": "Windows E2E transport fail-closed regression",
+          "conclusion": "SUCCESS",
+          "artifact_count": 0
+        },
+        {
+          "run_id": 49976773259,
+          "workflow": "GitHub artifact custody fail-closed regression",
+          "conclusion": "SUCCESS",
+          "artifact_count": 0
+        },
+        {
+          "run_id": 49976773291,
+          "workflow": "Windows-all-auto Offline QA",
+          "conclusion": "SUCCESS",
+          "artifact_count": 0
+        }
+      ],
+      "interpretation": "All three runs are associated with the exact current PR head and succeeded. Artifact API readback is empty for all three. Repository regression CI only; no real product MSIX, custody, local pull or product E2E."
+    },
+    "pr161": {
+      "number": 161,
+      "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+      "state": "OPEN_DRAFT",
+      "exact_head_run_id": 42712757936,
+      "exact_head_ci": "SUCCESS",
+      "scope": "offline QA only; not physical product Windows E2E"
+    },
+    "pr171": {
+      "number": 171,
+      "head_sha": "764721021f13be96364529650b44fb439770bac9",
+      "state": "OPEN_DRAFT",
+      "exact_head_run_id": 44437197470,
+      "exact_head_ci": "SUCCESS",
+      "scope": "offline QA only; no fresh product Store dry-run"
+    }
+  },
+  "focus_session_desk": {
+    "state": "DELIVERY_HOLD",
+    "source_pr": 163,
+    "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+    "request_id": "app-focus-session-desk-dd052a8bf91c",
+    "source_repository": "shihuiarenjinba-png/AI-App-Factory",
+    "source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+    "current_source_approved_identity": "NOT_COLLECTED",
+    "historical_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+    "historical_identity_reusable": false,
+    "manifest_fields": [
+      "slug",
+      "kind",
+      "entry"
+    ],
+    "manifest_package_version": "NOT_PRESENT",
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_install_receipt": false,
+    "blockers": [
+      "CURRENT_SOURCE_APPROVED_IDENTITY_NOT_COLLECTED",
+      "AUTHORITATIVE_FOUR_PART_VERSION_REQUIRED",
+      "REAL_PRODUCT_MSIX_NOT_BUILT",
+      "PRIVATE_BACKLOG_INGRESS_DESTINATION_OR_RUNNER_NOT_APPROVED"
+    ],
+    "asset_owner": "00",
+    "asset_bytes_modified_by_36": false
+  },
+  "file_integrity_ledger": {
+    "state": "DELIVERY_HOLD",
+    "formal_source_pr": 115,
+    "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+    "candidate_source_pr": 160,
+    "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+    "qa_successor_pr": 164,
+    "qa_successor_head": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+    "source_lineage": "PR95_PR115_DIVERGED__NO_FINAL_SOURCE_FREEZE",
+    "current_source_identity": "NOT_COLLECTED_OR_VERIFIED",
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "blockers": [
+      "FINAL_SOURCE_LINEAGE_REVIEW_AND_OWNER_FREEZE",
+      "CURRENT_SOURCE_APPROVED_IDENTITY_REQUIRED",
+      "AUTHORITATIVE_FOUR_PART_VERSION_REQUIRED",
+      "REAL_PRODUCT_MSIX_NOT_BUILT"
+    ],
+    "asset_owner": "00",
+    "asset_bytes_modified_by_36": false
+  },
+  "transport": {
+    "status": "FAIL_CLOSED",
+    "real_product_msix_received": false,
+    "private_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_install_receipt": false,
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "draft_saved": 0,
+    "unknown": 0,
+    "error": 0,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "safety": {
+    "partner_center_write_performed": false,
+    "store_write_performed": false,
+    "merge_performed": false,
+    "force_push_performed": false,
+    "product_code_modified": false,
+    "png_bytes_modified_by_36": false,
+    "protected_12_24_repositories_modified": false,
+    "version_inferred": false,
+    "version_guessed": false,
+    "prism_legacy_identity_cas_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "next_action": "Keep canonical ledger immutable. Focus first: collect and verify approved Identity bound to exact current source/request, then independently verify authoritative four-part Package Version. Do not reuse historical Identity or build MSIX before both are verified. File Integrity waits for owner 00 final source/request freeze, then current-source Identity and Version. Do not claim product E2E from CI."
+}
