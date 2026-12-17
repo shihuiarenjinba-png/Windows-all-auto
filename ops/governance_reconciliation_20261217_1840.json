@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "path": "ops/governance_reconciliation_20261217_1840.json",
+  "observed_at": "2026-12-17T09:40:00Z",
+  "record_type": "APPEND_ONLY_CANONICAL_LEDGER_GOVERNANCE_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "observed_head": "7f6cd9c447bcaf5570aada63a3e7147b29bfd73a",
+    "state": "OPEN_DRAFT_UNMERGED",
+    "exact_head_ci": [
+      {
+        "run_id": 50011068839,
+        "workflow": "Windows E2E transport fail-closed regression",
+        "conclusion": "SUCCESS",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 50011068708,
+        "workflow": "GitHub artifact custody fail-closed regression",
+        "conclusion": "SUCCESS",
+        "artifact_count": 0
+      },
+      {
+        "run_id": 50011068710,
+        "workflow": "Windows-all-auto Offline QA",
+        "conclusion": "SUCCESS",
+        "artifact_count": 0
+      }
+    ],
+    "interpretation": "Repository regression CI only; artifact APIs returned empty arrays. No product MSIX, package custody, backlog, local pull, checker, GUI install or product E2E is evidenced."
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "exact_head_run_id": 42712757936,
+    "conclusion": "SUCCESS",
+    "scope": "Offline QA only; not physical product Windows E2E."
+  },
+  "pr171": {
+    "number": 171,
+    "head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "exact_head_run_id": 44437197470,
+    "conclusion": "SUCCESS",
+    "scope": "Offline QA only; no fresh unsold product Store dry-run."
+  },
+  "canonical_ledger": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "embedded_updated_at_utc": "2026-12-01T09:48:38.966Z",
+    "observed_active_product": "Signal Sprint / GAME",
+    "disposition": "HISTORICAL_CANONICAL_RECORD_STALE_FOR_CURRENT_ACTIVE_APP_PRIORITY",
+    "mutation": "NOT_MODIFIED",
+    "reconciliation_policy": "This append-only governance record supersedes the active-priority interpretation for current operations; it does not rewrite historical canonical ledger bytes. Preserve Signal Sprint as a separate GAME/GDK history lane."
+  },
+  "active_priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+      "identity": "NOT_COLLECTED_FOR_CURRENT_SOURCE",
+      "historical_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+      "historical_identity_reusable": false,
+      "authoritative_four_part_package_version": null,
+      "real_msix": false,
+      "artifact_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "checker_receipt": false,
+      "gui_install_receipt": false,
+      "asset_owner": "00",
+      "asset_bytes_modified_by_36": false,
+      "blockers": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_EXTERNAL_HANDOFF_NOT_COMPLETED",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_NOT_AVAILABLE",
+        "REAL_PRODUCT_MSIX_NOT_BUILT",
+        "APPROVED_PRIVATE_BACKLOG_INGRESS_NOT_AVAILABLE"
+      ],
+      "next_action": "Owner 00 completes the external Identity consumer contract and supplies real approved Identity outside the worktree; 36 independently validates exact source/request tuple and authoritative four-part Version. Build only after both validate."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "source_freeze": "OWNER_00_FINAL_SOURCE_REQUEST_FREEZE_REQUIRED",
+      "current_source_identity": "NOT_COLLECTED_OR_VERIFIED",
+      "authoritative_four_part_package_version": null,
+      "real_msix": false,
+      "artifact_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "checker_receipt": false,
+      "gui_install_receipt": false,
+      "asset_owner": "00",
+      "asset_bytes_modified_by_36": false,
+      "blockers": [
+        "FINAL_SOURCE_LINEAGE_FREEZE_NOT_COMPLETE",
+        "CURRENT_SOURCE_APPROVED_IDENTITY_NOT_VERIFIED",
+        "AUTHORITATIVE_FOUR_PART_PACKAGE_VERSION_NOT_AVAILABLE",
+        "REAL_PRODUCT_MSIX_NOT_BUILT"
+      ],
+      "next_action": "Wait for owner 00 final source/request freeze; then independently verify exact-source Identity and authoritative Version."
+    }
+  ],
+  "separate_lanes": {
+    "signal_sprint": {
+      "lane": "GAME/GDK",
+      "active_app_priority": false,
+      "history_preserved": true,
+      "physical_uia": "NOT_CONFIRMED",
+      "msixvc": false
+    },
+    "prism_route_3d": {
+      "lane": "3D",
+      "current_source_prefix": "4c22875c",
+      "old_identity_reuse_allowed": false,
+      "current_source_identity_rebind_required": true,
+      "package_version": null,
+      "real_msix": false
+    }
+  },
+  "transport": {
+    "real_product_msix_received": false,
+    "private_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_install_receipt": false,
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "draft_saved": 0,
+    "unknown": 0,
+    "error": 0,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "safety": {
+    "identity_inferred": false,
+    "version_guessed": false,
+    "prism_legacy_identity_cas_allowed": false,
+    "partner_center_write_performed": false,
+    "store_write_performed": false,
+    "merge_performed": false,
+    "force_push_performed": false,
+    "main_release_modified": false,
+    "product_code_modified": false,
+    "png_bytes_modified_by_36": false,
+    "protected_12_24_repositories_modified": false
+  },
+  "next_action": "Treat Focus as active rank 1 and File Integrity rank 2. Keep canonical historical ledger bytes immutable and use this governance snapshot as the current active-lane reconciliation. Do not claim product E2E or create MSIX until current-source Identity and authoritative four-part Version are verified. Preserve all Store and protected-repository prohibitions."
+}
