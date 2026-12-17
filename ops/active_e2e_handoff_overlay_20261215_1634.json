@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "record_type": "APPEND_ONLY_CURRENT_HEAD_E2E_RECONCILIATION",
+  "observed_at": "2026-12-15T16:34:35+09:00",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "pr165": {
+    "number": 165,
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "prior_observed_head": "9e5445bb35f1d3335ea10d56b9fd8cdd154f0a5d",
+    "current_reconciliation_commit": "17b92423946a88741d799cdb8853ce1986a09b27",
+    "exact_head_ci": [
+      {
+        "run_id": 49480610403,
+        "name": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 49480610370,
+        "name": "Windows E2E transport fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 49480610442,
+        "name": "Windows-all-auto Offline QA",
+        "conclusion": "success"
+      }
+    ],
+    "artifact_endpoint_readback": [
+      {
+        "run_id": 49480610403,
+        "count": 0
+      },
+      {
+        "run_id": 49480610370,
+        "count": 0
+      },
+      {
+        "run_id": 49480610442,
+        "count": 0
+      }
+    ],
+    "interpretation": "Exact-head repository regression and Offline QA pass only. Zero workflow artifacts; no real product MSIX or product E2E evidence.",
+    "canonical_ledger": {
+      "path": "ops/active_e2e_handoff.json",
+      "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+      "status": "HOLD",
+      "e2e_pass": false,
+      "modified": false
+    }
+  },
+  "pr161": {
+    "number": 161,
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "exact_head_run_id": 42712757936,
+    "conclusion": "success",
+    "interpretation": "Offline QA / identity-state classification only; not product E2E."
+  },
+  "products": {
+    "focus_session_desk": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "pr": 217,
+      "branch": "codex/focus-identity-producer-contract-20261210",
+      "source_sha": "7809b1f4eaf2b6c2806c11f03a30a86af227eb71",
+      "request_id": "app-focus-session-desk-7809b1f4",
+      "official_approved_identity": "NOT_RECEIVED_OR_VERIFIED",
+      "authoritative_four_part_version": "NOT_VERIFIED",
+      "real_msix": false,
+      "exact_head_ci": {
+        "core_run_id": 48500872126,
+        "identity_contract_run_id": 48500872211,
+        "conclusion": "failure"
+      },
+      "observed_failures": {
+        "jobs": [
+          148994569299,
+          148994569686,
+          148994567722,
+          148994568192
+        ],
+        "tests": "5 assertion failures and 1 error in test_msix_from_prebuilt_exe.py",
+        "root_cause": "Test fixture calls build without the required external approved-Identity bundle; other negative-path assertions reach the committed-HEAD gate before the intended corrupt-EXE/metadata/missing-Identity/request checks. Do not weaken external Identity or source-HEAD gates.",
+        "owner": "AI-App-Factory product owner"
+      },
+      "next_action": "APP owner repairs fixtures to create a committed exact-source fixture and provide external Identity fixture only for tests that need it; preserve fail-closed gates. Then independently verify current-source official Identity and authoritative Version."
+    },
+    "file_integrity_ledger": {
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "candidate_request_id": "app-file-integrity-ledger-632d68e490cd",
+      "source_request_freeze": "NOT_FINAL__PR95_PR115_LINEAGE_DIVERGENCE",
+      "current_source_approved_identity": "NOT_VERIFIED",
+      "authoritative_four_part_version": "NOT_VERIFIED",
+      "real_msix": false,
+      "next_action": "Owner freezes one exact source/request tuple before requesting current-source approved Identity and authoritative Version."
+    }
+  },
+  "transport": {
+    "first_unconnected_segment": "Exact current-source approved Identity plus authoritative four-part Version to real MSIX",
+    "after_msix": "Local MSIX to approved private GitHub backlog",
+    "approved_private_backlog_destination": false,
+    "verified_self_hosted_runner": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_install_receipt": false,
+    "local_to_github_artifact_upload_blocker": "NO_APPROVED_PRIVATE_ARTIFACT_INGRESS_OR_VERIFIED_SELF_HOSTED_RUNNER"
+  },
+  "safety": {
+    "product_e2e": "HOLD",
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "partner_center_write": false,
+    "merge": false,
+    "main_release_write": false,
+    "force_push": false,
+    "product_code_modified": false,
+    "png_bytes_modified": false,
+    "prism_touched": false,
+    "game_gdk_touched": false,
+    "godot_touched": false,
+    "repo12_touched": false,
+    "repo24_touched": false
+  },
+  "next_action": "Keep product E2E HOLD. APP owner repairs Focus PR217 fixtures without weakening external Identity/source gates. Obtain exact-source official Identity and authoritative Version before real MSIX. File Integrity waits for source/request freeze. After real MSIX, establish approved private backlog ingress or verified self-hosted runner before local pull/checker/GUI."
+}

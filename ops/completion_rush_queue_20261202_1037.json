@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261202_1037.json",
+  "generated_at": "2026-12-02T01:37:07Z",
+  "policy": {
+    "new_product_generation_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false
+  },
+  "source_observation": {
+    "overlay_path": "ops/active_e2e_handoff_overlay_20261202_1037.json",
+    "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_1037",
+    "previous_snapshot_key": "latest_execution_reconciliation_20261202_0938",
+    "canonical_ledger_parent_blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "pr165_head_sha": "aec839cb9ecd1696208161509eac7bd2392f34f3",
+    "pr165_parent_sha": "bd1910323323ab26f0ac9349b11fe2bd9497e840",
+    "pr165_branch": "codex/e2e-artifact-custody-20261114",
+    "pr165_branch_ref_compare": "IDENTICAL",
+    "pr165_compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 586,
+      "behind_by": 0,
+      "total_commits": 586
+    },
+    "pr165_changed_files_count": 186,
+    "pr165_exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "pr165_exact_head_ci_run_ids": [
+      46781588825,
+      46781588818,
+      46781588862
+    ],
+    "pr161_exact_head_ci_run_id": 43403424936,
+    "pr171_exact_head_ci_run_id": 44437190317,
+    "direct_source_readback_verified": true,
+    "observed_at_utc": "2026-12-02T01:37:07Z"
+  },
+  "rules": {
+    "existing_products_only": true,
+    "focus_file_delivery_hold_only": true,
+    "product_feature_work_allowed": false,
+    "authoritative_four_part_version_required": true,
+    "historical_identity_reuse_allowed": false,
+    "store_asset_owner": "00",
+    "file_integrity_source_freeze_owner": "00",
+    "duplicate_png_generation_allowed": false,
+    "public_git_or_release_package_upload_allowed": false,
+    "no_partner_center_write": true,
+    "no_store_submission": true,
+    "no_certification": true,
+    "no_publish": true,
+    "no_merge_main_release_or_force_push": true,
+    "avoid_prism_game_gdk_godot": true
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "real_msix": false,
+      "next": "Current-source approved Identity and authoritative four-part Version; then real MSIX."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "qa_successor_pr": 164,
+      "qa_successor_sha": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+      "identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "source_freeze_owner": "00",
+      "next": "Owner 00 freezes one source/request tuple; then obtain exact-source Identity and Version."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "action": "No Prism repository or Identity action in this run."
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "action": "No GAME/GDK action in this run."
+    }
+  ],
+  "transport": {
+    "status": "FAIL_CLOSED__NO_REAL_PRODUCT_MSIX__PRIVATE_INGRESS_NOT_IMPLEMENTED",
+    "real_product_msix_received": false,
+    "local_to_github_artifact_upload_implemented": false,
+    "blocker": "NO_APPROVED_PRIVATE_ARTIFACT_INGRESS_OR_VERIFIED_SELF_HOSTED_RUNNER",
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "product_e2e_pass": false
+  },
+  "authoritative_version_discovery": {
+    "status": "NO_AUTHORITATIVE_FOUR_PART_VERSION_FOUND_IN_REVIEWED_GITHUB_EVIDENCE",
+    "focus": null,
+    "file_integrity": null,
+    "version_inferred": false,
+    "version_guessed": false,
+    "partner_center_readback": "NOT_PERFORMED__ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE",
+    "direct_source_readback": {
+      "observed_at_utc": "2026-12-02T01:37:07Z",
+      "repository": "shihuiarenjinba-png/AI-App-Factory",
+      "focus_session_desk": {
+        "formal_pr94": {
+          "head_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+          "approved_identity_blob_sha": "00c56e85ec7590783284e372ba100a3127614971",
+          "identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+          "identity_request_id": "app-focus-session-desk-8b00bc4e9082",
+          "version_field_present": false,
+          "package_version_gate": "HOLD"
+        },
+        "candidate_pr163": {
+          "head_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+          "request_id": "app-focus-session-desk-dd052a8bf91c",
+          "approved_identity_file_readback": "404_NOT_FOUND",
+          "manifest_blob_sha": "841a4b3757e7769a8fe3a9753b1442632f49ac31",
+          "manifest_fields": [
+            "slug",
+            "kind",
+            "entry"
+          ],
+          "scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY"
+        }
+      },
+      "file_integrity_ledger": {
+        "formal_pr115": {
+          "head_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+          "approved_identity_file_readback": "404_NOT_FOUND",
+          "manifest_blob_sha": "57432d9277b99fe7a5ea8ccbc4eaedd4c0ab6aa3",
+          "manifest_fields": [
+            "slug",
+            "kind",
+            "entry"
+          ]
+        },
+        "candidate_pr160": {
+          "head_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+          "approved_identity_file_readback": "404_NOT_FOUND"
+        },
+        "qa_successor_pr164": {
+          "head_sha": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+          "approved_identity_file_readback": "404_NOT_FOUND"
+        }
+      },
+      "conclusion": "No current-source approved Identity or authoritative four-part Package Version is present in the reviewed GitHub sources."
+    }
+  },
+  "asset_bytes_verification": {
+    "owner": "00",
+    "status": "PRESENT__NO_DUPLICATE_GENERATION",
+    "focus_blobs_identical_pr94_pr163": true,
+    "file_blobs_identical_pr95_pr115_pr160_pr164": true,
+    "bytes_modified_by_36": false,
+    "msix_embedding_verified": false
+  },
+  "local_code_sync": {
+    "status": "HOLD__NO_LOCAL_WINDOWS_EXECUTION_RECEIPT",
+    "user_pc_receipt": false,
+    "focus_file_targets_verified": false
+  },
+  "store_upload_test": {
+    "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "eligible_fresh_unsold_products": 0,
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "live_attempt_started": false,
+    "pr171_head_sha": "764721021f13be96364529650b44fb439770bac9",
+    "pr171_exact_head_ci_run_id": 44437190317,
+    "pr171_exact_head_ci_status": "SUCCESS_EXACT_COMMIT_SHA",
+    "bridge_code_present": true,
+    "store_dry_run_started": false,
+    "windows_automator_pin_sha": "d3b8ed4ae7762a69d3fe2a90b64aa86ee938259b",
+    "pin_revalidated": false
+  },
+  "status": "HOLD",
+  "canonical_ledger_mutation_performed": false,
+  "canonical_ledger_policy": "APPEND_ONLY_SUPPLEMENTAL_OVERLAY; canonical ops/active_e2e_handoff.json remains unchanged",
+  "post_append_commit_ci_status": "PENDING_AFTER_APPEND_COMMIT",
+  "post_append_commit_ci_run_ids": [],
+  "current_head_ci_confirmation": {
+    "head_sha": "aec839cb9ecd1696208161509eac7bd2392f34f3",
+    "parent_sha": "bd1910323323ab26f0ac9349b11fe2bd9497e840",
+    "observed_at_utc": "2026-12-02T00:46:42Z",
+    "branch": "codex/e2e-artifact-custody-20261114",
+    "branch_ref_compare": {
+      "status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0
+    },
+    "compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 586,
+      "behind_by": 0,
+      "total_commits": 586
+    },
+    "changed_files_count": 186,
+    "current_head_commit_changed_paths": [
+      "ops/completion_rush_queue_20261202_0938.json"
+    ],
+    "status": "PASS_ALL_THREE_RUNS",
+    "run_ids": [
+      46781588825,
+      46781588818,
+      46781588862
+    ],
+    "runs": [
+      {
+        "run_id": 46781588825,
+        "name": "Windows E2E transport fail-closed regression",
+        "head_sha": "aec839cb9ecd1696208161509eac7bd2392f34f3",
+        "head_branch": "codex/e2e-artifact-custody-20261114",
+        "event": "pull_request",
+        "conclusion": "success",
+        "html_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46781588825"
+      },
+      {
+        "run_id": 46781588818,
+        "name": "GitHub artifact custody fail-closed regression",
+        "head_sha": "aec839cb9ecd1696208161509eac7bd2392f34f3",
+        "head_branch": "codex/e2e-artifact-custody-20261114",
+        "event": "pull_request",
+        "conclusion": "success",
+        "html_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46781588818"
+      },
+      {
+        "run_id": 46781588862,
+        "name": "Windows-all-auto Offline QA",
+        "head_sha": "aec839cb9ecd1696208161509eac7bd2392f34f3",
+        "head_branch": "codex/e2e-artifact-custody-20261114",
+        "event": "pull_request",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "os": "ubuntu-latest",
+            "conclusion": "success"
+          },
+          {
+            "os": "windows-latest",
+            "conclusion": "success"
+          }
+        ],
+        "html_url": "https://github.com/shihuiarenjinba-png/Windows-all-auto/actions/runs/46781588862"
+      }
+    ],
+    "offline_qa_previous_snapshot_test_0938": {
+      "executed": true,
+      "job_id": 143120880135,
+      "test_module": "test_current_live_product_reconciliation_20261202_0938",
+      "conclusion": "success"
+    },
+    "product_e2e_pass": false
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_write_performed": false,
+    "release_write_performed": false,
+    "force_push_performed": false,
+    "product_code_changed": false,
+    "store_png_bytes_modified_by_36": false
+  },
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_1037",
+  "post_append_commit_ci_head_sha": null
+}

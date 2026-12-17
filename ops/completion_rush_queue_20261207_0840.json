@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261207_0840.json",
+  "generated_at": "2026-12-07T08:40:01+09:00",
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261207_0840",
+  "status": "HOLD",
+  "policy": {
+    "existing_products_only": true,
+    "new_product_generation_allowed": false,
+    "product_code_or_png_modification_allowed": false,
+    "canonical_ledger_mutation_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "state": "DELIVERY_HOLD",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "blockers": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_MISSING",
+        "AUTHORITATIVE_FOUR_PART_VERSION_MISSING",
+        "REAL_MSIX_NOT_BUILT"
+      ],
+      "owner": "00 current-source Identity/assets; 36 authoritative Version readback"
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "state": "DELIVERY_HOLD",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_prs": [
+        160,
+        164
+      ],
+      "blockers": [
+        "OWNER_00_SOURCE_REQUEST_TUPLE_FREEZE_PENDING",
+        "CURRENT_SOURCE_APPROVED_IDENTITY_MISSING",
+        "AUTHORITATIVE_FOUR_PART_VERSION_MISSING",
+        "REAL_MSIX_NOT_BUILT"
+      ],
+      "owner": "00 lineage freeze and Identity/assets; 36 authoritative Version readback"
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "action": "No Prism repository access or historical Identity CAS."
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "action": "No GAME/GDK repository access."
+    }
+  ],
+  "transport": {
+    "real_product_msix_received": false,
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "local_apply_authorized": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_receipt": false
+  },
+  "ci": {
+    "pr165_head_sha": "8d601ac0665021bf85fa3fb0b4eaa7da951c1da8",
+    "run_ids": [
+      47572159054,
+      47572159029,
+      47572159015
+    ],
+    "conclusion": "ALL_SUCCESS",
+    "artifacts_per_run": [
+      0,
+      0,
+      0
+    ],
+    "product_e2e": "HOLD"
+  },
+  "store_upload_test": {
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0,
+    "store_dry_run_started": false
+  },
+  "safety": {
+    "partner_center_write_performed": false,
+    "private_backlog_remote_write_performed": false,
+    "store_write_performed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_performed": false,
+    "main_release_write_performed": false,
+    "force_push_performed": false,
+    "product_code_changed": false,
+    "png_bytes_modified": false
+  }
+}

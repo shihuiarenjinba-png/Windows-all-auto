@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "record_type": "APPEND_ONLY_LIVE_RECONCILIATION_20261213_2231",
+  "observed_at": "2026-12-13T22:31:37+09:00",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "basis": {
+    "pr165_live_head": "e3109228651a2f0923b0a25b099c089c912ddb4f",
+    "pr165_parent": "c3488b69e006839c8c094b3ee222748abd209894",
+    "exact_head_workflow_runs": [
+      {
+        "id": 49088447046,
+        "name": "GitHub artifact custody fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "id": 49088447120,
+        "name": "Windows E2E transport fail-closed regression",
+        "conclusion": "success"
+      },
+      {
+        "id": 49088447131,
+        "name": "Windows-all-auto Offline QA",
+        "conclusion": "success"
+      }
+    ],
+    "ci_scope": "Repository regression and synthetic custody only; not real product E2E.",
+    "canonical_ledger": {
+      "path": "ops/active_e2e_handoff.json",
+      "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+      "status": "HOLD",
+      "updated_at_utc": "2026-12-01T09:48:38.966Z",
+      "action": "Not rewritten; this record is append-only."
+    }
+  },
+  "pr161": {
+    "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+    "exact_head_ci_run_id": 42712757936,
+    "exact_head_ci_conclusion": "success",
+    "scope": "Offline QA only; not package or product E2E."
+  },
+  "products": {
+    "focus_session_desk": {
+      "source_repository": "shihuiarenjinba-png/AI-App-Factory",
+      "source_pr": 163,
+      "source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "source_scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY",
+      "current_source_approved_identity": "ABSENT_BY_DESIGN__STALE_HISTORICAL_IDENTITY_REMOVED",
+      "authoritative_four_part_package_version": "NOT_VERIFIED",
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "checker_receipt": false,
+      "gui_install_receipt": false,
+      "state": "DELIVERY_HOLD",
+      "next_gate": "Owner-provided current-source approved Identity/readback and authoritative four-part Version; no historical Identity reuse."
+    },
+    "file_integrity_ledger": {
+      "source_repository": "shihuiarenjinba-png/AI-App-Factory",
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "lineage": "PR160 is a QA successor stacked on formal PR115; not a final source/Identity freeze.",
+      "current_source_approved_identity": "NOT_VERIFIED",
+      "authoritative_four_part_package_version": "NOT_VERIFIED",
+      "real_msix": false,
+      "github_backlog_receipt": false,
+      "local_pull_receipt": false,
+      "checker_receipt": false,
+      "gui_install_receipt": false,
+      "state": "DELIVERY_HOLD",
+      "next_gate": "Owner freeze of source/request tuple, then current-source official approved Identity and authoritative Version."
+    }
+  },
+  "store_upload_test_bridge": {
+    "current_pr171_head": "4cbd008e2a9a6cf5fa4329a7ba9ebe0d765368d0",
+    "current_pr171_title": "Add bounded Ollama local Windows QA supervisor",
+    "conclusion": "PR171 is not verified as the Store upload bridge described in prior handoff.",
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "live_started": false,
+    "action": "Do not assume PR171 is the bridge; locate and verify the actual bridge before dry-run."
+  },
+  "first_unconnected_interval": {
+    "status": "BLOCKED_BEFORE_REAL_PRODUCT_MSIX",
+    "primary": "No exact current-source official approved Identity plus authoritative four-part Package Version for Focus or File Integrity.",
+    "downstream": "After a real MSIX, approved private GitHub backlog ingress and verified self-hosted runner remain unverified; no local pull/checker/GUI receipts."
+  },
+  "safety": {
+    "status": "HOLD",
+    "e2e_pass": false,
+    "partner_center_write": false,
+    "store_write": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge": false,
+    "main_release_write": false,
+    "force_push": false,
+    "product_code_modified": false,
+    "png_bytes_modified": false,
+    "prism_repository_touched": false,
+    "game_gdk_repository_touched": false,
+    "godot_repository_touched": false,
+    "repo12_touched": false,
+    "repo24_touched": false
+  },
+  "next_action": "Keep Focus and File Integrity DELIVERY_HOLD and product-frozen. Obtain current-source official Identity and authoritative Version through the authorized owner/browser process. Only then build and hash a real MSIX; next verify approved private backlog ingress and runner. Repository CI must not be promoted to product E2E."
+}

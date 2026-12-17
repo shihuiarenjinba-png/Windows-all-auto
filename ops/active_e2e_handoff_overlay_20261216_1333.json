@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "path": "ops/active_e2e_handoff_overlay_20261216_1333.json",
+  "observed_at": "2026-12-16T04:33:00Z",
+  "record_type": "APPEND_ONLY_CURRENT_HEAD_AND_PRODUCT_IDENTITY_RECONCILIATION",
+  "repository": "shihuiarenjinba-png/Windows-all-auto",
+  "status": "HOLD",
+  "e2e_pass": false,
+  "canonical_ledger_parent": {
+    "path": "ops/active_e2e_handoff.json",
+    "blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "mutation_policy": "immutable canonical history; current observations remain append-only"
+  },
+  "windows_all_auto": {
+    "pr165": {
+      "number": 165,
+      "branch": "codex/e2e-artifact-custody-20261114",
+      "head_sha": "37c2ce5d5e663e8a8c5b4987a4b9f5075efa3273",
+      "state": "OPEN_DRAFT",
+      "exact_head_ci": {
+        "pull_request": {
+          "run_id": 49712350879,
+          "workflow": "Windows E2E transport fail-closed regression",
+          "conclusion": "SUCCESS"
+        },
+        "custody": {
+          "run_id": 49712350883,
+          "workflow": "GitHub artifact custody fail-closed regression",
+          "conclusion": "SUCCESS"
+        },
+        "offline_qa": {
+          "run_id": 49712350904,
+          "workflow": "Windows-all-auto Offline QA",
+          "conclusion": "SUCCESS"
+        },
+        "push_offline_qa": {
+          "run_id": 49712345643,
+          "workflow": "Windows-all-auto Offline QA",
+          "conclusion": "SUCCESS"
+        }
+      },
+      "interpretation": "repository contract/custody/offline tests only; no product package or local E2E proof"
+    },
+    "pr161": {
+      "number": 161,
+      "head_sha": "71d9c2125b6aed44a86ca1872d48ad19963f3e63",
+      "state": "OPEN_DRAFT",
+      "exact_head_run_id": 42712757936,
+      "exact_head_ci": "SUCCESS",
+      "scope": "offline QA only; not physical product Windows E2E"
+    }
+  },
+  "focus_session_desk": {
+    "state": "DELIVERY_HOLD",
+    "formal_source_pr": 94,
+    "formal_source_sha": "b6b69464a9c7450489338bc7542fd22cf190ed42",
+    "candidate_source_pr": 163,
+    "candidate_source_branch": "codex/app-preidentity-focus-source-successor-20261201",
+    "candidate_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+    "candidate_request_id": "app-focus-session-desk-dd052a8bf91c",
+    "candidate_scope": "PRE_IDENTITY_WINDOWS_EXE_QA_ONLY",
+    "candidate_current_source_approved_identity": "NOT_COLLECTED",
+    "historical_identity_source_sha": "8b00bc4e90828c4282463826873aa8dfd2eb93f4",
+    "historical_identity_reusable": false,
+    "tooling_pr217": {
+      "head_sha": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
+      "exact_head_runs": [
+        49711886614,
+        49711890282,
+        49711890311
+      ],
+      "ci": "SUCCESS",
+      "scope": "synthetic external-Identity contract only"
+    },
+    "qa_artifact": {
+      "artifact_id": 16960356226,
+      "run_id": 49711886614,
+      "zip_sha256": "6a786182fdd44c15c3f2b91d4bca81fdf76f1d0f063f850df9438c5b601a0324",
+      "size_bytes": 11062059,
+      "contents": [
+        "qa-smoke-tool.exe",
+        "exe-receipt.json"
+      ],
+      "receipt_stage": "PRE_IDENTITY_WINDOWS_EXE",
+      "receipt_status": "EXE_QA_UNSIGNED",
+      "receipt_request_id": null,
+      "official_identity": "NOT_COLLECTED",
+      "msix": "NOT_BUILT",
+      "classification": "GENERIC_QA_SMOKE_TOOL_NOT_FOCUS_PRODUCT_EVIDENCE"
+    },
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_install_receipt": false,
+    "blockers": [
+      "CURRENT_CANDIDATE_APPROVED_IDENTITY_NOT_COLLECTED",
+      "AUTHORITATIVE_FOUR_PART_VERSION_REQUIRED",
+      "REAL_PRODUCT_MSIX_NOT_BUILT",
+      "PRIVATE_BACKLOG_INGRESS_DESTINATION_OR_RUNNER_NOT_APPROVED"
+    ],
+    "asset_owner": "00",
+    "asset_bytes_modified_by_36": false
+  },
+  "file_integrity_ledger": {
+    "state": "DELIVERY_HOLD",
+    "formal_source_pr": 115,
+    "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+    "candidate_source_pr": 160,
+    "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+    "qa_successor_pr": 164,
+    "qa_successor_head": "c9b0705b44ecd7fde02e52ea0e225f3a8fd41865",
+    "source_lineage": "PR95_PR115_DIVERGED__2_AHEAD_2_BEHIND__NO_FINAL_SOURCE_FREEZE",
+    "current_source_identity": "NOT_COLLECTED_OR_VERIFIED",
+    "authoritative_four_part_version": null,
+    "real_msix": false,
+    "assets": {
+      "owner": "00",
+      "store_logo_sha256": "224fa777280cf61877c14146e920fca32bb90bff6f0cea3df4ed0ac77c0645a9",
+      "square150_sha256": "e00136c7a319756ccc48c2dc50136f5872e272e806cd592a6beb8922bbb1742",
+      "square44_sha256": "bd61099427a770f8dff247f0f6928e5d50ba2cd8265797c7f13952e96147d70d"
+    },
+    "blockers": [
+      "FINAL_SOURCE_LINEAGE_REVIEW_AND_OWNER_FREEZE",
+      "CURRENT_SOURCE_APPROVED_IDENTITY_REQUIRED",
+      "AUTHORITATIVE_FOUR_PART_VERSION_REQUIRED",
+      "REAL_PRODUCT_MSIX_NOT_BUILT"
+    ],
+    "note": "PR95/115/160/164 metadata read in this run; no PNG bytes changed."
+  },
+  "prism_route_3d": {
+    "state": "HOLD_NOT_REVALIDATED",
+    "current_source_prefix": "4c22875c",
+    "old_source_identity_reuse_allowed": false,
+    "current_source_identity_rebind_required": true,
+    "authoritative_four_part_version": null,
+    "real_msix": false
+  },
+  "signal_sprint": {
+    "state": "FUNCTIONAL_HOLD",
+    "exact_windows_uia_proof": "NOT_CONFIRMED",
+    "gdk_version_sdk_assets": "NOT_CONFIRMED",
+    "msixvc": false
+  },
+  "transport": {
+    "status": "FAIL_CLOSED",
+    "real_product_msix_received": false,
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_APPROVED_PRIVATE_GITHUB_BACKLOG_INGRESS",
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "remote_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_install_receipt": false
+  },
+  "version_discovery": {
+    "focus": null,
+    "file_integrity": null,
+    "partner_center_readback": "NOT_PERFORMED_THIS_RUN",
+    "version_inferred": false,
+    "version_guessed": false
+  },
+  "store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "draft_saved": 0,
+    "unknown": 0,
+    "error": 0,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "safety": {
+    "partner_center_write_performed": false,
+    "store_write_performed": false,
+    "merge_performed": false,
+    "force_push_performed": false,
+    "product_code_modified": false,
+    "png_bytes_modified_by_36": false,
+    "protected_12_24_repositories_modified": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  },
+  "next_action": "Do not use the historical Focus Identity or synthetic PR217 fixture as production approval. Obtain a current-source approved Identity for PR163 source/request plus an authoritative four-part Package Version from the official product lane; only then build the real Focus MSIX. Keep File Integrity behind owner 00 source freeze. Preserve all downstream and Store gates."
+}

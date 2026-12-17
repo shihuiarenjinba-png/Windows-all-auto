@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "path": "ops/completion_rush_queue_20261216_1242.json",
+  "generated_at": "2026-12-16T03:42:00Z",
+  "policy": "COMPLETION_RUSH_EXISTING_PRODUCTS_ONLY",
+  "source_observation": {
+    "overlay": "ops/active_e2e_handoff_overlay_20261216_1242.json",
+    "canonical_ledger_parent_blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "canonical_ledger_mutation_performed": false,
+    "global_e2e_status": "HOLD",
+    "new_product_generation_allowed": false
+  },
+  "rules": {
+    "functional_hold": "Repair only existing product functionality or exact Windows proof when required.",
+    "delivery_hold": "Do not add features; resolve current-source Identity/Version, real package, custody, backlog, local pull, checker, GUI.",
+    "freeze_for_package": "Freeze product code except package-blocking defects.",
+    "never_guess": [
+      "Identity",
+      "Publisher",
+      "PFN",
+      "SID",
+      "Package Version"
+    ]
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_candidate_pr": 163,
+      "current_candidate_source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "current_candidate_request_id": "app-focus-session-desk-dd052a8bf91c",
+      "contract_tooling_pr": 217,
+      "contract_tooling_head": "c63f25766b40aebd9cc4de51a7a3b46963e3c3d7",
+      "contract_tooling_ci": "PASS_EXACT_HEAD",
+      "candidate_identity": "NOT_COLLECTED",
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "blockers": [
+        "CURRENT_CANDIDATE_APPROVED_IDENTITY_REQUIRED",
+        "AUTHORITATIVE_FOUR_PART_VERSION_REQUIRED",
+        "REAL_PRODUCT_MSIX_NOT_BUILT",
+        "PRIVATE_BACKLOG_INGRESS_NOT_CONNECTED"
+      ],
+      "asset_owner": "00",
+      "asset_bytes_modified_by_36": false,
+      "next_action": "Obtain approved Identity bound to exact PR163 source/request and authoritative four-part Version; then build real MSIX."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "hold_class": "DELIVERY_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "formal_source_pr": 115,
+      "formal_source_sha": "33d612be2774ac155ea3d85289ec5cb7981c81c1",
+      "candidate_source_pr": 160,
+      "candidate_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "source_lineage": "PR95_PR115_DIVERGED__2_AHEAD_2_BEHIND__NO_FINAL_SOURCE_FREEZE",
+      "identity": "NOT_FOUND",
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "blockers": [
+        "FINAL_SOURCE_LINEAGE_REVIEW_REQUIRED",
+        "CURRENT_SOURCE_APPROVED_IDENTITY_REQUIRED",
+        "AUTHORITATIVE_FOUR_PART_VERSION_REQUIRED",
+        "REAL_PRODUCT_MSIX_NOT_BUILT"
+      ],
+      "asset_owner": "00",
+      "asset_bytes_modified_by_36": false,
+      "next_action": "Wait for owner 00's final source freeze, then obtain current-source Identity and Version."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "GAME_3D",
+      "hold_class": "DELIVERY_AND_PHYSICAL_QA_HOLD",
+      "functional_hold": false,
+      "product_frozen_for_package": true,
+      "current_source_prefix_from_supervisor": "4c22875c",
+      "old_source_identity_reuse_allowed": false,
+      "identity_rebind_required": true,
+      "authoritative_four_part_version": null,
+      "real_msix": false,
+      "blockers": [
+        "EXACT_CURRENT_SOURCE_EXPORT_AND_INDEPENDENT_QA",
+        "CURRENT_SOURCE_IDENTITY_REBIND",
+        "AUTHORITATIVE_PACKAGE_VERSION"
+      ],
+      "next_action": "Verify current-source export bytes and independent QA; rebind Identity only to the exact current source."
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "hold_class": "FUNCTIONAL_HOLD",
+      "functional_hold": true,
+      "product_frozen_for_package": false,
+      "exact_windows_uia_proof": "NOT_CONFIRMED",
+      "gdk_version_sdk_assets": "NOT_CONFIRMED",
+      "msixvc": false,
+      "blockers": [
+        "EXACT_WINDOWS_UIA_PROOF",
+        "GDK_VERSION_AND_SDK",
+        "APPROVED_ASSETS",
+        "MSIXVC_NOT_BUILT"
+      ],
+      "next_action": "Complete exact Windows UIA proof before GDK package preparation."
+    }
+  ],
+  "batch_store_upload_test": {
+    "eligible_fresh_unsold_products": 0,
+    "dry_run_started": false,
+    "draft_saved": 0,
+    "unknown": 0,
+    "error": 0,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false
+  }
+}

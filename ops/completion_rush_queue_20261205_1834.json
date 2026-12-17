@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261205_1834.json",
+  "generated_at": "2026-12-05T18:34:39+09:00",
+  "current_execution_reconciliation_key": "latest_execution_reconciliation_20261205_1834",
+  "status": "HOLD",
+  "source_observation": {
+    "overlay_path": "ops/active_e2e_handoff_overlay_20261205_1834.json",
+    "pr165_head_sha": "d8623bbf6264036857e949c24adb547331419398",
+    "previous_overlay_blob_sha": "dc9511deb0c9d79db72feb70d49f0b4209f96699",
+    "previous_queue_blob_sha": "c96a0bf68ff7b145f977350c7f4411d9fd701b7c",
+    "canonical_ledger_blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "pr165_exact_head_ci_run_ids": [
+      46866388108,
+      46866388409,
+      46866388146
+    ],
+    "pr161_exact_head_ci_run_id": 42712757936,
+    "pr171_exact_head_ci_run_id": 44437197470
+  },
+  "policy": {
+    "existing_products_only": true,
+    "new_product_generation_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false,
+    "canonical_ledger_mutation_allowed": false,
+    "product_code_or_png_modification_allowed": false
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "state": "DELIVERY_HOLD",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "blockers": [
+        "CURRENT_SOURCE_APPROVED_IDENTITY_MISSING",
+        "AUTHORITATIVE_FOUR_PART_VERSION_MISSING",
+        "REAL_MSIX_NOT_BUILT"
+      ],
+      "owner": "Identity/assets lane 00; Version readback lane 36"
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "state": "DELIVERY_HOLD",
+      "blockers": [
+        "OWNER_00_SOURCE_REQUEST_TUPLE_FREEZE_PENDING",
+        "CURRENT_SOURCE_APPROVED_IDENTITY_MISSING",
+        "AUTHORITATIVE_FOUR_PART_VERSION_MISSING",
+        "REAL_MSIX_NOT_BUILT"
+      ],
+      "owner": "lane 00 source/Identity freeze; lane 36 Version readback"
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "action": "No Prism repository or legacy Identity CAS action."
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "action": "No GAME/GDK action."
+    }
+  ],
+  "transport": {
+    "real_product_msix_received": false,
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG",
+    "approved_private_destination": false,
+    "verified_self_hosted_runner": false,
+    "local_apply_authorized": false,
+    "backlog_receipt": false,
+    "local_pull_receipt": false,
+    "checker_receipt": false,
+    "gui_receipt": false
+  },
+  "store_upload_test": {
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0
+  },
+  "safety": {
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false
+  }
+}
