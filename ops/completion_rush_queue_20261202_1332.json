@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "path": "ops/completion_rush_queue_20261202_1332.json",
+  "generated_at": "2026-12-02T04:32:43Z",
+  "policy": {
+    "new_product_generation_allowed": false,
+    "store_submission_allowed": false,
+    "certification_allowed": false,
+    "publish_allowed": false,
+    "merge_allowed": false,
+    "force_push_allowed": false
+  },
+  "source_observation": {
+    "overlay_path": "ops/active_e2e_handoff_overlay_20261202_1332.json",
+    "current_execution_reconciliation_key": "latest_execution_reconciliation_20261202_1332",
+    "previous_snapshot_key": "latest_execution_reconciliation_20261202_1236",
+    "previous_overlay_blob_sha": "a611802aa4df31063e279c4b9b74b624651d74e3",
+    "canonical_ledger_parent_blob_sha": "3234405170082cf88d0d5700c8d6cecb2c46cb48",
+    "pr165_head_sha": "bf8ccc778ab16298876012f5a58e158ffffc6510",
+    "pr165_parent_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3",
+    "pr165_branch": "codex/e2e-artifact-custody-20261114",
+    "pr165_branch_ref_compare": "IDENTICAL",
+    "pr165_compare_to_base": {
+      "status": "ahead",
+      "ahead_by": 588,
+      "behind_by": 0
+    },
+    "pr165_changed_files_count": 192,
+    "pr165_exact_head_ci_status": "PASS_ALL_THREE_RUNS",
+    "pr165_exact_head_ci_run_ids": [
+      46804400190,
+      46804400194,
+      46804400221
+    ],
+    "pr165_exact_head_ci_artifact_count": 0,
+    "pr249_head_sha": "6e4b01ef8e036fc9d4ce3f92f0e7d97707c55f51",
+    "pr249_compare_to_current_pr165": {
+      "status": "diverged",
+      "ahead_by": 22,
+      "behind_by": 1,
+      "merge_base_sha": "96aa1c5bc2604ed919a30315d67e4c305c1325e3"
+    },
+    "pr249_exact_head_ci_run_ids": [
+      46797481501,
+      46797482342,
+      46797481520
+    ],
+    "pr249_exact_head_ci_artifact_count": 0,
+    "observed_at_utc": "2026-12-02T04:32:43Z"
+  },
+  "priority": [
+    {
+      "rank": 1,
+      "product": "Focus Session Desk",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "real_msix": false,
+      "next": "Current-source approved Identity and authoritative four-part Version; then build the real MSIX."
+    },
+    {
+      "rank": 2,
+      "product": "File Integrity Ledger",
+      "lane": "APP",
+      "state": "DELIVERY_HOLD",
+      "selected_source_pr": 160,
+      "selected_source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "selected_request_id": "app-file-integrity-ledger-632d68e490cd",
+      "qa_successor_pr": 164,
+      "qa_successor_scope": "TEST_WORKFLOW_ONLY",
+      "identity_readback": "404_NOT_FOUND",
+      "package_version": null,
+      "real_msix": false,
+      "next": "Owner-00 selected PR160 tuple; obtain exact-source Identity and authoritative Version. Do not promote PR164 QA-only."
+    },
+    {
+      "rank": 3,
+      "product": "Prism Route 3D",
+      "lane": "3D",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "action": "No Prism source/Identity/CAS work."
+    },
+    {
+      "rank": 4,
+      "product": "Signal Sprint",
+      "lane": "GAME",
+      "state": "CARRY_FORWARD_NOT_REVALIDATED",
+      "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "source_branch": "codex/signal-sprint-frozen-source-ref-20261124",
+      "action": "Pointer carried forward from supervisor evidence; no GAME/GDK repository action."
+    }
+  ],
+  "current_lane_pointers": {
+    "focus_session_desk": {
+      "source_pr": 163,
+      "source_sha": "dd052a8bf91cb468a885f0d3109bdf86c08715b2",
+      "request_id": "app-focus-session-desk-dd052a8bf91c",
+      "status": "PRE_IDENTITY__IDENTITY_404__VERSION_NULL"
+    },
+    "file_integrity_ledger": {
+      "selected_source_pr": 160,
+      "source_sha": "632d68e490cdc7ef4eaff90791c4411015c9d47d",
+      "request_id": "app-file-integrity-ledger-632d68e490cd",
+      "qa_successor_pr": 164,
+      "qa_successor_scope": "TEST_WORKFLOW_ONLY",
+      "status": "IDENTITY_404__VERSION_NULL"
+    },
+    "signal_sprint": {
+      "source_repository": "shihuiarenjinba-png/AI-Game-Factory",
+      "source_branch": "codex/signal-sprint-frozen-source-ref-20261124",
+      "source_sha": "1a349faa41663c417c40710140a4d50c79b62b78",
+      "request_id": "game-signal-sprint-1a349faa41663c417c40710140a4d50c79b62b78",
+      "status": "SUPERVISOR_REPORTED_FROZEN_SOURCE__NOT_REVALIDATED_IN_THIS_RUN",
+      "source_write_performed": false
+    }
+  },
+  "transport": {
+    "status": "CODE_INTEGRATED__PRIVATE_DESTINATION_NOT_CONFIGURED__NO_REAL_PACKAGE",
+    "local_private_backlog_ingress_implemented": true,
+    "local_private_backlog_pull_implemented": true,
+    "checker_consumes_private_backlog_receipt": true,
+    "fake_transport_regressions": true,
+    "private_destination_configured": false,
+    "apply_executed": false,
+    "real_product_msix_received": false,
+    "github_backlog_receipt": false,
+    "local_pull_receipt": false,
+    "local_checker_receipt": false,
+    "local_gui_install_receipt": false,
+    "product_e2e_pass": false,
+    "first_unconnected_segment_after_real_msix": "LOCAL_MSIX_TO_PRIVATE_GITHUB_BACKLOG__DESTINATION_NOT_CONFIGURED"
+  },
+  "first_unconnected_interval": {
+    "primary": "CURRENT_SOURCE_APPROVED_IDENTITY_AND_AUTHORITATIVE_FOUR_PART_VERSION_TO_REAL_MSIX",
+    "secondary": "PRIVATE_BACKLOG_DESTINATION_CONFIGURATION_AND_LOCAL_WINDOWS_OPERATOR_APPLY",
+    "real_msix": false,
+    "backlog_receipt": false,
+    "local_pull": false,
+    "checker": false,
+    "gui_install": false,
+    "product_e2e_pass": false
+  },
+  "local_code_sync": {
+    "status": "HOLD__NO_LOCAL_WINDOWS_EXECUTION_RECEIPT",
+    "user_pc_receipt": false,
+    "focus_file_targets_verified": false
+  },
+  "store_upload_test": {
+    "status": "HOLD__NO_ELIGIBLE_FRESH_UNSOLD_PRODUCT",
+    "total": 2,
+    "dry_run_done": 0,
+    "draft_saved": 0,
+    "hold": 2,
+    "unknown": 0,
+    "error": 0,
+    "eligible_fresh_unsold_products": 0,
+    "live_attempt_started": false
+  },
+  "successor": {
+    "branch": "codex/private-msix-backlog-current-head-20261202-1332",
+    "base_pr": 165,
+    "base_sha": "bf8ccc778ab16298876012f5a58e158ffffc6510",
+    "head_sha": null,
+    "pr_number": null,
+    "draft": true,
+    "exact_head_ci_status": "PENDING_AFTER_PR_CREATION"
+  },
+  "status": "HOLD",
+  "e2e_pass": false,
+  "next_action": "Keep Focus/File frozen until exact-source approved Identity and authoritative four-part Version exist. Then build a real MSIX, set only an explicitly approved existing private destination locally, run ingress dry-run then Windows-only --apply, independently pull and verify the exact package, run Windows-checker, then separate GUI/install QA. Keep E2E HOLD until user-PC receipts exist."
+}
