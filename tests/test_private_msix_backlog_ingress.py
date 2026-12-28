@@ -1,5 +1,6 @@
 """Offline fail-closed tests for the private local-MSIX backlog ingress."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -11,6 +12,7 @@ from scripts.private_msix_backlog_ingress import (
     prepare_local_bundle,
     transfer_bundle,
     _git_blob_sha1,
+    extract_bundle_archive,
 )
 
 SOURCE_SHA = "a" * 40
@@ -289,6 +291,35 @@ class PrivateMsixBacklogIngressTests(unittest.TestCase):
         raw = b"x"
         expected = hashlib.sha1(b"blob 1\0x").hexdigest()
         self.assertEqual(_git_blob_sha1(raw), expected)
+
+
+    def test_private_backlog_archive_rejects_compressed_members_before_read(self):
+        output = io.BytesIO()
+        names = (
+            "manifest.json", "handoff.json", "transport_receipt.json",
+            "package.msix", "approved-identity.json", "builder_receipt.json",
+        )
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for name in names:
+                archive.writestr(name, b"{}" if name != "package.msix" else b"x")
+        with self.assertRaisesRegex(ValueError, "PRIVATE_BACKLOG_ARCHIVE_COMPRESSION_UNSUPPORTED"):
+            extract_bundle_archive(output.getvalue())
+
+    def test_private_backlog_archive_rejects_oversized_metadata_before_crc_read(self):
+        output = io.BytesIO()
+        values = {
+            "manifest.json": b"x" * (64 * 1024 + 1),
+            "handoff.json": b"{}",
+            "transport_receipt.json": b"{}",
+            "package.msix": b"x",
+            "approved-identity.json": b"{}",
+            "builder_receipt.json": b"{}",
+        }
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as archive:
+            for name, raw in values.items():
+                archive.writestr(name, raw)
+        with self.assertRaisesRegex(ValueError, "PRIVATE_BACKLOG_METADATA_OVERSIZED"):
+            extract_bundle_archive(output.getvalue())
 
 
 if __name__ == "__main__":
