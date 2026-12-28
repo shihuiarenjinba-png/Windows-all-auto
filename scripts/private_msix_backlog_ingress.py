@@ -155,8 +155,20 @@ def verify_bundle_archive(raw: bytes, expected_manifest: bytes, expected_handoff
             names = [item.filename for item in infos]
             expected = {"manifest.json", "handoff.json", "transport_receipt.json",
                         "package.msix", "approved-identity.json", "builder_receipt.json"}
+            expected_bytes = {
+                "manifest.json": expected_manifest,
+                "handoff.json": expected_handoff,
+                "transport_receipt.json": expected_transport_receipt,
+                "package.msix": expected_package,
+                "approved-identity.json": expected_identity,
+                "builder_receipt.json": expected_builder_receipt,
+            }
             if (set(names) != expected or len(names) != len(expected)
                     or any(item.is_dir() for item in infos)
+                    or any(item.compress_type != zipfile.ZIP_STORED
+                           or item.file_size != len(expected_bytes[item.filename])
+                           or item.compress_size != item.file_size
+                           for item in infos)
                     or archive.testzip() is not None):
                 return False
             for item in infos:
@@ -188,9 +200,27 @@ def extract_bundle_archive(raw: bytes) -> dict:
                 "package.msix", "approved-identity.json", "builder_receipt.json",
             }
             if (set(names) != expected or len(names) != len(expected)
-                    or any(item.is_dir() for item in infos)
-                    or archive.testzip() is not None):
+                    or any(item.is_dir() for item in infos)):
                 raise ValueError("PRIVATE_BACKLOG_ARCHIVE_FILE_SET_INVALID")
+            # Only the writer's six-member ZIP_STORED format is accepted.
+            # Enforce declared uncompressed sizes before testzip()/read() so a
+            # compressed or oversized member cannot act as a decompression bomb.
+            metadata_names = {
+                "manifest.json", "handoff.json", "transport_receipt.json",
+                "approved-identity.json", "builder_receipt.json",
+            }
+            for item in infos:
+                if item.compress_type != zipfile.ZIP_STORED or item.compress_size != item.file_size:
+                    raise ValueError("PRIVATE_BACKLOG_ARCHIVE_COMPRESSION_UNSUPPORTED")
+                limit = MAX_PACKAGE_BYTES if item.filename == "package.msix" else MAX_METADATA_BYTES
+                if not 0 < item.file_size <= limit:
+                    code = ("PRIVATE_BACKLOG_PACKAGE_OVERSIZED" if item.filename == "package.msix"
+                            else "PRIVATE_BACKLOG_METADATA_OVERSIZED")
+                    raise ValueError(code)
+            if sum(item.file_size for item in infos) > MAX_BUNDLE_BYTES:
+                raise ValueError("PRIVATE_BACKLOG_ARCHIVE_UNCOMPRESSED_SIZE_INVALID")
+            if archive.testzip() is not None:
+                raise ValueError("PRIVATE_BACKLOG_ARCHIVE_CRC_INVALID")
             for item in infos:
                 mode = (item.external_attr >> 16) & 0o170000
                 if mode == 0o120000 or item.filename.startswith("/") or ".." in item.filename.split("/"):
