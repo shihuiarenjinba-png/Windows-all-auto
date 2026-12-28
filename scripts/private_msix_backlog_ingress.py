@@ -205,10 +205,6 @@ def extract_bundle_archive(raw: bytes) -> dict:
             # Only the writer's six-member ZIP_STORED format is accepted.
             # Enforce declared uncompressed sizes before testzip()/read() so a
             # compressed or oversized member cannot act as a decompression bomb.
-            metadata_names = {
-                "manifest.json", "handoff.json", "transport_receipt.json",
-                "approved-identity.json", "builder_receipt.json",
-            }
             for item in infos:
                 if item.compress_type != zipfile.ZIP_STORED or item.compress_size != item.file_size:
                     raise ValueError("PRIVATE_BACKLOG_ARCHIVE_COMPRESSION_UNSUPPORTED")
