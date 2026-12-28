@@ -234,5 +234,114 @@ class LocalCheckerQueueTests(unittest.TestCase):
             check_local_queue(self.inbox, self.checker, self.inbox / "reports")
 
 
+
+    def write_private_backlog_custody_receipt(self, folder, **overrides):
+        # Synthetic offline fixture only: no remote repository or write is used.
+        # It proves custody admission only; it never upgrades Store readiness or product E2E.
+        meta = json.loads((folder / "handoff.json").read_text(encoding="utf-8"))
+        key = "b" * 64
+        package_sha = meta["package_sha256"]
+        package_bytes = meta["package_bytes"]
+        slug = meta["slug"]
+        source = meta["source_sha"]
+        request = meta["request_id"]
+        object_path = f"backlog/{slug}/{key}/objects/{package_sha}.zip"
+        receipt = {
+            "status": "CUSTODY_VERIFIED_ONLY",
+            "e2e_pass": False,
+            "custody_source": "PRIVATE_GITHUB_BACKLOG",
+            "repository_private": True,
+            "private_target_verified": True,
+            "readback_status": "VERIFIED",
+            "destination_repository": "example-owner/private-backlog",
+            "branch": f"backlog/{slug}-{source[:12]}-{key[:20]}",
+            "manifest_path": f"backlog/{slug}/{key}/manifest.json",
+            "object_path": object_path,
+            "manifest_sha256": "c" * 64,
+            "bundle_sha256": "d" * 64,
+            "downloaded_bundle_sha256": "d" * 64,
+            "source_repository": "shihuiarenjinba-png/AI-App-Factory",
+            "source_sha": source,
+            "request_id": request,
+            "package_version": meta["identity"]["version"],
+            "package_sha256": package_sha,
+            "package_bytes": package_bytes,
+            "product_slug": slug,
+            "source_branch": meta["source_branch"],
+            "registration_type": "MSIX_OR_PWA_APP",
+            "idempotency_key": key,
+            "signature": "NOT_VERIFIED",
+            "checker": "NOT_VERIFIED",
+            "gui": "NOT_VERIFIED",
+            "store_submission_allowed": False,
+            "certification_allowed": False,
+            "publish_allowed": False,
+            "local_pull_status": "VERIFIED",
+            "packages": [{
+                "product_type": "APP",
+                "request_id": request,
+                "source_sha": source,
+                "slug": slug,
+                "package_sha256": package_sha,
+                "package_bytes": package_bytes,
+                "local_sha256": package_sha,
+                "local_pull_status": "VERIFIED",
+            }],
+        }
+        receipt.update(overrides)
+        root = self.inbox / ".artifact-custody"
+        root.mkdir(exist_ok=True)
+        path = root / ("backlog-" + key + ".json")
+        path.write_text(json.dumps(receipt), encoding="utf-8")
+        return path
+
+    def test_private_backlog_receipt_is_custody_only_and_checker_remains_hold(self):
+        folder = self.bundle("APP", "sample-app")
+        receipt_path = self.write_private_backlog_custody_receipt(folder)
+        result = check_local_queue(self.inbox, self.checker, self.reports)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertEqual(result["checked"], 1)
+        self.assertFalse(result["e2e_pass"])
+        item = result["results"][0]
+        self.assertEqual(item["local_artifact_custody"], "VERIFIED")
+        self.assertEqual(item["local_artifact_ids"], [])
+        self.assertEqual(
+            item["local_private_backlog_refs"],
+            ["example-owner/private-backlog#" +
+             "backlog/sample-app-" + SOURCE[:12] + "-" + "b" * 20 +
+             ":backlog/sample-app/" + "b" * 64 + "/objects/" +
+             item["package_sha256"] + ".zip"]
+        )
+        self.assertEqual(item["local_gui_qa"], "NOT_RUN")
+        self.assertTrue(receipt_path.is_file())
+
+    def test_private_backlog_public_target_is_rejected_before_checker(self):
+        folder = self.bundle("APP", "sample-app")
+        self.write_private_backlog_custody_receipt(folder, repository_private=False)
+        with self.assertRaisesRegex(ValueError, "invalid private backlog custody receipt"):
+            check_local_queue(self.inbox, self.checker, self.reports)
+        self.assertFalse(self.reports.exists())
+
+    def test_private_backlog_unverified_target_is_rejected_before_checker(self):
+        folder = self.bundle("APP", "sample-app")
+        self.write_private_backlog_custody_receipt(folder, private_target_verified=False)
+        with self.assertRaisesRegex(ValueError, "invalid private backlog custody receipt"):
+            check_local_queue(self.inbox, self.checker, self.reports)
+        self.assertFalse(self.reports.exists())
+
+    def test_private_backlog_unverified_readback_is_rejected_before_checker(self):
+        folder = self.bundle("APP", "sample-app")
+        self.write_private_backlog_custody_receipt(folder, readback_status="MISMATCH")
+        with self.assertRaisesRegex(ValueError, "invalid private backlog custody receipt"):
+            check_local_queue(self.inbox, self.checker, self.reports)
+        self.assertFalse(self.reports.exists())
+
+    def test_private_backlog_bundle_digest_mismatch_is_rejected_before_checker(self):
+        folder = self.bundle("APP", "sample-app")
+        self.write_private_backlog_custody_receipt(folder, downloaded_bundle_sha256="0" * 64)
+        with self.assertRaisesRegex(ValueError, "invalid private backlog custody receipt"):
+            check_local_queue(self.inbox, self.checker, self.reports)
+        self.assertFalse(self.reports.exists())
+
 if __name__ == "__main__":
     unittest.main()
