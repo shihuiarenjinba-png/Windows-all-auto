@@ -25,7 +25,7 @@ A guessed Version, missing receipt, source drift, EXE, generic ZIP, or mismatche
 
 ## Destination policy
 
-The destination must already exist and must be explicitly selected through:
+The destination must already exist, be explicitly approved by its owner for package custody, and be selected by the operator through the environment variable below. Merely being private and writable is not itself owner approval:
 
 ```powershell
 $env:WINDOWS_E2E_PRIVATE_BACKLOG_REPOSITORY = "owner/existing-private-repo"
@@ -43,7 +43,7 @@ The script reads the existing local `gh auth token` session only. It does not re
 - Same tuple + same package bytes returns `EXISTING_VERIFIED` after independent readback.
 - Same tuple + different package bytes returns `HOLD/CONFLICT`; the existing manifest is preserved.
 - A manifest reservation may remain if the object write is interrupted. A retry with the identical tuple and bytes can complete the missing object; a different package cannot reuse that reservation.
-- The uploaded ZIP contains only `manifest.json`, `package.msix`, `approved-identity.json`, and `builder_receipt.json`. The script reads the object back and compares every byte and the bundle SHA-256 before returning `APPLIED`.
+- The uploaded ZIP contains exactly six members: `manifest.json`, `handoff.json`, `transport_receipt.json`, `package.msix`, `approved-identity.json`, and `builder_receipt.json`. The archive verifier rejects missing/extra/duplicate members, directories, symlink entries, and mismatched member bytes. The script reads the object back and compares every byte and the bundle SHA-256 before returning `APPLIED`.
 - Package size is capped at 90 MiB to stay below GitHub Contents API file-size limits. Larger packages require a separately approved private ingress; this script does not silently switch storage providers.
 
 ## Operator commands
@@ -68,7 +68,7 @@ python -m scripts.private_msix_backlog_ingress `
   --apply
 ```
 
-The `--apply` path refuses non-Windows execution. The local receipt is create-only. If the remote write succeeds but local receipt creation fails, the command returns HOLD and a later run must read back the same remote reservation/object before it can be considered verified.
+The `--apply` path refuses non-Windows execution. The operator must set the destination only after obtaining explicit owner approval; this script validates privacy and permissions but cannot independently establish that approval. The local receipt is create-only. If the remote write succeeds but local receipt creation fails, the command returns HOLD and a later run must read back the same remote reservation/object before it can be considered verified.
 
 ## Private backlog → local custody → checker
 
@@ -103,7 +103,7 @@ The checker remains a preflight only. Its result is still `HOLD` until the separ
 
 `DRY_RUN_READY`, `APPLIED`, and `EXISTING_VERIFIED` prove only this private backlog transport edge. They do **not** prove GitHub Actions artifact custody, local pull, Windows-checker, GUI installation, signing, product E2E, Partner Center draft save, certification, or publishing.
 
-The next separate edge is a controlled backlog-to-local pull that verifies the exact branch/manifest/object and emits an independent create-only custody receipt consumable by the existing Windows-checker queue. Until that consumer is implemented and exercised with a real package, central E2E remains HOLD.
+The controlled backlog-to-local pull and checker-queue consumer are implemented and covered by synthetic regression fixtures. Those tests do not exercise a real product package, approved live destination, remote GitHub readback, or Windows host. Central E2E therefore remains HOLD until one authoritative real MSIX is transferred to an explicitly approved private destination, independently read back, pulled on the target Windows host, and accepted by the actual checker.
 
 Always false: `store_submission_allowed`, `certification_allowed`, `publish_allowed`.
 
